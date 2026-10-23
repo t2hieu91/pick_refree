@@ -1,6 +1,6 @@
 {
   "task_id": "T-04",
-  "revision": 5,
+  "revision": 7,
   "definition_revision": 1,
   "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
   "type": "PARENT_PLANNING_ONLY",
@@ -14,7 +14,9 @@
     "T-04.2",
     "T-04.3",
     "T-04.4",
-    "T-04.5"
+    "T-04.5",
+    "T-04.6",
+    "T-04.7"
   ],
   "unmanifested_remaining_work": [
     "Toolchain installation/path selection if required after discovery",
@@ -50,7 +52,15 @@
     "contracts/task-manifests/T-04.5.json",
     "docs/changes/CHG-T045-20261023-01.md",
     "docs/verification/T-04.5/*",
-    "docs/checkpoints/T-04.5/*.json"
+    "docs/checkpoints/T-04.5/*.json",
+    "contracts/task-manifests/T-04.6.json",
+    "docs/changes/CHG-T046-20261023-01.md",
+    "docs/verification/T-04.6/*",
+    "docs/checkpoints/T-04.6/*.json",
+    "contracts/task-manifests/T-04.7.json",
+    "docs/changes/CHG-T047-20261023-01.md",
+    "docs/verification/T-04.7/*",
+    "docs/checkpoints/T-04.7/*.json"
   ],
   "protected_paths": [
     "All product/OS mutation until a child explicitly scopes it"

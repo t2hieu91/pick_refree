@@ -1,0 +1,10 @@
+{
+  "expected_bytes": 414966472,
+  "utc": "2026-10-23T05:16:20.5545435Z",
+  "next_safe_action": "Poll session90393; no retry",
+  "status": "Command still active; do not infer signature validation or completion",
+  "session_id": 90393,
+  "phase": "ACQUISITION_BYTES_OBSERVED_PENDING_COMMAND",
+  "partial_bytes": 0,
+  "command_in_flight": "acquire.ps1"
+}

@@ -1,0 +1,7 @@
+{
+  "utc": "2026-10-23T06:17:21.9244073Z",
+  "task_id": "T-04.7",
+  "child_script_sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb",
+  "next_safe_action": "Observe single elevated extraction; never retry unknown effects",
+  "execution_policy_override": "ProcessOnlyBypass"
+}

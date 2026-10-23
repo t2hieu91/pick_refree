@@ -1,0 +1,25 @@
+{
+  "command_in_flight": {
+    "tool": "exec_command",
+    "command": "docs/verification/T-04.7/stage.ps1",
+    "kind": "Temporary official installer extraction only",
+    "session_id": 15940
+  },
+  "task_id": "T-04.7",
+  "phase": "STAGING_COMMAND_IN_FLIGHT",
+  "attempt_id": "T-04.7-A01",
+  "checks": [
+    "Exact approved command single launch"
+  ],
+  "last_completed_step": "Reviewed stage command launched once, tool session15940 returned without completion",
+  "definition_revision": 1,
+  "next_safe_action": "Poll existing session15940 and native/child receipts; no relaunch/retry/cleanup",
+  "changed_files": [
+    "Possible staging/temp/log and runtime receipts",
+    "Coordinator metadata"
+  ],
+  "side_effects": [
+    "Extraction may still run; no separately invoked PGtools/initdb/service"
+  ],
+  "saved_at_utc": "2026-10-23T05:41:28.8428482Z"
+}

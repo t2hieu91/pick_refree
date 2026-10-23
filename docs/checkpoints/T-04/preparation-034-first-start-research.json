@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04",
+  "definition_revision": 1,
+  "next_safe_action": "Prepare/review temporary same-installer extraction unit and staged full GUI procedure; no executable action until exact approval",
+  "decision_ref": "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+  "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
+  "changed_files": [
+    "Specific decision/research impact and preparation",
+    "Coordinator metadata"
+  ],
+  "phase": "FIRST_START_SAFE_PROCEDURE_RESEARCH",
+  "command_in_flight": null,
+  "attempt_id": "T-04-A01",
+  "checks": [
+    "State133/history/activecheckpoint/source/installer hashes match",
+    "Official existingcluster/initdb/InstallBuilder lifecycle docs reviewed",
+    "Sky initialization/listapps succeeded without appinput"
+  ],
+  "side_effects": [
+    "Only read-only research and UI inventory; no installer/help/extraction/initdb/service action"
+  ],
+  "saved_at_utc": "2026-10-23T05:32:47.7740548Z"
+}

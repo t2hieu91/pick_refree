@@ -1,0 +1,7 @@
+{
+  "child_payload_sha256": "41892af89bb684bc2882d1728ebf188d25aae5491fcef3dd659a44bd32fc8a81",
+  "utc": "2026-10-23T03:46:19.0257250Z",
+  "exe": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "next_safe_action": "Observe UAC consent and child receipt; do not repeat launch while pending",
+  "probe_id": "T04-UAC-20261023-001"
+}

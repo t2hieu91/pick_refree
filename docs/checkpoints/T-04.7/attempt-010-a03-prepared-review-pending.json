@@ -1,0 +1,36 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "phase": "A03_PREPARED_REVIEW_PENDING",
+  "command_in_flight": null,
+  "last_completed_step": "Independent A02 review confirms event 4100 execution-policy cause and no native extraction; bounded A03 process-only compatibility scripts/manifest/impact prepared but not executed",
+  "next_safe_action": "Independent exact A03 manifest/impact/script review; do not execute before approval",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "A02 immutable failure receipts/review",
+    "A03 manifest/scripts/impact/preparation; not executed"
+  ],
+  "checks": [
+    "A02 independent failure review PASS",
+    "A03 runner/child syntax PASS",
+    "A03 base/projection/runtime receipts absent",
+    "MachinePolicy/UserPolicy/Process/CurrentUser/LocalMachine all Undefined; effective default Restricted",
+    "A03 process-only Bypass; no persistent policy mutation",
+    "Manifest rev5 and exact hashes pinned"
+  ],
+  "side_effects": [
+    "A02 elevated child PID 17564 exited 1 because effective Restricted policy blocked discovery.ps1",
+    "A02 did not launch installer/native extraction; only empty temp/logs remain; no process remains",
+    "A03 files prepared only; no A03 base/runtime receipt/projection",
+    "All configured execution-policy scopes observed Undefined; no policy mutation made"
+  ],
+  "candidate_hashes": {
+    "failure_review": "cea7a7fdf9c1cab70c387e02054a8a94e5b12a150832625b9d757c03c4c43530",
+    "impact": "8bc8e2d86cb72972a1fa915d83a6c1649d3ed576c543739bee8d700e60a9e4a5",
+    "runner": "f3de42d37986fd41aaa4b0cb219628d074491c7d69024fd7cfa55bc3d16557c7",
+    "manifest": "a33bec2bf55f83a73f586a9dee8d39a4171adefca2acba1992ee6cd1ed7ac14f",
+    "child": "d7543c91147da362531ce6c4ff056ac5e86f2ad481e0682d8d409c7f8920bf4c"
+  },
+  "saved_at_utc": "2026-10-23T06:13:09.6250587Z"
+}

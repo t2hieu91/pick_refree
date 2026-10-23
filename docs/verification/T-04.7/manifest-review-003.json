@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "PS5 child/cwd/discoverypin/PID/result matching",
+    "Projection+14runtime receipt absence; root-to-leaf BFS",
+    "Artifact/signature/disk/hostsnapshot/nativeexit/timeout controls",
+    "Pinned official source setup gatedextractfalse; runtimeconditional; CLTdelete uninstallonly"
+  ],
+  "manifest_sha256": "7845fd45f9a6f55d6092510bef73f1edae3ed084d02522a64be3d781ae6d5267",
+  "reviewer": "/root/review_relocation",
+  "utc": "2026-10-23T05:40:58.7628108Z",
+  "stop_conditions": "Any hostdelta/nonzero/layout drift preserves evidence and stops, no automatic retry",
+  "scope": "Temporary same official installer extraction only; future initdb/server/service/GUI installation NOT_READY",
+  "child_sha256": "6d3cef237ceef4d343d5f51586287d4ae8003c8490f253ff7a7097780eb2a4fd",
+  "parent_sha256": "42c6a57183c2cbe803c608782ad3777f512f2215521a681bfd386d1dfc3d067a",
+  "manifest_revision": 3,
+  "result": "APPROVED_PRE_EXECUTION",
+  "runner_sha256": "1932eb75d12ade9f0ae55460e117e976bfefed5f135dc990a2ea5a1600c6ae03"
+}

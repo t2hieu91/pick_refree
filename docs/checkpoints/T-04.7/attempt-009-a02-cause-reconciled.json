@@ -1,0 +1,28 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A02",
+  "phase": "A02_CAUSE_RECONCILED_AWAITING_REVIEW",
+  "command_in_flight": null,
+  "last_completed_step": "Windows PowerShell event 4100 record 10125 proves elevated child PID 17564 was blocked by execution policy while invoking pinned discovery.ps1, before host/native extraction receipts",
+  "next_safe_action": "Independent failure review of A02 cause and side effects; do not relaunch A02",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "docs/verification/T-04.7/attempt-002 launch receipts",
+    "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json"
+  ],
+  "checks": [
+    "Operational event 4100 record 10125 PID 17564",
+    "Execution policy blocked discovery.ps1",
+    "No child/native extraction receipts",
+    "No stage/projection/process remains",
+    "Pinned fingerprints unchanged"
+  ],
+  "side_effects": [
+    "Reviewed RunAs child PID 17564 returned exit code 1 before any child/native receipt",
+    "No stage directory or docs/postgres-staging.json; no consent/PowerShell/installer process remains",
+    "Pinned manifest, scripts, and signed installer hashes remain unchanged"
+  ],
+  "evidence_sha256": "b0aeaeee8b99c722fd9858b39a7ec3885d0e9e3f58475c9d45bf3ad8bc687fe2",
+  "saved_at_utc": "2026-10-23T06:09:08.0826966Z"
+}

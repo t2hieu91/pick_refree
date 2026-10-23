@@ -1,0 +1,70 @@
+{
+  "plan_requirement": "plan13.3.4 step4: server only listens loopback; no PostgreSQL inboundFirewall rule",
+  "recorded_at_utc": "2026-10-23T05:19:59.6890421Z",
+  "scope_limit": "Inspected official branch source; exact bundled script behavior inside downloaded exe has not been executed or independently proven",
+  "phase": "INSTALLER_LOOPBACK_PREFLIGHT_CONFLICT",
+  "installer_executed": false,
+  "next_safe_action": "Stop installation; independent blocker review and specific user decision before proceeding",
+  "branch": "REL-18",
+  "commit": "082f1a98d562fc2c32b8b39d828027c1a0adf92e",
+  "known_installer_sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+  "command_in_flight": null,
+  "prior_command_failure": "Read-only lookup serialization failed before any write because PowerShell automatic Matches variable was reused; corrected sourceHits name, no installation effect",
+  "sources": [
+    {
+      "path": "server/scripts/windows/initcluster.ps1",
+      "pinned_url": "https://raw.githubusercontent.com/EnterpriseDB/edb-installers/082f1a98d562fc2c32b8b39d828027c1a0adf92e/server/scripts/windows/initcluster.ps1",
+      "relevant_lines": [
+        {
+          "line": 294,
+          "text": "(gc \"$configFile\") -replace \"^#?listen_addresses =.*\", \"listen_addresses = '*'\" `"
+        }
+      ],
+      "sha256_decoded_utf8": "40313aa29e4bab7e1827bd0621489ee641ee8a2434d8bf978a3a8a05c2b4247d"
+    },
+    {
+      "path": "server/pgserver.xml.in",
+      "pinned_url": "https://raw.githubusercontent.com/EnterpriseDB/edb-installers/082f1a98d562fc2c32b8b39d828027c1a0adf92e/server/pgserver.xml.in",
+      "relevant_lines": [
+        {
+          "line": 609,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 618,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 1271,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 2273,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 2549,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 3090,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 3111,
+          "text": "<serviceName>${servicename}</serviceName>"
+        },
+        {
+          "line": 3305,
+          "text": "<startWindowsService>"
+        },
+        {
+          "line": 3306,
+          "text": "<serviceName>${servicename}</serviceName>"
+        }
+      ],
+      "sha256_decoded_utf8": "8826a26e12eadd248362b1ab9a9fe43b6d393c1b9503bf64fd7b111e98f545df"
+    }
+  ],
+  "official_repository": "https://github.com/EnterpriseDB/edb-installers"
+}

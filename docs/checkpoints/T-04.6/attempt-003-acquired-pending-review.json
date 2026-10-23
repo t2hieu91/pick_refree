@@ -1,0 +1,31 @@
+{
+  "next_safe_action": "Independent output/signature/hash review before acquisition VERIFIED and separately reviewed installer help/installation unit",
+  "command_in_flight": null,
+  "checks": [
+    "Actual acquisitionexit0",
+    "Exactofficialsource/size/signature gates passed"
+  ],
+  "changed_files": [
+    ".tools/downloads/postgresql-18.6-5-windows-x64.exe",
+    "docs/postgres-installer.json"
+  ],
+  "definition_revision": 1,
+  "output_fingerprints": [
+    {
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+      "path": "docs/postgres-installer.json"
+    },
+    {
+      "sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+      "path": ".tools/downloads/postgresql-18.6-5-windows-x64.exe"
+    }
+  ],
+  "attempt_id": "T-04.6-A01",
+  "side_effects": [
+    "Only ignored installer and metadata created; no installer/OS/DB action"
+  ],
+  "phase": "ACQUISITION_COMPLETE_PENDING_INDEPENDENT_REVIEW",
+  "last_completed_step": "Single acquisition command session90393 actualexit0; exact414966472bytes, measuredSHA, Valid exactEnterpriseDB signature; installer not executed",
+  "task_id": "T-04.6",
+  "saved_at_utc": "2026-10-23T05:16:35.3671172Z"
+}

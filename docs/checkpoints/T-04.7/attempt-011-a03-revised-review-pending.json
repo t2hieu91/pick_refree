@@ -1,0 +1,35 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "phase": "A03_REVISED_REVIEW_PENDING",
+  "command_in_flight": null,
+  "last_completed_step": "A03 revised per independent findings: child fail-closes policy scopes before discovery/native and writes early failure only after evidence chain validation; syntax passes; not executed",
+  "next_safe_action": "Independent review of revised exact A03 hashes; do not execute before approval",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "A02 immutable failure receipts/review",
+    "A03 manifest/scripts/impact/preparation; not executed"
+  ],
+  "checks": [
+    "Policy scopes recorded and enforced before discovery/native",
+    "Evidence path validated before outer failure receipt write",
+    "Wrapper mirrors scope/PID/admin proof",
+    "Runner and child syntax PASS",
+    "A03 base/projection/runtime receipts remain absent",
+    "No persistent policy mutation"
+  ],
+  "side_effects": [
+    "A02 elevated child PID 17564 exited 1 because effective Restricted policy blocked discovery.ps1",
+    "A02 did not launch installer/native extraction; only empty temp/logs remain; no process remains",
+    "A03 files prepared only; no A03 base/runtime receipt/projection",
+    "All configured execution-policy scopes observed Undefined; no policy mutation made"
+  ],
+  "candidate_hashes": {
+    "child": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb",
+    "manifest": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+    "impact": "c950fc9e529667ca761644cba34d74d62a0da41cb457a42f1a75dfcf6223bcae",
+    "runner": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
+  },
+  "saved_at_utc": "2026-10-23T06:15:12.6678277Z"
+}

@@ -1,0 +1,30 @@
+{
+  "changed_files": [
+    "launch-start receipt and empty stagingbase/temp/log dirs",
+    "Coordinator metadata"
+  ],
+  "last_completed_step": "Actual consent.exe PID13316 observed; launch-start only, no launch-return/native/extract receipts; no installer process observed",
+  "checks": [
+    "Read-only host confirms consent.exe active",
+    "No native PostgreSQL installer process or extraction receipt"
+  ],
+  "phase": "STAGING_WAITING_FOR_WINDOWS_UAC",
+  "human_interaction_pending": "Windows UAC consent on actual desktop; async question issued",
+  "command_in_flight": {
+    "session_id": 15940,
+    "phase": "WINDOWS_UAC_PENDING",
+    "child_pid": null,
+    "tool": "exec_command",
+    "command": "docs/verification/T-04.7/stage.ps1",
+    "consent_process_id": 13316,
+    "native_pid": null
+  },
+  "task_id": "T-04.7",
+  "next_safe_action": "Human confirms Windows UAC or reports missing dialog; poll existing session15940, never relaunch; do not automate UAC",
+  "definition_revision": 1,
+  "attempt_id": "T-04.7-A01",
+  "side_effects": [
+    "RunAs request pending, installer not started according to available receipts/process observation"
+  ],
+  "saved_at_utc": "2026-10-23T05:43:18.1954314Z"
+}

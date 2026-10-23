@@ -1,0 +1,25 @@
+{
+  "fingerprints": {
+    "manifest": "CF071FDF523AC4566DFC58E5C172864750896D0FF1BB510EA7FB2DC53EAED8AB",
+    "runner": "5EFB2754660C3BCD717EEDA59974A28388E0FB6254ADC82D8EBF3E2FF2B33F12",
+    "child": "F5CEC8A4E555E735DF875D85AAF3E7554173EBA30E0B6EB93FAD4CE4CDFE8D22"
+  },
+  "command_in_flight": null,
+  "next_safe_action": "Wait exact independent approval; then claim A02 and send one visible RunAs request",
+  "changed_files": [
+    "A02 runner/child/preparation",
+    "Childmanifest rev4 and change record"
+  ],
+  "side_effects": [
+    "No new RunAs/extraction yet"
+  ],
+  "phase": "A02_SCRIPTS_PREPARED_PENDING_REVIEW",
+  "checks": [
+    "Syntaxparse both scriptsPASS",
+    "Old A01 receipts untouched",
+    "Fresh A02 stage/evidencepaths and intermediateparent checks",
+    "RunAs Normal visible; nativeextract Hidden unchanged"
+  ],
+  "utc": "2026-10-23T06:01:25.0054835Z",
+  "state_revision": 140
+}

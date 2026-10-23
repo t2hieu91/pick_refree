@@ -1,0 +1,22 @@
+{
+    "task_id":  "T-04.7",
+    "stage":  "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage",
+    "temp":  "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\temp",
+    "arguments":  [
+                      "--mode",
+                      "unattended",
+                      "--unattendedmodeui",
+                      "none",
+                      "--extract-only",
+                      "1",
+                      "--install_runtimes",
+                      "0",
+                      "--create_shortcuts",
+                      "0",
+                      "--prefix",
+                      "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage"
+                  ],
+    "installer_sha256":  "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+    "utc":  "2026-10-23T06:17:33.0223117Z",
+    "child_pid":  8148
+}

@@ -1,0 +1,7 @@
+{
+    "operation":  "Token check and receipt only; no installer/config/service/database actions",
+    "observed_at_utc":  "2026-10-23T03:46:24.5343124Z",
+    "administrator":  true,
+    "probe_id":  "T04-UAC-20261023-001",
+    "process_id":  6996
+}

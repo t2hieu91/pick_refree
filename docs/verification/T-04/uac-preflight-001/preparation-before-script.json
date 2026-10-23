@@ -1,0 +1,24 @@
+{
+  "changed_files": [
+    "New decision/impact/manifest/probe artifacts only"
+  ],
+  "next_safe_action": "Review narrow elevation probe before Windows RunAs; no installer execution",
+  "attempt_id": "T-04-A01",
+  "side_effects": [
+    "No elevation/installation performed yet"
+  ],
+  "checks": [
+    "State124 and history124 reconcile",
+    "Plan/requirement/current projection output hashes match",
+    "Active checkpoint matches",
+    "Host Administrator=false, RunAs supported"
+  ],
+  "last_completed_step": "User selected official installer with UAC; state124/history/checkpoint/output pins checked; host not administrator; no PostgreSQL process observed",
+  "saved_at_utc": "2026-10-23T03:43:00.0532695Z",
+  "phase": "UAC_PREFLIGHT_PREPARATION",
+  "definition_revision": 1,
+  "state_revision": 124,
+  "task_id": "T-04",
+  "stop_latch_preserved": true,
+  "command_in_flight": null
+}

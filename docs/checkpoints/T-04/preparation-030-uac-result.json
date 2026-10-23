@@ -1,0 +1,40 @@
+{
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/launch-start.json",
+      "sha256": "10009202f7398175abbb427883b635e02f3f5e85d58ee36471e0dd978c1844fa"
+    },
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/launch-return.json",
+      "sha256": "0e0081b036164b4c5947ca190bbf7345e907f7b040619da10d810a0bcc2f5071"
+    },
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/launch-completed.json",
+      "sha256": "bcdd0874d0c421d61a8f393efe9fc2446dd11b9e48f1040b1ea3928931dc1da0"
+    },
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/uac-child-result.json",
+      "sha256": "e0f04137a146804b98615d44fae3ad9c6d363a2f3cc40ed627f438ed72b99613"
+    }
+  ],
+  "last_completed_step": "Exact reviewed UAC probe actual exit0; elevated child reports Administrator=true and matching PID; no PostgreSQL installation performed",
+  "changed_files": [
+    "New launch/child proof receipts",
+    "Coordinator metadata"
+  ],
+  "phase": "UAC_CAPABILITY_OBSERVED_PENDING_REVIEW",
+  "command_in_flight": null,
+  "checks": [
+    "Parent actualexit0",
+    "Child exit0, matchingPID/probeId, Administratortrue"
+  ],
+  "definition_revision": 1,
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "side_effects": [
+    "One elevated proof process created and exited; parent token not elevated",
+    "No installer/download/service/config/database action"
+  ],
+  "next_safe_action": "Independent output review; then separately prepare exact PostgreSQL installer unit with fresh installation/conflict precheck",
+  "saved_at_utc": "2026-10-23T03:46:39.7773280Z"
+}

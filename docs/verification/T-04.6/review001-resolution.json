@@ -1,0 +1,12 @@
+{
+  "reviewer": "/root/review_relocation",
+  "result": "CHANGES_REQUIRED",
+  "next_safe_action": "Independent re-review before download",
+  "resolution": "40s headers/15min body cancellation and exact byte cap; exact O and SimpleName EnterpriseDB Corporation",
+  "command_in_flight": null,
+  "findings": [
+    "Bound body stream time and bytes during read",
+    "Require exact publisher identity"
+  ],
+  "script_sha256": "808e61a30a5adf8bf79debeb90013f9e68dfcbbea647c6ca5a57453b6a616549"
+}

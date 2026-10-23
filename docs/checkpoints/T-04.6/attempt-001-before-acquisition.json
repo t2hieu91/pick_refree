@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    "New T04.6 planning/review artifacts",
+    "Parent manifest extension and coordinator metadata"
+  ],
+  "task_id": "T-04.6",
+  "checks": [
+    "State127/history/checkpoint reviewed",
+    "Source/dependency projection pins verified",
+    "Exact independent acquisition approval"
+  ],
+  "last_completed_step": "Official18.6x64 source/link/size lookup and exact script/child/parent independent review approved",
+  "input_fingerprints": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f",
+      "path": "docs/pg-installation-discovery.json"
+    },
+    {
+      "sha256": "e0f04137a146804b98615d44fae3ad9c6d363a2f3cc40ed627f438ed72b99613",
+      "path": "docs/verification/T-04/uac-preflight-001/uac-child-result.json"
+    },
+    {
+      "sha256": "808e61a30a5adf8bf79debeb90013f9e68dfcbbea647c6ca5a57453b6a616549",
+      "path": "docs/verification/T-04.6/acquire.ps1"
+    }
+  ],
+  "phase": "ACQUISITION_CLAIMED_BEFORE_NETWORK_WRITE",
+  "side_effects": [
+    "No installer bytes yet; no OS/DB action"
+  ],
+  "approval_ref": "docs/verification/T-04.6/manifest-review-002.json",
+  "command_in_flight": null,
+  "definition_revision": 1,
+  "next_safe_action": "Run acquire.ps1 once, record tool session if still running; no installer execution",
+  "attempt_id": "T-04.6-A01",
+  "saved_at_utc": "2026-10-23T05:15:10.5604411Z"
+}

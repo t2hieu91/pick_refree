@@ -1,0 +1,14 @@
+{
+  "cause": "Ephemeral command preamble absent after context steering; parser rejected unmatched finally before any execution",
+  "actual_recheck": {
+    "child_registered": false,
+    "state_revision": 127,
+    "active_task": "T-04"
+  },
+  "exit_code": 1,
+  "utc": "2026-10-23T05:15:09.1162471Z",
+  "side_effects": "No lock/state/history/download mutation from rejected command",
+  "command_in_flight": null,
+  "phase": "COORDINATOR_COMMAND_PARSE_FAILURE",
+  "next_safe_action": "Use restored in-memory coordinator preamble and exact same reviewed claim"
+}

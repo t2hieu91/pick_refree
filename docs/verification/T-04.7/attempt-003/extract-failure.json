@@ -1,0 +1,7 @@
+{
+    "next_safe_action":  "Stop and reconcile native PID/receipts/state; never relaunch or delete partial staging",
+    "message":  "Native extraction failed",
+    "utc":  "2026-10-23T06:25:30.3675868Z",
+    "stage_exists":  true,
+    "error_type":  "System.Management.Automation.RuntimeException"
+}

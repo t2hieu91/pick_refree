@@ -1,12 +1,12 @@
 # Bàn giao
-- generated_from_state_revision: 124
-- last_transition_id: EVT-P0-20261023-124
+- generated_from_state_revision: 147
+- last_transition_id: EVT-P0-20261023-147
 - Canonical workspace: D:\Projects\pick_refree; former C source removed.
-- Active task: T-04; status=BLOCKED_DECISION; verification=NOT_RUN; run_state=WAITING_FOR_USER; stop_latch=True.
-- Checkpoint: docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json
-- Last completed: Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed
-- Next safe action: Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response
-- Authority: original clear-P0 scope plus confirmed decisions and direct continuation; no unresolved OPEN closed.
-- Historical evidence retained; task status/evidence in task-status.json. No blind install/migration/seed or phase replay.
-- Stop reason: ENV-PG-ADMIN-20261023-01: official Windows PostgreSQL installer needs admin/UAC, host is not elevated; alternative method requires user decision
-- Pending questions: Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?
+- Active task: T-04.7; status=IN_PROGRESS; verification=NOT_RUN; run_state=IN_PROGRESS; stop_latch=False.
+- Checkpoint: docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json
+- Last completed: A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running
+- Next safe action: Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts
+- Authority: original clear-P0 scope plus specific user decisions; no unresolved OPEN closed.
+- Historical evidence retained; no blind install/migration/seed or phase replay.
+- Stop reason: 
+- Pending questions: 

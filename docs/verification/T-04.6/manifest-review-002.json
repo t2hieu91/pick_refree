@@ -1,0 +1,17 @@
+{
+  "stop": "Any signer/source/size drift stops without relaxing gate",
+  "checks": [
+    "40sheaders/15minbodyCancellationToken; exactbytecap/EOF",
+    "Validtrusted signature and exact EnterpriseDB Corporation O/SimpleName required",
+    "Official18.6x64 row/HEAD/GET source mapping",
+    "Ordinary paths/CreateNew/nooverwrite/partialpreserved"
+  ],
+  "phase": "PRE_EXECUTION",
+  "result": "APPROVED",
+  "parent_manifest_sha256": "230d57fa42a01ab460227829519d6a9f80ea144383054add6ce270b8450d6b77",
+  "manifest_sha256": "ab3f8891f1488f9141a1eec35cb52f95460c22ccc72f402e63a966226ea04b35",
+  "utc": "2026-10-23T05:14:10.8034958Z",
+  "reviewer": "/root/review_relocation",
+  "scope": "Installer acquisition/trust metadata only; no execution even help",
+  "script_sha256": "808e61a30a5adf8bf79debeb90013f9e68dfcbbea647c6ca5a57453b6a616549"
+}

@@ -1,0 +1,54 @@
+{
+  "command_in_flight": null,
+  "definition_revision": 1,
+  "review_ref": "docs/verification/T-04.7/failure-review-001.json",
+  "phase": "BLOCKED_UAC_CANCELLED_RECONCILED_AND_REVIEWED",
+  "evidence_fingerprints": [
+    {
+      "sha256": "ffcc7ff79f5667cb1650bc17e1291bf1d34f5f0997b8aa12765f943fcc2b68db",
+      "path": "docs/verification/T-04.7/launch-error.json"
+    },
+    {
+      "sha256": "bab86f7a0eb44692600421f57514a24523da6e2f5fd72e327c70f119efcf4aeb",
+      "path": "docs/verification/T-04.7/uac-cancel-reconciliation-001.json"
+    },
+    {
+      "sha256": "ed54100b0533bc3fda4d4fc98edcaba4d5d7913c256d8ee6e68982a26f9c5746",
+      "path": "docs/verification/T-04.7/failure-review-001.json"
+    }
+  ],
+  "next_safe_action": "Wait for human to resolve Windows UAC visibility/availability; do not relaunch existing attempt. After response, preserve cancelled receipts and prepare/review a fresh attempt path; no installer retry before reconciliation.",
+  "stop_latch": true,
+  "attempt_id": "T-04.7-A01",
+  "task_id": "T-04.7",
+  "checks": [
+    "Independent actualreadonlycheckexit0/failureevidencepins match",
+    "State138 releasedowners/clearedcommand and stoplatchtrue",
+    "No staging VERIFIED claim"
+  ],
+  "side_effects": [
+    "Single RunAs consent request ended cancelled before child creation; no installer stage payload",
+    "Original signed acquisition remains unchanged"
+  ],
+  "blockers": [
+    {
+      "impact": "Elevated staging child could not start; official installer was not launched, so T04.7 remains incomplete",
+      "next_safe_action": "Wait for human to resolve Windows UAC visibility/availability; do not relaunch existing attempt. After response, preserve cancelled receipts and prepare/review a fresh attempt path; no installer retry before reconciliation.",
+      "blocker_id": "ENV-UAC-CONSENT-20261023-02",
+      "type": "WINDOWS_UAC_CANCELLED",
+      "evidence_refs": [
+        "docs/verification/T-04.7/launch-error.json",
+        "docs/verification/T-04.7/uac-cancel-reconciliation-001.json"
+      ],
+      "question": "Yêu cầu UAC cũ đã kết thúc. Bạn có thể xác nhận trực tiếp hộp thoại UAC trên máy khi tôi chuẩn bị một lần thử mới, hay bạn không nhìn thấy hộp thoại?"
+    }
+  ],
+  "changed_files": [
+    ".tools/pg-first-start-001/temp (empty)",
+    ".tools/pg-first-start-001/logs (empty)",
+    "Scoped launch/error/reconciliation receipts"
+  ],
+  "last_completed_step": "Independent readonlyfailure review confirms onlyemptytemp/log dirs; nochild/installer/extraction, unchanged signedartifact and approvedscripts; cancelledcause humanNo vs timeout unknown",
+  "question": "Yêu cầu UAC cũ đã kết thúc. Bạn có thể xác nhận trực tiếp hộp thoại UAC trên máy khi tôi chuẩn bị một lần thử mới, hay bạn không nhìn thấy hộp thoại?",
+  "saved_at_utc": "2026-10-23T05:46:23.5329286Z"
+}

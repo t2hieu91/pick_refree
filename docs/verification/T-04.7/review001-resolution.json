@@ -1,0 +1,15 @@
+{
+  "manifest_sha256": "A18C5615695BE296114A0EEC5171529F57321522F7767272BC5C2CF01EF792D8",
+  "reviewer": "/root/review_relocation",
+  "child_sha256": "e2a630438c14a4407bdab0bff6da2f1aa582f25bd24261fd79c9367ed74fa0da",
+  "resolution": "Child SetLocation after parentchain checks; discoveryhash verified; resultchildPID and runnercheck; WorkingDirectory explicit",
+  "runner_sha256": "772d81898767fbfdf60197029070393e39d4fc8bb5b0f8b5f9b95ee4f5817adc",
+  "command_in_flight": null,
+  "result": "CHANGES_REQUIRED",
+  "next_safe_action": "Continue independent review before execution",
+  "findings": [
+    "Elevated child canonicalcwd required for old discovery",
+    "Pin discovery bytes before elevated invocation",
+    "Match childPID in result"
+  ]
+}

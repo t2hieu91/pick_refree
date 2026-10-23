@@ -1,0 +1,24 @@
+{
+  "last_completed_step": "Human confirms direct local Windows view; cancelled A01 reconciled and preserved; newpaths/windowstyle diff independently approved and signed acquisitionpins current",
+  "command_in_flight": null,
+  "side_effects": [
+    "No new RunAs/extraction yet; physical presence not consent proof"
+  ],
+  "changed_files": [
+    "A02 scripts/manifest/change/review",
+    "Coordinator metadata"
+  ],
+  "task_id": "T-04.7",
+  "next_safe_action": "Run exact A02 stage.ps1 once with visible RunAs; human manually responds UAC; record session/PIDs, no automatic retry",
+  "human_reply": "Mình đang xem trực tiếp màn hình Windows của máy chạy project",
+  "checks": [
+    "State140/history/checkpoint/source/acquisition reconciled",
+    "Exact independent A02 approval pins match",
+    "Freshbase absent, old A01 preserved"
+  ],
+  "phase": "A02_CLAIMED_BEFORE_VISIBLE_RUNAS",
+  "approval_ref": "docs/verification/T-04.7/attempt-002/manifest-review-001.json",
+  "definition_revision": 1,
+  "attempt_id": "T-04.7-A02",
+  "saved_at_utc": "2026-10-23T06:02:31.7430678Z"
+}

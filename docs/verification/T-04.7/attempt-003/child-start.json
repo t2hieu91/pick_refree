@@ -1,0 +1,16 @@
+{
+    "attempt_id":  "T-04.7-A03",
+    "effective_execution_policy":  "Bypass",
+    "task_id":  "T-04.7",
+    "utc":  "2026-10-23T06:17:25.1096958Z",
+    "administrator":  true,
+    "child_pid":  8148,
+    "next_safe_action":  "Continue this one reviewed child only",
+    "execution_policy_scopes":  {
+                                    "MachinePolicy":  "Undefined",
+                                    "UserPolicy":  "Undefined",
+                                    "Process":  "Bypass",
+                                    "CurrentUser":  "Undefined",
+                                    "LocalMachine":  "Undefined"
+                                }
+}

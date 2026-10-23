@@ -1,0 +1,55 @@
+{
+  "blockers": [
+    {
+      "question": "Bạn có cho phép bộ cài chính thức khởi động tạm với cấu hình lắng nghe mọi địa chỉ rồi khóa về loopback ngay sau đó, hay giữ yêu cầu chỉ loopback ngay từ lần khởi động đầu và duyệt một quy trình cài khác?",
+      "blocker_id": "DEC-PG-FIRST-START-20261023-01",
+      "evidence_refs": [
+        "docs/verification/T-04/pg-loopback-source-preflight-001.json",
+        "docs/verification/T-04/pg-loopback-blocker-001.md"
+      ],
+      "next_safe_action": "Wait for specific user decision on first-start loopback constraint; no installer/help/config/service/database action. Then prepare/review exact unit with fresh guards; retain acquired installer.",
+      "type": "INSTALLATION_SCOPE_DECISION",
+      "impact": "Official branch source defaults conflict with required loopback-only scope; exact binary first-start behavior not proven"
+    }
+  ],
+  "last_completed_step": "Independent pinned-source blocker review CONFIRMED; UAC proof and T04.6 acquisition VERIFIED1 retained; state/history132 and acquired artifact pins rechecked",
+  "phase": "WAITING_FOR_USER_FIRST_START_BOUNDARY_REVIEWED",
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "next_safe_action": "Wait for specific user decision on first-start loopback constraint; no installer/help/config/service/database action. Then prepare/review exact unit with fresh guards; retain acquired installer.",
+  "command_in_flight": null,
+  "definition_revision": 1,
+  "changed_files": [
+    "Decision/UAC proof/installer acquisition scoped artifacts",
+    "Source preflight/blocker/review and coordinator status/history/handoff"
+  ],
+  "checks": [
+    "Independent readonly pinnedsourcefetch200/checkexit0/SHA matches",
+    "State/history132/event/checkpoint consistent",
+    "Installer/projection fingerprints unchanged",
+    "15OPENs remain unresolved; parent incomplete"
+  ],
+  "side_effects": [
+    "No PostgreSQL installer execution/help/service/config/DB/network/firewall action",
+    "Only one signed installer acquired and prior UAC proof child exited",
+    "No new P0 task selected after blocker"
+  ],
+  "review_ref": "docs/verification/T-04/pg-loopback-blocker-review-001.json",
+  "evidence_fingerprints": [
+    {
+      "path": "docs/verification/T-04/pg-loopback-source-preflight-001.json",
+      "sha256": "934460d6a62ca1a6af01786e1309ca072bbd535ec882d86ef1028a298c82c4e3"
+    },
+    {
+      "path": "docs/verification/T-04/pg-loopback-blocker-review-001.json",
+      "sha256": "a1b91bbc2a589f2910d34e123a3c9a1ac13fb814e56f5af637a8d703ac5b42ed"
+    },
+    {
+      "path": "docs/postgres-installer.json",
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
+    }
+  ],
+  "question": "Bạn có cho phép bộ cài chính thức khởi động tạm với cấu hình lắng nghe mọi địa chỉ rồi khóa về loopback ngay sau đó, hay giữ yêu cầu chỉ loopback ngay từ lần khởi động đầu và duyệt một quy trình cài khác?",
+  "stop_latch": true,
+  "saved_at_utc": "2026-10-23T05:22:11.3129259Z"
+}

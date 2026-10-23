@@ -1,0 +1,30 @@
+{
+  "task_id": "T-04",
+  "procedure_ref": "docs/verification/T-04/first-start-procedure-001/procedure.md",
+  "rejected": [
+    "Default wildcard then lockdown",
+    "Unattended fullinstallation assuming postShowPage executes",
+    "Fake IsUpgrade/registry",
+    "Portable deployment substitution",
+    "Patching installer/firewall/network workaround"
+  ],
+  "type": "PLANNING_ONLY",
+  "revision": 1,
+  "impact_ref": "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md",
+  "unit_id": "PG_FIRST_START_PROCEDURE_RESEARCH",
+  "proposed_sequence": [
+    "T04.7 temporary official installer extraction under own approval",
+    "Future manifest initdb/secret/ACL/effective config no serverstart",
+    "Future manifest full GUI pre-existingcluster receipt/summary and Install gate",
+    "Future verification listeners/auth/service/config"
+  ],
+  "unknowns": [
+    "Exact bundled installer behavior",
+    "Future credentials/ACL/initdb manifest",
+    "GUI target/summary/recognition before Install"
+  ],
+  "decision_ref": "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+  "reviewer": "/root/review_relocation",
+  "execution_allowed": false,
+  "completion_gate": "Research review only, no PostgreSQL installed claim"
+}

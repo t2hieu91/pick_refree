@@ -1,0 +1,258 @@
+{
+    "discovery":  {
+                      "registry_coverage":  [
+                                                {
+                                                    "exists":  false,
+                                                    "path":  "HKLM:\\SOFTWARE\\PostgreSQL\\Installations"
+                                                },
+                                                {
+                                                    "exists":  false,
+                                                    "path":  "HKLM:\\SOFTWARE\\WOW6432Node\\PostgreSQL\\Installations"
+                                                },
+                                                {
+                                                    "exists":  false,
+                                                    "path":  "HKCU:\\SOFTWARE\\PostgreSQL\\Installations"
+                                                },
+                                                {
+                                                    "exists":  false,
+                                                    "path":  "HKCU:\\SOFTWARE\\WOW6432Node\\PostgreSQL\\Installations"
+                                                }
+                                            ],
+                      "skipped_paths":  [
+
+                                        ],
+                      "path_tools":  [
+                                         {
+                                             "paths":  [
+
+                                                       ],
+                                             "name":  "postgres"
+                                         },
+                                         {
+                                             "paths":  [
+
+                                                       ],
+                                             "name":  "psql"
+                                         },
+                                         {
+                                             "paths":  [
+
+                                                       ],
+                                             "name":  "pg_ctl"
+                                         },
+                                         {
+                                             "paths":  [
+
+                                                       ],
+                                             "name":  "pg_dump"
+                                         },
+                                         {
+                                             "paths":  [
+
+                                                       ],
+                                             "name":  "pg_restore"
+                                         }
+                                     ],
+                      "installed_apps":  [
+
+                                         ],
+                      "known_locations":  [
+                                              {
+                                                  "path":  "C:\\Program Files\\PostgreSQL",
+                                                  "skipped":  false,
+                                                  "immediate_directories":  [
+
+                                                                            ],
+                                                  "exists":  false
+                                              },
+                                              {
+                                                  "path":  "C:\\Program Files (x86)\\PostgreSQL",
+                                                  "skipped":  false,
+                                                  "immediate_directories":  [
+
+                                                                            ],
+                                                  "exists":  false
+                                              },
+                                              {
+                                                  "path":  "C:\\PostgreSQL",
+                                                  "skipped":  false,
+                                                  "immediate_directories":  [
+
+                                                                            ],
+                                                  "exists":  false
+                                              },
+                                              {
+                                                  "path":  "D:\\PostgreSQL",
+                                                  "skipped":  false,
+                                                  "immediate_directories":  [
+
+                                                                            ],
+                                                  "exists":  false
+                                              },
+                                              {
+                                                  "path":  "D:\\Program Files\\PostgreSQL",
+                                                  "skipped":  false,
+                                                  "immediate_directories":  [
+
+                                                                            ],
+                                                  "exists":  false
+                                              }
+                                          ],
+                      "limits":  [
+                                     "Absence applies to selected local ordinary-path lookup scopes, not exhaustive drive search",
+                                     "Unsupported/UNC/device/reparse paths skipped; PATH probes only regular exe files",
+                                     "Metadata alone does not prove server availability/compatibility or DB connection",
+                                     "Service command arguments and credentials not emitted"
+                                 ],
+                      "context":  {
+                                      "workspace":  "D:\\Projects\\pick_refree",
+                                      "host_scope":  "Windows host read-only; requested require_escalated",
+                                      "administrator":  true
+                                  },
+                      "binary_metadata":  [
+
+                                          ],
+                      "registered_installations":  [
+
+                                                   ],
+                      "side_effects":  [
+                                           "Read-only registry/services/PATH/file metadata/port lookup",
+                                           "No executable/installer/database/package/service/config/license action"
+                                       ],
+                      "uninstall_coverage":  [
+                                                 {
+                                                     "exists":  true,
+                                                     "path":  "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+                                                 },
+                                                 {
+                                                     "exists":  true,
+                                                     "path":  "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+                                                 },
+                                                 {
+                                                     "exists":  true,
+                                                     "path":  "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+                                                 }
+                                             ],
+                      "matching_services":  [
+
+                                            ],
+                      "observed_at_utc":  "2026-10-23T06:17:32.7038030Z",
+                      "listeners_5432":  [
+
+                                         ],
+                      "schema_version":  1,
+                      "task_id":  "T-04.5",
+                      "lookup_status":  "COMPLETED"
+                  },
+    "selected":  {
+                     "registered_installations":  [
+
+                                                  ],
+                     "installed_apps":  [
+
+                                        ],
+                     "matching_services":  [
+
+                                           ],
+                     "listeners_5432":  [
+
+                                        ],
+                     "known_locations":  [
+                                             {
+                                                 "path":  "C:\\Program Files\\PostgreSQL",
+                                                 "skipped":  false,
+                                                 "immediate_directories":  [
+
+                                                                           ],
+                                                 "exists":  false
+                                             },
+                                             {
+                                                 "path":  "C:\\Program Files (x86)\\PostgreSQL",
+                                                 "skipped":  false,
+                                                 "immediate_directories":  [
+
+                                                                           ],
+                                                 "exists":  false
+                                             },
+                                             {
+                                                 "path":  "C:\\PostgreSQL",
+                                                 "skipped":  false,
+                                                 "immediate_directories":  [
+
+                                                                           ],
+                                                 "exists":  false
+                                             },
+                                             {
+                                                 "path":  "D:\\PostgreSQL",
+                                                 "skipped":  false,
+                                                 "immediate_directories":  [
+
+                                                                           ],
+                                                 "exists":  false
+                                             },
+                                             {
+                                                 "path":  "D:\\Program Files\\PostgreSQL",
+                                                 "skipped":  false,
+                                                 "immediate_directories":  [
+
+                                                                           ],
+                                                 "exists":  false
+                                             }
+                                         ],
+                     "path_tools":  [
+                                        {
+                                            "paths":  [
+
+                                                      ],
+                                            "name":  "postgres"
+                                        },
+                                        {
+                                            "paths":  [
+
+                                                      ],
+                                            "name":  "psql"
+                                        },
+                                        {
+                                            "paths":  [
+
+                                                      ],
+                                            "name":  "pg_ctl"
+                                        },
+                                        {
+                                            "paths":  [
+
+                                                      ],
+                                            "name":  "pg_dump"
+                                        },
+                                        {
+                                            "paths":  [
+
+                                                      ],
+                                            "name":  "pg_restore"
+                                        }
+                                    ],
+                     "vc_runtime":  [
+                                        {
+                                            "rbld":  0,
+                                            "version":  "v14.40.33816.00",
+                                            "installed":  1,
+                                            "path":  "HKLM:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
+                                            "bld":  33816,
+                                            "minor":  40,
+                                            "major":  14
+                                        },
+                                        {
+                                            "rbld":  0,
+                                            "version":  "v14.40.33816.00",
+                                            "installed":  1,
+                                            "path":  "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64",
+                                            "bld":  33816,
+                                            "minor":  40,
+                                            "major":  14
+                                        }
+                                    ],
+                     "local_account_count":  7,
+                     "local_account_sid_sha256":  "997d515ef8cb856e2244883f5bb189c2e9e6b142556c6e457951f6337d23e30a"
+                 },
+    "canonical_sha256":  "61d5b8edd9a5ae9ebe31e0500d8b131aef85ef1521ca8debe43221be54fba218"
+}

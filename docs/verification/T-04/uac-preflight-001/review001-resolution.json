@@ -1,0 +1,12 @@
+{
+  "resolution": "Both corrected; immutable before copies preserved",
+  "next_safe_action": "Independent re-review before launch",
+  "command_in_flight": null,
+  "current_script_sha256": "3ce4aeb9c32102073916c8be3e5787e762e6822730d80bddf305d6b6a4f54cdf",
+  "result": "CHANGES_REQUIRED",
+  "findings": [
+    "Require actual child exit0 and matching receipt PID",
+    "Replace parent modern SHA APIs with PS5-compatible SHA256.Create"
+  ],
+  "reviewer": "/root/review_relocation"
+}

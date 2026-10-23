@@ -1,0 +1,33 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "result": "REVISED_PREPARED_NOT_EXECUTED",
+  "prepared_at_utc": "2026-10-23T06:14:57.7001508Z",
+  "supersedes_preparation": "docs/verification/T-04.7/attempt-003/preparation-001.json",
+  "review_findings_addressed": [
+    "The child records all execution-policy scopes and enforces effective/Process Bypass plus Undefined configured/GPO scopes before invoking discovery.ps1 or the installer.",
+    "The outer early-failure catch writes child-failure.json only after the full evidence-directory chain passes ordinary-directory and reparse-point checks.",
+    "The wrapper independently validates the recorded policy scopes after child completion before accepting success."
+  ],
+  "manifest": {
+    "path": "contracts/task-manifests/T-04.7.json",
+    "revision": 5,
+    "sha256": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c"
+  },
+  "runner": {
+    "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
+    "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
+  },
+  "child": {
+    "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+    "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
+  },
+  "impact": {
+    "path": "docs/changes/CHG-T047-A03-20261023-01.md",
+    "sha256": "c950fc9e529667ca761644cba34d74d62a0da41cb457a42f1a75dfcf6223bcae"
+  },
+  "syntax_parse": "PASS",
+  "persistent_policy_change": false,
+  "execution_allowed": false,
+  "next_safe_action": "Independent review of the revised exact hashes. Do not execute before approval."
+}

@@ -1,0 +1,6 @@
+{
+  "next_safe_action": "Observe single elevated extraction; never retry unknown effects",
+  "task_id": "T-04.7",
+  "utc": "2026-10-23T05:41:10.1382308Z",
+  "child_script_sha256": "6d3cef237ceef4d343d5f51586287d4ae8003c8490f253ff7a7097780eb2a4fd"
+}

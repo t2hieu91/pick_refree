@@ -1,0 +1,50 @@
+{
+  "attempt_id": "T-04.7-A01",
+  "blockers": [
+    {
+      "impact": "Elevated staging child could not start; official installer was not launched, so T04.7 remains incomplete",
+      "next_safe_action": "Wait for human to resolve Windows UAC visibility/availability; do not relaunch existing attempt. After response, preserve cancelled receipts and prepare/review a fresh attempt path; no installer retry before reconciliation.",
+      "blocker_id": "ENV-UAC-CONSENT-20261023-02",
+      "type": "WINDOWS_UAC_CANCELLED",
+      "evidence_refs": [
+        "docs/verification/T-04.7/launch-error.json",
+        "docs/verification/T-04.7/uac-cancel-reconciliation-001.json"
+      ],
+      "question": "Yêu cầu UAC cũ đã kết thúc. Bạn có thể xác nhận trực tiếp hộp thoại UAC trên máy khi tôi chuẩn bị một lần thử mới, hay bạn không nhìn thấy hộp thoại?"
+    }
+  ],
+  "task_id": "T-04.7",
+  "changed_files": [
+    ".tools/pg-first-start-001/temp (empty)",
+    ".tools/pg-first-start-001/logs (empty)",
+    "Scoped launch/error/reconciliation receipts"
+  ],
+  "last_completed_step": "Reviewed staging attempt session15940 actualexit1: Windows RunAs reportedcancelled; reconciliation proves onlyemptybase/temp/log, nochild/native/stage/projection/process, originalinstallerSHAunchanged",
+  "stop_latch": true,
+  "phase": "BLOCKED_WINDOWS_UAC_CANCELLED",
+  "evidence_fingerprints": [
+    {
+      "path": "docs/verification/T-04.7/launch-error.json",
+      "sha256": "ffcc7ff79f5667cb1650bc17e1291bf1d34f5f0997b8aa12765f943fcc2b68db"
+    },
+    {
+      "path": "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
+      "sha256": "bab86f7a0eb44692600421f57514a24523da6e2f5fd72e327c70f119efcf4aeb"
+    }
+  ],
+  "command_in_flight": null,
+  "side_effects": [
+    "Single RunAs consent request ended cancelled before child creation; no installer stage payload",
+    "Original signed acquisition remains unchanged"
+  ],
+  "next_safe_action": "Wait for human to resolve Windows UAC visibility/availability; do not relaunch existing attempt. After response, preserve cancelled receipts and prepare/review a fresh attempt path; no installer retry before reconciliation.",
+  "definition_revision": 1,
+  "checks": [
+    "Actual session15940 exit1 preserved",
+    "Hostread-only reconciliationexit0 confirms noPG/installer/consent process",
+    "Only empty newtemp/log directories; no extraction payload",
+    "Original signed installer SHA unchanged"
+  ],
+  "question": "Yêu cầu UAC cũ đã kết thúc. Bạn có thể xác nhận trực tiếp hộp thoại UAC trên máy khi tôi chuẩn bị một lần thử mới, hay bạn không nhìn thấy hộp thoại?",
+  "saved_at_utc": "2026-10-23T05:45:36.3798379Z"
+}

@@ -1,0 +1,6 @@
+{
+  "utc": "2026-10-23T06:25:30.5343251Z",
+  "next_safe_action": "Stop; inspect existing child/native PIDs/receipts; no retry",
+  "message": "Elevated staging child failed; inspect captured receipts",
+  "error_type": "System.Management.Automation.RuntimeException"
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "T-04.6",
+  "official_page_sha256": "e1fb7c63c444c3162dc52ed1b81f121a78ec1b5f6f1a2aed572384dc1a36a318",
+  "official_download_link": "https://sbp.enterprisedb.com/getfile.jsp?fileid=1260607",
+  "process_id": 2712,
+  "architecture": "x64",
+  "next_safe_action": "Observe this download; never retry install/download blindly",
+  "packaging_revision": 5,
+  "expected_bytes": 414966472,
+  "utc": "2026-10-23T05:15:22.5247403Z",
+  "final_url": "https://get.enterprisedb.com/postgresql/postgresql-18.6-5-windows-x64.exe",
+  "version": "18.6",
+  "official_page": "https://www.enterprisedb.com/downloads/postgres-postgresql-downloads"
+}

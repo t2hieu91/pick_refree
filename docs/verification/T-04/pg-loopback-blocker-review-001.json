@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/review_relocation",
+  "limitations": [
+    "Exact acquired binary startup behavior unproven",
+    "No actual PostgreSQL installation or exposure claim"
+  ],
+  "utc": "2026-10-23T05:22:08.5307701Z",
+  "source_sha256": {
+    "initcluster.ps1": "40313aa29e4bab7e1827bd0621489ee641ee8a2434d8bf978a3a8a05c2b4247d",
+    "pgserver.xml.in": "8826a26e12eadd248362b1ab9a9fe43b6d393c1b9503bf64fd7b111e98f545df"
+  },
+  "result": "BLOCKER_CONFIRMED",
+  "finding": "Pinned official source sets wildcard listen_addresses and starts Windows service; plan requires loopbackonly",
+  "actual_host_readonly_fetch_exit": 0,
+  "diagnostics": "Initial reviewer web/cache/DNS lookups failed; subsequent actual host readonly fetch succeeded; no installer effects",
+  "boundary": "Official installer/UAC approval does not select temporary nonloopback startup, firewall change, payload patch or alternate procedure",
+  "action": "BLOCKED_DECISION/WAITING_FOR_USER/stop_latch=true; keep T04.6 VERIFIED",
+  "commit": "082f1a98d562fc2c32b8b39d828027c1a0adf92e"
+}

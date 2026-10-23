@@ -1,0 +1,53 @@
+{
+  "reviewer": "/root/review_relocation",
+  "script_ref": "docs/verification/T-04/uac-preflight-001/probe.ps1",
+  "coordinator_only": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/checkpoints/T-04/preparation-028-uac-claimed.json",
+    "docs/checkpoints/T-04/preparation-029-uac-command.json",
+    "docs/checkpoints/T-04/preparation-030-uac-result.json",
+    "docs/checkpoints/T-04/preparation-031-uac-final.json",
+    "docs/checkpoints/T-04/state-r124.json",
+    "docs/checkpoints/T-04/state-r125.json",
+    "docs/checkpoints/T-04/state-r126.json",
+    "docs/checkpoints/T-04/state-r127.json"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-UAC-20261023-01.md",
+  "unit_id": "T-04-UAC-PREFLIGHT-001",
+  "authority_ref": "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+  "state_baseline": 124,
+  "preconditions": [
+    "Review before launch",
+    "Exclusive metadata lock/state124/history/hash proof",
+    "No old installer/command in flight",
+    "System PowerShell hash pinned; target ordinary local non-reparse D directories"
+  ],
+  "completion_gate": "Only capability proof; cannot declare PostgreSQL installed or T-04 VERIFIED",
+  "task_id": "T-04",
+  "revision": 3,
+  "checks": [
+    "PowerShell syntax parse PASS",
+    "Child elevated administrator=true receipt with matching launched PID and probe ID",
+    "Parent process actual ExitCode0 mandatory",
+    "Independent output review"
+  ],
+  "protected": [
+    "All existing source/contracts/runtime/evidence bytes",
+    "No installer/download/service/firewall/account/PATH/registry/database/config mutation",
+    "No OPEN closure; no VERIFIED task rerun"
+  ],
+  "objective": "Prove Windows Administrator capability via human-approved UAC before any PostgreSQL installation",
+  "stop_conditions": [
+    "UAC cancel/refusal/missing admin credentials",
+    "No valid elevated receipt",
+    "Unknown process or old side effect",
+    "Fingerprint drift"
+  ],
+  "script_sha256": "3ce4aeb9c32102073916c8be3e5787e762e6822730d80bddf305d6b6a4f54cdf",
+  "command": "Execute probe.ps1 in current PowerShell host; fixed elevated child is Windows PowerShell5.1-compatible; parent uses portable SHA256.Create",
+  "allowed_files": [
+    "docs/verification/T-04/uac-preflight-001/*"
+  ]
+}

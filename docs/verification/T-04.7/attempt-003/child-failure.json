@@ -1,0 +1,10 @@
+{
+    "attempt_id":  "T-04.7-A03",
+    "task_id":  "T-04.7",
+    "utc":  "2026-10-23T06:25:30.3851083Z",
+    "error_type":  "System.Management.Automation.RuntimeException",
+    "stage_exists":  true,
+    "next_safe_action":  "Stop and reconcile receipts/processes/state; never relaunch this attempt",
+    "child_pid":  8148,
+    "message":  "Native extraction failed"
+}

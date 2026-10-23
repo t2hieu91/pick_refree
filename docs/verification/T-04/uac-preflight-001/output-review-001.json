@@ -1,0 +1,21 @@
+{
+  "scope": "Windows UAC capability preparation only",
+  "fingerprints": {
+    "launch-completed.json": "bcdd0874d0c421d61a8f393efe9fc2446dd11b9e48f1040b1ea3928931dc1da0",
+    "uac-child-result.json": "e0f04137a146804b98615d44fae3ad9c6d363a2f3cc40ed627f438ed72b99613"
+  },
+  "saved_at_utc": "2026-10-23T03:47:57.5521682Z",
+  "checks": [
+    "Child actualexit0 PID6996 matches admintrue/probe receipt",
+    "Process6996 absent",
+    "State/history/checkpoint/handoff126 reconcile",
+    "15OPEN unchanged",
+    "Script and manifest exact approved bytes; payload SHA41892af89bb684bc2882d1728ebf188d25aae5491fcef3dd659a44bd32fc8a81 matches launch"
+  ],
+  "result": "PASS",
+  "reviewer": "/root/review_relocation",
+  "limitations": [
+    "Exited child does not elevate parent permanently",
+    "No PostgreSQL installation yet; separately reviewed unit required"
+  ]
+}

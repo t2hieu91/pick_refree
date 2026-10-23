@@ -1,0 +1,36 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "phase": "A03_EXTRACTION_RUNNING",
+  "command_in_flight": {
+    "session_id": 1744,
+    "wrapper": "docs/verification/T-04.7/attempt-003/stage.ps1",
+    "elevated_child_pid": 8148,
+    "native_pid": 2864,
+    "started_at_utc": "2026-10-23T06:17:21.956926Z",
+    "state": "RUNNING"
+  },
+  "last_completed_step": "A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running",
+  "next_safe_action": "Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "A02 immutable failure receipts/review",
+    "A03 manifest/scripts/impact/preparation; not executed",
+    ".tools/pg-first-start-003 temp/log/stage in progress",
+    "A03 immutable runtime receipts in progress"
+  ],
+  "checks": [
+    "child-start admin true and policy scopes guarded",
+    "host-before receipt exists",
+    "extract-start/native-process receipts exist",
+    "child PID 8148",
+    "native PID 2864"
+  ],
+  "side_effects": [
+    "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
+    "Official signed installer extraction-only process PID 2864 running",
+    "No initdb/server/service/final GUI installation authorized by this unit"
+  ],
+  "saved_at_utc": "2026-10-23T06:17:49.3178154Z"
+}

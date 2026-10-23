@@ -1,0 +1,68 @@
+{
+  "reviewer": "/root/review_relocation",
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A02",
+  "review_result": "FAILURE_CAUSE_AND_EFFECTS_CONFIRMED",
+  "observed_at_utc": "2026-10-23T06:11:07.1949692Z",
+  "reviewed_state_revisions": [142, 143],
+  "task_passed": false,
+  "retry_approved": false,
+  "cause": "Windows PowerShell 5.1 refused to load the pinned external discovery.ps1 under its effective execution policy inside HostSnapshot. The elevated child exited 1 before host-before.json or any installer launch receipt. This is not another UAC cancellation.",
+  "event_evidence": {
+    "log": "Microsoft-Windows-PowerShell/Operational",
+    "event_id": 4100,
+    "record_id": 10125,
+    "process_id": 17564,
+    "utc": "2026-10-23T06:03:00.0338012Z",
+    "fully_qualified_error_id": "UnauthorizedAccess",
+    "error": "File D:\\Projects\\pick_refree\\docs\\verification\\T-04.5\\discovery.ps1 cannot be loaded because running scripts is disabled on this system.",
+    "payload_sha256_utf8": "d4ccb167868617992d760094e35ed94c7ae70f2376d0743dabb2a923865646c1",
+    "event_xml_sha256_utf8": "9e464507f8ff419afa15755aa237321c86c77c0735705f8170b8b1a9064de0ce",
+    "decoded_encoded_command_utf8_sha256": "f5cec8a4e555e735df875d85aaf3e7554173eba30e0b6eb93fad4ce4cdfe8d22",
+    "decoded_command_matches_reviewed_child": true,
+    "inspection": "Read-only host event lookup; encoded command decoded and hashed as data, never executed. Full command/script event bodies are not copied into this receipt."
+  },
+  "file_fingerprints": [
+    {"path": "contracts/task-manifests/T-04.7.json", "sha256": "cf071fdf523ac4566dfc58e5c172864750896d0ff1bb510ea7fb2dc53eaed8ab"},
+    {"path": "docs/verification/T-04.7/attempt-002/stage.ps1", "sha256": "5efb2754660c3bcd717eeda59974a28388e0fb6254adc82d8ebf3e2ff2b33f12"},
+    {"path": "docs/verification/T-04.7/attempt-002/stage-child.ps1", "sha256": "f5cec8a4e555e735df875d85aaf3e7554173eba30e0b6eb93fad4ce4cdfe8d22"},
+    {"path": "docs/verification/T-04.7/attempt-002/launch-start.json", "sha256": "34e1fcda3f1b42e6ab8989c766221fbecf7dc37eb1e7072526573f05f80fb48f"},
+    {"path": "docs/verification/T-04.7/attempt-002/launch-return.json", "sha256": "3fb45bd7e555c1c009177f0e206d4f495c4d817e2572331c94b0aa69eeae928b"},
+    {"path": "docs/verification/T-04.7/attempt-002/launch-completed.json", "sha256": "ff31141334b0159140e40e106cd3d69a083c432feda7909391c1f445787e7cbd"},
+    {"path": "docs/verification/T-04.7/attempt-002/launch-error.json", "sha256": "9921dd5b74c068cbae6c346374204ef5c3bb8aff5bf1a6319a2a41e5899d9e41"},
+    {"path": ".tools/downloads/postgresql-18.6-5-windows-x64.exe", "sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a"}
+  ],
+  "actual_outcome": {
+    "wrapper_exit_code": 1,
+    "child_process_id": 17564,
+    "child_exit_code": 1,
+    "installer_native_launch_reached": false,
+    "extraction_performed": false,
+    "stage_exists": false,
+    "projection_exists": false,
+    "host_before_receipt_exists": false,
+    "extract_start_receipt_exists": false,
+    "native_process_receipt_exists": false,
+    "base": ".tools/pg-first-start-002",
+    "existing_directories": ["logs", "temp"],
+    "base_file_count": 0,
+    "child_process_present_at_review": false,
+    "pg_installer_consent_processes_at_review": [],
+    "script_manifest_installer_pins_unchanged": true
+  },
+  "state_review": {
+    "state_142_command_in_flight": null,
+    "state_143_command_in_flight": null,
+    "state_143_active_checkpoint": "docs/checkpoints/T-04.7/attempt-009-a02-cause-reconciled.json",
+    "state_143_checkpoint_hash_matches": true,
+    "task_verification_state": "NOT_RUN",
+    "implementation_state": "NOT_STARTED"
+  },
+  "limitations": [
+    "The effective execution-policy scope and origin are not established by the error alone; do not infer default policy or an enterprise policy exception.",
+    "No successful host-before snapshot exists for this attempt; do not claim a completed before/after host comparison.",
+    "This review does not approve a policy change, bypass, relaunch, deletion, installer execution or task verification."
+  ],
+  "next_safe_action": "Preserve A01/A02 receipts and empty directories. Prepare and independently review a narrowly scoped compatibility/diagnostic correction, including effective policy constraints and early error capture, before considering a fresh attempt. Do not rerun A02 or change persistent Windows execution policy. Keep strict loopback-from-first-start decision and prior VERIFIED acquisition intact. Stop for user decision if a mandatory policy exception or scope change is needed.",
+  "review_mutation_scope": "Only this new immutable failure-review-001.json receipt, written with apply_patch; no other project or host mutation."
+}

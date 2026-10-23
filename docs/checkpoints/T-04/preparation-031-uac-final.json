@@ -1,0 +1,38 @@
+{
+  "command_in_flight": null,
+  "attempt_id": "T-04-A01",
+  "side_effects": [
+    "One proof-only elevated child ran and exited",
+    "Parent not elevated; installer must request own RunAs",
+    "No PostgreSQL download/installation/config/DB action"
+  ],
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/launch-completed.json",
+      "sha256": "bcdd0874d0c421d61a8f393efe9fc2446dd11b9e48f1040b1ea3928931dc1da0"
+    },
+    {
+      "path": "docs/verification/T-04/uac-preflight-001/uac-child-result.json",
+      "sha256": "e0f04137a146804b98615d44fae3ad9c6d363a2f3cc40ed627f438ed72b99613"
+    }
+  ],
+  "changed_files": [
+    "UAC proof and reviews",
+    "Decision/impact/preflight manifest",
+    "Coordinator state/history/handoff"
+  ],
+  "checks": [
+    "Independent actual outputreviewPASS",
+    "State/history/checkpoint126 reconcile",
+    "15OPEN unchanged"
+  ],
+  "resolved_blocker": "ENV-PG-ADMIN-20261023-01",
+  "phase": "UAC_CAPABILITY_PREPARATION_COMPLETE",
+  "task_id": "T-04",
+  "review_ref": "docs/verification/T-04/uac-preflight-001/output-review-001.json",
+  "next_safe_action": "Prepare/review narrow PostgreSQL18 official installer acquisition/installation unit; check source/version/signature and fresh host installation/port/service conflicts before any installer action",
+  "definition_revision": 1,
+  "last_completed_step": "Independent UAC capability output review PASS: elevated child admintrue, actualexit0, matchingPID6996 ended; specific method/capability blocker resolved, historical evidence retained",
+  "decision_ref": "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+  "saved_at_utc": "2026-10-23T03:47:58.8640975Z"
+}

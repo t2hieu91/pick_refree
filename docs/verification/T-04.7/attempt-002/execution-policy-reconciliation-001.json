@@ -1,0 +1,46 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A02",
+  "result": "FAIL_BEFORE_NATIVE_EXTRACTION",
+  "observed_at_utc": "2026-10-23T06:03:00.0338012Z",
+  "wrapper_session_id": 36210,
+  "wrapper_exit_code": 1,
+  "elevated_child_pid": 17564,
+  "elevated_child_exit_code": 1,
+  "windows_event": {
+    "log_name": "Microsoft-Windows-PowerShell/Operational",
+    "provider": "Microsoft-Windows-PowerShell",
+    "event_id": 4100,
+    "record_id": 10125,
+    "process_id": 17564,
+    "fully_qualified_error_id": "UnauthorizedAccess",
+    "message": "File D:\\Projects\\pick_refree\\docs\\verification\\T-04.5\\discovery.ps1 cannot be loaded because running scripts is disabled on this system."
+  },
+  "cause": "The elevated Windows PowerShell process inherited an execution policy that blocked the pinned discovery.ps1 file invocation. The encoded parent payload itself started successfully.",
+  "actual_receipts": [
+    "launch-start.json",
+    "launch-return.json",
+    "launch-completed.json",
+    "launch-error.json"
+  ],
+  "absent_receipts": [
+    "host-before.json",
+    "extract-start.json",
+    "native-process.json",
+    "native-exit.json",
+    "extract-failure.json",
+    "extracted-files.json",
+    "extract-result.json"
+  ],
+  "observed_side_effects": [
+    "Created .tools/pg-first-start-002/temp and .tools/pg-first-start-002/logs; both remained empty.",
+    "No stage directory and no docs/postgres-staging.json projection were created.",
+    "No consent, child PowerShell, PostgreSQL installer, postgres, or pg_ctl process remained after reconciliation.",
+    "The pinned manifest, staging scripts, discovery script, and signed installer remained unchanged."
+  ],
+  "limitations": [
+    "No host-before receipt exists because the policy failure occurred inside HostSnapshot before NewJson host-before.json.",
+    "This record does not treat process launch or UAC acceptance as staging success."
+  ],
+  "next_safe_action": "Obtain independent failure review. If approved, prepare a fresh attempt path whose elevated Windows PowerShell invocation uses a process-only execution-policy override and whose early failures are captured by an outer immutable receipt; do not relaunch A02."
+}

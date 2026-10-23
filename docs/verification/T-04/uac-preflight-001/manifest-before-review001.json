@@ -1,0 +1,47 @@
+{
+  "reviewer": "/root/review_relocation",
+  "script_ref": "docs/verification/T-04/uac-preflight-001/probe.ps1",
+  "coordinator_only": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/checkpoints/T-04/preparation-028..031*.json",
+    "docs/checkpoints/T-04/state-r*.json"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-UAC-20261023-01.md",
+  "unit_id": "T-04-UAC-PREFLIGHT-001",
+  "authority_ref": "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+  "state_baseline": 124,
+  "preconditions": [
+    "Review before launch",
+    "Exclusive metadata lock/state124/history/hash proof",
+    "No old installer/command in flight",
+    "System PowerShell hash pinned; target ordinary local non-reparse D directories"
+  ],
+  "completion_gate": "Only capability proof; cannot declare PostgreSQL installed or T-04 VERIFIED",
+  "task_id": "T-04",
+  "revision": 1,
+  "checks": [
+    "PowerShell syntax parse PASS",
+    "Child elevated administrator=true receipt",
+    "Parent process exit/receipt matches probe ID",
+    "Independent output review"
+  ],
+  "protected": [
+    "All existing source/contracts/runtime/evidence bytes",
+    "No installer/download/service/firewall/account/PATH/registry/database/config mutation",
+    "No OPEN closure; no VERIFIED task rerun"
+  ],
+  "objective": "Prove Windows Administrator capability via human-approved UAC before any PostgreSQL installation",
+  "stop_conditions": [
+    "UAC cancel/refusal/missing admin credentials",
+    "No valid elevated receipt",
+    "Unknown process or old side effect",
+    "Fingerprint drift"
+  ],
+  "script_sha256": "58f05f078a058fe0ea6310b12c828864b2132396f153cc6c634f0226521cf0a3",
+  "command": "powershell probe.ps1 (RunAs child fixed payload writes one proof receipt)",
+  "allowed_files": [
+    "docs/verification/T-04/uac-preflight-001/*"
+  ]
+}

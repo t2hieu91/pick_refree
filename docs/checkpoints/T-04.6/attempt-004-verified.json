@@ -1,0 +1,34 @@
+{
+  "side_effects": [
+    "One signed local installer acquired; no execution/install/service/DB action"
+  ],
+  "task_id": "T-04.6",
+  "changed_files": [
+    ".tools/downloads/postgresql-18.6-5-windows-x64.exe",
+    "docs/postgres-installer.json",
+    "Scoped T04.6 planning/evidence/metadata"
+  ],
+  "attempt_id": "T-04.6-A01",
+  "next_safe_action": "Prepare next narrow parent installer configuration/help/host-conflict unit, including loopback-before-first-start and secret handling; never reacquire/reinstall this artifact",
+  "last_completed_step": "Independent actual installer hash/Authenticode checks PASS; acquisition only VERIFIED1,414966472bytes; parent T04 incomplete",
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+      "path": "docs/postgres-installer.json"
+    },
+    {
+      "sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+      "path": ".tools/downloads/postgresql-18.6-5-windows-x64.exe"
+    }
+  ],
+  "review_ref": "docs/verification/T-04.6/output-review-001.json",
+  "definition_revision": 1,
+  "checks": [
+    "Independent actualcheckexit0/hash/signaturePASS",
+    "69taskDAG/state/history130/source22priorpins match",
+    "15OPEN unchanged"
+  ],
+  "phase": "SIGNED_INSTALLER_ACQUISITION_VERIFIED",
+  "saved_at_utc": "2026-10-23T05:18:36.6306799Z"
+}

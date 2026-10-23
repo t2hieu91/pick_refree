@@ -1,0 +1,9 @@
+# Installer loopback preflight stop
+
+Authority: user requested document review/continuation; original mandatory stop-on-unclear-impact/required-decision rules. Metadata/evidence only. No implementation exception or installation authorization inferred.
+
+After T04.6 acquisition VERIFIED1 at state131, inspect official EDB REL18 pinned source commit082f1a98d562fc2c32b8b39d828027c1a0adf92e before preparing next installer unit. initcluster.ps1 configures listen_addresses='*', pgserver.xml.in subsequently starts Windows service. plan13.3.4step4 requires only loopback. The downloaded signed binary's exact bundled scripts/defaults have NOT been executed/proven; observed official source is enough to prevent asserting a plan-compliant installation scope. Do not assume an unsupported override or first-start safety.
+
+Allowlist: this record, docs/verification/T-04/pg-loopback-source-preflight-001.json, docs/verification/T-04/pg-loopback-blocker-001.md, docs/verification/T-04/pg-loopback-blocker-review-001.json, docs/checkpoints/T-04/preparation-032-pg-loopback-blocked.json, docs/checkpoints/T-04/preparation-033-pg-loopback-final.json, immutable state-r131/132 backups, coordinator status/history/handoff. Protect plan/requirement/OPEN/ledger, all VERIFIED children and installer bytes. No portable substitution, firewall/network restriction, patching installer, service/DB/config action or installer --help execution in this stopped unit.
+
+Known impact: selected parentT04 cannot proceed with unreviewed default startup behavior. T04.6 remains acquisition VERIFIED; no sibling task selected. BlockerID DEC-PG-FIRST-START-20261023-01. Save BLOCKED_DECISION + WAITING_FOR_USER + stop_latch=true and question/nextsafeaction. Independent reviewer checks factual source/scope only, cannot approve exception for user. Resolve only specific human decision; genericcontinue is not approval. Stop this entire turn after preservation/review.

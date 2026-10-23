@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 124,
-  "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
+  "state_revision": 147,
+  "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,17 +16,11 @@
     }
   },
   "run_control": {
-    "run_id": "RUN-20261023-P0-02",
-    "active_task_id": "T-04",
-    "next_candidate_task_id": "T-04",
     "autorun_authorized": true,
     "authorized_scope": [
       "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
     ],
     "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
-    "pending_questions": [
-      "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?"
-    ],
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-02",
@@ -44,11 +38,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "owner_run_id": null,
-    "stop_reason": "ENV-PG-ADMIN-20261023-01: official Windows PostgreSQL installer needs admin/UAC, host is not elevated; alternative method requires user decision",
-    "resume_condition": "Specific human response resolving Windows admin/UAC capability or explicitly authorizing alternative PostgreSQL deployment; generic continuation is insufficient",
-    "run_state": "WAITING_FOR_USER",
-    "stop_latch": true
+    "active_task_id": "T-04.7",
+    "next_candidate_task_id": "T-04.7",
+    "run_id": "RUN-20261023-P0-05",
+    "stop_latch": false,
+    "owner_run_id": "RUN-20261023-P0-05",
+    "pending_questions": [],
+    "stop_reason": null,
+    "run_state": "IN_PROGRESS",
+    "resume_condition": "Observe existing A03 session/PIDs only; no duplicate launch"
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -391,36 +389,35 @@
       "attempt_id": "T-04-A01",
       "started_at_utc": "2026-10-22T13:56:05.4443845Z",
       "attempts": 1,
-      "manifest_fingerprint": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e",
-      "approval_ref": "docs/verification/T-04.5/manifest-review-002.md",
+      "command_in_flight": null,
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-UAC-20261023-01.md",
+        "docs/changes/CHG-T04-PG-LOOPBACK-20261023-01.md",
+        "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md"
+      ],
+      "decision_refs": [
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
+      "checkpoint_sha256": "9e19fc06342f9f83c84ab9756a664e4e7ccb624122aa7f8e2724fdfaa9c1789d",
+      "checkpoint_ref": "docs/checkpoints/T-04/preparation-034-first-start-research.json",
+      "updated_at_utc": "2026-10-23T05:32:47.7740548Z",
+      "next_safe_action": "Wait for human to identify direct Windows desktop versus remote access so UAC visibility can be resolved. Keep latch; no new RunAs/extraction/installation attempt.",
+      "manifest_fingerprint": "42c6a57183c2cbe803c608782ad3777f512f2215521a681bfd386d1dfc3d067a",
       "subtask_ids": [
         "T-04.1",
         "T-04.2",
         "T-04.3",
         "T-04.4",
-        "T-04.5"
+        "T-04.5",
+        "T-04.6",
+        "T-04.7"
       ],
-      "blockers": [
-        {
-          "impact": "PostgreSQL installation prerequisite unresolved; no task may bypass selected parent blocker",
-          "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
-          "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
-          "blocker_id": "ENV-PG-ADMIN-20261023-01",
-          "evidence_refs": [
-            "docs/pg-installation-discovery.json",
-            "docs/verification/T-04.5/output-review-001.md",
-            "docs/verification/T-04/pg-admin-blocker-001.md"
-          ],
-          "type": "ENVIRONMENT_DECISION"
-        }
-      ],
-      "status": "BLOCKED_DECISION",
-      "owner_run_id": null,
-      "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
-      "checkpoint_sha256": "984775771c9c72bf0627c50b1875a0cc8008ac67501cd754ef59689fcd5943c9",
-      "checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
-      "last_completed_step": "Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed",
-      "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response"
+      "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
+      "owner_run_id": "RUN-20261023-P0-05",
+      "blockers": [],
+      "status": "IN_PROGRESS"
     },
     "T-05": {
       "status": "NOT_STARTED",
@@ -1693,36 +1690,258 @@
       "next_safe_action": "Assess selected parentT04 officialinstaller prerequisite; no installation until actual Windowsadmin/UAC capability is provided or userdecides alternative scope",
       "checkpoint_ref": "docs/checkpoints/T-04.5/attempt-004-verified.json",
       "checkpoint_sha256": "7d0725335cd07e567f867ddf6a455033c05a514fb1f2205d0db782c1d3af8040"
+    },
+    "T-04.6": {
+      "definition_revision": 1,
+      "definition_sha256": "36b47889d8d96740bdbf17fe9f7cb1e59737c1ad6e8d10927ccdce2e46fff36a",
+      "depends_on": [
+        "T-04.5"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "attempts": 1,
+      "attempt_id": "T-04.6-A01",
+      "started_at_utc": "2026-10-23T05:15:10.3504285Z",
+      "manifest_ref": "contracts/task-manifests/T-04.6.json",
+      "manifest_fingerprint": "ab3f8891f1488f9141a1eec35cb52f95460c22ccc72f402e63a966226ea04b35",
+      "approval_ref": "docs/verification/T-04.6/manifest-review-002.json",
+      "approved_scope": [
+        ".tools/downloads/postgresql-18.6-5-windows-x64.exe.part",
+        ".tools/downloads/postgresql-18.6-5-windows-x64.exe",
+        "docs/postgres-installer.json",
+        "docs/verification/T-04.6/download-start.json",
+        "docs/verification/T-04.6/download-result.json",
+        "docs/verification/T-04.6/download-failure.json"
+      ],
+      "blockers": [],
+      "decision_refs": [
+        "docs/decisions/DEC-OPEN10-20261022.md",
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.5/output-review-001.md",
+        "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T046-20261023-01.md"
+      ],
+      "input_fingerprints": [
+        {
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+          "path": "plan.md"
+        },
+        {
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+          "path": "requirement.md"
+        },
+        {
+          "sha256": "b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f",
+          "path": "docs/pg-installation-discovery.json"
+        },
+        {
+          "sha256": "e0f04137a146804b98615d44fae3ad9c6d363a2f3cc40ed627f438ed72b99613",
+          "path": "docs/verification/T-04/uac-preflight-001/uac-child-result.json"
+        },
+        {
+          "sha256": "808e61a30a5adf8bf79debeb90013f9e68dfcbbea647c6ca5a57453b6a616549",
+          "path": "docs/verification/T-04.6/acquire.ps1"
+        }
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "side_effects": [
+        "Signed installer acquired, not executed"
+      ],
+      "changed_files": [
+        ".tools/downloads/postgresql-18.6-5-windows-x64.exe",
+        "docs/postgres-installer.json"
+      ],
+      "output_fingerprints": [
+        {
+          "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+          "path": "docs/postgres-installer.json"
+        },
+        {
+          "sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+          "path": ".tools/downloads/postgresql-18.6-5-windows-x64.exe"
+        }
+      ],
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.6/manifest-review-002.json",
+        "docs/verification/T-04.6/download-start.json",
+        "docs/verification/T-04.6/download-result.json",
+        "docs/verification/T-04.6/output-review-001.json"
+      ],
+      "test_fingerprints": {
+        "path": "docs/verification/T-04.6/acquire.ps1",
+        "sha256": "808e61a30a5adf8bf79debeb90013f9e68dfcbbea647c6ca5a57453b6a616549"
+      },
+      "verified_revision": 1,
+      "owner_run_id": null,
+      "verification_state": "PASSED",
+      "reviewer_ref": "docs/verification/T-04.6/output-review-001.json",
+      "status": "VERIFIED",
+      "next_safe_action": "Prepare next narrow parent installer configuration/help/host-conflict unit, including loopback-before-first-start and secret handling; never reacquire/reinstall this artifact",
+      "updated_at_utc": "2026-10-23T05:18:36.6306799Z",
+      "checkpoint_sha256": "c983874110af1463e8965a7954163afd94f2f5ff6bce16e6814f3efee4a883de",
+      "checkpoint_ref": "docs/checkpoints/T-04.6/attempt-004-verified.json",
+      "last_completed_step": "Independent actual installer hash/Authenticode checks PASS; acquisition only VERIFIED1,414966472bytes; parent T04 incomplete"
+    },
+    "T-04.7": {
+      "definition_revision": 1,
+      "definition_sha256": "282fc68fe0051fbdba380956062d7f3e0ce64c7d4f57b076d79e06acc6c25258",
+      "depends_on": [
+        "T-04.6"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.7.json",
+      "decision_refs": [
+        "docs/decisions/DEC-OPEN10-20261022.md",
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.6/output-review-001.json",
+        "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+      ],
+      "candidate_attempt_id": "T-04.7-A03",
+      "impact_change_refs": [
+        "docs/changes/CHG-T047-20261023-01.md",
+        "docs/changes/CHG-T047-A02-20261023-01.md",
+        "docs/changes/CHG-T047-A03-20261023-01.md"
+      ],
+      "candidate_manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+      "attempt_id": "T-04.7-A03",
+      "candidate_review_state": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
+      "attempts": 3,
+      "blockers": [],
+      "verification_state": "NOT_RUN",
+      "manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+      "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+      "owner_run_id": "RUN-20261023-P0-05",
+      "started_at_utc": "2026-10-23T06:17:14.9872186Z",
+      "approved_scope": [
+        ".tools/pg-first-start-003/stage/**",
+        ".tools/pg-first-start-003/temp/**",
+        ".tools/pg-first-start-003/logs/**",
+        "docs/postgres-staging.json",
+        "docs/verification/T-04.7/attempt-003/launch-start.json",
+        "docs/verification/T-04.7/attempt-003/launch-return.json",
+        "docs/verification/T-04.7/attempt-003/launch-pending.json",
+        "docs/verification/T-04.7/attempt-003/launch-completed.json",
+        "docs/verification/T-04.7/attempt-003/launch-error.json",
+        "docs/verification/T-04.7/attempt-003/child-start.json",
+        "docs/verification/T-04.7/attempt-003/child-failure.json",
+        "docs/verification/T-04.7/attempt-003/host-before.json",
+        "docs/verification/T-04.7/attempt-003/host-after.json",
+        "docs/verification/T-04.7/attempt-003/extract-start.json",
+        "docs/verification/T-04.7/attempt-003/native-process.json",
+        "docs/verification/T-04.7/attempt-003/native-exit.json",
+        "docs/verification/T-04.7/attempt-003/extract-pending.json",
+        "docs/verification/T-04.7/attempt-003/extract-failure.json",
+        "docs/verification/T-04.7/attempt-003/extracted-files.json",
+        "docs/verification/T-04.7/attempt-003/extract-result.json"
+      ],
+      "status": "IN_PROGRESS",
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/postgres-installer.json",
+          "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
+        },
+        {
+          "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
+          "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
+        },
+        {
+          "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+          "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
+        },
+        {
+          "path": "docs/verification/T-04.5/discovery.ps1",
+          "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+        }
+      ],
+      "changed_files": [
+        ".tools/pg-first-start-002/temp (empty)",
+        ".tools/pg-first-start-002/logs (empty)",
+        "A02 immutable failure receipts/review",
+        "A03 manifest/scripts/impact/preparation; not executed",
+        ".tools/pg-first-start-003 temp/log/stage in progress",
+        "A03 immutable runtime receipts in progress"
+      ],
+      "evidence_refs": [
+        "docs/verification/T-04.7/manifest-review-003.json",
+        "docs/verification/T-04.7/launch-error.json",
+        "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
+        "docs/verification/T-04.7/failure-review-001.json",
+        "docs/verification/T-04.7/attempt-002/launch-start.json",
+        "docs/verification/T-04.7/attempt-002/launch-return.json",
+        "docs/verification/T-04.7/attempt-002/launch-completed.json",
+        "docs/verification/T-04.7/attempt-002/launch-error.json",
+        "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
+        "docs/verification/T-04.7/attempt-002/failure-review-001.json",
+        "docs/verification/T-04.7/attempt-003/preparation-001.json",
+        "docs/verification/T-04.7/attempt-003/preparation-002.json",
+        "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+        "docs/verification/T-04.7/attempt-003/launch-start.json",
+        "docs/verification/T-04.7/attempt-003/launch-return.json",
+        "docs/verification/T-04.7/attempt-003/child-start.json",
+        "docs/verification/T-04.7/attempt-003/host-before.json",
+        "docs/verification/T-04.7/attempt-003/extract-start.json",
+        "docs/verification/T-04.7/attempt-003/native-process.json"
+      ],
+      "side_effects": [
+        "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
+        "Official signed installer extraction-only process PID 2864 running",
+        "No initdb/server/service/final GUI installation authorized by this unit"
+      ],
+      "command_in_flight": {
+        "session_id": 1744,
+        "wrapper": "docs/verification/T-04.7/attempt-003/stage.ps1",
+        "elevated_child_pid": 8148,
+        "native_pid": 2864,
+        "started_at_utc": "2026-10-23T06:17:21.956926Z",
+        "state": "RUNNING"
+      },
+      "implementation_state": "IN_PROGRESS",
+      "next_safe_action": "Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts",
+      "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
+      "last_completed_step": "A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running",
+      "checkpoint_sha256": "8ccb44b02f7ecfc45f26d7d395b45ce52147af458edb4600734839dc3c80c75b"
     }
   },
   "checkpoint_index": {
-    "active_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
-    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
+    "active_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
+    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
   },
   "last_transition": {
-    "event_id": "EVT-P0-20261023-124",
-    "event_type": "P0_STOPPED_ENVIRONMENT_DECISION",
-    "previous_state_revision": 123,
-    "state_revision": 124,
-    "occurred_at_utc": "2026-10-23T01:24:00.7642446Z",
+    "event_id": "EVT-P0-20261023-147",
+    "event_type": "T047_A03_EXTRACTION_RUNNING",
+    "previous_state_revision": 146,
+    "state_revision": 147,
+    "occurred_at_utc": "2026-10-23T06:17:49.3178154Z",
     "actor": "coordinator",
-    "run_id": "RUN-20261023-P0-02",
-    "task_id": "T-04",
-    "attempt_id": "T-04-A01",
-    "reason": "Mandatory selected-task prerequisite unresolved; preserve evidence and stop globally",
+    "run_id": "RUN-20261023-P0-05",
+    "task_id": "T-04.7",
+    "attempt_id": "T-04.7-A03",
+    "reason": "Record exact active wrapper/child/native identities after successful manual UAC and before waiting for extraction",
     "changes": {
       "run_control": {
-        "run_id": "RUN-20261023-P0-02",
-        "active_task_id": "T-04",
-        "next_candidate_task_id": "T-04",
         "autorun_authorized": true,
         "authorized_scope": [
           "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
         ],
         "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
-        "pending_questions": [
-          "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?"
-        ],
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-02",
@@ -1740,65 +1959,157 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "owner_run_id": null,
-        "stop_reason": "ENV-PG-ADMIN-20261023-01: official Windows PostgreSQL installer needs admin/UAC, host is not elevated; alternative method requires user decision",
-        "resume_condition": "Specific human response resolving Windows admin/UAC capability or explicitly authorizing alternative PostgreSQL deployment; generic continuation is insufficient",
-        "run_state": "WAITING_FOR_USER",
-        "stop_latch": true
+        "active_task_id": "T-04.7",
+        "next_candidate_task_id": "T-04.7",
+        "run_id": "RUN-20261023-P0-05",
+        "stop_latch": false,
+        "owner_run_id": "RUN-20261023-P0-05",
+        "pending_questions": [],
+        "stop_reason": null,
+        "run_state": "IN_PROGRESS",
+        "resume_condition": "Observe existing A03 session/PIDs only; no duplicate launch"
       },
       "checkpoint_index": {
-        "active_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
-        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
+        "active_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
+        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
       },
       "tasks": {
-        "T-04": {
+        "T-04.7": {
           "definition_revision": 1,
-          "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
+          "definition_sha256": "282fc68fe0051fbdba380956062d7f3e0ce64c7d4f57b076d79e06acc6c25258",
           "depends_on": [
-            "T-02",
-            "T-03"
+            "T-04.6"
           ],
+          "parent_task_id": "T-04",
+          "required_verification_revision": 1,
+          "manifest_ref": "contracts/task-manifests/T-04.7.json",
+          "decision_refs": [
+            "docs/decisions/DEC-OPEN10-20261022.md",
+            "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+            "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+          ],
+          "dependency_evidence_refs": [
+            "docs/verification/T-04.6/output-review-001.json",
+            "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+          ],
+          "candidate_attempt_id": "T-04.7-A03",
+          "impact_change_refs": [
+            "docs/changes/CHG-T047-20261023-01.md",
+            "docs/changes/CHG-T047-A02-20261023-01.md",
+            "docs/changes/CHG-T047-A03-20261023-01.md"
+          ],
+          "candidate_manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+          "attempt_id": "T-04.7-A03",
+          "candidate_review_state": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
+          "attempts": 3,
+          "blockers": [],
           "verification_state": "NOT_RUN",
-          "manifest_ref": "contracts/task-manifests/T-04.json",
-          "implementation_state": "PARTIAL",
-          "attempt_id": "T-04-A01",
-          "started_at_utc": "2026-10-22T13:56:05.4443845Z",
-          "attempts": 1,
-          "manifest_fingerprint": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e",
-          "approval_ref": "docs/verification/T-04.5/manifest-review-002.md",
-          "subtask_ids": [
-            "T-04.1",
-            "T-04.2",
-            "T-04.3",
-            "T-04.4",
-            "T-04.5"
+          "manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+          "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+          "owner_run_id": "RUN-20261023-P0-05",
+          "started_at_utc": "2026-10-23T06:17:14.9872186Z",
+          "approved_scope": [
+            ".tools/pg-first-start-003/stage/**",
+            ".tools/pg-first-start-003/temp/**",
+            ".tools/pg-first-start-003/logs/**",
+            "docs/postgres-staging.json",
+            "docs/verification/T-04.7/attempt-003/launch-start.json",
+            "docs/verification/T-04.7/attempt-003/launch-return.json",
+            "docs/verification/T-04.7/attempt-003/launch-pending.json",
+            "docs/verification/T-04.7/attempt-003/launch-completed.json",
+            "docs/verification/T-04.7/attempt-003/launch-error.json",
+            "docs/verification/T-04.7/attempt-003/child-start.json",
+            "docs/verification/T-04.7/attempt-003/child-failure.json",
+            "docs/verification/T-04.7/attempt-003/host-before.json",
+            "docs/verification/T-04.7/attempt-003/host-after.json",
+            "docs/verification/T-04.7/attempt-003/extract-start.json",
+            "docs/verification/T-04.7/attempt-003/native-process.json",
+            "docs/verification/T-04.7/attempt-003/native-exit.json",
+            "docs/verification/T-04.7/attempt-003/extract-pending.json",
+            "docs/verification/T-04.7/attempt-003/extract-failure.json",
+            "docs/verification/T-04.7/attempt-003/extracted-files.json",
+            "docs/verification/T-04.7/attempt-003/extract-result.json"
           ],
-          "blockers": [
+          "status": "IN_PROGRESS",
+          "input_fingerprints": [
             {
-              "impact": "PostgreSQL installation prerequisite unresolved; no task may bypass selected parent blocker",
-              "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
-              "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
-              "blocker_id": "ENV-PG-ADMIN-20261023-01",
-              "evidence_refs": [
-                "docs/pg-installation-discovery.json",
-                "docs/verification/T-04.5/output-review-001.md",
-                "docs/verification/T-04/pg-admin-blocker-001.md"
-              ],
-              "type": "ENVIRONMENT_DECISION"
+              "path": "plan.md",
+              "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+            },
+            {
+              "path": "requirement.md",
+              "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+            },
+            {
+              "path": "docs/postgres-installer.json",
+              "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
+            },
+            {
+              "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
+              "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
+            },
+            {
+              "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+              "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
+            },
+            {
+              "path": "docs/verification/T-04.5/discovery.ps1",
+              "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
             }
           ],
-          "status": "BLOCKED_DECISION",
-          "owner_run_id": null,
-          "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
-          "checkpoint_sha256": "984775771c9c72bf0627c50b1875a0cc8008ac67501cd754ef59689fcd5943c9",
-          "checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
-          "last_completed_step": "Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed",
-          "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response"
+          "changed_files": [
+            ".tools/pg-first-start-002/temp (empty)",
+            ".tools/pg-first-start-002/logs (empty)",
+            "A02 immutable failure receipts/review",
+            "A03 manifest/scripts/impact/preparation; not executed",
+            ".tools/pg-first-start-003 temp/log/stage in progress",
+            "A03 immutable runtime receipts in progress"
+          ],
+          "evidence_refs": [
+            "docs/verification/T-04.7/manifest-review-003.json",
+            "docs/verification/T-04.7/launch-error.json",
+            "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
+            "docs/verification/T-04.7/failure-review-001.json",
+            "docs/verification/T-04.7/attempt-002/launch-start.json",
+            "docs/verification/T-04.7/attempt-002/launch-return.json",
+            "docs/verification/T-04.7/attempt-002/launch-completed.json",
+            "docs/verification/T-04.7/attempt-002/launch-error.json",
+            "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
+            "docs/verification/T-04.7/attempt-002/failure-review-001.json",
+            "docs/verification/T-04.7/attempt-003/preparation-001.json",
+            "docs/verification/T-04.7/attempt-003/preparation-002.json",
+            "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+            "docs/verification/T-04.7/attempt-003/launch-start.json",
+            "docs/verification/T-04.7/attempt-003/launch-return.json",
+            "docs/verification/T-04.7/attempt-003/child-start.json",
+            "docs/verification/T-04.7/attempt-003/host-before.json",
+            "docs/verification/T-04.7/attempt-003/extract-start.json",
+            "docs/verification/T-04.7/attempt-003/native-process.json"
+          ],
+          "side_effects": [
+            "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
+            "Official signed installer extraction-only process PID 2864 running",
+            "No initdb/server/service/final GUI installation authorized by this unit"
+          ],
+          "command_in_flight": {
+            "session_id": 1744,
+            "wrapper": "docs/verification/T-04.7/attempt-003/stage.ps1",
+            "elevated_child_pid": 8148,
+            "native_pid": 2864,
+            "started_at_utc": "2026-10-23T06:17:21.956926Z",
+            "state": "RUNNING"
+          },
+          "implementation_state": "IN_PROGRESS",
+          "next_safe_action": "Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts",
+          "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
+          "checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
+          "last_completed_step": "A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running",
+          "checkpoint_sha256": "8ccb44b02f7ecfc45f26d7d395b45ce52147af458edb4600734839dc3c80c75b"
         }
       }
     },
     "evidence_refs": [
-      "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
+      "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
     ]
   }
 }

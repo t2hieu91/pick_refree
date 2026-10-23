@@ -1,0 +1,17 @@
+{
+  "impact_sha256": "8873cde8040a7c8b51922947877ee5b200b6ca42a2cb42328ec0f8e17cc6b84d",
+  "decision_sha256": "876f82e9306dcc29dadd8e715a3eb04cb0dac2739f8457db9f3a31e90e956200",
+  "scope": "One UAC token probe only; no installer or persistent elevation claim",
+  "result": "APPROVED",
+  "script_sha256": "3ce4aeb9c32102073916c8be3e5787e762e6822730d80bddf305d6b6a4f54cdf",
+  "saved_at_utc": "2026-10-23T03:46:06.4641065Z",
+  "phase": "PRE_EXECUTION",
+  "reviewer": "/root/review_relocation",
+  "checks": [
+    "Fixed child PS5-compatible; parent SHA portable",
+    "Pinned executable and ordinary D paths",
+    "CreateNew receipts; nonnull exit0/PID/probe/admin checks",
+    "No retries of unknown launch; stop if missing proof"
+  ],
+  "manifest_sha256": "e01866c26243119feb9c7088f3fb6f285fecc401f7c194267cfdb6eda2c87a4c"
+}

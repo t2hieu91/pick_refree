@@ -1,0 +1,63 @@
+{
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.5/output-review-001.md",
+    "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.6.json",
+    "docs/verification/T-04.6/*",
+    "docs/checkpoints/T-04/*.json",
+    "docs/checkpoints/T-04.6/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md"
+  ],
+  "runtime": "Current PowerShell7/.NET10 host (HttpClient and SHA256.HashData available)",
+  "revision": 1,
+  "preconditions": [
+    "Independent exact review including parentrev6",
+    "Dependencies/sourcepins valid",
+    "No prior .part/.exe/report exists; stop instead of repeat",
+    "Canonical ordinary local paths; outputs CreateNew",
+    "Official18.6 Windowsx64 mapping/link and HEAD exacturl/size"
+  ],
+  "definition_text": "T-04.6 | T-04.5 | Acquire and verify official signed PostgreSQL18.6-5 Windowsx64 installer | No installer execution or OS/database changes | ENV-01/03",
+  "task_id": "T-04.6",
+  "open_gates": [],
+  "impact_ref": "docs/changes/CHG-T046-20261023-01.md",
+  "reviewer": "/root/review_relocation",
+  "definition_sha256": "36b47889d8d96740bdbf17fe9f7cb1e59737c1ad6e8d10927ccdce2e46fff36a",
+  "title": "Acquire official signed PostgreSQL Windows installer",
+  "completion_gate": "Only acquisition VERIFIED; PostgreSQL not installed; parent incomplete",
+  "protected_paths": [
+    "Existing runtime/source/ledger/OPENs/evidence",
+    "OS/services/config/DB/Git/credentials"
+  ],
+  "script_sha256": "898737817d3ebc6af7f20a1ad090f2373592bc49a687bea9260f33b1b8686112",
+  "objective": "Acquire official PostgreSQL18.6-5 x64 installer without executing it",
+  "authority_refs": [
+    "docs/decisions/DEC-OPEN10-20261022.md",
+    "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md"
+  ],
+  "script_ref": "docs/verification/T-04.6/acquire.ps1",
+  "depends_on": [
+    "T-04.5"
+  ],
+  "allowed_files": [
+    ".tools/downloads/postgresql-18.6-5-windows-x64.exe.part",
+    ".tools/downloads/postgresql-18.6-5-windows-x64.exe",
+    "docs/postgres-installer.json",
+    "docs/verification/T-04.6/download-start.json",
+    "docs/verification/T-04.6/download-result.json",
+    "docs/verification/T-04.6/download-failure.json"
+  ],
+  "definition_revision": 1,
+  "parent_task_id": "T-04",
+  "checks": [
+    "Syntax parser",
+    "Actual download size/hash/Valid EnterpriseDB Authenticode",
+    "Independent output/signature reread",
+    "No installer process/execution"
+  ]
+}

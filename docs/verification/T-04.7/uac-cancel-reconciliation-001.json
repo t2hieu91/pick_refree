@@ -1,0 +1,20 @@
+{
+  "installer_sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+  "next_safe_action": "Stop; human must resolve cancelled or invisible Windows UAC before a reviewed new attempt; no retry of existing receipts/base",
+  "native_receipt_exists": false,
+  "launch_return_exists": false,
+  "stage_exists": false,
+  "actual_exit": 1,
+  "phase": "AFTER_CANCELLED_UAC_RECONCILIATION",
+  "base_descendant_items": 0,
+  "host_before_exists": false,
+  "utc": "2026-10-23T05:44:49.4534360Z",
+  "command_in_flight": null,
+  "base_directory_names": [
+    "logs",
+    "temp"
+  ],
+  "projection_exists": false,
+  "matching_processes": [],
+  "tool_session": 15940
+}

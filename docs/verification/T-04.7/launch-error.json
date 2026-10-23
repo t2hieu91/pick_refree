@@ -1,0 +1,6 @@
+{
+  "message": "This command cannot be run due to the error: An error occurred trying to start process 'C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe' with working directory 'D:\\Projects\\pick_refree'. The operation was canceled by the user.",
+  "error_type": "System.InvalidOperationException",
+  "utc": "2026-10-23T05:43:12.4669084Z",
+  "next_safe_action": "Stop; inspect existing child/native PIDs/receipts; no retry"
+}

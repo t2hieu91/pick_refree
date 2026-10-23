@@ -1,0 +1,17 @@
+{
+  "utc": "2026-10-23T06:02:28.9976515Z",
+  "checks": [
+    "Normalized diff only newpaths/newchildpin/parentchain/RunAsNormal/projectionattempt",
+    "All prior trust/source/cwd/discovery/PID/host/BFS guards retained",
+    "Fresh base/projection absent; A01 artifacts preserved"
+  ],
+  "runner_sha256": "5efb2754660c3bcd717eeda59974a28388e0fb6254adc82d8ebf3e2ff2b33f12",
+  "human_presence_is_not_consent_proof": true,
+  "scope": "One fresh extraction request after claim only; no initdb/server/GUIdeployment/UACautomation",
+  "child_sha256": "f5cec8a4e555e735df875d85aaf3e7554173eba30e0b6eb93fad4ce4cdfe8d22",
+  "reviewer": "/root/review_relocation",
+  "manifest_revision": 4,
+  "manifest_sha256": "cf071fdf523ac4566dfc58e5c172864750896d0ff1bb510ea7fb2dc53eaed8ab",
+  "result": "APPROVED_PRE_EXECUTION",
+  "attempt_id": "T-04.7-A02"
+}

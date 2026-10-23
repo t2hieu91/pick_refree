@@ -1,0 +1,90 @@
+{
+  "commands": [
+    "stage.ps1 one RunAs fixed encoded child",
+    "Exact signed installer --mode unattended --unattendedmodeui none --extract-only 1 --install_runtimes 0 --create_shortcuts 0 --prefix fixednewstage"
+  ],
+  "authority_refs": [
+    "docs/decisions/DEC-OPEN10-20261022.md",
+    "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "protected_paths": [
+    "Existing source/runtime/evidence/installer/OPEN/ledger",
+    "OS accounts/registry/services/VCruntime/PATH/firewall/database state"
+  ],
+  "procedure_ref": "docs/verification/T-04/first-start-procedure-001/procedure.md",
+  "open_gates": [],
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.6/output-review-001.json",
+    "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+  ],
+  "reviewer": "/root/review_relocation",
+  "objective": "Temporary extraction of same official installer, final deployment stays separately reviewed full GUI installer",
+  "child_ref": "docs/verification/T-04.7/stage-child.ps1",
+  "runner_sha256": "772d81898767fbfdf60197029070393e39d4fc8bb5b0f8b5f9b95ee4f5817adc",
+  "discovery_script_sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f",
+  "completion_gate": "Extraction only VERIFIED; no staged binary runs, cluster/service readiness or parent completion",
+  "title": "Temporary signed official installer staging",
+  "parent_task_id": "T-04",
+  "allowed_files": [
+    ".tools/pg-first-start-001/ (new directory only)",
+    ".tools/pg-first-start-001/stage/**",
+    ".tools/pg-first-start-001/temp/**",
+    ".tools/pg-first-start-001/logs/**",
+    "docs/postgres-staging.json",
+    "docs/verification/T-04.7/launch-start.json",
+    "docs/verification/T-04.7/launch-return.json",
+    "docs/verification/T-04.7/launch-pending.json",
+    "docs/verification/T-04.7/launch-completed.json",
+    "docs/verification/T-04.7/launch-error.json",
+    "docs/verification/T-04.7/host-before.json",
+    "docs/verification/T-04.7/host-after.json",
+    "docs/verification/T-04.7/extract-start.json",
+    "docs/verification/T-04.7/native-process.json",
+    "docs/verification/T-04.7/native-exit.json",
+    "docs/verification/T-04.7/extract-pending.json",
+    "docs/verification/T-04.7/extract-failure.json",
+    "docs/verification/T-04.7/extracted-files.json",
+    "docs/verification/T-04.7/extract-result.json"
+  ],
+  "definition_text": "T-04.7 | T-04.6 | Extract same signed official installer into temporary staging for first-start-safe full GUI installation | No initdb/server/service/deployment | ENV-01/03",
+  "impact_ref": "docs/changes/CHG-T047-20261023-01.md",
+  "revision": 2,
+  "preconditions": [
+    "Exact independent sourceguards/runner/child/parent/impact review",
+    "Verified artifact/trust/source/current evidence pins",
+    "New stagebase absent; ordinarypaths;4GB Dfree",
+    "Fresh PGregistry/service/process/portabsence/no skipped discovery",
+    "Only extraction; componentselection ignored in extractmode; no optional component assumptions"
+  ],
+  "checks": [
+    "Syntaxparse runner/child",
+    "Actual native exitnonnull0 and wrapperexit0",
+    "Extracted SHA256 inventory and bundledscriptmetadata",
+    "Host PG/VCruntime/localaccount state canonical hashes equal before/after",
+    "Independent outputreview"
+  ],
+  "stop_conditions": [
+    "Unknown oldeffect/source/signer drift",
+    "Timeout preserves child/native PID and stops no retry",
+    "Hostchange/unexpectedlayout/reparse/nonzeroexit"
+  ],
+  "definition_revision": 1,
+  "depends_on": [
+    "T-04.6"
+  ],
+  "runner_ref": "docs/verification/T-04.7/stage.ps1",
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.7.json",
+    "docs/verification/T-04.7/*",
+    "docs/checkpoints/T-04.7/*.json",
+    "docs/checkpoints/T-04/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md"
+  ],
+  "definition_sha256": "282fc68fe0051fbdba380956062d7f3e0ce64c7d4f57b076d79e06acc6c25258",
+  "child_sha256": "e2a630438c14a4407bdab0bff6da2f1aa582f25bd24261fd79c9367ed74fa0da",
+  "task_id": "T-04.7"
+}

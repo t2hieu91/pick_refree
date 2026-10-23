@@ -1,0 +1,53 @@
+{
+  "side_effects": [
+    "One UAC proof process ended and one signed installer file acquired",
+    "No PostgreSQL installation/service/config/DB/network/firewall operation",
+    "Existing VERIFIED siblings and all15OPENs retained"
+  ],
+  "blockers": [
+    {
+      "question": "Bạn có cho phép bộ cài chính thức khởi động tạm với cấu hình lắng nghe mọi địa chỉ rồi khóa về loopback ngay sau đó, hay giữ yêu cầu chỉ loopback ngay từ lần khởi động đầu và duyệt một quy trình cài khác?",
+      "blocker_id": "DEC-PG-FIRST-START-20261023-01",
+      "evidence_refs": [
+        "docs/verification/T-04/pg-loopback-source-preflight-001.json",
+        "docs/verification/T-04/pg-loopback-blocker-001.md"
+      ],
+      "next_safe_action": "Wait for specific user decision on first-start loopback constraint; no installer/help/config/service/database action. Then prepare/review exact unit with fresh guards; retain acquired installer.",
+      "type": "INSTALLATION_SCOPE_DECISION",
+      "impact": "Official branch source defaults conflict with required loopback-only scope; exact binary first-start behavior not proven"
+    }
+  ],
+  "checks": [
+    "T04.6 independent actual signature/hashPASS131",
+    "Official source pinned commit/read-only inspection; exact binary runtime behavior unproven",
+    "No installer process/execution recorded"
+  ],
+  "next_safe_action": "Wait for specific user decision on first-start loopback constraint; no installer/help/config/service/database action. Then prepare/review exact unit with fresh guards; retain acquired installer.",
+  "definition_revision": 1,
+  "task_id": "T-04",
+  "command_in_flight": null,
+  "attempt_id": "T-04-A01",
+  "evidence_fingerprints": [
+    {
+      "sha256": "934460d6a62ca1a6af01786e1309ca072bbd535ec882d86ef1028a298c82c4e3",
+      "path": "docs/verification/T-04/pg-loopback-source-preflight-001.json"
+    },
+    {
+      "sha256": "61cd4d1dc88cb0396cd390ce641e201ecbf6ffa05d8c7a00a4395d977d35d4d5",
+      "path": "docs/verification/T-04/pg-loopback-blocker-001.md"
+    },
+    {
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+      "path": "docs/postgres-installer.json"
+    }
+  ],
+  "question": "Bạn có cho phép bộ cài chính thức khởi động tạm với cấu hình lắng nghe mọi địa chỉ rồi khóa về loopback ngay sau đó, hay giữ yêu cầu chỉ loopback ngay từ lần khởi động đầu và duyệt một quy trình cài khác?",
+  "last_completed_step": "UAC actual capability and T04.6 signed installer acquisition independently verified; document/source preflight found wildcard configuration then service startup; installer never executed",
+  "phase": "WAITING_FOR_PG_FIRST_START_DECISION",
+  "stop_latch": true,
+  "changed_files": [
+    "UAC/installer acquisition scope artifacts and coordinator metadata",
+    "Loopback-source preflight/blocker/impact evidence"
+  ],
+  "saved_at_utc": "2026-10-23T05:21:02.8661719Z"
+}

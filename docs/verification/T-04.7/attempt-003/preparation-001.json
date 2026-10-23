@@ -1,0 +1,48 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "result": "PREPARED_NOT_EXECUTED",
+  "prepared_at_utc": "2026-10-23T06:12:52.0656700Z",
+  "cause_evidence": {
+    "a02_reconciliation": "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
+    "a02_failure_review": "docs/verification/T-04.7/attempt-002/failure-review-001.json",
+    "windows_event_id": 4100,
+    "windows_event_record_id": 10125,
+    "process_id": 17564
+  },
+  "execution_policy_observation": {
+    "effective": "Restricted",
+    "MachinePolicy": "Undefined",
+    "UserPolicy": "Undefined",
+    "Process": "Undefined",
+    "CurrentUser": "Undefined",
+    "LocalMachine": "Undefined"
+  },
+  "correction": "Pass -ExecutionPolicy Bypass only to the fresh elevated Windows PowerShell process; add child-start and outer child-failure receipts; require matching child PID, Administrator token, and effective Bypass before accepting success.",
+  "persistent_policy_change": false,
+  "manifest": {
+    "path": "contracts/task-manifests/T-04.7.json",
+    "revision": 5,
+    "sha256": "a33bec2bf55f83a73f586a9dee8d39a4171adefca2acba1992ee6cd1ed7ac14f"
+  },
+  "runner": {
+    "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
+    "sha256": "f3de42d37986fd41aaa4b0cb219628d074491c7d69024fd7cfa55bc3d16557c7"
+  },
+  "child": {
+    "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+    "sha256": "d7543c91147da362531ce6c4ff056ac5e86f2ad481e0682d8d409c7f8920bf4c"
+  },
+  "impact": {
+    "path": "docs/changes/CHG-T047-A03-20261023-01.md",
+    "sha256": "8bc8e2d86cb72972a1fa915d83a6c1649d3ed576c543739bee8d700e60a9e4a5"
+  },
+  "prelaunch_state": {
+    "a03_base_exists": false,
+    "projection_exists": false,
+    "runtime_receipts_exist": false
+  },
+  "syntax_parse": "PASS",
+  "execution_allowed": false,
+  "next_safe_action": "Independent review of exact A03 manifest, scripts, impact, policy scope, prior failure evidence, and fresh-path guards. Do not execute before approval."
+}

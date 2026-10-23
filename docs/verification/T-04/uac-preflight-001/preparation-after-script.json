@@ -1,0 +1,15 @@
+{
+  "state_revision": 124,
+  "manifest_sha256": "f00b00b367e4a4db2f5bde082526bd32d6867b2a7dca654b66327713c4330c26",
+  "phase": "SCRIPT_AND_MANIFEST_PREPARED",
+  "next_safe_action": "Wait independent review; claim metadata checkpoint then request RunAs once",
+  "script_sha256": "58f05f078a058fe0ea6310b12c828864b2132396f153cc6c634f0226521cf0a3",
+  "utc": "2026-10-23T03:44:21.7238964Z",
+  "command_in_flight": null,
+  "syntax_parser_errors": 0,
+  "recorded_active_task_workers": 0,
+  "side_effects": [
+    "No UAC request yet",
+    "No installer or DB action"
+  ]
+}

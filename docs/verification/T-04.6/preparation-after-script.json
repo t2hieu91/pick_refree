@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.6",
+  "checks": [
+    "Syntaxparse0errors",
+    "OfficialHTML/HEAD lookup only"
+  ],
+  "last_completed_step": "Narrow acquisition script/manifest and parent extension prepared, PowerShell syntax parse PASS",
+  "phase": "PREPARED_WAITING_INDEPENDENT_REVIEW",
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T03:50:51.6230861Z",
+  "changed_files": [
+    "T04parent manifest revision6",
+    "T04.6 manifest/acquisition script/impact/preparation"
+  ],
+  "state_revision": 127,
+  "next_safe_action": "Exact independent review before download; no installer execution",
+  "side_effects": [
+    "No installer downloaded or executed yet"
+  ]
+}

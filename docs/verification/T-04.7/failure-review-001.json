@@ -1,0 +1,16 @@
+{
+  "actual_readonly_check_exit": 0,
+  "checks": [
+    "Only emptybase/temp+logs;0files; nostage/projection/native/childreceipt",
+    "NoPG/installer/consent processes",
+    "Original installer/approved script/child/manifest hashes unchanged"
+  ],
+  "result": "BLOCKED_ENV_CONFIRMED_NOT_VERIFIED",
+  "reconciliation_sha256": "bab86f7a0eb44692600421f57514a24523da6e2f5fd72e327c70f119efcf4aeb",
+  "reviewer": "/root/review_relocation",
+  "launch_error_sha256": "ffcc7ff79f5667cb1650bc17e1291bf1d34f5f0997b8aa12765f943fcc2b68db",
+  "utc": "2026-10-23T05:46:22.2341454Z",
+  "action": "Clear endedcommand, releaseowners, BLOCKED_DEPENDENCY environment/WAITING_FOR_USER/latchtrue; preserve failure/emptydirs; no retry/deletion",
+  "interpretation": "Operation canceled does not prove deliberate human No; may be cancellation, timeout or invisible dialog",
+  "resume": "Human availability/visibility resolution plus fresh reviewed attempt paths; strict first-start decision stays resolved"
+}

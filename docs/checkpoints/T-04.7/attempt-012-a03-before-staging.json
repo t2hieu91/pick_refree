@@ -1,0 +1,27 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "phase": "A03_CLAIMED_BEFORE_VISIBLE_RUNAS",
+  "command_in_flight": null,
+  "last_completed_step": "Exact revised A03 manifest/runner/child/impact independently approved; fresh base/projection/process checks and protected fingerprints current",
+  "next_safe_action": "Run exact A03 stage.ps1 once; human handles UAC; record session/PIDs/results; no automatic retry",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "A02 immutable failure receipts/review",
+    "A03 manifest/scripts/impact/preparation; not executed"
+  ],
+  "checks": [
+    "Independent A03 approval receipt SHA f65bfda6f8e485a7af2c7fe5142b67457197b0f76ee2b1e2b870fcd60b2683a0",
+    "Exact manifest/runner/child/impact hashes current",
+    "A03 base/projection/runtime receipts absent",
+    "No related process",
+    "Installer/discovery/System PowerShell pins current"
+  ],
+  "side_effects": [
+    "No A03 execution yet; one manual UAC interaction pending",
+    "No persistent execution-policy or other host setting changed"
+  ],
+  "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+  "saved_at_utc": "2026-10-23T06:17:15.2240987Z"
+}

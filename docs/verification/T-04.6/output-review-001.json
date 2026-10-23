@@ -1,0 +1,20 @@
+{
+  "projection_sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+  "reviewer": "/root/review_relocation",
+  "utc": "2026-10-23T05:18:35.2907595Z",
+  "actual_check_exit": 0,
+  "checks": [
+    "Independent hash/AuthenticodeValid exactEnterpriseDB CN/O; partabsent",
+    "State/history/checkpoint/handoff130 match;69taskDAG",
+    "22prioroutputpins/sourcepins current;15OPENsame",
+    "No installer/PGprocess observed"
+  ],
+  "installer_sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+  "bytes": 414966472,
+  "result": "APPROVED_VERIFIED1",
+  "limitations": [
+    "Only signedartifact acquisition",
+    "Version resource1.0.0.0/product18 is not18.6runtimeproof",
+    "No installer execution/server readiness/parentcompletion"
+  ]
+}

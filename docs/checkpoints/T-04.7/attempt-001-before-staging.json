@@ -1,0 +1,49 @@
+{
+  "attempt_id": "T-04.7-A01",
+  "task_id": "T-04.7",
+  "phase": "STAGING_CLAIMED_BEFORE_EXTRACTION",
+  "definition_revision": 1,
+  "changed_files": [
+    "New T04.7 preparation/review",
+    "Parent manifest extension and coordinator metadata"
+  ],
+  "side_effects": [
+    "No staging/extraction action yet"
+  ],
+  "next_safe_action": "Execute reviewed stage.ps1 once, record session/PIDs; no PGtool/initdb/service/GUIinstallation",
+  "checks": [
+    "Exact review pins/dependency verified",
+    "70tasks effective,63roots preserved",
+    "Stagebase/projection absent before command"
+  ],
+  "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
+  "last_completed_step": "Exact independent child/runner/manifest/parent/sourceguards review approved; original signed artifact and dependency pins match",
+  "input_fingerprints": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590",
+      "path": "docs/postgres-installer.json"
+    },
+    {
+      "sha256": "1932eb75d12ade9f0ae55460e117e976bfefed5f135dc990a2ea5a1600c6ae03",
+      "path": "docs/verification/T-04.7/stage.ps1"
+    },
+    {
+      "sha256": "6d3cef237ceef4d343d5f51586287d4ae8003c8490f253ff7a7097780eb2a4fd",
+      "path": "docs/verification/T-04.7/stage-child.ps1"
+    },
+    {
+      "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f",
+      "path": "docs/verification/T-04.5/discovery.ps1"
+    }
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T05:41:01.3941644Z"
+}

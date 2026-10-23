@@ -1,0 +1,15 @@
+{
+  "command_in_flight": null,
+  "resolution": "Projection/receipt preflight in runner+projection inchild; safe BFS; limited claim; exactallowed directories separated",
+  "reviewer": "/root/review_relocation",
+  "script_sha256": "6d3cef237ceef4d343d5f51586287d4ae8003c8490f253ff7a7097780eb2a4fd",
+  "runner_sha256": "1932eb75d12ade9f0ae55460e117e976bfefed5f135dc990a2ea5a1600c6ae03",
+  "result": "CHANGES_REQUIRED",
+  "manifest_sha256": "7845FD45F9A6F55D6092510BEF73F1EDAE3ED084D02522A64BE3D781AE6D5267",
+  "findings": [
+    "Reject staleprojection beforeeffect",
+    "Root-to-leaf BFS rejectlinks beforetraversal/hash",
+    "Do not overclaim vendorinternal executable behavior"
+  ],
+  "next_safe_action": "Independent review beforeexecution"
+}

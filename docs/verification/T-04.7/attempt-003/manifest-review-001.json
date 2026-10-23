@@ -1,0 +1,60 @@
+{
+  "reviewer": "/root/review_relocation",
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "review_result": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
+  "observed_at_utc": "2026-10-23T06:15:50.0510762Z",
+  "reviewed_state_revision": 145,
+  "reviewed_checkpoint": "docs/checkpoints/T-04.7/attempt-011-a03-revised-review-pending.json",
+  "reviewed_hashes": [
+    {"path": "contracts/task-manifests/T-04.7.json", "revision": 5, "sha256": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c"},
+    {"path": "docs/changes/CHG-T047-A03-20261023-01.md", "sha256": "c950fc9e529667ca761644cba34d74d62a0da41cb457a42f1a75dfcf6223bcae"},
+    {"path": "docs/verification/T-04.7/attempt-003/stage.ps1", "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"},
+    {"path": "docs/verification/T-04.7/attempt-003/stage-child.ps1", "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"},
+    {"path": "docs/verification/T-04.7/attempt-002/failure-review-001.json", "sha256": "cea7a7fdf9c1cab70c387e02054a8a94e5b12a150832625b9d757c03c4c43530"}
+  ],
+  "findings_resolved": [
+    "Child records all execution-policy scopes and requires effective/Process Bypass with MachinePolicy, UserPolicy, CurrentUser and LocalMachine Undefined before discovery or native extraction.",
+    "Wrapper independently checks Administrator token, child PID and policy evidence before accepting completion.",
+    "Outer early-failure receipt is written only after the complete evidence directory chain passes ordinary-directory and reparse checks."
+  ],
+  "process_policy_assessment": {
+    "assessment": "Bounded technical compatibility correction for the reviewed script after confirmed A02 file-execution-policy failure; not approval to override a configured policy or alter a persistent security setting.",
+    "prepared_observation": "All configured scopes Undefined, effective Windows client default Restricted; fresh elevated child must independently enforce the declared scope conditions before effects.",
+    "override": "powershell.exe -ExecutionPolicy Bypass for this owned process/session and inherited child process tree only",
+    "persistent_policy_change_approved": false,
+    "group_policy_override_approved": false,
+    "reference": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1",
+    "reference_summary": "Microsoft documents that the command-line ExecutionPolicy parameter affects its session and child sessions, is not stored in the registry, and cannot take precedence over Group Policy."
+  },
+  "checks": {
+    "exact_file_hashes_match": true,
+    "runner_and_child_static_syntax_parse": "PASS",
+    "active_checkpoint_hash_matches": true,
+    "command_in_flight": null,
+    "fresh_A03_base_absent": true,
+    "projection_absent": true,
+    "launch_start_receipt_absent": true,
+    "unresolved_OPEN_count": 15,
+    "A03_executed_by_reviewer": false
+  },
+  "inherited_guards_reviewed": [
+    "Fresh .tools/pg-first-start-003 and attempt-003 receipt paths; A01/A02 artifacts and empty directories preserved.",
+    "Pinned system Windows PowerShell, fixed encoded child, pinned discovery source and exact signed installer hash/certificate.",
+    "Canonical working directory, ordinary root-to-leaf paths, CreateNew receipts, absent output, fresh host conflicts and disk-space gates.",
+    "Extraction-only mode, runtime installation disabled, shortcuts disabled; no separately invoked PostgreSQL tools/initdb/server.",
+    "Actual child/native PIDs and nonnull zero exits, bounded waits, preserve pending/failure effects and never retry automatically.",
+    "Root-to-leaf BFS inventory rejects reparse points before traversal/hash; before/after scoped PostgreSQL/VC runtime/account canonical comparison.",
+    "Temporary extraction remains separate from full GUI installation; parent task and dependent app compatibility remain incomplete."
+  ],
+  "approval_constraints": [
+    "One fresh A03 extraction attempt only, after coordinator claim/checkpoint and current fingerprint/dependency/process checks.",
+    "Human UAC interaction remains manual; no token or successful consent is inferred from this review.",
+    "Any configured execution policy, unexpected scope/effective value, signer/hash drift, host change, timeout, nonzero exit or unknown effect requires preservation and stop before retry.",
+    "No Set-ExecutionPolicy, persistent policy/registry/Group Policy/firewall/account/service/database changes are approved.",
+    "No initdb, server start, service registration, final GUI installation, migration, seed, OPEN closure or parent VERIFIED status is approved.",
+    "Actual extraction success and output verification still require independent final review."
+  ],
+  "task_verified": false,
+  "review_mutation_scope": "Only this new immutable approval receipt written with apply_patch; no A03 execution or other project/host mutation."
+}

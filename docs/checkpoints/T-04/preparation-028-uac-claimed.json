@@ -1,0 +1,43 @@
+{
+  "input_fingerprints": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "3ce4aeb9c32102073916c8be3e5787e762e6822730d80bddf305d6b6a4f54cdf",
+      "path": "docs/verification/T-04/uac-preflight-001/probe.ps1"
+    },
+    {
+      "sha256": "e01866c26243119feb9c7088f3fb6f285fecc401f7c194267cfdb6eda2c87a4c",
+      "path": "contracts/task-manifests/T-04-uac-preflight-001.json"
+    }
+  ],
+  "attempt_id": "T-04-A01",
+  "unit_manifest_ref": "contracts/task-manifests/T-04-uac-preflight-001.json",
+  "phase": "UAC_CAPABILITY_PROBE_CLAIMED",
+  "next_safe_action": "Run exact reviewed UAC probe once; human approves Windows consent if shown; preserve command PID/session and receipts",
+  "last_completed_step": "Specific user installer/UAC method decision recorded; independent exact probe/manifest/impact review APPROVED; source/history/checkpoint/output pins verified",
+  "approval_ref": "docs/verification/T-04/uac-preflight-001/manifest-review-002.json",
+  "definition_revision": 1,
+  "command_in_flight": null,
+  "side_effects": [
+    "No elevation/installer/download/DB action yet",
+    "Historical environment blocker retained pending actual capability"
+  ],
+  "checks": [
+    "State/history124/source/checkpoint/projection pins match",
+    "Host Administratorfalse and no PG process",
+    "Independent exact manifest/probe review APPROVED"
+  ],
+  "changed_files": [
+    "Decision/impact/manifest/probe/review artifacts",
+    "Coordinator state/history/handoff"
+  ],
+  "task_id": "T-04",
+  "saved_at_utc": "2026-10-23T03:46:07.9513836Z"
+}

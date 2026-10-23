@@ -1,0 +1,25 @@
+{
+  "attempt_id": "T-04.6-A01",
+  "definition_revision": 1,
+  "last_completed_step": "Reviewed acquisition command launched, tool returned session90393 and no completion yet",
+  "task_id": "T-04.6",
+  "side_effects": [
+    "Installer acquisition may still be downloading; no executable execution"
+  ],
+  "phase": "ACQUISITION_COMMAND_IN_FLIGHT",
+  "checks": [
+    "Exact reviewed command launched once"
+  ],
+  "changed_files": [
+    "Potential installer.part and acquisition receipts",
+    "Coordinator metadata"
+  ],
+  "command_in_flight": {
+    "tool": "exec_command",
+    "command": "docs/verification/T-04.6/acquire.ps1",
+    "session_id": 90393,
+    "kind": "Download only; no installer execution"
+  },
+  "next_safe_action": "Poll existing session90393 and inspect start/part/result; never rerun download or install",
+  "saved_at_utc": "2026-10-23T05:15:39.9287009Z"
+}

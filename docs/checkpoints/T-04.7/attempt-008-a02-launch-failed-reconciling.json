@@ -1,0 +1,29 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A02",
+  "phase": "A02_LAUNCH_FAILED_RECONCILING",
+  "command_in_flight": null,
+  "command_session_id": 36210,
+  "wrapper_exit_code": 1,
+  "elevated_child_pid": 17564,
+  "last_completed_step": "A02 command/session 36210 completed exit 1; elevated child PID 17564 failed before host-before/extract-start/native launch; no stage/projection and no related process remains",
+  "next_safe_action": "Perform readonly early-precondition reconciliation and independent failure review; do not relaunch A02",
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "docs/verification/T-04.7/attempt-002 launch receipts"
+  ],
+  "checks": [
+    "launch-start/return/completed/error receipts read",
+    "No host-before/extract-start/native receipt",
+    "No stage/projection",
+    "No related process remains",
+    "Manifest/scripts/installer fingerprints unchanged"
+  ],
+  "side_effects": [
+    "Reviewed RunAs child PID 17564 returned exit code 1 before any child/native receipt",
+    "No stage directory or docs/postgres-staging.json; no consent/PowerShell/installer process remains",
+    "Pinned manifest, scripts, and signed installer hashes remain unchanged"
+  ],
+  "saved_at_utc": "2026-10-23T06:08:16.8193035Z"
+}
