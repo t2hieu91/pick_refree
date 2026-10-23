@@ -1,0 +1,10 @@
+{
+  "phase": "HOST_READONLY",
+  "pid": 18360,
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "D:\\Projects\\pick_refree\\docs\\verification\\T-04.11\\host-readonly.ps1"
+  ]
+}

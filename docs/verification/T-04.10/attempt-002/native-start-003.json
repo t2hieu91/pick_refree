@@ -1,0 +1,9 @@
+{
+  "phase": "OPTION_HELP",
+  "pid": 2332,
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage\\bin\\initdb.exe",
+    "--help"
+  ],
+  "utc": "2026-10-23T12:11:03.496126+00:00"
+}

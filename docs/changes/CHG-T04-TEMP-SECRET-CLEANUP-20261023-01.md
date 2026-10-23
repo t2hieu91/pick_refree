@@ -1,0 +1,7 @@
+# Exact temporary initdb secret cleanup
+
+Within existing T04 initdb scope, plaintext pwfile was only temporary and original manifest allowed its exact removal after initdb completion. User manual install now uses the same authenticated protected credential; .11 output/review must be current first. No tool/package/SDK/OS update/upgrade.
+
+Preparation: contracts/task-manifests/T-04.12.json; docs/verification/T-04.12/*; this impact; internal docs/verification/T-04/coordinate-unit.py,coordinate-unit-tests.py plus exact perunit descriptors/reviews only. Runtime only new immutable .12 evidence and unlink exact D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw after protected ACL/ordinary path/stable identity/no-initdb and in-memory DPAPI comparison. Cipher/service/config/data/ACL never changed. No recursive or computed directory deletion.
+
+Metadata scope after separate exact review: parentmanifest new .12 id/coordinator paths; .12 checkpoints; exact docs/.task-status-t04-r164.tmp and docs/.task-status-t04-r165.tmp plus state/history/handoff/existing exclusive lock. Common internal coordinator may only act on inert reviewed T04 descriptors, pinned source/manifest/claimrevision/parentbeforeafter/outputreview+hash; no arbitrary patch/eval/callback, no retirement/definition/OPEN/outsideT04 changes. Meaningful synthetic metadata guards must pass before common coordinator used. Original history/attempts retained, no parent VERIFIED.

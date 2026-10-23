@@ -1,0 +1,7 @@
+{
+  "action": "claim",
+  "state_revision": 156,
+  "task_status": "IN_PROGRESS",
+  "parent_verified": false,
+  "state_sha256": "6b8278d0cfcac524a6db977be318f74df93d6502cf9e354232fda14840d4bbb0"
+}

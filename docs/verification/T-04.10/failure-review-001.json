@@ -1,0 +1,13 @@
+{
+  "task_id":"T-04.10",
+  "attempt_id":"T-04.10-A01",
+  "reviewer":"/root/t04_reviewer",
+  "result":"CONFIRMED_PRECLUSTER_LOCALE_FAILURE_ONLY",
+  "failure_sha256":"0a26226b0a4870e17c6b235add46f056811a9e08128a181181d7aedf0aa600bb",
+  "private_stdout_sha256":"e9fca270a6bb4b3f752b77afdab8fc46563ee315f44d164d521004774bf1b0c1",
+  "private_stderr_sha256":"70f763990bd7fe8a25ec61c5e5c8acdc0c82eeee8446ade4184e49321c1b6f5d",
+  "checks":["Independent authorized host-read-only log/metadata/ACL/process/port probes completed exit0","Private stderr reports invalid locale name C.UTF-8; no secret read or emitted","Data directory enumeration with Force returned empty; no PG_VERSION/control file initialized","No postgres/initdb/pg_ctl process observed and no TCP5432 listener","Restricted namespace/root/data/secrets ACLs and current ownership match intended design","Namespace/root NetworkService RX only, data NetworkService full, private directory/files no service or unrelated grants","Existing cipher294bytes and plaintext pwfile65bytes remain protected; contents never read by reviewer","Original A01 logs/failure and private artifacts preserved"],
+  "native_exit_evidence_limit":"Runner raises after a failed native returncode but public failure receipt does not persist exact native PID/returncode; do not invent these from wrapper exit",
+  "source_assessment":"Bundled official initdb documentation distinguishes general --locale from provider-specific --builtin-locale; candidate correction --locale=C --builtin-locale=C.UTF-8 --locale-provider=builtin is supported at documentation level and must be checked in exact native help before use",
+  "constraints":["Original fresh-namespace manifest cannot be rerun against existing paths","Any A02 needs new exact manifest/review with empty-data/unchanged-ACL/protected-secret/old-log pins and verified no process/listener","No data reset/delete or original log overwrite; no standalone/listening server/service/installer","Secret recovery/compare must remain in-memory and never emit/hash plaintext publicly","Persist next native PID/returncode receipt before assertions so failed outcome remains auditable","This receipt authorizes no retry or mutation; metadata failure transition and any recovery independently reviewed"]
+}

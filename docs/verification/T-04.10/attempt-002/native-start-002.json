@@ -1,0 +1,11 @@
+{
+  "phase": "HOST_PREFLIGHT",
+  "pid": 7060,
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\docs\\verification\\T-04.10\\attempt-002\\preflight-existing.ps1')))"
+  ],
+  "utc": "2026-10-23T12:11:01.167056+00:00"
+}

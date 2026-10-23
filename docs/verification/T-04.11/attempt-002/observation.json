@@ -1,0 +1,1052 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A02",
+  "observed_at_utc": "2026-10-23T16:40:12.273295+00:00",
+  "result": "READONLY_POSTMANUAL_OBSERVATION_NOT_ACCEPTANCE",
+  "host": {
+    "policies": [
+      {
+        "policy": "Undefined",
+        "scope": "MachinePolicy"
+      },
+      {
+        "policy": "Undefined",
+        "scope": "UserPolicy"
+      },
+      {
+        "policy": "Undefined",
+        "scope": "Process"
+      },
+      {
+        "policy": "Undefined",
+        "scope": "CurrentUser"
+      },
+      {
+        "policy": "Undefined",
+        "scope": "LocalMachine"
+      }
+    ],
+    "installer_logs": [
+      {
+        "sha256": "e14331cec01553040348067cad4237270e0b262000f4c731c711a2b32449ac3b",
+        "exact_data_marker_count": 0,
+        "bytes": 9234708,
+        "path": "D:\\PickRefereeData\\PostgreSQL18\\preparation\\manual-install.log",
+        "upgrade_marker_count": 0,
+        "initcluster_mentions": 0
+      },
+      {
+        "sha256": "ada11ed9fbd816facdaf13fda5da411a9c1fa1473ada0041ae8a37f1eb3b593e",
+        "exact_data_marker_count": 2,
+        "bytes": 393341,
+        "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Temp\\install-postgresql.log",
+        "upgrade_marker_count": 2,
+        "initcluster_mentions": 1
+      }
+    ],
+    "processes": [
+      {
+        "Name": "pg_ctl.exe",
+        "ProcessId": 932,
+        "ParentProcessId": 1116,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762367426)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 3316,
+        "ParentProcessId": 932,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368080)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 17920,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368190)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 15896,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368196)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 8916,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368202)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 7052,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368207)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 11928,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368213)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 8488,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368260)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 11676,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368263)/"
+      },
+      {
+        "Name": "postgres.exe",
+        "ProcessId": 17956,
+        "ParentProcessId": 3316,
+        "ExecutablePath": null,
+        "CreationDate": "/Date(1792762368269)/"
+      }
+    ],
+    "listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 5432,
+        "OwningProcess": 3316
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 5432,
+        "OwningProcess": 3316
+      }
+    ],
+    "roots": [
+      {
+        "path": "D:\\PickRefereeData",
+        "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+        "rules": [
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-18"
+          },
+          {
+            "inheritance": 0,
+            "type": "Allow",
+            "rights": 1179817,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-20"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-32-544"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+          }
+        ],
+        "protected": true
+      },
+      {
+        "path": "D:\\PickRefereeData\\PostgreSQL18",
+        "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+        "rules": [
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-18"
+          },
+          {
+            "inheritance": 0,
+            "type": "Allow",
+            "rights": 1179817,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-20"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-32-544"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+          }
+        ],
+        "protected": true
+      },
+      {
+        "path": "D:\\PickRefereeData\\PostgreSQL18\\data",
+        "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+        "rules": [
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 2,
+            "inherited": false,
+            "sid": "S-1-3-0"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-18"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-20"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-32-544"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+          }
+        ],
+        "protected": true
+      },
+      {
+        "path": "D:\\PickRefereeData\\PostgreSQL18\\secrets",
+        "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+        "rules": [
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-18"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-32-544"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+          }
+        ],
+        "protected": true
+      },
+      {
+        "path": "D:\\PickRefereeData\\PostgreSQL18\\preparation",
+        "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+        "rules": [
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-18"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-32-544"
+          },
+          {
+            "inheritance": 3,
+            "type": "Allow",
+            "rights": 2032127,
+            "propagation": 0,
+            "inherited": false,
+            "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+          }
+        ],
+        "protected": true
+      }
+    ],
+    "utc": "2026-10-23T16:40:10.2733253Z",
+    "old_owned_runners": [],
+    "no_acl_or_system_mutation": true,
+    "data_acl_summary": {
+      "missing_service_full": 0,
+      "entries": 1002,
+      "deny_entries": 0,
+      "unexpected_principal": 0,
+      "protected_entries": 1
+    },
+    "private_files": [
+      {
+        "acl": {
+          "path": "D:\\PickRefereeData\\PostgreSQL18\\secrets\\initdb.pw",
+          "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+          "rules": [
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-18"
+            },
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-32-544"
+            },
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+            }
+          ],
+          "protected": false
+        },
+        "name": "initdb.pw",
+        "bytes": 65
+      },
+      {
+        "acl": {
+          "path": "D:\\PickRefereeData\\PostgreSQL18\\secrets\\superuser.dpapi",
+          "owner": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+          "rules": [
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-18"
+            },
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-32-544"
+            },
+            {
+              "inheritance": 0,
+              "type": "Allow",
+              "rights": 2032127,
+              "propagation": 0,
+              "inherited": true,
+              "sid": "S-1-5-21-2973577097-3212591725-1092979466-1001"
+            }
+          ],
+          "protected": false
+        },
+        "name": "superuser.dpapi",
+        "bytes": 294
+      }
+    ],
+    "current_user_sid": "S-1-5-21-2973577097-3212591725-1092979466-1001",
+    "services": [
+      {
+        "name": "postgresql-x64-18",
+        "pid": 932,
+        "command_matches_expected": true,
+        "state": "Running",
+        "start_mode": "Auto",
+        "account_is_networkservice": true
+      }
+    ]
+  },
+  "binaries": [
+    {
+      "name": "clusterdb.exe",
+      "sha256": "4c92bf7bc74fca9e3013206db79775f2860d5e26edd14c3a6252db7694d73179",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "createdb.exe",
+      "sha256": "2ec2623ee57d7e1b9b783d149e8094f12717536c815ce556dfbdc1e9bfe00041",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "createuser.exe",
+      "sha256": "81d8695bc610edb4b26bbb25d34c2447aeafecc7904d6da09de6858ae6c2b30b",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "dropdb.exe",
+      "sha256": "1c7709f5a913286965e5c4959f6195f45417c0c35698ed7743922cb672d16967",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "dropuser.exe",
+      "sha256": "dc55e7deae815b86390d435b5031f4567176a017868b046c4663ed419897164d",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "ecpg.exe",
+      "sha256": "549b6dfc0865dd16805d37c7415be44e335c9201df56f34be1342e69c8c01226",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "icudt77.dll",
+      "sha256": "26c6b5923c814dab36caeabd19ea7b8006786c80215dae270c8444cb528ed3bf",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "icuin77.dll",
+      "sha256": "e825807402d86307574c88e54ded5845d06b57e010b58b7975a2ab2d07ca7f6a",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "icuio77.dll",
+      "sha256": "8892f4b00f75524d70e5fa91c122a584d14faef7631fac40afff52f3fcfa6cae",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "icutu77.dll",
+      "sha256": "08cfa69abde3af84eccc98040653092710026fdfd65f6f3cddb91bffa7a6e62c",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "icuuc77.dll",
+      "sha256": "465ac249e54de36640d85e084e0039acc4f518eda7ee4a9bbee2826ab5c46829",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "initdb.exe",
+      "sha256": "d59423ea6106821670ea7289b6d5476feb8741d5fdc8537de25f22dda1f13532",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libcrypto-3-x64.dll",
+      "sha256": "54c0a88da398559c3daec198d7af8f020ff6fbeead38dbacd97d21ae920c3a00",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libcurl.dll",
+      "sha256": "7d756f341091924063baa4f9fd79b5a013125e0d5d876badc1e355310e0857f8",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libcurl.lib",
+      "sha256": "23fd63ee26d25706d4dd1c8d425aa0623dae81503b88536386bc1552dc59f53a",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libecpg.dll",
+      "sha256": "16a8bafadb8380d22007713559542414e891f5f74648c8790c8b17be5b4e8361",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libecpg_compat.dll",
+      "sha256": "4ff38e031db75f3259fd0021becd4c4ead15b996ddd343cd80be625ee533a2cf",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libiconv-2.dll",
+      "sha256": "6095b3fad19fff040aeae05865c28fdeb455526fca109c3216f6ca737af60249",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libintl-9.dll",
+      "sha256": "1125ac8dc0c4f5c3ed4712e0d8ad29474099fcb55bb0e563a352ce9d03ef1d78",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "liblz4.dll",
+      "sha256": "096af775241b3bd4b1c3d79c83b103bb8f02da54ec4cd76c5d49eef61a68ad01",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libpgtypes.dll",
+      "sha256": "de59a200591d4a58e0b4afaef65603abf99e2ed9dcc01804c30e1ebfd2a8f948",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libpq.dll",
+      "sha256": "98d8e12f814ef539ded440195681c0163079dc5871d7fb278de051c2e2d4cba0",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libssl-3-x64.dll",
+      "sha256": "0ac3d836a2fa84dee83bd06a4abfaf8ab7ded689420edc76febc185500e2d6e1",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libwinpthread-1.dll",
+      "sha256": "ffe2d56375bb4e8bdee9037df6befc5016ddd8871d0d85027314dd5792f8fdc9",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libxml2.dll",
+      "sha256": "1cb308eb9be9063eda714549bacda541cc711843c3ab45f91ae91d3ae046dba9",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libxslt.dll",
+      "sha256": "8226fad0fc6e9b79b14203d4f5263ddec5764c0108aa7c17622dd77f311669a6",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "libzstd.dll",
+      "sha256": "287e7e474961e8886a3d961e2c07da647a7ac8d60d97023545f3a3ecf604daba",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "oid2name.exe",
+      "sha256": "d0f73f8781f3e5205500b539997074b4b566a755d18645c93fae0a9044779213",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pgbench.exe",
+      "sha256": "b742616aed92dc45f917507b996f09b4e33b3af8c2b6c8ce4d628bfbb611aeb9",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_amcheck.exe",
+      "sha256": "d77b4e252d339efbe888be488cfa42f9b8e1e3ce13c37c98c9aa7369c6e69763",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_archivecleanup.exe",
+      "sha256": "59def1f203a34468029acc0005cae98f52a1929aaabf642e039a2fe4b87969de",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_basebackup.exe",
+      "sha256": "cd98c5cd185df5e9a1e131766a097189e015179b058bfe5bceb475a067933ace",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_checksums.exe",
+      "sha256": "8f870a7d551ef5d2afd93afe81fa48afb15b03e5b6a20ffccb0cb70f495a2e8a",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_combinebackup.exe",
+      "sha256": "1f18d2c10dd4375ce46422555f3ebdaa01d09b5af9ea652eabc24ca8d7a3dffe",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_config.exe",
+      "sha256": "a847023ffe5884466f4343f2a5418642d968e5295f36ecf4973677aaed649236",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_controldata.exe",
+      "sha256": "f82b31e5cb116bb7bb4ef1594f1d65f70c4111ba045d646c96af08b500987ee6",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_createsubscriber.exe",
+      "sha256": "cede4d0f840cfe768f13b0b5c99865950e59f40842252b62c361e6d728874228",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_ctl.exe",
+      "sha256": "329daca106cab8f02abe15b3a2ea9d833c60f94995d57a54161c218a940f9193",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_dump.exe",
+      "sha256": "9414dac0554065aa6edf739d7126b6e6e6d6fc3b56b9706b72cee47cee45b22c",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_dumpall.exe",
+      "sha256": "2422c7e6a49c8b3b17ec6aed2428c882dc972ef5a8b8d2dc1bac3d54c9c6aab5",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_isready.exe",
+      "sha256": "d6a42587e244014d5dfaad9daa406a221715220a9848a583b78abab14d5f86c4",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_receivewal.exe",
+      "sha256": "7781c6459f6c4f8507f9c55a5d4f44f0b0d02407592727a606b152fd7a28c075",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_recvlogical.exe",
+      "sha256": "f115f73c934499c913130cdd359079f1cfd47c522b65da6c15abc79e919aecfb",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_resetwal.exe",
+      "sha256": "24d205cb46f94cb629df43ee5ae64856bed541f849f13225d01769d8f77dc5bc",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_restore.exe",
+      "sha256": "94c2b545fb870c08414dcf03cd93723f78662e1d489a0272150b40a0267f0d55",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_rewind.exe",
+      "sha256": "ecbc93ee5253546925bc208ee7d2363ab8cb9f1c558fb3ee11b0f9e52e327c4a",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_test_fsync.exe",
+      "sha256": "12c6dee1c30bd77901b3e076c45bca79526fb1d912345f2c0ad52751c617f98c",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_test_timing.exe",
+      "sha256": "266b46cc6371ed7360cc9d17d451510a96e1da4483696af9d337871c7527ff36",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_upgrade.exe",
+      "sha256": "72fec2a6baee839bbed2505b25d30252dcc6b50fe9bb5a91710efae7fa6d5432",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_verifybackup.exe",
+      "sha256": "648d7c4c635000858f87a5c7e742ee79d00e82a24065edf88dd6d8f36f095a52",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_waldump.exe",
+      "sha256": "8e3c11991518661736806c6ae8e73ac39f9f1a1e4a923ccbfea17d7fdcbc53ad",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "pg_walsummary.exe",
+      "sha256": "d598978e5b86115f425d7e155225f6a2e8dd49a962f4e46015b414edccd28a63",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "postgres.exe",
+      "sha256": "8b8bf5d400487159e3e117053d3f5a89fad0c740b310a3ac69e5720ce4f818e1",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "psql.exe",
+      "sha256": "fde952534f520909c02db04675588ecb1da8d618b6e5c93e106f42a752daf720",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "reindexdb.exe",
+      "sha256": "bce413b15bb2d13d35f7fb8226962519f98a99afbfdab14e6a1a1c6053b3c04e",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "stackbuilder.exe",
+      "sha256": "3d718f44e3e592197306cb03581cab3e8982e68ddce42b1a14161bd208190f1d",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "testplug.dll",
+      "sha256": "1a8225dcf5a60c719d2ea98f5493fcb706558ac42b118c536e762b40d0f61a99",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "test_cloexec.exe",
+      "sha256": "112c13463017f1723ee49e7af0dc483a0bc96fce461b8221cb3999cec3543aa9",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "vacuumdb.exe",
+      "sha256": "dab9ee4a794d720ce2b90d357315642b6e735aa25f59e6a5a0d8a13a3fcdac73",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "vacuumlo.exe",
+      "sha256": "572b13b00e1d35fcd924233297ff6e84e79b3754de0a04432394af16b64a5c48",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxbase3211u_net_vc_x64_custom.dll",
+      "sha256": "f707ee1d13ed5d3264a6b95dbb6cc4cd79e5d663180a91dca80704b1d97783eb",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxbase3211u_vc_x64_custom.dll",
+      "sha256": "cc6b32bb8cbc1ecd798a8e08144671bb0542e75217ee5b0f9a76fab9146b88be",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxbase3211u_xml_vc_x64_custom.dll",
+      "sha256": "4c716cb9407ed90331d677b55e82b3e31a16ff6f5adf9493321594d01fa200d3",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxmsw3211u_adv_vc_x64_custom.dll",
+      "sha256": "e9b0906ec69d7656228f564596ae882a8d68f37b5021f490ebcf2aae289eb742",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxmsw3211u_aui_vc_x64_custom.dll",
+      "sha256": "ded33cdf2455389eaef3e9c2bd6bca04d3edfbea9e7f53393ee6f8bab2ae124c",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxmsw3211u_core_vc_x64_custom.dll",
+      "sha256": "d658d50d6820d17ac4de22bd66b93799595d63c7469ca6a1d99f479a838b67b8",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxmsw3211u_html_vc_x64_custom.dll",
+      "sha256": "74b2e9f9f4b690b554733f1be1e4412c27ea5e0b0a6cd67d05e3895eafb2946e",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "wxmsw3211u_xrc_vc_x64_custom.dll",
+      "sha256": "24bb563eaed37c5b87d238fab8183eac8f66dbf4c67b06c2b9fa54a1234e020f",
+      "matches_reviewed_stage_inventory": true
+    },
+    {
+      "name": "zlib1.dll",
+      "sha256": "890afa7a17fb66308e0026631070409138b157ef2773c0a41d22a76943f7aedf",
+      "matches_reviewed_stage_inventory": true
+    }
+  ],
+  "sql": [
+    {
+      "endpoint": "127.0.0.1",
+      "result": {
+        "server_version": "18.6",
+        "server_version_num": "180006",
+        "current_user": "postgres",
+        "database": "postgres",
+        "server_address": "127.0.0.1",
+        "server_port": 5432,
+        "transaction_read_only": "on",
+        "listen_addresses": "127.0.0.1,::1",
+        "timezone": "UTC",
+        "password_encryption": "scram-sha-256",
+        "data_directory": "D:/PickRefereeData/PostgreSQL18/data",
+        "config_file": "D:/PickRefereeData/PostgreSQL18/data/postgresql.conf",
+        "hba_file": "D:/PickRefereeData/PostgreSQL18/data/pg_hba.conf",
+        "postmaster_start": "2026-10-23T13:32:48.181497+00:00",
+        "backend_pid": 17348,
+        "superuser_scram_verifier": true,
+        "hba_errors": 0,
+        "hba_rules": [
+          {
+            "type": "local",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": null,
+            "netmask": null,
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "127.0.0.1",
+            "netmask": "255.255.255.255",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "::1",
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "local",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": null,
+            "netmask": null,
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "127.0.0.1",
+            "netmask": "255.255.255.255",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "::1",
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          }
+        ],
+        "databases": [
+          {
+            "name": "postgres",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          },
+          {
+            "name": "template1",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          },
+          {
+            "name": "template0",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "::1",
+      "result": {
+        "server_version": "18.6",
+        "server_version_num": "180006",
+        "current_user": "postgres",
+        "database": "postgres",
+        "server_address": "::1",
+        "server_port": 5432,
+        "transaction_read_only": "on",
+        "listen_addresses": "127.0.0.1,::1",
+        "timezone": "UTC",
+        "password_encryption": "scram-sha-256",
+        "data_directory": "D:/PickRefereeData/PostgreSQL18/data",
+        "config_file": "D:/PickRefereeData/PostgreSQL18/data/postgresql.conf",
+        "hba_file": "D:/PickRefereeData/PostgreSQL18/data/pg_hba.conf",
+        "postmaster_start": "2026-10-23T13:32:48.181497+00:00",
+        "backend_pid": 15352,
+        "superuser_scram_verifier": true,
+        "hba_errors": 0,
+        "hba_rules": [
+          {
+            "type": "local",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": null,
+            "netmask": null,
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "127.0.0.1",
+            "netmask": "255.255.255.255",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "all"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "::1",
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "local",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": null,
+            "netmask": null,
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "127.0.0.1",
+            "netmask": "255.255.255.255",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          },
+          {
+            "type": "host",
+            "database": [
+              "replication"
+            ],
+            "user_name": [
+              "all"
+            ],
+            "address": "::1",
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+            "auth_method": "scram-sha-256",
+            "option_count": null,
+            "has_error": false
+          }
+        ],
+        "databases": [
+          {
+            "name": "postgres",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          },
+          {
+            "name": "template1",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          },
+          {
+            "name": "template0",
+            "encoding": "UTF8",
+            "provider": "b",
+            "locale": "C.UTF-8",
+            "collate": "C",
+            "ctype": "C"
+          }
+        ]
+      }
+    }
+  ],
+  "config_hashes": {
+    "postgresql.conf": "4fdcceb8d83903fb228e5d354e7110e18bdd429abeb6139afa35d91979560a61",
+    "pg_hba.conf": "0c8dc6e6e57399790417a6e13b3a8e1b5e27aa19708a2122148fbfe3bdcecd42",
+    "postgresql.auto.conf": "ef0843fce52217a6815d36e76a88f618494c851efc3eb9e1a794fe0d8dccdd81"
+  },
+  "pg_version": "18",
+  "hba_active_record_count": 6,
+  "dpapi_authentication_used_without_disclosure": true,
+  "private_pwfile_present": true,
+  "historical_first_start_loopback_proven": false,
+  "old_T047_A03_exit_still_unknown": true,
+  "old_T0410_A02_failed_preserved": true,
+  "mutations": [
+    "New immutable workspace assessment evidence only; SQL may append ordinary server connection/statistics logs"
+  ],
+  "not_performed": [
+    "No update/upgrade/download/install/restore",
+    "No restart/service/config/ACL/account/secret/data mutation",
+    "No original runner retry",
+    "No parent acceptance or historical-first-start claim"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T0410_A02_COORDINATION_ONLY",
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04/coordinate-precluster-recovery.py",
+      "sha256": "528cf4588607c0aae923a3c8970dc1596e6adbc5b751ce9aa4dcf97c93529282"
+    },
+    {
+      "path": "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md",
+      "sha256": "bef87ef8ce974f018e0c885cf45ae7b53f831e8e9c1e75a84216bb34d2d2a5b6"
+    }
+  ],
+  "parent_before_sha256": "f1fb6d6a16f17d932faa526174f7932d47f08f267a9a31bb1a3797dac1d57ba0",
+  "parent_after_sha256": "560aab39f8e83ba4bd502f09c6e4866d2b197f1b2099060d3ebc50c169b9d939",
+  "checks": [
+    "Complete exact coordinator/impact read and independent Python syntax PASS",
+    "Independent parent10->11 coordinator-path-only transformation hash matches; no task graph/definition/dependency changes",
+    "Same .10 attempt2 retains A01 evidence; only exact A02 approval/current inputs accepted",
+    "Independent157 failure metadata checks PASS; standard JSON/DAG/source/default/OPEN/other-task guards",
+    "Finish requires independent A02 output approval/hash, true initdb0, exact four config values, unchanged cipher, plaintext removal and no server/service/install",
+    "Exclusive parent lock/CAS/immutable backups/checkpoints/snapshot readback before audit/handoff"
+  ],
+  "constraints": [
+    "Fixed parent FileShare.None lock and pinned Python -I -B; stop nonzero and release finally",
+    "Claim only157->158 and Finish only158->159; verify parent after hash/fingerprint and metadata after claim before runtime",
+    "No old original coordinator or A01 runner reuse; A01 evidence immutable",
+    "Any partial metadata failure stops for reconciliation; no blind rerun",
+    "A02 .10 verification current prepared-cluster scope only; parent incomplete, original .7FAILED retained"
+  ]
+}

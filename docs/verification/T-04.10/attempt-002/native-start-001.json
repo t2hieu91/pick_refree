@@ -1,0 +1,11 @@
+{
+  "phase": "FULL_STAGE_HASH",
+  "pid": 13296,
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$ErrorActionPreference='Stop';$s=Get-AuthenticodeSignature -LiteralPath 'D:\\Projects\\pick_refree\\.tools\\downloads\\postgresql-18.6-5-windows-x64.exe';[pscustomobject]@{status=[string]$s.Status;thumbprint=$s.SignerCertificate.Thumbprint}|ConvertTo-Json -Compress"
+  ],
+  "utc": "2026-10-23T12:10:55.332415+00:00"
+}

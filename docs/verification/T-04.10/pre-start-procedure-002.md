@@ -1,0 +1,19 @@
+# Concrete pre-start preparation and full installer gates
+
+This is a review candidate, not execution approval. Keep official full Windows installer and loopback before first multiuser server start. The temporary stage is used only for reviewed diagnostics and initdb; it does not register or run a portable server.
+
+Proposed durable paths: D:\PickRefereeData\PostgreSQL18\data for the new cluster; sibling secrets for CurrentUser-DPAPI superuser secret; preparation for private receipts. Final binaries: C:\Program Files\PostgreSQL\18. Service: postgresql-x64-18 under NT AUTHORITY\NetworkService (SID S-1-5-20), explicitly selected rather than relying on default timing. Existing paths/services/port conflicts stop, never overwrite.
+
+Before initdb: independently verify current signed installer bytes, exact staged bin/DLL inventory, current limited user token, source branch evidence, selected host absence, port5432 free and durable root absent. Create new restricted ACLs before writing secret: root current user/SYSTEM/Administrators full and NetworkService RX; data adds NetworkService full with file/container inheritance; secrets current user/SYSTEM/Administrators only. Do not modify D:\ or other parent ACLs.
+
+Generate a random local password without printing it, protect with CurrentUser DPAPI, and supply it to initdb via a restricted temporary pwfile. Exact candidate options: --username=postgres --auth=scram-sha-256 --encoding=UTF8 --locale-provider=builtin --locale=C.UTF-8 --no-clean --no-instructions --pgdata=<durable data> --pwfile=<private pwfile> -c listen_addresses=127.0.0.1,::1 -c port=5432 -c timezone=UTC -c password_encryption=scram-sha-256. Source/help/version must confirm exact options before invocation. Builtin locale is a database technical setting, not tournament timezone or product locale policy.
+
+initdb creates only standard template/postgres catalogs and may run standalone backend bootstrap internally; it does not start a listening multiuser server. Capture actual native PID/exit, effective postgres -D data -C listen_addresses/port/timezone, PG_VERSION, pg_controldata shut-down state and strict local/loopback-only SCRAM HBA. Verify NetworkService data rights and secret exclusion. Remove only the private plaintext pwfile after confirmed process completion; retain DPAPI cipher. Preserve pending PID/data without retry.
+
+Then prepare a separate full GUI installer manifest with explicit --serviceaccount NetworkService, --servicename postgresql-x64-18, exact prefix/data/port, server+commandlinetools only, no pgAdmin/StackBuilder, no runtime installation if current CRT proof suffices, child-local temp/debug paths, and known persistent installation/registry/service effects. No superuser secret is sent in command arguments. Source installer.xml.in hides password page for existing-cluster+NetworkService, but actual UI/log gate must prove this.
+
+Before final Install: visit the actual Data Directory page and observe the log marker `Switching to upgrade mode with cluster:` for the exact durable data path; confirm existing cluster recognized, no unexpected password/auth/security prompt and no path/config drift. Stop if this proof is absent. Do not patch vendor payload, forge upgrade registry flags, use unattended mode for the branch, or rely on changing wildcard config after startup.
+
+After separate GUI approval/install: verify service executable/data/account and actual owning PID/listener addresses, authenticated SQL/effective config/HBA/client+server versions, preserved loopback configuration from first start and private-secret handling. No application DB/roles/migration/seed or future task implementation.
+
+Evidence: pinned EDB source commit in the paired source mirrors; bundled initcluster wildcard observation; reviewed T-04.8/T-04.9 outputs. Source logic is insufficient to claim actual GUI branch or runtime installation already succeeded.

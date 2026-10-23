@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:32:53.967555Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact reviewed read-only manual installation assessment; preserve failed .7/.10 and no-update scope",
+  "next_safe_action": "Run exact observe.py once; read-only host/SQL assessment; no external repair/update/upgrade",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.11/manifest-review-001.json"
+  ],
+  "side_effects": [
+    "New read-only evidence only; no external state repair or update/upgrade"
+  ]
+}

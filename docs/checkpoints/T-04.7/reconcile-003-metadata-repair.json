@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:01:47.150985Z",
+  "phase": "METADATA_REPAIRED",
+  "status": "INTERRUPTED",
+  "wrapper_exit_code": 1,
+  "native_outcome": "UNKNOWN",
+  "command_in_flight": null,
+  "last_completed_step": "Reconstructed JSON types from pinned147 baseline; malformed148 preserved",
+  "next_safe_action": "Independent review of metadata repair, then separately claim exact read-only reconciliation; never reuse faulty coordinate.ps1",
+  "checks": [
+    "JSON roundtrip/type/DAG/source/history/unchanged-other-tasks checks"
+  ],
+  "side_effects": [
+    "Only coordinator metadata repaired; no observer/installer execution"
+  ]
+}

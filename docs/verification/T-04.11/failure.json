@@ -1,0 +1,4 @@
+{
+  "error_type": "AssertionError",
+  "next_action": "Preserve receipts; reconcile failure; no blind retry/repair"
+}

@@ -1,0 +1,8 @@
+{
+  "phase": "DATA_ACL",
+  "pid": 11008,
+  "returncode": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "0793259b7948d9811371a78b3bd95fb6c990759a0d1d50dcc65ef6f8eb9a0b20",
+  "utc": "2026-10-23T12:11:12.846932+00:00"
+}

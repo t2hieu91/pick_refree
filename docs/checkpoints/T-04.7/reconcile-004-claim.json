@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:07:18.992793Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Fresh JSON-safe claim after independently approved incident repair",
+  "next_safe_action": "Run exact reviewed observe-002 source once through host read-only command; no native action",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.7/reconcile-001/execution-review-003.json"
+  ],
+  "side_effects": [
+    "No installer/native/database/server action"
+  ],
+  "native_outcome": "UNKNOWN",
+  "wrapper_exit_code": 1
+}

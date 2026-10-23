@@ -1,0 +1,41 @@
+{
+  "task_id": "T-04.13",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T04_UNIT_COORDINATION_ONLY",
+  "unit_sha256": "e9f55e87220a72c0f891938970195499bac4b827afbd3d157edde895e8335f98",
+  "fingerprints": [
+    {
+      "path": "docs/changes/CHG-T04-FIRSTSTART-EVIDENCE-20261023-01.md",
+      "sha256": "56e8779c60688c89214586b50365ab9c473ef30c398059c0020ce5f2dbfd1d7f"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-unit.py",
+      "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-unit-tests.py",
+      "sha256": "9341cbfe41e7c0b52a0252e34176997a90a2ba3d831a00089df28ffd72e6c28d"
+    },
+    {
+      "path": "docs/verification/T-04.13/unit.json",
+      "sha256": "e9f55e87220a72c0f891938970195499bac4b827afbd3d157edde895e8335f98"
+    }
+  ],
+  "checks": [
+    "Common source/tests unchanged from .12approval and independent12negative/atomicguard testsPASS; no unnecessary rerun",
+    "Exact inert .13descriptor reviewed; independent165state49968ea24c9f189603d2c32329ef73830ce532b0707f5872abdfff878a2c2ade and parentbeforeafter transform match",
+    "Only new .13child/narrowpaths; dependencies .11/.12 VERIFIED; original .7/.10FAILED preserved",
+    "Exact reviewed runtime/manifest/outputreviewhash gates, ordinarypaths/DAG/JSON/history/CAS/backups/readback-before-audit protections retained"
+  ],
+  "constraints": [
+    "This approval covers only exact .13descriptor and pinned commonhelper, not future units",
+    "Claim165->166 and Finish166->167 only through pinned Python -I -B and existing parent FileShare.None lock",
+    "Independently verify parentafter/state/history/checkpoint/handoff after eachtransition; stop on partialfailure without blindretry",
+    "Only evidence-assessment verification; historical attempt statuses/OPEN/definitions/parent acceptance unchanged",
+    "Runtime/source output must receive independent commonformat review before Finish"
+  ]
+}

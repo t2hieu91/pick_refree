@@ -1,0 +1,9 @@
+{
+  "task_id":"T-04.7",
+  "attempt_id":"T-04.7-A03-RECONCILE-002",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_RECONCILIATION_ONLY",
+  "observation_sha256":"0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf",
+  "checks":["Independent pinned Python read/validation exit0","Actual observation reports wrapper1/native UNKNOWN and no retroactive verification","Selected host before/current corrected canonical digests equal61d5b8edd9a5ae9ebe31e0500d8b131aef85ef1521ca8debe43221be54fba218","No related process or skipped mandatory discovery path reported","20740 unique staged paths with SHA256/size inventory recorded","Independently rehashed every referenced original receipt, all seven required staged files and both named root temp logs","Six binary file/product version resources18.6; metadata does not prove runtime readiness","Both logs self-report completed/exit0; historical native receipt remains null","No installer relaunch/staged binary invocation reported; restricted temp descendants remain unasserted"],
+  "limits":["Observation process/host absence is point-in-time selected scope, not exhaustive proof of no historical vendor effect","Reviewer independently rehashed required files, not all20740 files","No normal PostgreSQL installation, initdb/server/service/database or operational use approved","Historical T-04.7 failure retained; parent remains incomplete","Read-only staging/procedure assessment may be separately reviewed under existing T-04 authorization"]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "reviewer": "/root/t04_reviewer",
+  "result": "CONFIRMED_A02_DATA_ACL_FAILURE_ONLY",
+  "failure_sha256": "234399bb57e1ddc3c4782b46bf359fdf6eb986e656a6d208b28737ab606d5074",
+  "checks": [
+    "Independent immutable native005 start/exit: initdbPID16872 actualreturncode0 and empty-stderr hash",
+    "Independent immutable native006 start/exit: ApplyDataPID11008 actualreturncode1",
+    "Failure phaseDATA_ACL/pendingfalse/last_ownedPID11008/returncode1 matches receipts",
+    "Independent current158 full history/event/checkpoint consistency validated; snapshot7796e2e55e617e02b0e1a53fa19a37c1464534ec6896328421cbf029be368293 remains staleIN_PROGRESS",
+    "Latest human no-updates/no-upgrades and T04-only authority read"
+  ],
+  "limits": [
+    "Historical A02 failed before effective config/HBA/control/cleanup/final ACL gates; initdb0 alone does not verify its task",
+    "Raw ACL-helper stderr was not preserved; exact original helper failure cause remains unproven",
+    "Subsequent manual installation is a separate external event and must be independently assessed without retroactive A02PASS",
+    "This review performs no runtime/ACL/secret/data/service mutation and authorizes no old runner retry",
+    "Pending private plaintext cleanup requires distinct explicit exact action; no secret read or disclosed by reviewer"
+  ]
+}

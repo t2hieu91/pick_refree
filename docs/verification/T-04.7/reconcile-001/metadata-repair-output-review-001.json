@@ -1,0 +1,10 @@
+{
+  "task_id":"T-04.7",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_METADATA_REPAIR_OUTPUT_ONLY",
+  "state_revision":149,
+  "state_sha256":"c26cba0f019c8487f8e8ad2ad6d9ac7ebf494aaeebec319c00b6c67829e7ce90",
+  "history_sha256":"b8fee5c9ea032004d7130ef2e334dd4730e0f230c34b5f4b720f7a0ad107c9d0",
+  "checks":["Independent pinned Python -I -B standard JSON validation exited0","All history revisions1-149 contiguous, event IDs unique, previous revisions valid; last event equals snapshot last_transition","Immutable incident148 and baseline147 exact hashes retained","All70 task IDs/dependencies/definition hashes match147 and DAG valid","Every task outside T-04/T-04.7 semantically equals147","Source documents and defaults equal147; actual source hashes match","OPEN set unchanged with string types; current scoped authorization retained","Active checkpoint hash matches; handoff149 transition matches","Correction event carries full repaired state patch exactly","T-04.7 INTERRUPTED, parent BLOCKED_DEPENDENCY, stop latch true; no VERIFIED advancement"],
+  "limits":["Metadata repair only; no observer or installer execution reviewed","Old malformed148 event preserved as historical incident","Any resumed observation requires separate reviewed JSON-safe claim and exact observer approval"]
+}

@@ -1,0 +1,90 @@
+{
+  "task_id": "T-04.9",
+  "observed_at_utc": "2026-10-23T11:28:01.031397Z",
+  "result": "TEMP_VERSION_PROBES_PASSED_NOT_DEPLOYED",
+  "fresh_installer_signature": {
+    "status": "Valid",
+    "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+  },
+  "installer_sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+  "verified_bin_file_count": 69,
+  "verified_bin_inventory_sha256": "03d8391aac59a918b945e47674c4fe871410df5daed0387b9d5e4b11857d038e",
+  "results": [
+    {
+      "pid": 5948,
+      "returncode": 0,
+      "stdout": "postgres (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "postgres.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "8b8bf5d400487159e3e117053d3f5a89fad0c740b310a3ac69e5720ce4f818e1"
+    },
+    {
+      "pid": 12908,
+      "returncode": 0,
+      "stdout": "initdb (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "initdb.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "d59423ea6106821670ea7289b6d5476feb8741d5fdc8537de25f22dda1f13532"
+    },
+    {
+      "pid": 10200,
+      "returncode": 0,
+      "stdout": "pg_ctl (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "pg_ctl.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "329daca106cab8f02abe15b3a2ea9d833c60f94995d57a54161c218a940f9193"
+    },
+    {
+      "pid": 17236,
+      "returncode": 0,
+      "stdout": "psql (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "psql.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "fde952534f520909c02db04675588ecb1da8d618b6e5c93e106f42a752daf720"
+    },
+    {
+      "pid": 13544,
+      "returncode": 0,
+      "stdout": "pg_dump (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "pg_dump.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "9414dac0554065aa6edf739d7126b6e6e6d6fc3b56b9706b72cee47cee45b22c"
+    },
+    {
+      "pid": 10044,
+      "returncode": 0,
+      "stdout": "pg_restore (PostgreSQL) 18.6",
+      "stderr": "",
+      "executable": "pg_restore.exe",
+      "arguments": [
+        "--version"
+      ],
+      "sha256": "94c2b545fb870c08414dcf03cd93723f78662e1d489a0272150b40a0267f0d55"
+    }
+  ],
+  "cluster_initialized": false,
+  "server_started": false,
+  "service_installed": false,
+  "deployed": false,
+  "original_T047_verified": false,
+  "limits": [
+    "Only --version invoked; no application/server compatibility or final installation proof",
+    "Original A03 native exit remains UNKNOWN and wrapper FAILED",
+    "Any cluster/full GUI installation requires separate reviewed first-start and secret gates"
+  ]
+}

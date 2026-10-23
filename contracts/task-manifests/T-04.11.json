@@ -1,0 +1,99 @@
+{
+  "task_id": "T-04.11",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Read-only assessment of user manual PostgreSQL installation",
+  "objective": "Capture current service/listener/SQL/config/ACL/provenance and explicit historical evidence limits; never repair or retroactively pass earlier attempts",
+  "depends_on": [
+    "T-04.6",
+    "T-04.8",
+    "T-04.9"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.6/output-review-001.json",
+    "docs/verification/T-04.8/output-review-001.json",
+    "docs/verification/T-04.9/output-review-001.json"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-04",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-20261023-ONLY.md",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-POSTMANUAL-20261023-01.md",
+  "open_gates": [],
+  "input_files": [
+    "docs/task-status.json",
+    "docs/verification/T-04.10/attempt-002/failure.json",
+    "docs/verification/T-04.10/runner.py",
+    "docs/verification/T-04.9/version-report.json",
+    "docs/verification/T-04.7/reconcile-001/observation.json"
+  ],
+  "read_only_external_scope": [
+    "C:/Program Files/PostgreSQL/18/bin all69 files and reviewed stage bin, hashes/file-set pinned to original reconciliation inventory before native use",
+    "D:/PickRefereeData/PostgreSQL18/data configuration and ACL metadata",
+    "D:/PickRefereeData/PostgreSQL18/secrets ACL/metadata; DPAPI ciphertext memory-only read for existing login, no plaintext pwfile content",
+    "D:/PickRefereeData/PostgreSQL18/preparation/manual-install.log; selected local temp install-postgresql.log optional",
+    "Existing PostgreSQL service/process/5432 listener, current execution policies; no changes",
+    "Postgres database SELECT only with default_transaction_read_only=on, IPv4 and IPv6, secret only child env"
+  ],
+  "allowed_files": [
+    "docs/verification/T-04.11/observation.json",
+    "docs/verification/T-04.11/failure.json",
+    "docs/verification/T-04.11/pending.json",
+    "docs/verification/T-04.11/native-start-*.json",
+    "docs/verification/T-04.11/native-exit-*.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.11.json",
+    "docs/verification/T-04.11/*",
+    "docs/verification/T-04/coordinate-postmanual.py",
+    "docs/checkpoints/T-04.11/*.json",
+    "docs/.task-status-t04-r160.tmp",
+    "docs/.task-status-t04-r161.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "All external source/runtime/config/data/ACL/secret contents except standard read-only SQL session logging",
+    "All old scripts/attempts/evidence and all tasks outside T04",
+    "Installed toolchain/SDK/Windows execution policy; never update/upgrade"
+  ],
+  "preconditions": [
+    "Independent exact runtime/manifest/coordination review and claim",
+    "Failure158->159 committed and consistent metadata",
+    "No old A02 runner still running; current dependency fingerprints and original DPAPI helper pins",
+    "Only existing installation observed; any failed probe produces failure evidence, no repair"
+  ],
+  "command": "Pinned Python -I -B docs/verification/T-04.11/observe.py once; pinned System32 PowerShell -NoProfile -File host-readonly.ps1",
+  "checks": [
+    "Syntax/source/pin review",
+    "Actual service/parent/listener owning PIDs and exact paths/account",
+    "Full69 installed and staged bin files match original pinned inventory; not just current mutual equality",
+    "Two successful read-only SQL authentications/current settings/HBA errors/locale",
+    "Full data ACL scan/private file exclusions without contents",
+    "Explicit no historical-first-start evidence inference",
+    "Independent observation output assessment"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Independently reviewed immutable read-only assessment of current manual state, including limitations; not actual install execution, no old .7/.10 PASS, no parent VERIFIED",
+  "resume": "Never rerun on prior receipts or modify current manual installation; reconcile failure/pending PID first"
+}

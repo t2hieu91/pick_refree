@@ -1,0 +1,9 @@
+{
+  "task_id":"T-04.8",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_ASSESSMENT_OUTPUT_ONLY",
+  "assessment_sha256":"f9dfb120ac267cc0280ce4385d101c66e4b9b12232536635a664556bbd13f9a3",
+  "checks":["Independent assessment hash/read/semantic validation PASS","Current152 event/snapshot consistency and parent manifest e4d1d291 hash/fingerprint independently checked","Source assessment reports original wrapper1/native UNKNOWN and prohibits operational use/retroactive .7verification","Bundled initcluster wildcard at294 consistent with reviewed exact source","Signed-artifact hash/provenance distinct from fresh trust/runtime/deployment proof","Remaining cluster/secret/ACL/GUI-first-start and effective listener/SQL gates explicit"],
+  "approved_verification_scope":"T-04.8 source assessment only",
+  "limits":["Parent T-04 incomplete; original T-04.7FAILED preserved","No staged executable/server/cluster/service/installer execution approved by this output review","Version-only runtime probes require distinct exact reviewed manifest and fresh eligibility checks"]
+}

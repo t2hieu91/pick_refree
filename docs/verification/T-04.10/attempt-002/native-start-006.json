@@ -1,0 +1,11 @@
+{
+  "phase": "DATA_ACL",
+  "pid": 11008,
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\docs\\verification\\T-04.10\\acl.ps1'))) -Mode ApplyData"
+  ],
+  "utc": "2026-10-23T12:11:12.345407+00:00"
+}

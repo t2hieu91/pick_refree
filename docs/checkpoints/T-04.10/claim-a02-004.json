@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T12:10:26.217408Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact reviewed A02 against independently EMPTY existing data and unchanged protected secret; preserve A01 and failed .7",
+  "next_safe_action": "Run exact pinned runner.py once with external write scope explicitly reviewed; no listening server/service/full installer",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.10/manifest-review-001.json",
+    "docs/verification/T-04.10/failure.json",
+    "docs/verification/T-04.10/failure-review-001.json",
+    "docs/verification/T-04.10/attempt-002/manifest-review-001.json"
+  ],
+  "side_effects": [
+    "Existing protected secret verified in memory; only verified empty data initialized and data ACLs applied; A02 private logs added; exact plaintext removed on success; no listening server/service/full installer"
+  ]
+}

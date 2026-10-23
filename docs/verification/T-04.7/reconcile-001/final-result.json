@@ -1,0 +1,8 @@
+{
+  "action": "finish",
+  "state_revision": 151,
+  "state_sha256": "96622ad8d0b8df63e17c929fd06dfff2d52ac21833e9b441781ef06ea69e941f",
+  "task_status": "FAILED",
+  "metadata_checks": "PASS",
+  "no_verified_advancement": true
+}

@@ -1,0 +1,7 @@
+{
+  "action": "finish",
+  "state_revision": 153,
+  "task_status": "VERIFIED",
+  "parent_verified": false,
+  "state_sha256": "04721ce286dc9695344767e912d30f9c0083d58cbcea24c60d8345aedd227ff3"
+}

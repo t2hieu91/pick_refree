@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A02",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:44:40.817068Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Current manual installation assessment independently VERIFIED as assessment only; historical failed attempts/firststart unknown retained",
+  "next_safe_action": "Prepare/review exact temporary pwfile cleanup and remaining installed-toolchain assessment; no update/upgrade",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.11/manifest-review-001.json",
+    "docs/verification/T-04.11/failure.json",
+    "docs/verification/T-04.11/failure-review-001.json",
+    "docs/verification/T-04.11/native-exit-001.json",
+    "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md",
+    "docs/verification/T-04.11/attempt-002/manifest-review-001.json",
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json"
+  ],
+  "side_effects": [
+    "New read-only assessment evidence only; no external system/data/secret mutation or update/upgrade"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.9",
+  "attempt_id": "T-04.9-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:27:53.878773Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim independently approved temporary version-only probes T-04.9; preserve failed .7",
+  "next_safe_action": "Run exact pinned versions.py once: fresh trust/full bin hash gates then six --version subprocesses only",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.9/manifest-review-001.json"
+  ],
+  "side_effects": [
+    "Only six temporary --version probes and fresh signature check; no server/cluster/service/installer action"
+  ]
+}

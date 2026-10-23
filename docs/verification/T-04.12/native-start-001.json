@@ -1,0 +1,6 @@
+{
+  "phase": "ACL_AND_PROCESS_READONLY",
+  "pid": 20408,
+  "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "no_secret_arguments": true
+}

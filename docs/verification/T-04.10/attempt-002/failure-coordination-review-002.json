@@ -1,0 +1,63 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_PRECLUSTER_A02_FAILURE_TRANSITION_ONLY",
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04/coordinate-precluster-a02-failure.py",
+      "sha256": "2329782c14bc42f450d0a74430d7948fad9c4c23bf4a4df1ede7352514657b78"
+    },
+    {
+      "path": "docs/changes/CHG-T04-POSTMANUAL-20261023-01.md",
+      "sha256": "068cdc5397222fd69a2901b98012a4c149e82a3907ddaec16e2755dc0766cc1b"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/failure.json",
+      "sha256": "234399bb57e1ddc3c4782b46bf359fdf6eb986e656a6d208b28737ab606d5074"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-start-005.json",
+      "sha256": "a1e5f161fe995116639c83eb0373251e6b05c1024b60eabdebef759d54a899ee"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+      "sha256": "9ddbbd20415a1849e5f11f81ae2d4bd5e38c4b405c5f48d5ca6e31ed9d52e3ba"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-start-006.json",
+      "sha256": "1b2c9aa252352ab4004d180a66acedc7f8bb6d92181c32748bf6ab105ae771e2"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+      "sha256": "a66ea2f6bcecd3c83099744fc974c4c21913be92b7b197014cc666c844ad1d05"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-precluster.py",
+      "sha256": "51877a0ebdc4478cd3477fad11cf782527d432e0f7430c8533451046ed99d57f"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+      "sha256": "53cee63b1987c56a7a77f8c4542eee6a324166fd95e6b3150ddeba8fc6e35c83"
+    }
+  ],
+  "checks": [
+    "Complete exact failure metadata source/impact/authority read; independent Python AST parsePASS",
+    "Independent158 snapshot/hash/history1-158/event/checkpoint validated",
+    "Native005initdb0/native006ApplyData1/failureDATA_ACL corroborated without inventing raw ACL stderr or successful DoD",
+    "Pinned original helper runpy loads definitions only; no previousmain called",
+    "Only .10FAILED/parentblocked/runlatch metadata, no definition/graph/OPEN/other-task changes",
+    "Exclusive-lock/CAS/immutable backup+checkpoint/atomic snapshot readback before audit/handoff"
+  ],
+  "constraints": [
+    "Exactly158->159 once through pinned Python3.14.9 -I -B while fixed parent holds existing coordinator lock FileShare.None",
+    "Stop on nonzero/partial write and preserve originals; no blind rerun",
+    "Independently verify full159 snapshot/history/checkpoint/handoff and unchanged-other-task/OPEN/source consistency before next work",
+    "No external runtime/service/ACL/config/secret/data writes; no update/upgrade/reinstall/old runner or initdb retry",
+    "Separate exact postmanual read-only assessment review/claim required; current installation is not retroactive A02PASS or parentverification"
+  ]
+}

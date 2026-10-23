@@ -1,0 +1,10 @@
+{
+  "phase": "HOST_READONLY_COMMAND_SOURCE",
+  "pid": 11456,
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-Command",
+    "$ErrorActionPreference='Stop';foreach($scope in Get-ExecutionPolicy -List){if([string]$scope.ExecutionPolicy-ne 'Undefined'){throw 'Configured policy; no command-source mode'}};& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\docs\\verification\\T-04.11\\host-readonly.ps1')))"
+  ]
+}

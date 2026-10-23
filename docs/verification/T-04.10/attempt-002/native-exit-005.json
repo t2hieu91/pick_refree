@@ -1,0 +1,8 @@
+{
+  "phase": "INITDB",
+  "pid": 16872,
+  "returncode": 0,
+  "stdout_sha256": "5e1b44c306dd3e6a42f42f9a31ce1382569974faba91c307ada3d7f19d869926",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "utc": "2026-10-23T12:11:12.323260+00:00"
+}

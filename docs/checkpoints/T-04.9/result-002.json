@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.9",
+  "attempt_id": "T-04.9-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:29:46.239646Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Temporary version-only T-04.9 probes independently VERIFIED; deployment and parent still incomplete",
+  "next_safe_action": "Prepare exact cluster/GUI installation manifests with first-start, service-account, data-path and secret gates; never re-run A03",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.9/manifest-review-001.json",
+    "docs/verification/T-04.9/version-report.json",
+    "docs/verification/T-04.9/output-review-001.json"
+  ],
+  "side_effects": [
+    "Only six temporary --version probes and fresh signature check; no server/cluster/service/installer action"
+  ]
+}

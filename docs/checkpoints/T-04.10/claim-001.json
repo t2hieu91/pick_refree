@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:52:41.928368Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact reviewed fresh durable SCRAM/loopback cluster preparation; preserve failed .7",
+  "next_safe_action": "Run exact pinned runner.py once with external write scope explicitly reviewed; no listening server/service/full installer",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.10/manifest-review-001.json"
+  ],
+  "side_effects": [
+    "Fresh external durable data/secret namespace, restricted ACLs and initdb standard catalogs; no listening server/service/full installer"
+  ]
+}

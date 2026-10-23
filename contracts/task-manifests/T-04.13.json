@@ -1,0 +1,90 @@
+{
+  "task_id": "T-04.13",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
+  "objective": "Independent read-only causal evidence assessment for existing-cluster GUI branch and loopback-before-start decision, with explicit evidence limits and no waiver",
+  "depends_on": [
+    "T-04.11",
+    "T-04.12"
+  ],
+  "requirement_ids": [
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-06",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-04",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-FIRSTSTART-EVIDENCE-20261023-01.md",
+  "open_gates": [],
+  "input_files": [
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json",
+    "docs/verification/T-04.10/attempt-002/native-start-005.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+    "docs/verification/T-04.10/pgserver.xml.in",
+    "docs/verification/T-04.10/installer.xml.in"
+  ],
+  "read_only_external_scope": [
+    "Exact LocalAppData/Temp/install-postgresql.log content memory-only, bound4MiB and hash from .11; output sanitized event kinds/line indexes/timestamps only, never raw lines or variables",
+    "Current selected cluster configuration hashes/mtime, never change files",
+    "Windows TimeZoneInfo metadata/rules for fixed native log date through pinned WindowsPS -Command; no timezone/policy change"
+  ],
+  "allowed_files": [
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/failure.json",
+    "docs/verification/T-04.13/pending.json",
+    "docs/verification/T-04.13/native-start-001.json",
+    "docs/verification/T-04.13/native-exit-001.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.13.json",
+    "docs/verification/T-04.13/*",
+    "docs/checkpoints/T-04.13/*.json",
+    "docs/verification/T-04/coordinate-unit.py",
+    "docs/.task-status-t04-r166.tmp",
+    "docs/.task-status-t04-r167.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "All external runtime/data/config/ACL/secrets/timezone/settings",
+    "Earlier assessments/failures/UNKNOWN and source mirrors",
+    "plan.md",
+    "requirement.md",
+    "All tasks outside T04 and all installed toolchain/SDK; no update/upgrade"
+  ],
+  "preconditions": [
+    ".11/.12 current VERIFIED with exact independent reviews and pinned inputs",
+    "Exact source/manifest/coordination approvals and claim",
+    "Original log hash matches .11; parseable fixed native date; ordinary paths",
+    "Current selected configs match observed hashes or report mismatch; never repair"
+  ],
+  "command": "Pinned Python -I -B docs/verification/T-04.13/assess.py once; one pinned WindowsPS metadata-only timezone command",
+  "behavior": "Extract sanitized ordered known markers; establish native clock metadata separately from user-facing Asia/Bangkok time; compare original native initdb arguments/exit and config hashes/mtimes to observed postmaster; report causal checks and limits for independent source review",
+  "checks": [
+    "Python source/input/hash/privacy/ordinary path review",
+    "Ordered actual GUI exact-data marker before service registration and completion/exit0",
+    "No Executing initcluster record, source branch reviewed independently",
+    "Explicit initdb loopback flag and0exit; config chronology/hash corroboration",
+    "Windows timezone fixeddate rules recorded without assuming client timezone",
+    "Independent output review determines supported claim, no automatic oldPASS or parentVERIFIED"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Reviewed historical evidence assessment with exact supported conclusions and limitations; no source/contract/security decision relaxed",
+  "resume": "Preserve original records, stop on mismatch/failure; no reinstall, retry, config update or history overwrite"
+}

@@ -1,0 +1,98 @@
+{
+  "task_id": "T-04.7",
+  "parent_task_id": "T-04",
+  "revision": 2,
+  "type": "FAILURE_RECONCILIATION_ONLY",
+  "attempt_id": "T-04.7-A03-RECONCILE-002",
+  "title": "Reconcile preserved A03 failed wrapper without re-execution",
+  "objective": "Determine observable A03 effects and safely correct stale coordination state; native exit remains unknown",
+  "requirement_ids": [
+    "ENV-03",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-42",
+    "AC-46"
+  ],
+  "depends_on": [
+    "T-04.6"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.6/output-review-001.json"
+  ],
+  "authority_ref": "docs/decisions/AUTH-T04-20261023-ONLY.md",
+  "impact_ref": "docs/changes/CHG-T04-RECONCILE-20261023-02.md",
+  "input_files": [
+    "contracts/task-manifests/T-04.7.json",
+    "docs/verification/T-04.7/attempt-003/stage.ps1",
+    "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+    "docs/verification/T-04.7/attempt-003/host-before.json",
+    "docs/verification/T-04.7/attempt-003/native-exit.json",
+    "docs/verification/T-04.7/attempt-003/launch-completed.json",
+    "docs/verification/T-04.5/discovery.ps1"
+  ],
+  "allowed_files": [
+    "docs/verification/T-04.7/reconcile-001/observation.json"
+  ],
+  "coordinator_only": [
+    "docs/verification/T-04.7/reconcile-001/observe-002.ps1",
+    "docs/verification/T-04.7/reconcile-001/coordinate-json.py",
+    "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
+    "docs/verification/T-04.7/reconcile-001/output-review-001.json",
+    "docs/verification/T-04.7/reconcile-001/claim-result.json",
+    "docs/verification/T-04.7/reconcile-001/final-result.json",
+    "docs/checkpoints/T-04.7/reconcile-004-claim.json",
+    "docs/checkpoints/T-04.7/reconcile-005-result.json",
+    "docs/checkpoints/T-04.7/reconcile-state-before-r149.json",
+    "docs/checkpoints/T-04.7/reconcile-state-before-r150.json",
+    "docs/.task-status-t04-r150.tmp",
+    "docs/.task-status-t04-r151.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Original A01/A02/A03 files and directories",
+    "All installer/staging/system/database/runtime files",
+    "requirement.md",
+    "plan.md",
+    "All OPEN and baseline decisions",
+    "All tasks outside T-04"
+  ],
+  "open_gates": [],
+  "preconditions": [
+    "Exact independent execution-review-003 approval",
+    "Approved metadata repair149 and fresh JSON-safe claim150",
+    "All configured execution-policy scopes Undefined",
+    "No live old coordinator/related processes",
+    "No installer/native executable invocation"
+  ],
+  "command": "Fixed System32 Windows PowerShell -NoProfile -Command loads exact pinned observe-002.ps1 text as scriptblock; all configured policy scopes must be Undefined; pinned discovery text loaded identically; no policy change",
+  "behavior": "Read-only receipt/pinned-discovery/process/ordinary-file inventory and host-state comparison; CreateNew one observation receipt",
+  "error_cases": [
+    "Mandatory probe denied",
+    "Reparse path",
+    "Source drift",
+    "Active relevant processes",
+    "Host difference",
+    "Observation already exists"
+  ],
+  "checks": [
+    "PowerShell syntax parse",
+    "Exact SHA256 pins",
+    "No saved or related PID active",
+    "Before/current selected host fields equal",
+    "Stage inventory and required-file metadata recorded",
+    "Native exit classified UNKNOWN, wrapper FAILED",
+    "Independent output review",
+    "Standard JSON scalar/list preservation before and after coordinator writes"
+  ],
+  "output_artifacts": [
+    "docs/verification/T-04.7/reconcile-001/observation.json"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Honest reviewed reconciliation evidence; FAILED or BLOCKED status persisted; never retroactively VERIFIED from missing native exit",
+  "resume": "Read new evidence/checkpoint and preserve all effects; any future recovery requires its own reviewed manifest"
+}

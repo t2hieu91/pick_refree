@@ -1,0 +1,7 @@
+{
+  "phase": "ACL_AND_PROCESS_READONLY",
+  "pid": 20408,
+  "returncode": 0,
+  "stdout_sha256": "a6c3d830baad4757a8df2a8a19a1afadb749fd5d72ff4942a0378c34684bdb00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

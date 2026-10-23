@@ -1,0 +1,9 @@
+{
+  "task_id": "T-04.10",
+  "phase": "INITDB",
+  "error_type": "AssertionError",
+  "owned_process_pending": false,
+  "durable_path_exists": true,
+  "private_pwfile_may_remain": true,
+  "next_safe_action": "Preserve partial data/private artifacts and any owned PID; do not retry, reset, delete data, or start server"
+}

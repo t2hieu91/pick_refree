@@ -1,6 +1,6 @@
 {
   "task_id": "T-04",
-  "revision": 7,
+  "revision": 15,
   "definition_revision": 1,
   "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
   "type": "PARENT_PLANNING_ONLY",
@@ -16,7 +16,13 @@
     "T-04.4",
     "T-04.5",
     "T-04.6",
-    "T-04.7"
+    "T-04.7",
+    "T-04.8",
+    "T-04.9",
+    "T-04.10",
+    "T-04.11",
+    "T-04.12",
+    "T-04.13"
   ],
   "unmanifested_remaining_work": [
     "Toolchain installation/path selection if required after discovery",
@@ -60,7 +66,31 @@
     "contracts/task-manifests/T-04.7.json",
     "docs/changes/CHG-T047-20261023-01.md",
     "docs/verification/T-04.7/*",
-    "docs/checkpoints/T-04.7/*.json"
+    "docs/checkpoints/T-04.7/*.json",
+    "contracts/task-manifests/T-04.8.json",
+    "docs/verification/T-04.8/*",
+    "docs/checkpoints/T-04.8/*.json",
+    "contracts/task-manifests/T-04.9.json",
+    "docs/verification/T-04.9/*",
+    "docs/checkpoints/T-04.9/*.json",
+    "contracts/task-manifests/T-04.10.json",
+    "docs/verification/T-04.10/*",
+    "docs/checkpoints/T-04.10/*.json",
+    "contracts/task-manifests/T-04.10-attempt-002.json",
+    "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md",
+    "docs/verification/T-04.10/attempt-002/*",
+    "contracts/task-manifests/T-04.11.json",
+    "docs/verification/T-04.11/*",
+    "docs/checkpoints/T-04.11/*.json",
+    "contracts/task-manifests/T-04.11-attempt-002.json",
+    "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md",
+    "docs/verification/T-04.11/attempt-002/*",
+    "contracts/task-manifests/T-04.12.json",
+    "docs/verification/T-04.12/*",
+    "docs/checkpoints/T-04.12/*.json",
+    "contracts/task-manifests/T-04.13.json",
+    "docs/verification/T-04.13/*",
+    "docs/checkpoints/T-04.13/*.json"
   ],
   "protected_paths": [
     "All product/OS mutation until a child explicitly scopes it"

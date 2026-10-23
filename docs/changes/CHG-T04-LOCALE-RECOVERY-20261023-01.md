@@ -1,0 +1,11 @@
+# CHG-T04-LOCALE-RECOVERY-20261023-01
+
+Authority: current T-04-only preparation/review/execution scope. A01 stopped at initdb because Windows libc rejects general --locale=C.UTF-8 before initialization. Independent host read-only failure review confirms empty selected data, no PG process/listener, exact protected ACLs, cipher and private pwfile retained; original failure/logs stay immutable. Exact numeric native exit/PID were not persisted by A01; do not invent them.
+
+Immediate metadata allowlist: docs/verification/T-04/coordinate-precluster-failure.py; docs/verification/T-04.10/failure-coordination-review-001.json,failure-state-result.json; docs/checkpoints/T-04.10/failure-003.json,state-before-r156.json; docs/.task-status-t04-r157.tmp,state/history/handoff/exclusive lock. Persist A01 FAILED/native error as observed; no VERIFIED transition or runtime retry.
+
+Recovery preparation allowlist: contracts/task-manifests/T-04.10-attempt-002.json; docs/verification/T-04.10/attempt-002/*; docs/verification/T-04/coordinate-precluster-recovery.py; exact parent manifest/metadata/checkpoint/temp files only after separate coordination review. No original script/manifest/log/secret overwrite.
+
+Candidate correction: keep builtin provider C.UTF-8, use libc --locale=C and provider-specific --builtin-locale=C.UTF-8. Fresh help/source review before any native init. A02 may use only the same independently confirmed EMPTY data with exact ACLs, no PG_VERSION/control/no process/listener. Existing DPAPI cipher and private pwfile compared only in memory; never emit/hash plaintext. Preserve A01 logs, use new A02 native receipts/log filenames, persist actual PID/exit before assertions, no reset/delete/recreate target or password.
+
+No user/product policy change, installation-method substitution, baseline/requirement/golden change, service/server or account/configuration outside fresh authorized cluster scope. Real source-only implementation correction, not relaxed expected checks. A02 itself requires its exact new manifest/script/impact/approval and claim; this record alone never authorizes retry. Other tasks/OPEN unchanged, original failed A01 evidence retained even if A02 later verifies current prepared cluster.

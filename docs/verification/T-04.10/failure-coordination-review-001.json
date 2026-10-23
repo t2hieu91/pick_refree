@@ -1,0 +1,15 @@
+{
+  "task_id":"T-04.10",
+  "attempt_id":"T-04.10-A01",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_PRECLUSTER_FAILURE_TRANSITION_ONLY",
+  "fingerprints":[
+    {"path":"docs/verification/T-04/coordinate-precluster-failure.py","sha256":"345d34784d773fb71c9417682636b4e7ef246d1537388d3112a047aec301d340"},
+    {"path":"docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md","sha256":"bef87ef8ce974f018e0c885cf45ae7b53f831e8e9c1e75a84216bb34d2d2a5b6"},
+    {"path":"docs/verification/T-04/coordinate-precluster.py","sha256":"51877a0ebdc4478cd3477fad11cf782527d432e0f7430c8533451046ed99d57f"},
+    {"path":"docs/verification/T-04.10/failure.json","sha256":"0a26226b0a4870e17c6b235add46f056811a9e08128a181181d7aedf0aa600bb"},
+    {"path":"docs/verification/T-04.10/failure-review-001.json","sha256":"a7e00b4ae2e3383b25b57e13d0f0efe082080f4ef65132e9b73f8590ac4f1ff5"}
+  ],
+  "checks":["Read complete exact narrow failure transition and impact","Independent Python AST parse and current156 snapshot/event consistency PASS","Pinned helper runpy loads definitions only, never executes oldmain","Independent external failure review confirms locale error, empty data, protected private artifacts and no process/listener","Preserves unknown numeric native PID/exit evidence rather than fabricating values","Only .10FAILED/parentBLOCKED and stop-latch metadata changes; DAG/JSON/other-task/OPEN guards","CAS/exclusive-parent-lock/immutable checkpoint+backup/atomic state readback before audit/handoff"],
+  "constraints":["Fixed parent exclusive lock and pinned Python -I -B","Exactly156->157 once; validate metadata consistency immediately after","No native retry/ACL/secret/data/source mutation by this transition","A02 exact manifest/scripts/eligibility/approval/claim required separately","No VERIFIED transition; preserve original A01 and .7FAILED"]
+}

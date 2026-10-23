@@ -1,0 +1,23 @@
+{
+  "phase": "READONLY_SQL_::1",
+  "pid": 7744,
+  "argv": [
+    "C:\\Program Files\\PostgreSQL\\18\\bin\\psql.exe",
+    "-X",
+    "-w",
+    "-h",
+    "::1",
+    "-p",
+    "5432",
+    "-U",
+    "postgres",
+    "-d",
+    "postgres",
+    "-A",
+    "-t",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-c",
+    "SELECT json_build_object('server_version',current_setting('server_version'),'server_version_num',current_setting('server_version_num'),'current_user',current_user,'database',current_database(),'server_address',inet_server_addr(),'server_port',inet_server_port(),'transaction_read_only',current_setting('transaction_read_only'),'listen_addresses',current_setting('listen_addresses'),'timezone',current_setting('TimeZone'),'password_encryption',current_setting('password_encryption'),'data_directory',current_setting('data_directory'),'config_file',current_setting('config_file'),'hba_file',current_setting('hba_file'),'postmaster_start',pg_postmaster_start_time(),'backend_pid',pg_backend_pid(),'superuser_scram_verifier',(SELECT rolpassword LIKE 'SCRAM-SHA-256$%' FROM pg_authid WHERE rolname='postgres'),'hba_errors',(SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL),'hba_rules',(SELECT json_agg(json_build_object('type',type,'database',database,'user_name',user_name,'address',address,'netmask',netmask,'auth_method',auth_method,'option_count',cardinality(options),'has_error',error IS NOT NULL)) FROM pg_hba_file_rules),'databases',(SELECT json_agg(json_build_object('name',datname,'encoding',pg_encoding_to_char(encoding),'provider',datlocprovider,'locale',datlocale,'collate',datcollate,'ctype',datctype)) FROM pg_database));"
+  ]
+}

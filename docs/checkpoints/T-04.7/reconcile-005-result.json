@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:18:37.572991Z",
+  "status": "FAILED",
+  "last_completed_step": "A03 wrapper FAILED/native UNKNOWN reconciled; historical failure retained and observation independently reviewed",
+  "next_safe_action": "Prepare/review distinct recovery assessment from preserved stage; never infer original native exit or rerun A03",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.7/reconcile-001/observation.json",
+    "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+  ],
+  "side_effects": [
+    "No installer/native/database/server action"
+  ],
+  "native_outcome": "UNKNOWN",
+  "wrapper_exit_code": 1,
+  "observation_result": "RECONCILED_WRAPPER_FAILED_NATIVE_UNKNOWN"
+}

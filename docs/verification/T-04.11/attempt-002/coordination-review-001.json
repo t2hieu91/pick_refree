@@ -1,0 +1,35 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A02",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T0411_A02_COORDINATION_ONLY",
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04/coordinate-postmanual-recovery.py",
+      "sha256": "487e77c542f6f30d6b4bf51f94d8048e0802fc7ea9525e43eccf7d25bb0c772d"
+    },
+    {
+      "path": "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md",
+      "sha256": "a3a64bca6c6e5de4ef3f9c14ac7bd42eed9322f59a1720e7f5a9e8db585e3ddf"
+    }
+  ],
+  "claim_state_sha256": "13f246dc24361588b0cfa403dbdf4e8f2a25fa62ef229ba561d7308f1e6965ae",
+  "parent_before_sha256": "e4a8d11f948fe43b982f0ba54bb5e45c44b3dc6bcecfb85093c8befbbab0a505",
+  "parent_after_sha256": "c028528dad1f483184fcfc9718c9f16cdbe2377ddc82557889ae6f42d5b4d6be",
+  "checks": [
+    "Complete exact recovery coordinator source/impact read; independent Python AST parsePASS",
+    "Independent161 full snapshot/history/event/checkpoint/handoff/other-task/source/default/OPEN consistencyPASS",
+    "Independent parent12->13 coordinator-path-only transformation hashes; no task graph/definition/dependency changes",
+    "Original failedA01 evidence retained; exact currentA02runtime/input review pins required",
+    "Latest T04/no-updates authority/scope recorded; .7/.10FAILED preserved",
+    "Finish requires independent A02assessment output approval/hash and explicit historicalfirststartfalse/oldfailure flags",
+    "StandardJSON/DAG/CAS/exclusive-lock/backups/checkpoints/readback before audit/handoff"
+  ],
+  "constraints": [
+    "Claim only161->162 and Finish only162->163 using pinned Python -I -B and existing parent FileShare.None lock",
+    "Verify actualparentafter hash/fingerprint and full committedmetadata before observer",
+    "No externalruntime/policy/service/ACL/secret mutation or update/upgrade; oldobserver not rerun",
+    "Partialmetadata failure preserves outputs and stops; no blindretry",
+    "Only .11currentread-onlyassessment verification; parent incomplete and historical attempts retained"
+  ]
+}

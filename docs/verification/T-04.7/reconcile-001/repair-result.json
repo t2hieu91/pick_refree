@@ -1,0 +1,12 @@
+{
+  "mode": "APPLY",
+  "checks": "PASS",
+  "base_sha256": "0dcaf9ee69ba64bfa512f8c4a3bbd1cb5fd2315af1e7affa148d329c83aade8a",
+  "incident_sha256": "c2d21846a9bb42964f7654429ec68a84420a01f1de859ec055fd3f51919aa82f",
+  "history_sha256": "bba9f133b29563cf0ac583c850749acf3d6ad9c704d9bca7934c680dc2597b7b",
+  "corrected_revision": 149,
+  "other_tasks_equal147": true,
+  "dag_valid": true,
+  "no_verified_advancement": true,
+  "committed_state_sha256": "c26cba0f019c8487f8e8ad2ad6d9ac7ebf494aaeebec319c00b6c67829e7ce90"
+}

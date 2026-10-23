@@ -1,0 +1,10 @@
+{
+  "task_id":"T-04.7",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_NARROW_COORDINATOR_CLAIM_FINISH",
+  "script_path":"docs/verification/T-04.7/reconcile-001/coordinate.ps1",
+  "script_sha256":"1f6e7fa1ad83ae996d80baf87bd4391f4feb2b31099d05513b6c73b22804a8e8",
+  "checks":["Read complete exact script; independent syntax parse without errors","Ordinary paths/exclusive writer lock/source hashes/checkpoint/CAS guards","Snapshot commit via File.Replace with explicit immutable backup; readback before history append","History newline and last committed transition checks; immutable checkpoints","Claim pins independent manifest approval; Finish pins independent observation review","No VERIFIED transition; original A03 preserved; parent BLOCKED_DEPENDENCY at Finish"],
+  "execution_constraints":["Claim only from reconciled revision147; Finish only from its successful revision148 claim to revision149","Before invocation independently pin this script, review receipts, observer and system powershell.exe","Use fixed System32 Windows PowerShell -NoProfile and reviewed local script text; no RunAs or persistent policy change","Direct .ps1 invocation preferred when policy allows; ScriptBlock.Create of identical reviewed text allowed for coordinator only with policy unchanged","Observer still invokes pinned discovery.ps1: any effective policy restriction must stop and be reported, never bypassed silently","Validate all history revisions/DAG/schema baseline before Claim and recheck committed metadata/unchanged tasks after each action","No next content mutation until snapshot/history/handoff consistency verified","Any failure preserves outputs and stops; do not retry Claim/Finish blindly"],
+  "limitations":["Manual narrow coordinator only, not T-06 implementation or proof of full interruption-recovery suite","No reviewer execution of coordinator; actual File.Replace must succeed before append","Output review and observation result remain pending"]
+}

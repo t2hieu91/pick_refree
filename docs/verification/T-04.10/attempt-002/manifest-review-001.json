@@ -1,0 +1,107 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_PRECLUSTER_A02_EXECUTION_ONLY",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.10.json",
+      "sha256": "72f1a51b81d4af3fe2c7e3fc5cde0661287fc335e4803b360e9871072ddfa409"
+    },
+    {
+      "path": "docs/verification/T-04.10/runner.py",
+      "sha256": "3fb4dae998ed37422f86ce80c6a1dc4e38f2d5ead6e6add59a597011fd9f027a"
+    },
+    {
+      "path": "docs/verification/T-04.10/acl.ps1",
+      "sha256": "5aec2407b95ae368bbb6e7895e41ccea4e2079c53f8b50a6bdaa959cbd861c28"
+    },
+    {
+      "path": "docs/changes/CHG-T04-PRECLUSTER-20261023-01.md",
+      "sha256": "a4acb1a87086864dfe8b9b4fdeb2bfa7e10d251a133746e1a465cef1e96b7472"
+    },
+    {
+      "path": "docs/postgres-installer.json",
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
+    },
+    {
+      "path": "docs/verification/T-04.7/reconcile-001/observation.json",
+      "sha256": "0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf"
+    },
+    {
+      "path": "docs/verification/T-04.8/assessment.json",
+      "sha256": "f9dfb120ac267cc0280ce4385d101c66e4b9b12232536635a664556bbd13f9a3"
+    },
+    {
+      "path": "docs/verification/T-04.9/version-report.json",
+      "sha256": "8b40d7de599a656695144444226a2862bcc24a971708b87fc51fffca60c575bb"
+    },
+    {
+      "path": "docs/verification/T-04.9/output-review-001.json",
+      "sha256": "86faa24a00b139d9709b0b0c4fd9b972e80c3c3b4558f3795832f67bb62d5508"
+    },
+    {
+      "path": "docs/verification/T-04.10/installer.xml.in",
+      "sha256": "aface112790b7f8200db91075dc3ce5952e405f30085b731b8fd8f6bd878b1ed"
+    },
+    {
+      "path": "docs/verification/T-04.10/pgserver.xml.in",
+      "sha256": "8826a26e12eadd248362b1ab9a9fe43b6d393c1b9503bf64fd7b111e98f545df"
+    },
+    {
+      "path": "docs/verification/T-04.10/pre-start-procedure-002.md",
+      "sha256": "033dcbbc7a576b1d09e06bcc36d34e812463da55a382eecfd9b492fc0fe41f39"
+    },
+    {
+      "path": "docs/verification/T-04.7/reconcile-001/output-review-001.json",
+      "sha256": "a896e2533f90f330b7cb3a857dd89b87fe4222b85782ab83ce8ff3b6d87a9769"
+    },
+    {
+      "path": "docs/verification/T-04.8/output-review-001.json",
+      "sha256": "26555207f7382681c762ed3b0aed16be156cd170c08ca9e447ec5120e4836604"
+    },
+    {
+      "path": "docs/verification/T-04.5/discovery.ps1",
+      "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.10-attempt-002.json",
+      "sha256": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/runner.py",
+      "sha256": "1c0bf705b2310d746b1692aab24bf9d6a2726cdaec2e1a897ab6d78669daad81"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/preflight-existing.ps1",
+      "sha256": "bfa810e3e09fb7524a6cad53ca68c06e82193709ce4a9d00969e7b72286187d6"
+    },
+    {
+      "path": "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md",
+      "sha256": "bef87ef8ce974f018e0c885cf45ae7b53f831e8e9c1e75a84216bb34d2d2a5b6"
+    },
+    {
+      "path": "docs/verification/T-04.10/failure-review-001.json",
+      "sha256": "a7e00b4ae2e3383b25b57e13d0f0efe082080f4ef65132e9b73f8590ac4f1ff5"
+    }
+  ],
+  "checks": [
+    "Read exact A02 manifest/runner/preflight/impact and original pinned ACL source; no runtime execution",
+    "Independent Python syntax and PowerShell AST parse; isolated in-memory Children empty/nonempty/unexpected-entry tests PASS under StrictMode",
+    "Independent157 failure metadata consistency previously PASS; original locale failure logs/data/ACL/process/port observed read-only",
+    "Original source/input hashes retained; exact A02 correction uses libc C plus provider-specific builtin C.UTF-8 and requires native help flag",
+    "Guarded full stage rehash/fresh signer before native use; exact existing child sets/empty data/old logs/cipher hash/ACLs before secret read",
+    "Secret decrypt/65byte pwfile compare in memory only; no plaintext hash/output or cipher/password replacement",
+    "No prior native receipts/private A02 logs allowed; pending set immediately after Popen and cleared only after completion; PID/start/exit receipts before assertions",
+    "Only new A02 private logs/data initialization+ACLs and exact pwfile deletion on success; original A01 preserved"
+  ],
+  "constraints": [
+    "Only after separately approved157->158 claim and full metadata consistency",
+    "Pinned Python e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a -I -B and pinned System32 PowerShell",
+    "Exact A02 external scope via sandbox require_escalated permitted without Windows token elevation/policy changes",
+    "Never run A01 or reset/recreate/delete existing data; any pre-existing data entry/receipt/log discrepancy stops before mutation",
+    "Original procedure A01 locale option is historical; exact A02 manifest arguments override only that corrected locale invocation, no loosened SCRAM/loopback/HBA/ACL/control expectations",
+    "Preserve native pending PID/partial data/private artifacts on failure; no retry/server/service/installer",
+    "Independent output review before .10 current verification; failed A01 and .7 evidence retained; parent incomplete"
+  ]
+}

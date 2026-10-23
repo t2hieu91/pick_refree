@@ -1,0 +1,12 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "phase": "DATA_ACL",
+  "error_type": "AssertionError",
+  "owned_process_pending": false,
+  "last_owned_pid": 11008,
+  "last_owned_returncode": 1,
+  "durable_path_exists": true,
+  "private_pwfile_may_remain": true,
+  "next_safe_action": "Preserve partial data/private artifacts and any owned PID; do not retry, reset, delete data, or start server"
+}

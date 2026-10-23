@@ -1,0 +1,52 @@
+{
+  "task_id": "T-04.12",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_EXACT_TEMPORARY_PWFILE_CLEANUP_ONLY",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.12.json",
+      "sha256": "1dff7374eff83fc1ac14caea402f1bcc96ae4bbfcb48ceeaf0aa15cf40b76f95"
+    },
+    {
+      "path": "docs/verification/T-04.12/cleanup.py",
+      "sha256": "6dfd2e9dacbbb74e1750b03ad3b0f4935eb8a704b3becc721cfa1489c3631783"
+    },
+    {
+      "path": "docs/changes/CHG-T04-TEMP-SECRET-CLEANUP-20261023-01.md",
+      "sha256": "7899b990136a460a65096129cfb20aeec03224bf2f3e19fa3730cd36ad1fa06b"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/observation.json",
+      "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
+      "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
+    },
+    {
+      "path": "docs/verification/T-04.10/runner.py",
+      "sha256": "3fb4dae998ed37422f86ce80c6a1dc4e38f2d5ead6e6add59a597011fd9f027a"
+    }
+  ],
+  "checks": [
+    "Read complete exact cleanup manifest/source/impact and latest no-update authority",
+    "Independent Python syntax and embedded PowerShell ACL-command AST parsePASS; cleanup/preflight not executed by reviewer",
+    "Independent163 current .11VERIFIED/event/other-task/source/OPEN and original .7/.10FAILED checksPASS",
+    "Fresh exact private owner/unique3SID set/current-System-Admins/normalizedFullControl/effective inheritance and no-initdb checks before secretread",
+    "DPAPI cipher294bytes/hash pinned; plaintext65byte comparison exclusively in memory via secrets.compare_digest; no password/hash output",
+    "Durable exact deletion intent followed by fresh ordinarypath/stable device-inode-size-mtime identity and unchangedcipher check immediately before fixedPW.unlink",
+    "Only fixed initdb.pw unlink permitted; cipher/service/data/config/ACL unchanged by source; result/recovery semantics preserve deletion truth"
+  ],
+  "constraints": [
+    "Only after separately reviewed .12claim163->164 and full metadata consistency; exact pinned Python -I -B once",
+    "Host-read/exact external file deletion through sandbox require_escalated permitted; no token/policy/ACL/service/config change, install/update/upgrade",
+    "No arbitrary/recursive/computed directory deletion; fixed ordinary exact D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw only",
+    "No cipher/password replacement, plaintext recreation, secret/hash output, database/server/SQL action or old runner retry",
+    "Any mismatch/timeout/evidence failure stops before delete; afterdelete failure preserve actualdeletedflag and reconcile, never blindrerun",
+    "Independent outputreview required before .12VERIFIED; parent incomplete and historical failures retained"
+  ]
+}

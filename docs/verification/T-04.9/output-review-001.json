@@ -1,0 +1,9 @@
+{
+  "task_id":"T-04.9",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_VERSION_OUTPUT_ONLY",
+  "version_report_sha256":"8b40d7de599a656695144444226a2862bcc24a971708b87fc51fffca60c575bb",
+  "checks":["Independent report SHA256/read/semantic validation PASS","Exactly six distinct expected tools with only --version, true returncode0, PostgreSQL18.6 and empty stderr","69 bin subtree files validated by approved runner before execution","Fresh installer signature Valid and exact reviewed signer thumbprint; exact installer hash retained","Cluster/server/service/deployment/original .7verification flags all false","Independent claim154 event/snapshot and parent manifest hash/fingerprint cf583c8a consistent"],
+  "approved_verification_scope":"Temporary six-tool version probes only",
+  "limits":["No cluster initialization, server startup, official final installation, SQL connectivity or application compatibility proven","Parent T-04 incomplete and historical T-04.7FAILED/native UNKNOWN retained","Additional diagnostics/cluster/service/GUI actions require exact separately reviewed manifests"]
+}

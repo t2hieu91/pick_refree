@@ -1,0 +1,13 @@
+{
+  "task_id":"T-04.9",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_T049_COORDINATION_ONLY",
+  "fingerprints":[
+    {"path":"docs/verification/T-04/coordinate-versions.py","sha256":"9484ffc6dde90e0e0606e353462ce783fa8e174ca70bdcf188659776d4c45fd3"},
+    {"path":"docs/changes/CHG-T04-STAGED-VERSIONS-20261023-01.md","sha256":"5ac251f4c6e619431c9f84523bf669db1cc0b384dcec4fb6fe5e7868a9a18934"}
+  ],
+  "parent_before_sha256":"e4d1d2913222911976dfb9416b9c5234631d3eb395d25d332bd00af5577ec373",
+  "parent_after_sha256":"cf583c8a6bae12b94edfe7feb6498305bea7d7b3d5961a963a7d3decb57a823c",
+  "checks":["Read complete adapted JSON coordinator and impact; independent Python AST parse PASS","Independent actual153 event/state/.8VERIFIED/.7FAILED checks","Independent exact parent8->9 transform hash calculation; only .9 link/coordinator paths appended","DAG/types/source/default/OPEN/other-task equality guards before mutation","Manifest/input pins and .6/.8 current status required; exact independent version-output review mandatory before finish","Exclusive-parent-lock/CAS/backups/checkpoint/atomic snapshot readback before audit/handoff"],
+  "constraints":["Pinned Python -I -B with fixed parent FileShare.None coordinator lock, release finally and stop on error","Claim only153->154; Finish only154->155","After claim independently verify actual parent after hash/fingerprint and full metadata consistency before version probes","Partial parent rewrite/snapshot failure requires reconciliation from preserved backups; no blind rerun","No original task definitions/dependencies/status changes except T04 parent; .7FAILED retained",".9VERIFIED is temporary version-probe scope only; parent incomplete and no deployed PostgreSQL claim"]
+}

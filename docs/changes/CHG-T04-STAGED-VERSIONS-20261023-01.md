@@ -1,0 +1,13 @@
+# CHG-T04-STAGED-VERSIONS-20261023-01
+
+Authority: AUTH-T04-20261023-ONLY; temporary diagnostic tools stay within official-installer preparation, not portable deployment. Baseline .8 source-only assessment independently reviewed; original A03 wrapper FAILED/native UNKNOWN remains.
+
+Allowed: contracts/task-manifests/T-04.9.json; docs/verification/T-04.9/{versions.py,manifest-review-001.json,version-report.json,failure.json,pending.json,output-review-001.json,coordination-review-001.json,claim-result.json,state-result.json}; docs/verification/T-04/coordinate-versions.py; parent T-04 manifest revision8->9 only adding .9/narrow coordinator paths; docs/checkpoints/T-04.9 directory with claim-001.json,result-002.json,state-before-r153.json,state-before-r154.json,parent-manifest-before-r8.json; docs/.task-status-t04-r154.tmp,docs/.task-status-t04-r155.tmp; state/history/handoff/exclusive lock handle. No stage/installer/system files are writable.
+
+Graph: add T-04.9 diagnostic version-only child depending VERIFIED T-04.6 and T-04.8 plus approved reconciliation. Root tasks unchanged, failed T-04.7 retained. Fresh signed installer bytes, exact ordinary-path full bin subtree files/DLLs match reviewed20740-file inventory before any staged process starts. Current .8 does not authorize runtime by itself; this exact manifest grants version-only subprocess probes after new trust/eligibility checks.
+
+Command effects: six exact staged executables receive only --version; child cwd fixed bin, child-only PATH bin+System32, no inherited PGDATA/options; no server, cluster, service, account, ACL, registry, PATH, policy, firewall, package, license or database action. A fixed System32 powershell.exe process performs read-only Authenticode checks with exact hash and no profile/token/policy change.
+
+Process checks: pin every source/input and interpreter; per-process bounded communicate timeout, capture actual PID/return code, record pending and stop without retry or broad kill; matching PostgreSQL18.6 version strings for all six and true exit0. Immutable report/failure/pending. Unexpected outcome stops before any next process/task. Independent output review required; success means temporary tool-version probes only, no installation or parent VERIFIED.
+
+Coordinator uses reviewed standard-JSON scaffold adapted only for .9 dependency/output/graph/version/revisions. Validate full DAG/types, unrelated task equality, old .7failure, OPEN/source/defaults; parent fingerprint before/after; exclusive lock/CAS/immutable backup/checkpoint; atomic snapshot readback then audit/handoff. No earlier malformed coordinator reused. Actual effects and remaining GUI/first-start gates recorded in report/review.

@@ -1,0 +1,26 @@
+{
+    "task_id":  "T-04.7",
+    "attempt_id":  "T-04.7-A03",
+    "definition_revision":  1,
+    "phase":  "RECONCILIATION_Claim",
+    "saved_at_utc":  "2026-10-23T10:56:48.5583821Z",
+    "status":  "IN_PROGRESS",
+    "native_outcome":  "UNKNOWN",
+    "wrapper_exit_code":  1,
+    "command_in_flight":  null,
+    "checks":  [
+                   "docs/verification/T-04.7/reconcile-001/manifest-review-002.json",
+                   "contracts/task-manifests/T-04.7-reconcile-001.json"
+               ],
+    "last_completed_step":  "User narrowed authorization to T-04; claim independently reviewed read-only reconciliation of stopped A03",
+    "next_safe_action":  "Run only independently approved observe.ps1; no A03 relaunch or native executable invocation",
+    "changed_files":  [
+                          "Reconciliation preparation/evidence and T-04-only authorization; original A03 preserved"
+                      ],
+    "side_effects":  [
+                         "No installer retry or staged executable invocation"
+                     ],
+    "blockers":  [
+
+                 ]
+}

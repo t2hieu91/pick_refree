@@ -1,0 +1,9 @@
+{
+  "task_id": "T-04.12",
+  "path": "D:\\PickRefereeData\\PostgreSQL18\\secrets\\initdb.pw",
+  "private_acl_checked": true,
+  "secret_compared_in_memory": true,
+  "no_initdb_running": true,
+  "cipher_unchanged": true,
+  "only_exact_file_delete_authorized": true
+}

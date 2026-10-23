@@ -1,0 +1,9 @@
+{
+  "phase": "OPTION_HELP",
+  "pid": 16856,
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage\\bin\\pg_controldata.exe",
+    "--version"
+  ],
+  "utc": "2026-10-23T12:11:03.533738+00:00"
+}

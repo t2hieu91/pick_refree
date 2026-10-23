@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "CONFIRMED_POSTMANUAL_A01_POLICY_FAILURE_ONLY",
+  "failure_sha256": "de0d30ddc6a4654d2e49420badad721487897dbd285417e4373ef625e0b4227a",
+  "checks": [
+    "Immutable native001 PID18360 HOST_READONLY actualexit1/empty stdout/failureAssertionError corroborated",
+    "Independent exact pinned WindowsPowerShell5 diagnostic invoked helperfile and caught PSSecurityException, FQIDUnauthorizedAccess, categorySecurityError at callerinvocationline4; no secret/rawstderr emitted",
+    "Tools-host engine read-only helper invocation separately completed, demonstrating engine-policy mismatch rather than proving WindowsPS5 -File allowed",
+    "Independent current160 snapshot/hash/event consistencyPASS",
+    "No SQL or PostgreSQL executable launched by failed A01; no external configuration/ACL/service mutation"
+  ],
+  "limits": [
+    "Default unconfigured WindowsPS5 script-file execution policy rejected invocation before helper body",
+    "Do not change either shell execution policy; new exact source-command variant needs separate scope/review/claim",
+    "Current manual installation and original .7/.10 failures preserved; no acceptance or parentverification",
+    "Read-only diagnostic under tools-host completed with stdout suppressed; it is not retained installation assessment evidence"
+  ]
+}

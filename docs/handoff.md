@@ -1,12 +1,8 @@
 # Bàn giao
-- generated_from_state_revision: 147
-- last_transition_id: EVT-P0-20261023-147
-- Canonical workspace: D:\Projects\pick_refree; former C source removed.
-- Active task: T-04.7; status=IN_PROGRESS; verification=NOT_RUN; run_state=IN_PROGRESS; stop_latch=False.
-- Checkpoint: docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json
-- Last completed: A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running
-- Next safe action: Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts
-- Authority: original clear-P0 scope plus specific user decisions; no unresolved OPEN closed.
-- Historical evidence retained; no blind install/migration/seed or phase replay.
-- Stop reason: 
-- Pending questions: 
+- generated_from_state_revision: 166
+- last_transition_id: EVT-T04-ONLY-20261023-166
+- Scope: T-04 ONLY; no update/upgrade; no T-05 or other root task.
+- Active: T-04.13 IN_PROGRESS; parent incomplete; original .7/.10 failures preserved.
+- Checkpoint: docs/checkpoints/T-04.13/claim-001.json
+- Last completed: Claim exact independently reviewed Assess ordered actual GUI log and original initdb/config chronology for first-start boundary
+- Next safe action: Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite

@@ -1,0 +1,17 @@
+{
+  "task_id":"T-04.7",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_METADATA_REPAIR_ONLY",
+  "script_path":"docs/verification/T-04.7/reconcile-001/repair-metadata.py",
+  "script_sha256":"30be2b68ebf426013caa6138bc06accbe74d87fe46f2df03e004d91ddddc5055",
+  "history_sha256":"bba9f133b29563cf0ac583c850749acf3d6ad9c704d9bca7934c680dc2597b7b",
+  "incident_snapshot_sha256":"c2d21846a9bb42964f7654429ec68a84420a01f1de859ec055fd3f51919aa82f",
+  "baseline_sha256":"0dcaf9ee69ba64bfa512f8c4a3bbd1cb5fd2315af1e7affa148d329c83aade8a",
+  "impact_sha256":"e2aa9297f86b84227229bc69cade1e0876c02466901956d0297e0fcf41a42a02",
+  "python_path":"D:/Projects/pick_refree/.tools/python-3.14.9/python.exe",
+  "python_sha256":"e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a",
+  "checks":["Read exact repair script, impact and dry-run PASS receipt","Independently recomputed script/impact/baseline/incident/history/Python hashes","Independent standard Python JSON read confirms baseline event147, contiguous history1-148, baseline OPEN strings and corrupt current dependency array","Repair rebuilds from pinned147 using standard JSON deepcopy and explicit scoped correction; original148 event preserved","DAG/unchanged-other-task/source/default/OPEN/roundtrip checks precede mutation; CAS before atomic replace","Immutable backup148 and checkpoint; snapshot readback before history append and handoff"],
+  "constraints":["Fixed pinned System32 PowerShell parent must hold docs/.coordinator.lock FileShare.None throughout pinned Python -I -B repair-metadata.py --apply","Parent releases lock in finally and stops on nonzero exit","Apply exactly once from pinned148; never run old coordinate.ps1 Claim/Finish again","No source/toolchain/installer/database/system mutation and no VERIFIED advancement","Mandatory independent output review and snapshot/history/handoff consistency checks before further action","A later separate reviewed JSON-safe claim is required to resume observer; this approval does not authorize it"],
+  "reviewer_repair_execution":false,
+  "finding":"Prior coordinator review missed PowerShell5 extended scalar serialization; recovery preserves incident and corrects it explicitly without history truncation"
+}

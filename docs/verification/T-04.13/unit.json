@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.13",
+  "attempt_id": "T-04.13-A01",
+  "manifest_ref": "contracts/task-manifests/T-04.13.json",
+  "manifest_review_ref": "docs/verification/T-04.13/manifest-review-001.json",
+  "manifest_approval_result": "APPROVED_READONLY_FIRST_START_EVIDENCE_ASSESSMENT_ONLY",
+  "claim_from_revision": 165,
+  "claim_state_sha256": "49968ea24c9f189603d2c32329ef73830ce532b0707f5872abdfff878a2c2ade",
+  "parent_before_sha256": "29c829c80e27901bc08d06aaf55a09a789886f897d04f5e7557e12eec3c77ce3",
+  "parent_after_sha256": "ef3be04d160dba16724fb7bcec85e3f0426a50a52e8b874a04916de5b0401d8b",
+  "output_refs": [
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/native-start-001.json",
+    "docs/verification/T-04.13/native-exit-001.json"
+  ],
+  "execute_next_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite",
+  "finish_next_action": "Prepare/review installed Flutter/Android and isolated compatibility units under no-update/upgrade scope; no T05"
+}

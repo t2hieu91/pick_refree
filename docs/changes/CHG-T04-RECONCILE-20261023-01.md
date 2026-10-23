@@ -1,0 +1,14 @@
+# CHG-T04-RECONCILE-20261023-01
+
+- Authority: docs/decisions/AUTH-T04-20261023-ONLY.md, direct user authorization to reconcile A03 and prepare/review remaining T-04 units.
+- Baseline: task-status revision 147; plan SHA256 37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c; requirement SHA256 bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058; A03 manifest revision 5 SHA256 d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c.
+- Problem: snapshot still reports extraction running although immutable A03 child/wrapper failure receipts exist. Native exit was null; actual native result is unknown. Partial staging must be preserved.
+- Allowed preparation: this change, authorization record, contracts/task-manifests/T-04.7-reconcile-001.json, docs/verification/T-04.7/reconcile-001/*; T-04 coordination checkpoints/state/history/handoff, docs/.coordinator.lock, docs/.task-status-t04-r148.tmp and docs/.task-status-t04-r149.tmp for atomic snapshot replacement. A separate impact record is required before adding other child definitions or product scripts.
+- Read-only inputs: original A03 scripts/receipts, .tools/pg-first-start-003/stage, pinned discovery script and selected host registry/service/account/port/process observations. Never read arbitrary secrets, change accounts/services/configuration, run staged binaries, delete staging or retry installer.
+- Direct consumers: T-04.7 and parent T-04 state; T-05 remains NOT_STARTED and cannot consume incomplete parent. Other T-04 children, original installer, decisions and all root tasks remain unchanged. No application code/shared contracts/fixtures/migrations exist to modify.
+- Planned checks: independent exact manifest/script review; syntax parse; receipt/source hashes; PID/process absence; guarded staged-file inventory; selected host comparison against host-before; immutable output receipt; independent output review; snapshot/history/handoff CAS and fingerprint consistency; final scoped diff.
+- Evidence policy: A03 pre-execution approval remains historical. Do not convert unknown native exit into zero, infer successful extraction from file existence, or mark T-04.7/T-04 VERIFIED.
+- Risks: permissions may prevent complete read-only host/filesystem inspection; changed host state or unknown effects must be reported with blockers. No elevation mutation is part of reconciliation. Old live coordination owner must be excluded before any state commit.
+- OPEN: 15 existing OPEN remain unresolved and unchanged; no new product decision required for read-only reconciliation.
+- Stop: source/receipt drift, reparse path, unexpected live process, unreadable mandatory probe, host difference, audit/CAS conflict, or absent independent review. Preserve every original receipt and partial file.
+- Actual result: pending execution/review; to be recorded in immutable reconciliation evidence, not fabricated here.

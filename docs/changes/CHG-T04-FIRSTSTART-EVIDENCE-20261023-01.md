@@ -1,0 +1,7 @@
+# Read-only historical first-start evidence assessment
+
+User actual manual install is independently observed in .11. Default installer log (different from debugtrace) contains two exact-data existing-cluster markers before NetworkService registration, completion and exit0. This supports a bounded causal assessment against original initdb loopback arguments/exit0, unchanged config hash/mtime and reviewed vendor upgrade/initcluster conditions. No reinstall merely to recreate history.
+
+Preparation/implementation allowlist: contracts/task-manifests/T-04.13.json; docs/verification/T-04.13/*; this impact. Runtime only new immutable .13 evidence; exact optional installer log, selected cluster config hashes/mtime and Windows timezone metadata read-only. Never output raw log/secret values, never change settings, SDK, service or file data. No update/upgrade. Keep user report timezone Asia/Bangkok separate from actual Windows installer clock.
+
+After independent exact approval: common internal coordinator only exact descriptor claim165->166/result167, parent registration+coordinator paths, .13 immutable checkpoints/backups; exact docs/.task-status-t04-r166.tmp,r167.tmp; state/history/handoff/existing exclusive lock. Independent source/temporal review decides what claim evidence actually supports. Do not rewrite .11 first-startfalse or .7/.10 failures, auto-close OPEN, waive loopback-before-first-start, or mark parent VERIFIED.

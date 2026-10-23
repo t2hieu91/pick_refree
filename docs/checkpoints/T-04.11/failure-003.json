@@ -1,0 +1,27 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:37:57.686696Z",
+  "phase": "A01_FAILED_HOST_POLICY",
+  "status": "FAILED",
+  "command_in_flight": null,
+  "last_completed_step": "Readonly A01 host helper rejected by default WindowsPS5 script-file policy; original helper never executed; preserve current manual installation",
+  "next_safe_action": "Review exact A02 command-source invocation under allconfiguredUndefined guard; no policy change or blind old-runner retry/update/upgrade",
+  "evidence_refs": [
+    "docs/verification/T-04.11/failure.json",
+    "docs/verification/T-04.11/failure-review-001.json",
+    "docs/verification/T-04.11/native-exit-001.json",
+    "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md"
+  ],
+  "side_effects": [
+    "Native fixedPS5 exit1 before helper execution; no SQL, no PG mutation. Current manual installation preserved."
+  ],
+  "native_exit": {
+    "phase": "HOST_READONLY",
+    "pid": 18360,
+    "returncode": 1,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "18e27e6893708e414a1f6b33a83dce127e53a09b72ac7ac74027ffe89db806ba"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "task_id":"T-04.8",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_T048_COORDINATION_ONLY",
+  "fingerprints":[
+    {"path":"docs/verification/T-04/coordinate-assessment.py","sha256":"6417d3e635273f426eacb9766d1e1436ff896170b9362dfff08887bf27c094ef"},
+    {"path":"docs/changes/CHG-T04-ADD08-20261023-01.md","sha256":"119ee60bdfb59916692b6be1603e3093ddfc65aa23229f1a1fb8a0229c9a8f30"}
+  ],
+  "parent_before_sha256":"42c6a57183c2cbe803c608782ad3777f512f2215521a681bfd386d1dfc3d067a",
+  "parent_after_sha256":"e4d1d2913222911976dfb9416b9c5234631d3eb395d25d332bd00af5577ec373",
+  "checks":["Read exact coordination source/impact; Python AST syntax PASS","Independently checked current151 snapshot/event consistency and original .7FAILED","Independently calculated exact parent revision7->8 serialized bytes/hash; only .8 link and narrow coordinator paths added","Standard JSON roundtrip/DAG/other-task/source/OPEN checks before writes","Assessment/input approval fingerprints checked; output approval and actual assessment hash mandatory before .8VERIFIED","CAS/exclusive-parent-lock/immutable state and manifest backups/state readback before audit append"],
+  "constraints":["Pinned Python -I -B with fixed PowerShell parent holding existing exclusive FileShare.None lock; check exit and release in finally","Claim only151->152; Finish only152->153","Independently check actual parent hash equals approved after hash and snapshot manifest fingerprint after Claim before assessment","Parent source rewrite is separate from atomic snapshot commit; any partial failure stops and preserves backups for reconciliation","All original task values other than T04 parent must remain unchanged on claim; .7FAILED never promoted",".8VERIFIED means source assessment only; parent remains incomplete and original failure preserved","Full metadata consistency verification required after each transition before more action"]
+}

@@ -1,0 +1,7 @@
+{
+  "phase": "HOST_READONLY_COMMAND_SOURCE",
+  "pid": 11456,
+  "returncode": 0,
+  "stdout_sha256": "adbc9bc674c6b160d9e9b1bf2a8f44dc534c3d543bf23efb566cc73804b77006",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

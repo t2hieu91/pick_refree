@@ -1,0 +1,13 @@
+{
+  "task_id": "T-04.13",
+  "attempt_id": "T-04.13-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:58:57.677060Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact independently reviewed Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
+  "next_safe_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.13/manifest-review-001.json"
+  ]
+}

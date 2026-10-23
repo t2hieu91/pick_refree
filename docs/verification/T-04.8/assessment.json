@@ -1,0 +1,39 @@
+{
+  "task_id": "T-04.8",
+  "observed_at_utc": "2026-10-23T11:22:17.483366Z",
+  "result": "SOURCE_ASSESSMENT_ONLY",
+  "reconciliation_sha256": "0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf",
+  "installer_current_sha256": "227e2bc08091b4c2b8338c7d61b11d057f895711480b006f90bfcfcd2410a58a",
+  "installer_original_trust_ref": "docs/verification/T-04.6/output-review-001.json",
+  "trust_limit": "Current bytes equal acquired signed artifact; this Python source assessment does not perform fresh Authenticode verification",
+  "stage_inventory_count": 20740,
+  "bundled_initcluster_sha256": "17b139c1a9cf4bb95c9b086d0560ab6aa005fd1527e4052fe29a8ede66c63527",
+  "wildcard_assignment_lines": [
+    294
+  ],
+  "original_wrapper_exit_code": 1,
+  "original_native_exit_code": null,
+  "original_native_outcome": "UNKNOWN",
+  "installer_log_claims_correspond_to_success": true,
+  "operational_use_authorized": false,
+  "original_T047_verified": false,
+  "deployed": false,
+  "findings": [
+    "Preserved files and installer logs support extraction provenance, not original native exit reconstruction",
+    "Bundled initcluster explicitly writes wildcard listen_addresses; unprepared normal installation would violate retained loopback-first decision"
+  ],
+  "required_next_gates": [
+    "Independent staged-tool validation eligibility with current source/trust/inventory pins",
+    "Concrete data path/secret/ACL/service-account cluster preparation reviewed before initdb",
+    "Actual bundled GUI proof of existing-cluster bypass before final Install and first server start",
+    "Post-install actual service/process/listener/effective config/authenticated SQL checks"
+  ],
+  "side_effects": [
+    "Only this immutable source-assessment receipt; no native tool/server/installer/config/secret/database action"
+  ],
+  "limitations": [
+    "No operational recovery/deployment approval",
+    "No standalone server/portable method substitution",
+    "Source-level branch descriptions do not prove actual GUI branch execution"
+  ]
+}

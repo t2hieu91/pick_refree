@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.8",
+  "attempt_id": "T-04.8-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:22:16.072869Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim independently approved read-only diagnostic child T-04.8; preserve failed .7",
+  "next_safe_action": "Run exact pinned assess-stage.py once; no stage executable/deployment",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.8/manifest-review-001.json"
+  ],
+  "side_effects": [
+    "Source-only assessment; no stage tool/server/installer action"
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 147,
-  "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
+  "state_revision": 166,
+  "updated_at_utc": "2026-10-23T16:58:57.677060Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": true,
     "authorized_scope": [
-      "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+      "T-04 ONLY; no update/upgrade; no T-05 or other root tasks"
     ],
-    "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+    "authorization_ref": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-02",
@@ -38,15 +38,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-04.7",
-    "next_candidate_task_id": "T-04.7",
-    "run_id": "RUN-20261023-P0-05",
+    "active_task_id": "T-04.13",
+    "next_candidate_task_id": null,
+    "run_id": "RUN-T-04.13-20261023",
     "stop_latch": false,
-    "owner_run_id": "RUN-20261023-P0-05",
+    "owner_run_id": "RUN-T-04.13-20261023",
     "pending_questions": [],
     "stop_reason": null,
     "run_state": "IN_PROGRESS",
-    "resume_condition": "Observe existing A03 session/PIDs only; no duplicate launch"
+    "resume_condition": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite"
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -402,9 +402,9 @@
       "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
       "checkpoint_sha256": "9e19fc06342f9f83c84ab9756a664e4e7ccb624122aa7f8e2724fdfaa9c1789d",
       "checkpoint_ref": "docs/checkpoints/T-04/preparation-034-first-start-research.json",
-      "updated_at_utc": "2026-10-23T05:32:47.7740548Z",
-      "next_safe_action": "Wait for human to identify direct Windows desktop versus remote access so UAC visibility can be resolved. Keep latch; no new RunAs/extraction/installation attempt.",
-      "manifest_fingerprint": "42c6a57183c2cbe803c608782ad3777f512f2215521a681bfd386d1dfc3d067a",
+      "updated_at_utc": "2026-10-23T16:58:57.677060Z",
+      "next_safe_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite",
+      "manifest_fingerprint": "ef3be04d160dba16724fb7bcec85e3f0426a50a52e8b874a04916de5b0401d8b",
       "subtask_ids": [
         "T-04.1",
         "T-04.2",
@@ -412,11 +412,24 @@
         "T-04.4",
         "T-04.5",
         "T-04.6",
-        "T-04.7"
+        "T-04.7",
+        "T-04.8",
+        "T-04.9",
+        "T-04.10",
+        "T-04.11",
+        "T-04.12",
+        "T-04.13"
       ],
       "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
       "owner_run_id": "RUN-20261023-P0-05",
-      "blockers": [],
+      "blockers": [
+        {
+          "blocker_id": "T04-A03-NATIVE-EXIT-UNKNOWN",
+          "type": "FAILED_CHILD",
+          "task_id": "T-04.7",
+          "evidence_ref": "docs/verification/T-04.7/reconcile-001/observation.json"
+        }
+      ],
       "status": "IN_PROGRESS"
     },
     "T-05": {
@@ -1816,10 +1829,10 @@
       "candidate_review_state": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
       "attempts": 3,
       "blockers": [],
-      "verification_state": "NOT_RUN",
+      "verification_state": "FAILED",
       "manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
       "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
-      "owner_run_id": "RUN-20261023-P0-05",
+      "owner_run_id": null,
       "started_at_utc": "2026-10-23T06:17:14.9872186Z",
       "approved_scope": [
         ".tools/pg-first-start-003/stage/**",
@@ -1843,7 +1856,7 @@
         "docs/verification/T-04.7/attempt-003/extracted-files.json",
         "docs/verification/T-04.7/attempt-003/extract-result.json"
       ],
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "input_fingerprints": [
         {
           "path": "plan.md",
@@ -1897,51 +1910,394 @@
         "docs/verification/T-04.7/attempt-003/child-start.json",
         "docs/verification/T-04.7/attempt-003/host-before.json",
         "docs/verification/T-04.7/attempt-003/extract-start.json",
-        "docs/verification/T-04.7/attempt-003/native-process.json"
+        "docs/verification/T-04.7/attempt-003/native-process.json",
+        "docs/verification/T-04.7/reconcile-001/manifest-review-002.json",
+        "docs/verification/T-04.7/reconcile-001/metadata-repair-review-001.json",
+        "docs/checkpoints/T-04.7/reconcile-state-before-r148.json",
+        "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
+        "docs/verification/T-04.7/reconcile-001/observation.json",
+        "docs/verification/T-04.7/reconcile-001/output-review-001.json"
       ],
       "side_effects": [
         "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
         "Official signed installer extraction-only process PID 2864 running",
         "No initdb/server/service/final GUI installation authorized by this unit"
       ],
-      "command_in_flight": {
-        "session_id": 1744,
-        "wrapper": "docs/verification/T-04.7/attempt-003/stage.ps1",
-        "elevated_child_pid": 8148,
-        "native_pid": 2864,
-        "started_at_utc": "2026-10-23T06:17:21.956926Z",
-        "state": "RUNNING"
-      },
-      "implementation_state": "IN_PROGRESS",
-      "next_safe_action": "Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts",
-      "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
-      "checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
-      "last_completed_step": "A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running",
-      "checkpoint_sha256": "8ccb44b02f7ecfc45f26d7d395b45ce52147af458edb4600734839dc3c80c75b"
+      "command_in_flight": null,
+      "implementation_state": "FAILED",
+      "next_safe_action": "Prepare/review distinct recovery assessment from preserved stage; never infer original native exit or rerun A03",
+      "updated_at_utc": "2026-10-23T11:18:37.572991Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.7/reconcile-005-result.json",
+      "last_completed_step": "A03 wrapper FAILED/native UNKNOWN reconciled; historical failure retained and observation independently reviewed",
+      "checkpoint_sha256": "861fd0f365f3466c6fe3b131a3bc2c01ae19ae7bff759ed2b36383c050aa2b24",
+      "reconciliation_manifest_ref": "contracts/task-manifests/T-04.7-reconcile-002.json",
+      "reconciliation_approval_ref": "docs/verification/T-04.7/reconcile-001/execution-review-003.json"
+    },
+    "T-04.8": {
+      "definition_revision": 1,
+      "definition_sha256": "0d85eb201bc0b11545389e02d0e8e3507a333f4255bb36c6b3ae82a2f18c1802",
+      "definition_text": "T-04.8 | T-04.6 | Read-only preserved staging provenance and first-start source assessment | No native executable or deployment | ENV-01/03/12",
+      "depends_on": [
+        "T-04.6"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.8.json",
+      "manifest_fingerprint": "0a24a101c250e5dddff55b30d596063ff198437086e7517362d73ca75bf77d17",
+      "approval_ref": "docs/verification/T-04.8/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.8/assessment.json"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-20261023-ONLY.md",
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.6/output-review-001.json",
+        "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-04.8-A01",
+      "started_at_utc": "2026-10-23T11:22:16.072869Z",
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.8/manifest-review-001.json",
+        "docs/verification/T-04.8/assessment.json",
+        "docs/verification/T-04.8/output-review-001.json"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-ASSESS-STAGE-20261023-01.md",
+        "docs/changes/CHG-T04-ADD08-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T11:24:07.978362Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.8/result-002.json",
+      "checkpoint_sha256": "9c31fe4fce66bb04c7c2de77b3527629c855028ce88206299c79d677230dbaee",
+      "last_completed_step": "Read-only T-04.8 source assessment independently VERIFIED; runtime/deployment and parent still incomplete",
+      "next_safe_action": "Prepare distinct staged-tool validation/cluster/GUI manifests with exact trust, first-start and secret gates; never re-run A03",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.8/output-review-001.json"
+    },
+    "T-04.9": {
+      "definition_revision": 1,
+      "definition_sha256": "e3956856f0987bc8edb76fb36e50590d28b042418bb3d016654ea7832396c0bc",
+      "definition_text": "T-04.9 | T-04.6,T-04.8 | Six pinned temporary PostgreSQL tool --version probes only | No server/cluster/service/deployment | ENV-01/02/03/12",
+      "depends_on": [
+        "T-04.6",
+        "T-04.8"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.9.json",
+      "manifest_fingerprint": "4d631d89ced6cc1371b07b4e5545965bad298a58d7ecb78d225cbfd6afcf15da",
+      "approval_ref": "docs/verification/T-04.9/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.9/version-report.json",
+        "docs/verification/T-04.9/failure.json",
+        "docs/verification/T-04.9/pending.json"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-20261023-ONLY.md",
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.6/output-review-001.json",
+        "docs/verification/T-04.8/output-review-001.json",
+        "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-04.9-A01",
+      "started_at_utc": "2026-10-23T11:27:53.878773Z",
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.9/manifest-review-001.json",
+        "docs/verification/T-04.9/version-report.json",
+        "docs/verification/T-04.9/output-review-001.json"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-STAGED-VERSIONS-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T11:29:46.239646Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.9/result-002.json",
+      "checkpoint_sha256": "f6cf3b7ce0c0f1dbcda3c2e3105989827f8a539d7e6e71366a75a3535c32af83",
+      "last_completed_step": "Temporary version-only T-04.9 probes independently VERIFIED; deployment and parent still incomplete",
+      "next_safe_action": "Prepare exact cluster/GUI installation manifests with first-start, service-account, data-path and secret gates; never re-run A03",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.9/output-review-001.json"
+    },
+    "T-04.10": {
+      "definition_revision": 1,
+      "definition_sha256": "059a6976736b0c639c4c121f72352eb9d18266e389619c48d8a07bf5099ce674",
+      "definition_text": "T-04.10 | T-04.6,T-04.8,T-04.9 | Fresh durable SCRAM loopback cluster with protected secret and service ACLs | No listening server/service/full installation | ENV-01/02/03/04/05/06/12",
+      "depends_on": [
+        "T-04.6",
+        "T-04.8",
+        "T-04.9"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.10-attempt-002.json",
+      "manifest_fingerprint": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37",
+      "approval_ref": "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
+      "approved_scope": [
+        "D:/PickRefereeData/PostgreSQL18/data/**",
+        "D:/PickRefereeData/PostgreSQL18/preparation/attempt-002/**",
+        "docs/verification/T-04.10/attempt-002/*"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-20261023-ONLY.md",
+        "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.6/output-review-001.json",
+        "docs/verification/T-04.9/output-review-001.json",
+        "docs/verification/T-04.8/output-review-001.json",
+        "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+      ],
+      "attempts": 2,
+      "attempt_id": "T-04.10-A02",
+      "started_at_utc": "2026-10-23T12:10:26.217408Z",
+      "status": "FAILED",
+      "implementation_state": "FAILED",
+      "verification_state": "FAILED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.10/manifest-review-001.json",
+        "docs/verification/T-04.10/failure.json",
+        "docs/verification/T-04.10/failure-review-001.json",
+        "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
+        "docs/verification/T-04.10/attempt-002/failure.json",
+        "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+        "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+        "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+      ],
+      "blockers": [
+        {
+          "blocker_id": "A02-DATA-ACL-HELPER-FAILURE",
+          "type": "IMPLEMENTATION_FAILURE",
+          "evidence_ref": "docs/verification/T-04.10/attempt-002/failure-review-002.json"
+        }
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-PRECLUSTER-20261023-01.md",
+        "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T16:28:08.404453Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.10/failure-a02-006.json",
+      "checkpoint_sha256": "54ffae23a61e30ff62c7d7eb23281625f6029e7652ce04aef55ddb285290cf10",
+      "last_completed_step": "A02 initdb exit0 then DATA_ACL helper exit1; user subsequently installed manually; preserve both historical failure and current external installation",
+      "next_safe_action": "Prepare/review read-only postmanual assessment; no old runner/initdb/installer/ACL retry; no update/upgrade; T04 only"
+    },
+    "T-04.11": {
+      "definition_revision": 1,
+      "definition_sha256": "dfd606455cdb76b5b9cf79b3b5ef2eb3739825ba5d764c2d073202ab5892a330",
+      "definition_text": "T-04.11 | T-04.6,T-04.8,T-04.9 | Read-only current manual PostgreSQL installation assessment | No repair/upgrade or historical acceptance | ENV-01/02/03/04/12",
+      "depends_on": [
+        "T-04.6",
+        "T-04.8",
+        "T-04.9"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.11-attempt-002.json",
+      "manifest_fingerprint": "f09d1c661f459a3073897e764cad9f3909594d83c35b30f753b8a9555d768258",
+      "approval_ref": "docs/verification/T-04.11/attempt-002/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/failure.json",
+        "docs/verification/T-04.11/attempt-002/pending.json",
+        "docs/verification/T-04.11/attempt-002/native-start-*.json",
+        "docs/verification/T-04.11/attempt-002/native-exit-*.json"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-20261023-ONLY.md",
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.6/output-review-001.json",
+        "docs/verification/T-04.8/output-review-001.json",
+        "docs/verification/T-04.9/output-review-001.json"
+      ],
+      "attempts": 2,
+      "attempt_id": "T-04.11-A02",
+      "started_at_utc": "2026-10-23T16:39:51.317762Z",
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.11/manifest-review-001.json",
+        "docs/verification/T-04.11/failure.json",
+        "docs/verification/T-04.11/failure-review-001.json",
+        "docs/verification/T-04.11/native-exit-001.json",
+        "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md",
+        "docs/verification/T-04.11/attempt-002/manifest-review-001.json",
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/output-review-001.json"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-POSTMANUAL-20261023-01.md",
+        "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T16:44:40.817068Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.11/result-a02-005.json",
+      "checkpoint_sha256": "727638bd26221f72f5a2d920ef23e8eec73ab0f1128739a95cc9c54b3ab4aa2e",
+      "last_completed_step": "Current manual installation assessment independently VERIFIED as assessment only; historical failed attempts/firststart unknown retained",
+      "next_safe_action": "Prepare/review exact temporary pwfile cleanup and remaining installed-toolchain assessment; no update/upgrade",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.11/attempt-002/output-review-001.json"
+    },
+    "T-04.12": {
+      "definition_revision": 1,
+      "definition_sha256": "adbaa25d63685a1b6fe750c34f78a76a49416e420e80ce65404dda155e6fb79c",
+      "definition_text": "T-04.12 | T-04.11 | Remove exact protected temporary initdb pwfile after current authentication validation | T04 only/no update or upgrade",
+      "depends_on": [
+        "T-04.11"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.12.json",
+      "manifest_fingerprint": "1dff7374eff83fc1ac14caea402f1bcc96ae4bbfcb48ceeaf0aa15cf40b76f95",
+      "approval_ref": "docs/verification/T-04.12/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.12/result.json",
+        "docs/verification/T-04.12/failure.json",
+        "docs/verification/T-04.12/pending.json",
+        "docs/verification/T-04.12/deletion-intent.json",
+        "docs/verification/T-04.12/native-start-001.json",
+        "docs/verification/T-04.12/native-exit-001.json",
+        "D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw only; no recursive delete"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-20261023-ONLY.md",
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/output-review-001.json",
+        "docs/verification/T-04.10/runner.py"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-04.12-A01",
+      "started_at_utc": "2026-10-23T16:50:43.982532Z",
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.12/manifest-review-001.json",
+        "docs/verification/T-04.12/result.json",
+        "docs/verification/T-04.12/deletion-intent.json",
+        "docs/verification/T-04.12/native-start-001.json",
+        "docs/verification/T-04.12/native-exit-001.json",
+        "docs/verification/T-04.12/output-review-001.json"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-TEMP-SECRET-CLEANUP-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T16:53:18.077684Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.12/result-002.json",
+      "checkpoint_sha256": "e02b5b45c2f55795aa2781ffae96e1924b01261822880ae16aca1710a1aed470",
+      "last_completed_step": "Independent current output review completed: Remove exact protected temporary initdb pwfile after current authentication validation",
+      "next_safe_action": "Prepare/review read-only first-start evidence assessment and remaining exact toolchain compatibility units; no update/upgrade or T05",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.12/output-review-001.json"
+    },
+    "T-04.13": {
+      "definition_revision": 1,
+      "definition_sha256": "d129f646c469c1f3076f7d19f169570e5af6affcff3a8fbec94d84374dd92b2f",
+      "definition_text": "T-04.13 | T-04.11,T-04.12 | Assess ordered actual GUI log and original initdb/config chronology for first-start boundary | T04 only/no update or upgrade",
+      "depends_on": [
+        "T-04.11",
+        "T-04.12"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.13.json",
+      "manifest_fingerprint": "375e5e56331817364626b3bca120e2133ff18d236d672699976050b6dd0e4516",
+      "approval_ref": "docs/verification/T-04.13/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.13/result.json",
+        "docs/verification/T-04.13/failure.json",
+        "docs/verification/T-04.13/pending.json",
+        "docs/verification/T-04.13/native-start-001.json",
+        "docs/verification/T-04.13/native-exit-001.json"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/output-review-001.json",
+        "docs/verification/T-04.10/attempt-002/native-start-005.json",
+        "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+        "docs/verification/T-04.10/pgserver.xml.in",
+        "docs/verification/T-04.10/installer.xml.in"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-04.13-A01",
+      "started_at_utc": "2026-10-23T16:58:57.677060Z",
+      "status": "IN_PROGRESS",
+      "implementation_state": "NOT_STARTED",
+      "verification_state": "NOT_RUN",
+      "owner_run_id": "RUN-T-04.13-20261023",
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.13/manifest-review-001.json"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-FIRSTSTART-EVIDENCE-20261023-01.md"
+      ],
+      "updated_at_utc": "2026-10-23T16:58:57.677060Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json",
+      "checkpoint_sha256": "5ce50522d19eb3deab3ef40951c169a348274004727f942c8ce5096048c2bcfd",
+      "last_completed_step": "Claim exact independently reviewed Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
+      "next_safe_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite"
     }
   },
   "checkpoint_index": {
-    "active_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
-    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
+    "active_checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json",
+    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json"
   },
   "last_transition": {
-    "event_id": "EVT-P0-20261023-147",
-    "event_type": "T047_A03_EXTRACTION_RUNNING",
-    "previous_state_revision": 146,
-    "state_revision": 147,
-    "occurred_at_utc": "2026-10-23T06:17:49.3178154Z",
+    "event_id": "EVT-T04-ONLY-20261023-166",
+    "event_type": "T-04.13_CLAIM",
+    "previous_state_revision": 165,
+    "state_revision": 166,
+    "occurred_at_utc": "2026-10-23T16:58:57.677060Z",
     "actor": "coordinator",
-    "run_id": "RUN-20261023-P0-05",
-    "task_id": "T-04.7",
-    "attempt_id": "T-04.7-A03",
-    "reason": "Record exact active wrapper/child/native identities after successful manual UAC and before waiting for extraction",
+    "run_id": "RUN-T-04.13-20261023",
+    "task_id": "T-04.13",
+    "attempt_id": "T-04.13-A01",
+    "reason": "Claim exact independently reviewed Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
     "changes": {
       "run_control": {
         "autorun_authorized": true,
         "authorized_scope": [
-          "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+          "T-04 ONLY; no update/upgrade; no T-05 or other root tasks"
         ],
-        "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+        "authorization_ref": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-02",
@@ -1959,157 +2315,134 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "active_task_id": "T-04.7",
-        "next_candidate_task_id": "T-04.7",
-        "run_id": "RUN-20261023-P0-05",
+        "active_task_id": "T-04.13",
+        "next_candidate_task_id": null,
+        "run_id": "RUN-T-04.13-20261023",
         "stop_latch": false,
-        "owner_run_id": "RUN-20261023-P0-05",
+        "owner_run_id": "RUN-T-04.13-20261023",
         "pending_questions": [],
         "stop_reason": null,
         "run_state": "IN_PROGRESS",
-        "resume_condition": "Observe existing A03 session/PIDs only; no duplicate launch"
-      },
-      "checkpoint_index": {
-        "active_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
-        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
+        "resume_condition": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite"
       },
       "tasks": {
-        "T-04.7": {
+        "T-04": {
           "definition_revision": 1,
-          "definition_sha256": "282fc68fe0051fbdba380956062d7f3e0ce64c7d4f57b076d79e06acc6c25258",
+          "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
           "depends_on": [
-            "T-04.6"
+            "T-02",
+            "T-03"
           ],
-          "parent_task_id": "T-04",
-          "required_verification_revision": 1,
-          "manifest_ref": "contracts/task-manifests/T-04.7.json",
+          "verification_state": "NOT_RUN",
+          "manifest_ref": "contracts/task-manifests/T-04.json",
+          "implementation_state": "PARTIAL",
+          "attempt_id": "T-04-A01",
+          "started_at_utc": "2026-10-22T13:56:05.4443845Z",
+          "attempts": 1,
+          "command_in_flight": null,
+          "impact_change_refs": [
+            "docs/changes/CHG-T04-UAC-20261023-01.md",
+            "docs/changes/CHG-T04-PG-LOOPBACK-20261023-01.md",
+            "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md"
+          ],
           "decision_refs": [
-            "docs/decisions/DEC-OPEN10-20261022.md",
             "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
             "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
           ],
-          "dependency_evidence_refs": [
-            "docs/verification/T-04.6/output-review-001.json",
-            "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+          "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
+          "checkpoint_sha256": "9e19fc06342f9f83c84ab9756a664e4e7ccb624122aa7f8e2724fdfaa9c1789d",
+          "checkpoint_ref": "docs/checkpoints/T-04/preparation-034-first-start-research.json",
+          "updated_at_utc": "2026-10-23T16:58:57.677060Z",
+          "next_safe_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite",
+          "manifest_fingerprint": "ef3be04d160dba16724fb7bcec85e3f0426a50a52e8b874a04916de5b0401d8b",
+          "subtask_ids": [
+            "T-04.1",
+            "T-04.2",
+            "T-04.3",
+            "T-04.4",
+            "T-04.5",
+            "T-04.6",
+            "T-04.7",
+            "T-04.8",
+            "T-04.9",
+            "T-04.10",
+            "T-04.11",
+            "T-04.12",
+            "T-04.13"
           ],
-          "candidate_attempt_id": "T-04.7-A03",
-          "impact_change_refs": [
-            "docs/changes/CHG-T047-20261023-01.md",
-            "docs/changes/CHG-T047-A02-20261023-01.md",
-            "docs/changes/CHG-T047-A03-20261023-01.md"
-          ],
-          "candidate_manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
-          "attempt_id": "T-04.7-A03",
-          "candidate_review_state": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
-          "attempts": 3,
-          "blockers": [],
-          "verification_state": "NOT_RUN",
-          "manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
-          "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+          "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
           "owner_run_id": "RUN-20261023-P0-05",
-          "started_at_utc": "2026-10-23T06:17:14.9872186Z",
-          "approved_scope": [
-            ".tools/pg-first-start-003/stage/**",
-            ".tools/pg-first-start-003/temp/**",
-            ".tools/pg-first-start-003/logs/**",
-            "docs/postgres-staging.json",
-            "docs/verification/T-04.7/attempt-003/launch-start.json",
-            "docs/verification/T-04.7/attempt-003/launch-return.json",
-            "docs/verification/T-04.7/attempt-003/launch-pending.json",
-            "docs/verification/T-04.7/attempt-003/launch-completed.json",
-            "docs/verification/T-04.7/attempt-003/launch-error.json",
-            "docs/verification/T-04.7/attempt-003/child-start.json",
-            "docs/verification/T-04.7/attempt-003/child-failure.json",
-            "docs/verification/T-04.7/attempt-003/host-before.json",
-            "docs/verification/T-04.7/attempt-003/host-after.json",
-            "docs/verification/T-04.7/attempt-003/extract-start.json",
-            "docs/verification/T-04.7/attempt-003/native-process.json",
-            "docs/verification/T-04.7/attempt-003/native-exit.json",
-            "docs/verification/T-04.7/attempt-003/extract-pending.json",
-            "docs/verification/T-04.7/attempt-003/extract-failure.json",
-            "docs/verification/T-04.7/attempt-003/extracted-files.json",
-            "docs/verification/T-04.7/attempt-003/extract-result.json"
-          ],
-          "status": "IN_PROGRESS",
-          "input_fingerprints": [
+          "blockers": [
             {
-              "path": "plan.md",
-              "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
-            },
-            {
-              "path": "requirement.md",
-              "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
-            },
-            {
-              "path": "docs/postgres-installer.json",
-              "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
-            },
-            {
-              "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
-              "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
-            },
-            {
-              "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
-              "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
-            },
-            {
-              "path": "docs/verification/T-04.5/discovery.ps1",
-              "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+              "blocker_id": "T04-A03-NATIVE-EXIT-UNKNOWN",
+              "type": "FAILED_CHILD",
+              "task_id": "T-04.7",
+              "evidence_ref": "docs/verification/T-04.7/reconcile-001/observation.json"
             }
           ],
-          "changed_files": [
-            ".tools/pg-first-start-002/temp (empty)",
-            ".tools/pg-first-start-002/logs (empty)",
-            "A02 immutable failure receipts/review",
-            "A03 manifest/scripts/impact/preparation; not executed",
-            ".tools/pg-first-start-003 temp/log/stage in progress",
-            "A03 immutable runtime receipts in progress"
+          "status": "IN_PROGRESS"
+        },
+        "T-04.13": {
+          "definition_revision": 1,
+          "definition_sha256": "d129f646c469c1f3076f7d19f169570e5af6affcff3a8fbec94d84374dd92b2f",
+          "definition_text": "T-04.13 | T-04.11,T-04.12 | Assess ordered actual GUI log and original initdb/config chronology for first-start boundary | T04 only/no update or upgrade",
+          "depends_on": [
+            "T-04.11",
+            "T-04.12"
           ],
+          "parent_task_id": "T-04",
+          "required_verification_revision": 1,
+          "manifest_ref": "contracts/task-manifests/T-04.13.json",
+          "manifest_fingerprint": "375e5e56331817364626b3bca120e2133ff18d236d672699976050b6dd0e4516",
+          "approval_ref": "docs/verification/T-04.13/manifest-review-001.json",
+          "approved_scope": [
+            "docs/verification/T-04.13/result.json",
+            "docs/verification/T-04.13/failure.json",
+            "docs/verification/T-04.13/pending.json",
+            "docs/verification/T-04.13/native-start-001.json",
+            "docs/verification/T-04.13/native-exit-001.json"
+          ],
+          "decision_refs": [
+            "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+            "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+          ],
+          "dependency_evidence_refs": [
+            "docs/verification/T-04.11/attempt-002/observation.json",
+            "docs/verification/T-04.11/attempt-002/output-review-001.json",
+            "docs/verification/T-04.10/attempt-002/native-start-005.json",
+            "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+            "docs/verification/T-04.10/pgserver.xml.in",
+            "docs/verification/T-04.10/installer.xml.in"
+          ],
+          "attempts": 1,
+          "attempt_id": "T-04.13-A01",
+          "started_at_utc": "2026-10-23T16:58:57.677060Z",
+          "status": "IN_PROGRESS",
+          "implementation_state": "NOT_STARTED",
+          "verification_state": "NOT_RUN",
+          "owner_run_id": "RUN-T-04.13-20261023",
+          "command_in_flight": null,
           "evidence_refs": [
-            "docs/verification/T-04.7/manifest-review-003.json",
-            "docs/verification/T-04.7/launch-error.json",
-            "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
-            "docs/verification/T-04.7/failure-review-001.json",
-            "docs/verification/T-04.7/attempt-002/launch-start.json",
-            "docs/verification/T-04.7/attempt-002/launch-return.json",
-            "docs/verification/T-04.7/attempt-002/launch-completed.json",
-            "docs/verification/T-04.7/attempt-002/launch-error.json",
-            "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
-            "docs/verification/T-04.7/attempt-002/failure-review-001.json",
-            "docs/verification/T-04.7/attempt-003/preparation-001.json",
-            "docs/verification/T-04.7/attempt-003/preparation-002.json",
-            "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
-            "docs/verification/T-04.7/attempt-003/launch-start.json",
-            "docs/verification/T-04.7/attempt-003/launch-return.json",
-            "docs/verification/T-04.7/attempt-003/child-start.json",
-            "docs/verification/T-04.7/attempt-003/host-before.json",
-            "docs/verification/T-04.7/attempt-003/extract-start.json",
-            "docs/verification/T-04.7/attempt-003/native-process.json"
+            "docs/verification/T-04.13/manifest-review-001.json"
           ],
-          "side_effects": [
-            "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
-            "Official signed installer extraction-only process PID 2864 running",
-            "No initdb/server/service/final GUI installation authorized by this unit"
+          "blockers": [],
+          "impact_change_refs": [
+            "docs/changes/CHG-T04-FIRSTSTART-EVIDENCE-20261023-01.md"
           ],
-          "command_in_flight": {
-            "session_id": 1744,
-            "wrapper": "docs/verification/T-04.7/attempt-003/stage.ps1",
-            "elevated_child_pid": 8148,
-            "native_pid": 2864,
-            "started_at_utc": "2026-10-23T06:17:21.956926Z",
-            "state": "RUNNING"
-          },
-          "implementation_state": "IN_PROGRESS",
-          "next_safe_action": "Observe existing session 1744 / child 8148 / native 2864 only; no relaunch; capture actual exit and receipts",
-          "updated_at_utc": "2026-10-23T06:17:49.3178154Z",
-          "checkpoint_ref": "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json",
-          "last_completed_step": "A03 wrapper session 1744 launched once; child PID 8148 passed admin/policy/host-before guards and extraction-only native PID 2864 is running",
-          "checkpoint_sha256": "8ccb44b02f7ecfc45f26d7d395b45ce52147af458edb4600734839dc3c80c75b"
+          "updated_at_utc": "2026-10-23T16:58:57.677060Z",
+          "checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json",
+          "checkpoint_sha256": "5ce50522d19eb3deab3ef40951c169a348274004727f942c8ce5096048c2bcfd",
+          "last_completed_step": "Claim exact independently reviewed Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
+          "next_safe_action": "Run exact first-start assessment once, selected log/config/timezone reads only; no update/upgrade/reinstall or past evidence overwrite"
         }
+      },
+      "checkpoint_index": {
+        "active_checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json",
+        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.13/claim-001.json"
       }
     },
     "evidence_refs": [
-      "docs/checkpoints/T-04.7/attempt-013-a03-extraction-running.json"
+      "docs/verification/T-04.13/manifest-review-001.json"
     ]
   }
 }

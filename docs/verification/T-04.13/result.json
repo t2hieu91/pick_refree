@@ -1,0 +1,134 @@
+{
+  "task_id": "T-04.13",
+  "result": "READONLY_FIRST_START_EVIDENCE_ASSESSMENT",
+  "observed_at_utc": "2026-10-23T16:59:01.394106+00:00",
+  "installer_log_sha256": "ada11ed9fbd816facdaf13fda5da411a9c1fa1473ada0041ae8a37f1eb3b593e",
+  "native_log_date": "2026-10-23",
+  "native_log_initial_clock": "21:30:07",
+  "recorded_windows_timezone": {
+    "native_local_now": "2026-10-23T23:59:01.2465219+07:00",
+    "base_offset_minutes": 420,
+    "id": "SE Asia Standard Time",
+    "historical_offset_minutes": 420,
+    "utc_now": "2026-10-23T16:59:01.2425219Z"
+  },
+  "client_timezone_for_user_reports": "Asia/Bangkok",
+  "ordered_log_events": [
+    {
+      "line": 119,
+      "kind": "EXACT_EXISTING_CLUSTER_RECOGNIZED",
+      "native_clock": "21:30:15",
+      "timestamp_mode": "ON_LINE",
+      "utc_if_recorded_windows_offset_applies": "2026-10-23T14:30:15+00:00"
+    },
+    {
+      "line": 181,
+      "kind": "EXACT_EXISTING_CLUSTER_RECOGNIZED",
+      "native_clock": "21:30:22",
+      "timestamp_mode": "ON_LINE",
+      "utc_if_recorded_windows_offset_applies": "2026-10-23T14:30:22+00:00"
+    },
+    {
+      "line": 5178,
+      "kind": "NETWORKSERVICE_REGISTRATION",
+      "native_clock": "21:32:46",
+      "timestamp_mode": "NEAREST_PRECEDING_CLOCK",
+      "utc_if_recorded_windows_offset_applies": "2026-10-23T14:32:46+00:00"
+    },
+    {
+      "line": 5221,
+      "kind": "INSTALLATION_COMPLETED",
+      "native_clock": "21:32:49",
+      "timestamp_mode": "NEAREST_PRECEDING_CLOCK",
+      "utc_if_recorded_windows_offset_applies": "2026-10-23T14:32:49+00:00"
+    },
+    {
+      "line": 5223,
+      "kind": "INSTALLER_EXIT0",
+      "native_clock": "21:33:01",
+      "timestamp_mode": "NEAREST_PRECEDING_CLOCK",
+      "utc_if_recorded_windows_offset_applies": "2026-10-23T14:33:01+00:00"
+    }
+  ],
+  "original_initdb_start": {
+    "phase": "INITDB",
+    "pid": 16872,
+    "argv": [
+      "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage\\bin\\initdb.exe",
+      "--username=postgres",
+      "--auth=scram-sha-256",
+      "--encoding=UTF8",
+      "--locale-provider=builtin",
+      "--locale=C",
+      "--builtin-locale=C.UTF-8",
+      "--no-clean",
+      "--no-instructions",
+      "--pgdata=D:\\PickRefereeData\\PostgreSQL18\\data",
+      "--pwfile=D:\\PickRefereeData\\PostgreSQL18\\secrets\\initdb.pw",
+      "-c",
+      "listen_addresses=127.0.0.1,::1",
+      "-c",
+      "port=5432",
+      "-c",
+      "timezone=UTC",
+      "-c",
+      "password_encryption=scram-sha-256"
+    ],
+    "utc": "2026-10-23T12:11:03.590438+00:00"
+  },
+  "original_initdb_exit": {
+    "phase": "INITDB",
+    "pid": 16872,
+    "returncode": 0,
+    "stdout_sha256": "5e1b44c306dd3e6a42f42f9a31ce1382569974faba91c307ada3d7f19d869926",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utc": "2026-10-23T12:11:12.323260+00:00"
+  },
+  "observed_postmaster_start_utc": "2026-10-23T13:32:48.181497+00:00",
+  "config_evidence": {
+    "postgresql.conf": {
+      "sha256": "4fdcceb8d83903fb228e5d354e7110e18bdd429abeb6139afa35d91979560a61",
+      "matches_current_reviewed_observation": true,
+      "last_write_utc": "2026-10-23T12:11:03.833280+00:00",
+      "mtime_within_initdb_interval": true,
+      "mtime_precedes_observed_postmaster": true
+    },
+    "pg_hba.conf": {
+      "sha256": "0c8dc6e6e57399790417a6e13b3a8e1b5e27aa19708a2122148fbfe3bdcecd42",
+      "matches_current_reviewed_observation": true,
+      "last_write_utc": "2026-10-23T12:11:03.835283+00:00",
+      "mtime_within_initdb_interval": true,
+      "mtime_precedes_observed_postmaster": true
+    },
+    "postgresql.auto.conf": {
+      "sha256": "ef0843fce52217a6815d36e76a88f618494c851efc3eb9e1a794fe0d8dccdd81",
+      "matches_current_reviewed_observation": true,
+      "last_write_utc": "2026-10-23T12:11:03.833280+00:00",
+      "mtime_within_initdb_interval": true,
+      "mtime_precedes_observed_postmaster": true
+    }
+  },
+  "installer_source_hashes": {
+    "pgserver.xml.in": "8826a26e12eadd248362b1ab9a9fe43b6d393c1b9503bf64fd7b111e98f545df",
+    "installer.xml.in": "aface112790b7f8200db91075dc3ce5952e405f30085b731b8fd8f6bd878b1ed"
+  },
+  "causal_chain_checks": {
+    "initdb_actual_exit0": true,
+    "initdb_loopback_argument_explicit": true,
+    "actual_gui_exact_cluster_marker_before_registration": true,
+    "log_has_no_initcluster_execution_record": true,
+    "registration_before_complete_exit0": true,
+    "config_hashes_still_match_current_assessment": true,
+    "postgresql_conf_generated_during_original_initdb": true,
+    "postgresql_conf_lastwrite_before_current_postmaster": true
+  },
+  "all_machine_checked_chain_conditions": true,
+  "requires_independent_source_and_temporal_review": true,
+  "limitations": [
+    "Current timezone rules alone cannot prove historical Windows timezone setting never changed",
+    "Filesystem mtimes are corroboration, not cryptographic historical attestation",
+    "No historical packet capture; do not rewrite earlier observation first-startfalse",
+    "Original A03 nativeexitUNKNOWN and A02ACL failure remain historical facts"
+  ],
+  "no_external_mutation_or_upgrade": true
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.8",
+  "attempt_id": "T-04.8-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T11:24:07.978362Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Read-only T-04.8 source assessment independently VERIFIED; runtime/deployment and parent still incomplete",
+  "next_safe_action": "Prepare distinct staged-tool validation/cluster/GUI manifests with exact trust, first-start and secret gates; never re-run A03",
+  "command_in_flight": null,
+  "checks": [
+    "docs/verification/T-04.8/manifest-review-001.json",
+    "docs/verification/T-04.8/assessment.json",
+    "docs/verification/T-04.8/output-review-001.json"
+  ],
+  "side_effects": [
+    "Source-only assessment; no stage tool/server/installer action"
+  ]
+}

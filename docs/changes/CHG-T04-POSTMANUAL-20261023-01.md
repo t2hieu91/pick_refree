@@ -1,0 +1,9 @@
+# T-04 postmanual reconciliation
+
+Authority: AUTH-T04-RESUME-NO-UPGRADE-20261023 and original T04-only scope. No update/upgrade. Current snapshot158 still refers to A02 running, but immutable native005 initdb0/native006 ACL1 and failureJSON prove stopped failure; external user subsequently installed manually. Record actual A02FAILED, never claim old DoD passed from later installation.
+
+Preparation allowlist: this impact record; docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md; contracts/task-manifests/T-04.11.json; docs/verification/T-04.11/*; docs/verification/T-04/coordinate-precluster-a02-failure.py; docs/verification/T-04/coordinate-postmanual.py; docs/verification/T-04.10/attempt-002/failure-review-002.json,failure-coordination-review-002.json,failure-state-result-002.json; future exact child candidates/reviews only within current authorization.
+
+Failure-metadata execution after exact independent approval only:158->159, docs/checkpoints/T-04.10/failure-a02-006.json,state-before-r158-failure.json; docs/.task-status-t04-r159.tmp; state/history/handoff/existing exclusive lock. No definition/graph/OPEN/other task changes, no external runtime writes. Verify matching snapshot/history/checkpoint/handoff and pinned source before next work.
+
+Postmanual assessment proposed as .11: read-only host service/listener/process/registry and selected existing PostgreSQL configuration, logs, data ACL metadata; six installed binary hashes vs reviewed stage; DPAPI in-memory credential to psql only SELECT with default_transaction_read_only=on via child environment, no secret args/output. No server/service/ACL/secret/data mutation or new dependency/tool execution. Output candidate assessment only with explicit historical-first-start proof limits; exact implementation/manifest/coordination review and claim before observer execution. Original .7/.10 remain failed. No automatic VERIFIED for parent.

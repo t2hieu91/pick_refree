@@ -1,0 +1,7 @@
+{
+  "phase": "READONLY_SQL_::1",
+  "pid": 7744,
+  "returncode": 0,
+  "stdout_sha256": "e9e7d2ad23896fcac5facdd6e097bf7627250353891eb120e69526b245fd59e1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

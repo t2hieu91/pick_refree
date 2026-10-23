@@ -1,0 +1,37 @@
+{
+  "task_id": "T-04.12",
+  "attempt_id": "T-04.12-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T04_UNIT_OUTPUT_ONLY",
+  "manifest_sha256": "1dff7374eff83fc1ac14caea402f1bcc96ae4bbfcb48ceeaf0aa15cf40b76f95",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.12/result.json",
+      "sha256": "19585079a66b87e53f63c0b616ea5b93184ec454521bf087ab29690267ded092"
+    },
+    {
+      "path": "docs/verification/T-04.12/deletion-intent.json",
+      "sha256": "459e1f61667902a05abe39e6a3038be3c4261c5f13ad1b1d944fb653cc39b720"
+    },
+    {
+      "path": "docs/verification/T-04.12/native-start-001.json",
+      "sha256": "d9db23af4cf7ccfd332bd317a8fba8add6299439ed4ac2e9e79859bbf68242b0"
+    },
+    {
+      "path": "docs/verification/T-04.12/native-exit-001.json",
+      "sha256": "517d65eec57df455e33fab00659e0e8913f991e9503463560f15c4f03f752de8"
+    }
+  ],
+  "checks": [
+    "Independent actual164 snapshot/event/other-task/parent manifest consistencyPASS",
+    "Read exact result/deletion-intent/native start+exit; diagnosticPID20408 trueexit0/emptystderr and exact delete scope corroborated",
+    "Independent fresh hostread-only check: exact initdb.pw absent, DPAPIcipher current hash unchanged7a31654ab1840bf75cc88e852d28645a05e08f2dd9fa66daaa0d3fe35629e0e9",
+    "Private owner/current-System-Admins full-right SID set preserved; no plaintext read by reviewer",
+    "Result records memory-only secret comparison/nootherexternalmutation/no update or upgrade; source permits only exact temporaryfileunlink"
+  ],
+  "limits": [
+    "Cleanup only: protected credential/service/data/config retained; no server restart/repair/install/update/upgrade",
+    "Historicalfailedattempts retained and parent incomplete",
+    "This output approval covers exactly four descriptor outputs and exact manifest; no broader runtime or metadata authority"
+  ]
+}

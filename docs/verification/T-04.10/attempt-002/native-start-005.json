@@ -1,0 +1,26 @@
+{
+  "phase": "INITDB",
+  "pid": 16872,
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\pg-first-start-003\\stage\\bin\\initdb.exe",
+    "--username=postgres",
+    "--auth=scram-sha-256",
+    "--encoding=UTF8",
+    "--locale-provider=builtin",
+    "--locale=C",
+    "--builtin-locale=C.UTF-8",
+    "--no-clean",
+    "--no-instructions",
+    "--pgdata=D:\\PickRefereeData\\PostgreSQL18\\data",
+    "--pwfile=D:\\PickRefereeData\\PostgreSQL18\\secrets\\initdb.pw",
+    "-c",
+    "listen_addresses=127.0.0.1,::1",
+    "-c",
+    "port=5432",
+    "-c",
+    "timezone=UTC",
+    "-c",
+    "password_encryption=scram-sha-256"
+  ],
+  "utc": "2026-10-23T12:11:03.590438+00:00"
+}

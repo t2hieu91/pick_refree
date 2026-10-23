@@ -1,0 +1,16 @@
+{
+  "task_id":"T-04.7",
+  "attempt_id":"T-04.7-A03-RECONCILE-001",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_RECONCILIATION_EXECUTION_ONLY",
+  "supersedes":"docs/verification/T-04.7/reconcile-001/manifest-review-001.json",
+  "fingerprints":[
+    {"path":"contracts/task-manifests/T-04.7-reconcile-001.json","sha256":"3d3ad91733ab9b1d05d65b18288ac120eba6f7524ffd2b0f41415b50b79a34ab"},
+    {"path":"docs/verification/T-04.7/reconcile-001/observe.ps1","sha256":"5c07bacb622f88e55509926968b68734eb1f329ffa4b85d6b48c6d2ecbc795a4"},
+    {"path":"docs/changes/CHG-T04-RECONCILE-20261023-01.md","sha256":"940063153bc0d9a4c4194754056830fb8c52587308a91b1295ce2a16e442554a"},
+    {"path":"docs/decisions/AUTH-T04-20261023-ONLY.md","sha256":"172d6b9c97f8db99f601db03ceafb34da602a5cef202ba15940f472d797ca0b0"}
+  ],
+  "checks":["Reread amended exact manifest/impact; observer unchanged","Coordinator temporary snapshot paths r148/r149 explicitly allowed","All review-001 technical findings and execution constraints retained"],
+  "constraints":["No Windows token elevation/RunAs/UAC or persistent execution policy change","Authorized sandbox require_escalated for exact read-only host CIM access is permitted","Only reconciliation evidence approved; native UNKNOWN, wrapper FAILED, no retroactive VERIFIED","Independent output review mandatory; no recovery/deployment approval"],
+  "observer_executed_by_reviewer":false
+}

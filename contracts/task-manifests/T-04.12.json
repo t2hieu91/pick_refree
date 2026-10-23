@@ -1,0 +1,93 @@
+{
+  "task_id": "T-04.12",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Remove exact protected temporary initdb pwfile after current authentication validation",
+  "objective": "Delete only the no-longer-needed temporary initdb.pw while preserving the working DPAPI credential and all service/data/config state",
+  "depends_on": [
+    "T-04.11"
+  ],
+  "requirement_ids": [
+    "ENV-03",
+    "ENV-04",
+    "EXEC-02",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-20261023-ONLY.md",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-TEMP-SECRET-CLEANUP-20261023-01.md",
+  "open_gates": [],
+  "input_files": [
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json",
+    "docs/verification/T-04.10/runner.py"
+  ],
+  "allowed_files": [
+    "docs/verification/T-04.12/result.json",
+    "docs/verification/T-04.12/failure.json",
+    "docs/verification/T-04.12/pending.json",
+    "docs/verification/T-04.12/deletion-intent.json",
+    "docs/verification/T-04.12/native-start-001.json",
+    "docs/verification/T-04.12/native-exit-001.json"
+  ],
+  "allowed_delete": [
+    "D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw only; no recursive delete"
+  ],
+  "read_only_external_scope": [
+    "Selected private directory/file ACL/owner/metadata",
+    "DPAPI cipher and temporary plaintext memory-only comparison, never output or hash plaintext",
+    "WindowsPS5 existing policy/CIM no initdb process; no policy changes"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.12.json",
+    "docs/verification/T-04.12/*",
+    "docs/checkpoints/T-04.12/*.json",
+    "docs/verification/T-04/coordinate-unit.py",
+    "docs/verification/T-04/coordinate-unit-tests.py",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock",
+    "docs/.task-status-t04-r164.tmp",
+    "docs/.task-status-t04-r165.tmp"
+  ],
+  "protected_paths": [
+    "superuser.dpapi and all other private files/data/service/config/ACL",
+    "plan.md",
+    "requirement.md",
+    "Original failed attempts/evidence/OPEN",
+    "Installed tools/SDK/Windows; no update/upgrade",
+    "All tasks outside T04"
+  ],
+  "behavior": "Fresh exact private ACL/owner and no-initdb check; DPAPI vs65-byte file comparison in memory; immutable deletion intent; delete only resolved ordinary exact pwfile; verify absent and unchanged cipher",
+  "preconditions": [
+    ".11 current VERIFIED assessment and both authenticated read-only SQL endpoints",
+    "Exact manifest/source/metadata approvals and claim",
+    "Private root protected,current owner,exact onlycurrent/SYSTEM/Admin full",
+    "Unchanged294-byte reviewed cipher,65-byte pwfile,ordinary paths,stable file identity before unlink"
+  ],
+  "command": "Pinned Python -I -B docs/verification/T-04.12/cleanup.py once after review/claim",
+  "error_cases": [
+    "Any unexpected path/reparse/owner/grant/size/hash/process drift",
+    "Secret mismatch",
+    "Timeout or native diagnostic failure; no delete",
+    "Evidence write/delete failure preserves status and prevents blind retry"
+  ],
+  "checks": [
+    "Independent source/scope/pins",
+    "Private ACL and no-initdb actual read-only probe",
+    "Secret compare memory-only/no plaintext output or hash",
+    "Exact pwfile absent and cipher unchanged",
+    "Independent output review"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Exact temporary file removed with current protected credential unchanged and independently reviewed output; no other external mutation, no parent VERIFIED",
+  "resume": "Reconcile receipts/deletion-intent/existence; never recreate plaintext or rerun blind"
+}

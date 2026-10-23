@@ -1,0 +1,15 @@
+{
+  "task_id": "T-04.12",
+  "result": "EXACT_TEMPORARY_PWFILE_REMOVED",
+  "observed_at_utc": "2026-10-23T16:50:51.162144+00:00",
+  "plaintext_removed": true,
+  "protected_cipher_unchanged": true,
+  "cipher_bytes": 294,
+  "secret_compared_in_memory": true,
+  "private_acl_readonly_result": {
+    "restricted_private_acl": true,
+    "no_initdb_process": true
+  },
+  "other_external_mutations": false,
+  "no_update_upgrade": true
+}

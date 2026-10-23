@@ -1,0 +1,87 @@
+{
+  "task_id": "T-04.14",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Read-only installed Flutter Android JBR and cached-build-tool eligibility assessment",
+  "objective": "Confirm actual bundled Dart/JBR/Android binary versions and hash selected cached SDK sources/artifacts; identify installed template-compatible components without invoking Flutter updaters",
+  "depends_on": [
+    "T-04.2",
+    "T-04.3",
+    "T-04.4",
+    "T-04.13"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-07",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-40",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-SDK-ASSESSMENT-20261023-01.md",
+  "open_gates": [],
+  "input_files": [
+    "docs/toolchain-discovery.json",
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/output-review-001.json"
+  ],
+  "read_only_external_scope": [
+    "D:/flutter selected cached metadata/stamps/snapshot/Dartbinary and flutter_tools command/cache/Androidtemplate source, no source modification",
+    "Existing AndroidStudio product-info/JBR release/java binary, SDK selected package.xml/AAPT2/ADB version only/licenses metadata",
+    "Existing user Gradle9.3.1 distribution directory eligibility only; never wrapper/Gradle startup"
+  ],
+  "allowed_files": [
+    "docs/verification/T-04.14/result.json",
+    "docs/verification/T-04.14/failure.json",
+    "docs/verification/T-04.14/pending.json",
+    "docs/verification/T-04.14/native-start-*.json",
+    "docs/verification/T-04.14/native-exit-*.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.14.json",
+    "docs/verification/T-04.14/*",
+    "docs/checkpoints/T-04.14/*.json",
+    "docs/verification/T-04/coordinate-unit.py",
+    "docs/.task-status-t04-r168.tmp",
+    "docs/.task-status-t04-r169.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Installed SDK/tools/cache/settings/license contents, no update/upgrade/install",
+    "plan.md",
+    "requirement.md",
+    "Product roots/T05 and all other tasks",
+    "All PostgreSQL data/service/config/secret/evidence"
+  ],
+  "preconditions": [
+    "Exact source/manifest/coordination approval and claim; verified dependencies",
+    "Ordinary exact installed paths; fixed Flutter3.47.1/Dart3.13.1 and coherent existing engine stamps",
+    "All selected expected Androidtemplate components already installed; otherwise stop before dependent work",
+    "No wrapper/snapshot/SDKmanager/ADBserver/Gradle command or network dependency operation"
+  ],
+  "command": "Pinned Python -I -B docs/verification/T-04.14/assess.py; existing dart --version, java -version, aapt2 version, adb version only",
+  "checks": [
+    "Source/method/privacy/read-only scope reviewed",
+    "Four native version exits0 and binaryhashes",
+    "Actual selected package metadata/template/Gradle cache existence",
+    "Before/after selected SDK source/artifact hashes equal",
+    "Independent output review, no build/doctor/license acceptance claim"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Reviewed installed-toolchain eligibility assessment with precise versions/hashes/limits; later compatibility/build unit still required",
+  "resume": "On missing path/component or failed probe preserve outputs, no update/upgrade/automatic SDK repair"
+}

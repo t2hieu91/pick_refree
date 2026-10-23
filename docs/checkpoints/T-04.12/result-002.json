@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.12",
+  "attempt_id": "T-04.12-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:53:18.077684Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Independent current output review completed: Remove exact protected temporary initdb pwfile after current authentication validation",
+  "next_safe_action": "Prepare/review read-only first-start evidence assessment and remaining exact toolchain compatibility units; no update/upgrade or T05",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.12/manifest-review-001.json",
+    "docs/verification/T-04.12/result.json",
+    "docs/verification/T-04.12/deletion-intent.json",
+    "docs/verification/T-04.12/native-start-001.json",
+    "docs/verification/T-04.12/native-exit-001.json",
+    "docs/verification/T-04.12/output-review-001.json"
+  ]
+}

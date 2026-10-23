@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.12",
+  "attempt_id": "T-04.12-A01",
+  "manifest_ref": "contracts/task-manifests/T-04.12.json",
+  "manifest_review_ref": "docs/verification/T-04.12/manifest-review-001.json",
+  "manifest_approval_result": "APPROVED_EXACT_TEMPORARY_PWFILE_CLEANUP_ONLY",
+  "claim_from_revision": 163,
+  "claim_state_sha256": "144fdd0136f238b708be536d3c382e17c28a4221c38c53662b6e80d27f31d121",
+  "parent_before_sha256": "c028528dad1f483184fcfc9718c9f16cdbe2377ddc82557889ae6f42d5b4d6be",
+  "parent_after_sha256": "29c829c80e27901bc08d06aaf55a09a789886f897d04f5e7557e12eec3c77ce3",
+  "output_refs": [
+    "docs/verification/T-04.12/result.json",
+    "docs/verification/T-04.12/deletion-intent.json",
+    "docs/verification/T-04.12/native-start-001.json",
+    "docs/verification/T-04.12/native-exit-001.json"
+  ],
+  "execute_next_action": "Run exact reviewed cleanup.py once; delete only protected temporary initdb.pw; no tool/system/service/config update or upgrade",
+  "finish_next_action": "Prepare/review read-only first-start evidence assessment and remaining exact toolchain compatibility units; no update/upgrade or T05"
+}

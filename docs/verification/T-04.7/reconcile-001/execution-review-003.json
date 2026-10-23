@@ -1,0 +1,16 @@
+{
+  "task_id":"T-04.7",
+  "attempt_id":"T-04.7-A03-RECONCILE-002",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_RECONCILIATION_EXECUTION_ONLY",
+  "fingerprints":[
+    {"path":"contracts/task-manifests/T-04.7-reconcile-002.json","sha256":"a22617722f2f626a44e3120c942a87e905c44dc06ca69c158d728dc3a0e2c564"},
+    {"path":"docs/changes/CHG-T04-RECONCILE-20261023-02.md","sha256":"e6a8cb70344cc5c2fc03f672b92feb6390d15b5e7790181004dad38505288320"},
+    {"path":"docs/verification/T-04.7/reconcile-001/observe-002.ps1","sha256":"b212064dfe6536ff2bbfc536909d80c117533b80bd0e05f48cb6ae8205c44e69"},
+    {"path":"docs/verification/T-04.7/reconcile-001/coordinate-json.py","sha256":"1bfa04b37a44a42f589f3dfe1a890cc89978f8382700dbf9377f4b0d37208d7e"}
+  ],
+  "checks":["Read exact revised manifest/impact/observer/coordinator","Independent PS5 AST syntax parse; no observer execution","Independent extracted Canon/HashText/CanonHash tests preserve mixed string/null/int/bool values, distinguish same-length different strings, singleton array/scalar and empty array/null","Independent standard Python coordinator validate(current149,baseline147) PASS without mutation","Pinned metadata repair output approved; revised coordinator uses standard JSON and validates before commits","Read-only observer source pins/ordinary paths/host probes/guarded inventory and CreateNew receipt only"],
+  "constraints":["Fixed pinned System32 PowerShell and Python executable hashes from metadata-repair approval must match","Claim exactly149->150 and Finish exactly150->151 through pinned Python -I -B with parent FileShare.None lock; no old coordinator reuse","Observer/discovery source loaded only from exact pinned reviewed text; all configured execution-policy scopes Undefined; no RunAs/UAC or policy/configuration change","Sandbox require_escalated is permitted solely to obtain authorized host read-only CIM access","Validate snapshot/history/checkpoint/handoff and other tasks after each coordination transition before more action","No installer retry, staged executable invocation, restricted-temp traversal, cleanup, database/server/service action","Independent observation output review required; any denied mandatory probe/process conflict/host drift blocks recovery","No retroactive A03 native-exit zero/PASS/VERIFIED and no parent completion approval"],
+  "limits":["Exact reconciliation unit only; future recovery needs new manifest/impact/review","T-04 isolated smoke/lock boundary interpretation accepted under plan17.1, without claiming future app/LAN/ACK/backup verification"],
+  "observer_executed_by_reviewer":false
+}

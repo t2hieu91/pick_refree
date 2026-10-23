@@ -1,0 +1,23 @@
+{
+  "task_id":"T-04.8",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_ASSESSMENT_EXECUTION_ONLY",
+  "fingerprints":[
+    {"path":"contracts/task-manifests/T-04.8.json","sha256":"0a24a101c250e5dddff55b30d596063ff198437086e7517362d73ca75bf77d17"},
+    {"path":"docs/verification/T-04.8/assess-stage.py","sha256":"245900c1d6b3aa0305fa56e6c4ba33025ac952b7d0365cfc4b3e66a7d2e34617"},
+    {"path":"docs/changes/CHG-T04-ASSESS-STAGE-20261023-01.md","sha256":"ce349e3931046401de2d171761601aa048cd17e8d13df05366d412a56f0fe712"},
+    {"path":"docs/verification/T-04/remaining-work-20261023.md","sha256":"26c216adfa576dc6d38d4868d918a1d0edc44c3c5178fee61bcd606d8d33c38d"},
+    {"path":"docs/postgres-installer.json","sha256":"456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"},
+    {"path":"docs/verification/T-04.6/output-review-001.json","sha256":"773a7a55d8bc30a10d870525ecd15f3163cd37e6b36b30a5485d7ba770573c5c"},
+    {"path":"docs/verification/T-04.7/attempt-003/extract-start.json","sha256":"a5c90422a89630795a9e8df6c5fbeb2e8c7a6884fb5739e4a11b3046b15212ea"},
+    {"path":"docs/verification/T-04.7/attempt-003/native-exit.json","sha256":"938abb02d502cfd2759d0be5d334642af59f946f9740eab9db880318179e511a"},
+    {"path":"docs/verification/T-04.7/attempt-003/launch-completed.json","sha256":"3825da90f53f8680c7547ab779104157a13ff37aa1b531cd79f7c68d784055a5"},
+    {"path":"docs/verification/T-04.7/reconcile-001/observation.json","sha256":"0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf"},
+    {"path":"docs/verification/T-04.7/reconcile-001/output-review-001.json","sha256":"a896e2533f90f330b7cb3a857dd89b87fe4222b85782ab83ce8ff3b6d87a9769"},
+    {"path":"docs/verification/T-04/first-start-procedure-001/procedure.md","sha256":"692456248f82ca583d96cef92a40763dba54f033fedee0c9035db33956a3ed6d"},
+    {"path":".tools/pg-first-start-003/stage/installer/server/initcluster.ps1","sha256":"17b139c1a9cf4bb95c9b086d0560ab6aa005fd1527e4052fe29a8ede66c63527"}
+  ],
+  "checks":["Exact source/manifest/impact/remaining-plan read; standard Python AST syntax parse PASS","All input hashes independently recomputed; installer current bytes match acquired artifact hash","Independent prior reconciliation output review confirms selected host/process/probe gates clear","No staged executable invocation; source-only wildcard detection and truthful no-operational-use fields","Read-only assessment may consume failed extraction artifacts without declaring extraction success"],
+  "constraints":["Claim/add child graph only through separately reviewed coordination patch before execution","Pinned Python3.14.9 executable e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a -I -B","Write only immutable assessment.json; no installer/staged tools/cluster/server/service/config/secret action","Operational recovery and original T-04.7 verification remain unapproved","Independent output review required; source-level branch descriptions do not prove GUI behavior"],
+  "assessment_executed_by_reviewer":false
+}

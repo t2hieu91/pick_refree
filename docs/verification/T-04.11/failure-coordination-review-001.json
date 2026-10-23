@@ -1,0 +1,50 @@
+{
+  "task_id": "T-04.11",
+  "attempt_id": "T-04.11-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_POSTMANUAL_A01_FAILURE_TRANSITION_ONLY",
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04/coordinate-postmanual-failure.py",
+      "sha256": "518307d17d646ca9ad3a2eccf2840d411aa95cd3bf9deb455057f4bc2ff84317"
+    },
+    {
+      "path": "docs/changes/CHG-T04-POSTMANUAL-POLICY-20261023-01.md",
+      "sha256": "a3a64bca6c6e5de4ef3f9c14ac7bd42eed9322f59a1720e7f5a9e8db585e3ddf"
+    },
+    {
+      "path": "docs/verification/T-04.11/failure.json",
+      "sha256": "de0d30ddc6a4654d2e49420badad721487897dbd285417e4373ef625e0b4227a"
+    },
+    {
+      "path": "docs/verification/T-04.11/native-start-001.json",
+      "sha256": "ae81d3c27f94b6f6fd0a90c9b80f051d5f1d9704fbfaff16e7e89b4c1c9ac6b4"
+    },
+    {
+      "path": "docs/verification/T-04.11/native-exit-001.json",
+      "sha256": "a29afd65930a5f3f2b0ebef1e250e636b3e835418dde9988a3cd8c3c2afc9c64"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-precluster.py",
+      "sha256": "51877a0ebdc4478cd3477fad11cf782527d432e0f7430c8533451046ed99d57f"
+    },
+    {
+      "path": "docs/verification/T-04.11/failure-review-001.json",
+      "sha256": "a5997ecfc0bcdd881156c90870da1ee4e89100e3473261b17bfd346640f92438"
+    }
+  ],
+  "checks": [
+    "Read exact narrow metadata source/impact; independent Python AST parsePASS",
+    "Independent160 currenthash/event consistencyPASS",
+    "Independent fixedPS5 PSSecurityException diagnostic and native001exit1 failure evidence corroborated",
+    "Pinned original helper runpy definitions only; oldmain not called",
+    "Only .11FAILED/parentblocked/latch metadata; JSON/DAG/other-task/OPEN guards",
+    "Exclusive-parent-lock/CAS/immutable backup+checkpoint/atomic snapshot readback before audit/handoff"
+  ],
+  "constraints": [
+    "Exactly160->161 once using pinned Python -I -B and existing parent FileShare.None lock",
+    "Validate full committed metadata and unchanged tasks/sources/OPEN before next work",
+    "No policy/runtime/secret/ACL/service update or old observer retry",
+    "New A02 source-command variant requires its independent approval/claim; no retroactiveA01PASS"
+  ]
+}

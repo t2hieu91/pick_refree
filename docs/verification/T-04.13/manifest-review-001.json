@@ -1,0 +1,72 @@
+{
+  "task_id": "T-04.13",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_READONLY_FIRST_START_EVIDENCE_ASSESSMENT_ONLY",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.13.json",
+      "sha256": "375e5e56331817364626b3bca120e2133ff18d236d672699976050b6dd0e4516"
+    },
+    {
+      "path": "docs/verification/T-04.13/assess.py",
+      "sha256": "7744da54a435c6c2363a8cdb58e30603ff647953d776d18e5547dab43e177618"
+    },
+    {
+      "path": "docs/changes/CHG-T04-FIRSTSTART-EVIDENCE-20261023-01.md",
+      "sha256": "56e8779c60688c89214586b50365ab9c473ef30c398059c0020ce5f2dbfd1d7f"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/observation.json",
+      "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
+      "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-start-005.json",
+      "sha256": "a1e5f161fe995116639c83eb0373251e6b05c1024b60eabdebef759d54a899ee"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+      "sha256": "9ddbbd20415a1849e5f11f81ae2d4bd5e38c4b405c5f48d5ca6e31ed9d52e3ba"
+    },
+    {
+      "path": "docs/verification/T-04.10/pgserver.xml.in",
+      "sha256": "8826a26e12eadd248362b1ab9a9fe43b6d393c1b9503bf64fd7b111e98f545df"
+    },
+    {
+      "path": "docs/verification/T-04.10/installer.xml.in",
+      "sha256": "aface112790b7f8200db91075dc3ce5952e405f30085b731b8fd8f6bd878b1ed"
+    },
+    {
+      "path": "docs/verification/T-04.12/result.json",
+      "sha256": "19585079a66b87e53f63c0b616ea5b93184ec454521bf087ab29690267ded092"
+    },
+    {
+      "path": "docs/verification/T-04.12/output-review-001.json",
+      "sha256": "34886e01e048ec42cea6604ee0095956516bfda69a6e2fafaaaa20c49f4fd1b3"
+    }
+  ],
+  "checks": [
+    "Read exact manifest/source/impact and original pinned installer XML branches; independent Python syntaxPASS",
+    "Independent165 current .12VERIFIED/event/other-task/failed .7/.10 and descriptor parenthash checksPASS",
+    "Exact previously observed installerlog hash, ordinary path before stat/read, bounded4MiB input; no raw loglines/variables emitted",
+    "Ordered line markers and noExecuting-initcluster predicate are bounded evidence; only original known initdb argv/returncode receipts reproduced",
+    "Windows TimeZoneInfo fixeddate query is read-only and distinct from clientAsiaBangkok; UTC mapping explicitly conditional on recorded rules",
+    "Config hashes/mtimes versus original initdb interval/current observedpostmaster are corroboration only; false machineflags preserved truthfully",
+    "No source/contract/decision relaxation or overwrite of oldfirststartfalse/failedattempts; no new server/SQL/install/upgrade actions"
+  ],
+  "constraints": [
+    "Only after separately approved165->166 claim and committedmetadata consistency; exact pinned Python -I -B once",
+    "Pinned fixed System32 PowerShell command reads timezone metadata only; no policy/timezone/token/settings change",
+    "Read only exact hashpinned log and selected current config hashes/mtime; output sanitized category/line/time data only",
+    "No additional SCM/eventlog/startuplog scope granted; no reinstall/repair/config/file/ACL/service mutation or update/upgrade",
+    "Filesystem mtimes and current timezone rules are not historical cryptographic attestation; independent output/source review determines bounded claim",
+    "Do not rewrite .11firststartfalse or .7/.10 failures; no automatic acceptance/waiver/OPEN closure or parentVERIFIED"
+  ]
+}

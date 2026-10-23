@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T12:04:33.201638Z",
+  "phase": "A01_FAILED_LOCALE",
+  "status": "FAILED",
+  "command_in_flight": null,
+  "last_completed_step": "A01 initdb rejected general locale C.UTF-8 on Windows; independently observed empty data/no process/listener; preserve private artifacts",
+  "next_safe_action": "Prepare/review exact A02 with libc locale C and builtin-locale C.UTF-8, existing EMPTY data/private secret guards; no old-runner retry",
+  "evidence_refs": [
+    "docs/verification/T-04.10/failure.json",
+    "docs/verification/T-04.10/failure-review-001.json"
+  ],
+  "side_effects": [
+    "Restricted durable directories and DPAPI cipher/private plaintext pwfile retained; data empty; no server/service"
+  ],
+  "native_exit_evidence": "Exact PID/numeric exit not persisted by A01; failed returncode guard and locale stderr observed"
+}

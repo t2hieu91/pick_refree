@@ -1,0 +1,8 @@
+{
+  "phase": "OPTION_HELP",
+  "pid": 2332,
+  "returncode": 0,
+  "stdout_sha256": "d03dca6cdc352585ad4d5f970974e8e2058d813663a6d5a31dc7bc13dc6218b7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "utc": "2026-10-23T12:11:03.525814+00:00"
+}

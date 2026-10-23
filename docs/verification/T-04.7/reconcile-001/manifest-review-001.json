@@ -1,0 +1,37 @@
+{
+  "task_id": "T-04.7",
+  "attempt_id": "T-04.7-A03-RECONCILE-001",
+  "reviewer": "/root/t04_reviewer",
+  "reviewed_at_utc": "2026-10-23T10:52:12Z",
+  "result": "APPROVED_RECONCILIATION_EXECUTION_ONLY",
+  "fingerprints": [
+    {"path":"contracts/task-manifests/T-04.7-reconcile-001.json","sha256":"6f36cf69087cb77f4f983b7d1ea0aa09e523e7e618f407ba661230c3df621e57"},
+    {"path":"docs/verification/T-04.7/reconcile-001/observe.ps1","sha256":"5c07bacb622f88e55509926968b68734eb1f329ffa4b85d6b48c6d2ecbc795a4"},
+    {"path":"docs/changes/CHG-T04-RECONCILE-20261023-01.md","sha256":"d60278004977877a0e5f3803281a426392719dd92db7f7ed2cebe908dcb3729a"},
+    {"path":"docs/decisions/AUTH-T04-20261023-ONLY.md","sha256":"172d6b9c97f8db99f601db03ceafb34da602a5cef202ba15940f472d797ca0b0"}
+  ],
+  "checks_performed": [
+    "Read plan sections 1, 8, 15-17; T-04/T-05 rows and environment completion boundaries",
+    "Read exact manifest, observer, impact, authorization and pinned discovery implementation",
+    "Independent PowerShell parser completed without syntax errors; observer not executed",
+    "Independently recomputed all four observer source pins and review fingerprints",
+    "Read A03 child/wrapper scripts, failure receipts, native-exit null and wrapper exit 1",
+    "Read both named installer log tails; self-reported exit 0 is corroboration only",
+    "Confirmed read-only process/host/filesystem probes and single CreateNew observation write"
+  ],
+  "execution_constraints": [
+    "Coordinator must first reconcile snapshot/history/checkpoint/CAS and exclude live prior writer",
+    "Run only exact reviewed observer from canonical workspace; preserve every original artifact",
+    "No elevation, installer retry, staged executable invocation, ACL/config/service/database change or cleanup",
+    "Only stage recursively inventoried; restricted temp subdirectories remain untouched and unasserted",
+    "Any denied mandatory probe, source drift, reparse entry, process conflict or host difference blocks recovery",
+    "Observer success means reconciliation evidence only; independent output review required before coordination transition"
+  ],
+  "findings": [
+    "Historical A03 wrapper FAILED is established; historical native outcome remains UNKNOWN",
+    "Installer self-report cannot satisfy original nonnull native-exit gate or retroactively verify T-04.7",
+    "No approval for recovery, deployment, parent verification or tasks outside T-04 is granted"
+  ],
+  "observer_executed_by_reviewer": false,
+  "review_mutation_scope": "Only this new immutable review receipt"
+}

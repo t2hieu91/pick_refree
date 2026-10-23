@@ -1,0 +1,39 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A02",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T16:28:08.404453Z",
+  "phase": "A02_FAILED_DATA_ACL",
+  "status": "FAILED",
+  "command_in_flight": null,
+  "last_completed_step": "A02 initdb exit0 then DATA_ACL helper exit1; user subsequently installed manually; preserve both historical failure and current external installation",
+  "next_safe_action": "Prepare/review read-only postmanual assessment; no old runner/initdb/installer/ACL retry; no update/upgrade; T04 only",
+  "evidence_refs": [
+    "docs/verification/T-04.10/attempt-002/failure.json",
+    "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+  ],
+  "side_effects": [
+    "A02 cluster initialized; later external manual installation observed by user request. No runtime effect from this metadata transition. Private plaintext still needs separate reviewed cleanup."
+  ],
+  "native_exits": {
+    "initdb": {
+      "phase": "INITDB",
+      "pid": 16872,
+      "returncode": 0,
+      "stdout_sha256": "5e1b44c306dd3e6a42f42f9a31ce1382569974faba91c307ada3d7f19d869926",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utc": "2026-10-23T12:11:12.323260+00:00"
+    },
+    "acl_helper": {
+      "phase": "DATA_ACL",
+      "pid": 11008,
+      "returncode": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0793259b7948d9811371a78b3bd95fb6c990759a0d1d50dcc65ef6f8eb9a0b20",
+      "utc": "2026-10-23T12:11:12.846932+00:00"
+    }
+  }
+}

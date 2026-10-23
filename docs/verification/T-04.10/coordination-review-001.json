@@ -1,0 +1,13 @@
+{
+  "task_id":"T-04.10",
+  "reviewer":"/root/t04_reviewer",
+  "result":"APPROVED_T0410_COORDINATION_ONLY",
+  "fingerprints":[
+    {"path":"docs/verification/T-04/coordinate-precluster.py","sha256":"51877a0ebdc4478cd3477fad11cf782527d432e0f7430c8533451046ed99d57f"},
+    {"path":"docs/changes/CHG-T04-PRECLUSTER-20261023-01.md","sha256":"a4acb1a87086864dfe8b9b4fdeb2bfa7e10d251a133746e1a465cef1e96b7472"}
+  ],
+  "parent_before_sha256":"cf583c8a6bae12b94edfe7feb6498305bea7d7b3d5961a963a7d3decb57a823c",
+  "parent_after_sha256":"f1fb6d6a16f17d932faa526174f7932d47f08f267a9a31bb1a3797dac1d57ba0",
+  "checks":["Read complete exact adapted coordinator; independent Python AST parse PASS","Independent155 current event/state/.9VERIFIED/.7FAILED checks","Independent exact parent9->10 transformation hashes; only .10 link/coordinator paths appended","Exact .6/.8/.9 dependencies/input approval, DAG/types/other-task/source/default/OPEN guards","Finish requires independent preparation-output approval/hash and exact four effective settings with no started server/service/full installer","Exclusive lock/CAS/immutable backups/checkpoints/state readback before audit/handoff"],
+  "constraints":["Pinned Python -I -B with fixed parent FileShare.None existing coordinator lock, finally release and stop on nonzero","Claim only155->156; Finish only156->157","Independently verify actual parent after hash/fingerprint and full metadata consistency before external preparation","Any partial parent/snapshot/audit failure stops and retains backups; no blind rerun","No original task definition/dependency/status changes except T04 parent; .7FAILED retained",".10VERIFIED is prepared-cluster scope only; GUI install/listening server and parent incomplete"]
+}
