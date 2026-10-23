@@ -1,0 +1,18 @@
+{
+  "task_id": "T-01",
+  "attempt_id": "T-01-A01",
+  "checked_state_revision": 8,
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-01/checks-001.ps1",
+  "exit_code": 0,
+  "observed": "PASS",
+  "expected": "All assertions succeed; other task states and source remain unchanged; OPEN unapproved",
+  "environment": {"powershell": "7.6.5", "dotnet": "10.0.11", "os": "Microsoft Windows NT 10.0.26300.0"},
+  "counts": {"tasks": 63, "source_sections": 71, "source_id_declarations": 270, "open_decisions": 16},
+  "checks": ["JSON/JSONL, audit order/unique events/full tail/last event", "63 IDs, definition fingerprints/dependencies/DAG, other tasks unpromoted", "Manifest approval claim fingerprint, source hashes, active checkpoint identity/hash", "Index section/definition-ID coverage and links", "16 exact source OPEN questions remain unapproved; unresolved IDs preserved", "Baseline files and scoped new-path allowlist"],
+  "output_fingerprints": [
+    {"path": "docs/requirement-index.md", "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"},
+    {"path": "docs/decisions/ledger.json", "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"}
+  ],
+  "limits": ["Documentation/bootstrap metadata checks only", "No application source; product runtime/build/unit checks NOT_APPLICABLE", "T-06 automated schema/CAS/concurrency/crash enforcement not implemented", "No Git repository; baseline diff checked by file content hashes and inventory"],
+  "review": "Independent final output review pending; this check does not grant VERIFIED"
+}

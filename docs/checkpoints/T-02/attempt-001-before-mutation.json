@@ -1,0 +1,44 @@
+{
+  "task_id": "T-02",
+  "attempt_id": "T-02-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_EXECUTOR_MUTATION",
+  "last_completed_step": "Exact-hash independent approval and all manifest inputs checked; user source recorded; original projection baseline captured; T-02 claimed and resolved-decision latch released",
+  "next_safe_action": "Change only OPEN-10 ledger fields/top-level provenance and index intro; mark shared T-01 projection stale pending scoped revalidation",
+  "changed_files": [
+    "docs/verification/T-02/manifest-review-001.md",
+    "docs/verification/T-02/input-baseline.json"
+  ],
+  "checks": [
+    "Independent manifest/impact/source hashes match",
+    "All source/output baseline input hashes match before mutation"
+  ],
+  "side_effects": [
+    "No product/system mutations or commands in flight"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+    },
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "review_ref": "docs/verification/T-02/manifest-review-001.md",
+  "saved_at_utc": "2026-10-22T13:26:08.4805033Z"
+}

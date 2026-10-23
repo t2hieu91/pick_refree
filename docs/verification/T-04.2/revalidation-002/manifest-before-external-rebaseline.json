@@ -1,0 +1,150 @@
+{
+  "task_id": "T-04.2",
+  "title": "Existing Python runtime relocation revalidation",
+  "revision": 4,
+  "definition_revision": 1,
+  "definition_sha256": "261aab699bf30526f16b2b128095846696394f8cf90356c084976dc60e2ce8ef",
+  "verification_revision": 2,
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03",
+    "T-04.1"
+  ],
+  "objective": "Repair exact smoke-env old-root references and actually verify existing Python and venv at D; no reinstall",
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "requirement_refs": [
+    "ENV-01/02/03",
+    "plan8/13.2/13.3.3/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-04.1/output-review-001.md"
+  ],
+  "open_gates": [],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": "docs/verification/T-04.2/extraction-files-001.json",
+      "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+    },
+    {
+      "path": "docs/verification/T-04.2/revalidation-002/revalidate.ps1",
+      "sha256": "88b63cd55385679ca15ec5669128fc3b9205ea25207067d68cf0ee26fc75b11d"
+    },
+    {
+      "sha256": "39b4356886ae73a32a1048851100d2bc39f72ecebd2b760208af2aa8389e7c9a",
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/python.exe"
+    },
+    {
+      "sha256": "d55e8ad67426c0376eac3c77af906d3c75d3580f682a45b0ecc32785d7fc9bbc",
+      "path": "docs/verification/T-04.2/revalidation-002/checks.ps1"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+      "sha256": "7730af3fd28181715f51844ed7de9707eb8f4db7f1f3949dcfcf4506cb490543",
+      "occurrences": 4
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+      "sha256": "eab029be1052893885edbadb057a26e910ad83166f4dc06f72970698e27c661d",
+      "occurrences": 2
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+      "sha256": "9ad2f52f0de6f3bde35288a5e73318cf4ffe558541842ead7c3b1ec73aa670cd",
+      "occurrences": 1
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+      "sha256": "1f84fbc9036e01811436a42a3757d76298fe44f8f7bfec18442b097ee7af4217",
+      "occurrences": 1
+    }
+  ],
+  "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+  "allowed_files": [
+    ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+    "docs/python-runtime.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.2-revalidation-002.json",
+    "docs/changes/CHG-T042-REVALIDATE-20261023-01.md",
+    "docs/verification/T-04.2/revalidation-002/*",
+    "docs/checkpoints/T-04.2/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Runtime/archive binaries",
+    "All prior evidence",
+    "Existing system Python3.13/manager",
+    "Other task outputs",
+    "App/infra source",
+    "Git/OS/PATH/registry/licenses"
+  ],
+  "preconditions": [
+    "Current requiredrevision2 and reviewed exact manifest/script",
+    "Prior native phases terminal; no rerun",
+    "Runtime/inputs/reference hashes current; no reparse escape",
+    "Preserve original five files before mutation"
+  ],
+  "behavior": [
+    "Replace only literal old root in four reference files preserving other bytes",
+    "Verify2206files/archive before executing existing base/venv with -I -B",
+    "Capture each native exit/output; validate actualpaths at D",
+    "Project factual current output with prior output preserved"
+  ],
+  "commands": [
+    "revalidation-002/revalidate.ps1",
+    "revalidation-002/checks.ps1"
+  ],
+  "checks": [
+    "Exact patch expected bytes/counts; current provenance/runtimefile set",
+    "Actual base/venv version/path/prefix and stdlib smoke",
+    "Protected files/allowlist/metadata graph and outputs",
+    "Independent final review"
+  ],
+  "error_cases": [
+    "Known scoped fix only; mismatch/unknownsideeffects/environment => preserve/stop"
+  ],
+  "outputs": [
+    "Current docs/python-runtime.json",
+    "Reference repair+native+final check receipts"
+  ],
+  "definition_of_done": [
+    "Observed runtime/venv passes at D",
+    "Exact only approved mutations",
+    "Final checks and independent review cover requiredrevision2",
+    "Parent/backend compatibility remains incomplete"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T042-REVALIDATE-20261023-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.2",
+  "resume": "Inspect repair/base/venv/result receipts and backup; never rerun blindly"
+}

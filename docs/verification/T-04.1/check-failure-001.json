@@ -1,0 +1,8 @@
+{
+  "task_id": "T-04.1",
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-04.1/checks-001.ps1",
+  "exit_code": 1,
+  "observed": "Get-History: C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\verification\\T-04.1\\checks-001.ps1:20\r\nLine |\r\n  20 |  Assert ((H $m.definition_text)-eq $m.definition_sha256 -and $m.defini …\r\n     |             ~~~~~~~~~~~~~~~~~~\r\n     | Cannot bind parameter 'Id'. Cannot convert value \"T-04.1 | T-02,T-03 | Read-only host discovery of existing\r\n     | Python/npm/JBR/Android SDK/Flutter cache paths and metadata | No executables, installs, licenses or system\r\n     | changes | ENV-01/02/03/12\" to type \"System.Int64\". Error: \"The input string 'T-04.1 | T-02,T-03 | Read-only host\r\n     | discovery of existing Python/npm/JBR/Android SDK/Flutter cache paths and metadata | No executables, installs,\r\n     | licenses or system changes | ENV-01/02/03/12' was not in a correct format.\"\r\n",
+  "reason": "Verification helper function H collided with built-in PowerShell alias h for Get-History. The exact approved definition text reached Get-History rather than the hash function. No output/data mismatch is inferred.",
+  "correction": "Preserve failed script/result. Create checks-002.ps1 using unambiguous HashScopedText function name; checks and expected data otherwise unchanged; final independent review required."
+}

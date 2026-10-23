@@ -1,0 +1,35 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "BACKEND_LOCK_TOOL_PREFLIGHT",
+  "last_completed_step": "PythonT-04.2 and Node/npmT-04.3 independently VERIFIED and reconciled; parent remaining lock tool/toolchain/scripts incomplete",
+  "next_safe_action": "Read scoped existing inventory for backend lock tools and official stable uv source/compatibility; prepare one reviewed isolated lock-tool child if eligible",
+  "changed_files": [],
+  "checks": [
+    "Node child current, no command in flight"
+  ],
+  "side_effects": [
+    "No new installs/restores; no backend app exists"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": "docs/node-runtime.json",
+      "sha256": "2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:53:56.3648276Z"
+}

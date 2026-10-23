@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-22T13:33:47.5710398Z",
+  "mode": "READ_ONLY_INVENTORY",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "architecture": "X64",
+  "powershell": "7.6.5",
+  "workspace": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree",
+  "tools": [
+    {
+      "name": "git",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Program Files\\Git\\cmd\\git.exe",
+        "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe"
+      ],
+      "file_version": "2.55.0.windows.3",
+      "version_probe": {
+        "command_path": "C:\\Program Files\\Git\\cmd\\git.exe",
+        "arguments": [
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "git version 2.55.0.windows.3",
+        "status": "OBSERVED"
+      }
+    },
+    {
+      "name": "node",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
+      ],
+      "file_version": "24.19.0",
+      "version_probe": {
+        "command_path": "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+        "arguments": [
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "v24.19.0",
+        "status": "OBSERVED"
+      }
+    },
+    {
+      "name": "npm",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "python",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Users\\Trung Hieu\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Avoid launching store/app alias",
+        "status": "SKIPPED_STORE_ALIAS"
+      }
+    },
+    {
+      "name": "python3",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Users\\Trung Hieu\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Avoid launching store/app alias",
+        "status": "SKIPPED_STORE_ALIAS"
+      }
+    },
+    {
+      "name": "py",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Users\\Trung Hieu\\AppData\\Local\\Microsoft\\WindowsApps\\py.exe"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Avoid launching store/app alias",
+        "status": "SKIPPED_STORE_ALIAS"
+      }
+    },
+    {
+      "name": "uv",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "psql",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "postgres",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "pg_dump",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "flutter",
+      "status": "ON_PATH",
+      "paths": [
+        "D:\\flutter\\bin\\flutter.bat",
+        "D:\\flutter\\bin\\flutter"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Wrapper may initialize/cache SDK; direct executable version only",
+        "status": "NOT_EXECUTED"
+      }
+    },
+    {
+      "name": "dart",
+      "status": "ON_PATH",
+      "paths": [
+        "D:\\flutter\\bin\\dart.bat",
+        "D:\\flutter\\bin\\dart"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Wrapper may initialize/cache SDK; direct executable version only",
+        "status": "NOT_EXECUTED"
+      }
+    },
+    {
+      "name": "java",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "adb",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "sdkmanager",
+      "status": "NOT_ON_PATH",
+      "paths": [],
+      "version_probe": null
+    },
+    {
+      "name": "winget",
+      "status": "ON_PATH",
+      "paths": [
+        "C:\\Users\\Trung Hieu\\AppData\\Local\\Microsoft\\WindowsApps\\winget.exe"
+      ],
+      "file_version": null,
+      "version_probe": {
+        "reason": "Avoid launching store/app alias",
+        "status": "SKIPPED_STORE_ALIAS"
+      }
+    }
+  ],
+  "known_locations": [
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Packages\\sandbox.{5310a601-e8ed-4ebb-a4af-ec9f1dc258ba}\\AC\\Android\\Sdk"
+    },
+    {
+      "metadata": [
+        {
+          "error": null,
+          "sha256": "61513cff856e58c8d8ea4810809b36d5885a9077621f8839728025137470889c",
+          "observed": {
+            "build_number": "261.26222.65.2613.16025427",
+            "version": "AI-261.26222.65.2613.16025427"
+          },
+          "path": "C:\\Program Files\\Android\\Android Studio\\product-info.json",
+          "status": "OBSERVED"
+        }
+      ],
+      "exists": true,
+      "path": "C:\\Program Files\\Android\\Android Studio"
+    },
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Packages\\sandbox.{5310a601-e8ed-4ebb-a4af-ec9f1dc258ba}\\AC\\Programs\\Android Studio"
+    },
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\src\\flutter"
+    },
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\flutter"
+    },
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\Users\\Trung Hieu\\development\\flutter"
+    },
+    {
+      "metadata": [],
+      "exists": false,
+      "path": "C:\\Program Files\\PostgreSQL"
+    },
+    {
+      "metadata": [
+        {
+          "error": null,
+          "sha256": "112d2d9d97282042e4e9bdd14164a27733d44c0a4bc9888c2df44cead5ae4f04",
+          "observed": {
+            "frameworkVersion": "3.47.1",
+            "channel": "stable",
+            "repositoryUrl": "https://github.com/flutter/flutter.git",
+            "frameworkRevision": "6655482ec06e547f90abf8ae7590466f4415978d",
+            "frameworkCommitDate": "2026-08-19 10:07:23 -0700",
+            "engineRevision": "5d531788691ec3404cac0cee66ead4007b177363",
+            "engineCommitDate": "2026-08-18 23:36:01.000Z",
+            "engineContentHash": "11d79658c444477b06513d32b52c8c4ccb7276b0",
+            "engineBuildDate": "2026-08-19 10:19:20.672",
+            "dartSdkVersion": "3.13.1",
+            "devToolsVersion": "2.60.0",
+            "flutterVersion": "3.47.1"
+          },
+          "path": "D:\\flutter\\bin\\cache\\flutter.version.json",
+          "status": "OBSERVED"
+        }
+      ],
+      "exists": true,
+      "path": "D:\\flutter"
+    }
+  ],
+  "permissions": {
+    "elevated_admin": false,
+    "probe_error": null,
+    "allowed_write_scope": "Current workspace and user-granted sandbox roots only; no system write tested",
+    "execution_policy": [
+      {
+        "Scope": 4,
+        "ExecutionPolicy": 5
+      },
+      {
+        "Scope": 3,
+        "ExecutionPolicy": 5
+      },
+      {
+        "Scope": 0,
+        "ExecutionPolicy": 5
+      },
+      {
+        "Scope": 1,
+        "ExecutionPolicy": 5
+      },
+      {
+        "Scope": 2,
+        "ExecutionPolicy": 1
+      }
+    ]
+  },
+  "ports": {
+    "requested": [
+      5432,
+      8000,
+      5173,
+      8080,
+      5037
+    ],
+    "probe_error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"",
+    "listeners": []
+  },
+  "android": {
+    "adb_process_present": false,
+    "present_pnp": [],
+    "device_connection": "NOT_VERIFIED: no adb daemon or device connection commands executed",
+    "pnp_probe_error": "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\""
+  },
+  "side_effects": [
+    "No install/update/restore/migrate/seed or Git initialization",
+    "No Flutter/npm/sdkmanager/adb execution",
+    "No PATH/firewall/service/config writes"
+  ],
+  "limits": [
+    "PATH absence does not prove uninstalled: known locations checked separately",
+    "Version presence is not compatibility smoke or Android/LAN validation",
+    "PnP names and existing process/listener signals do not prove ADB-authorized device access"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A02",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_RUNNING",
+  "last_completed_step": "Nodefocused script launched once, yielded session9461 without terminal output",
+  "next_safe_action": "Collect existing session9461; do not repeat check/native unit on unknown effects",
+  "changed_files": [
+    "Scoped smoke/currentoutput may be partial"
+  ],
+  "checks": [
+    "Preclaim104 passed"
+  ],
+  "side_effects": [
+    "Native outcome not known until terminal/receipts"
+  ],
+  "command_in_flight": {
+    "status": "RUNNING",
+    "command": "revalidation-002/revalidate.ps1",
+    "session_id": 9461
+  },
+  "saved_at_utc": "2026-10-23T01:02:55.1691867Z"
+}

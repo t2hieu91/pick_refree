@@ -1,0 +1,24 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "SMOKE_COMMAND_IN_FLIGHT",
+  "last_completed_step": "Verified extraction checkpoint committed; Smoke launched with reviewed code and returned running session16704 at10seconds",
+  "next_safe_action": "Collect session16704; full runtime provenance guard may still run before execution; inspect actual exit/venv effects before any next action",
+  "changed_files": [
+    ".tools/smoke/python-3.14.9-venv/ (may be created by session)"
+  ],
+  "checks": [
+    "Extract exit0/full2206file receipt rechecked before launch"
+  ],
+  "side_effects": [
+    "Smoke session may verify files, execute isolated Python and create declared smokevenv; completion not inferred"
+  ],
+  "command_in_flight": {
+    "session_id": 16704,
+    "command": "runtime-command.ps1 -Phase Smoke",
+    "collection_action": "Collect existing session only; no smoke/extract rerun",
+    "phase": "Smoke"
+  },
+  "saved_at_utc": "2026-10-22T14:19:30.5817099Z"
+}

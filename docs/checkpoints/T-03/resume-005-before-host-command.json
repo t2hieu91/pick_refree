@@ -1,0 +1,35 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_AUTHORIZED_HOST_COMMAND",
+  "last_completed_step": "Independent host resume approval hash verified; partial projections preserved as immutable evidence; direct host-run authorization recorded; resume claimed",
+  "next_safe_action": "Request exactly inventory-command.ps1 with require_escalated; save actual tool result/session before further work",
+  "changed_files": [
+    "docs/verification/T-03/host-resume-review-001.md",
+    "docs/verification/T-03/partial-inventory-001.json",
+    "docs/verification/T-03/partial-inventory-001.md"
+  ],
+  "checks": [
+    "Command/manifest/host impact exact approval fingerprints matched",
+    "Original partial output hashes matched before evidence copies"
+  ],
+  "side_effects": [
+    "Prior sandbox inventory ended; no runtime/system mutation; no install/migration/seed"
+  ],
+  "command_in_flight": null,
+  "command_to_run": "$ErrorActionPreference='Stop'; if((Get-FileHash docs/verification/T-03/inventory-command.ps1).Hash.ToLower()-ne 'e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4'){throw 'Command hash mismatch'}; & ./docs/verification/T-03/inventory-command.ps1",
+  "permission_request": "require_escalated",
+  "review_ref": "docs/verification/T-03/host-resume-review-001.md",
+  "input_fingerprints": [
+    {
+      "path": "docs/verification/T-03/inventory-command.ps1",
+      "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+    },
+    {
+      "path": "docs/verification/T-03/host-resume-impact-001.md",
+      "sha256": "1c88889de7478ad475446377e8c4e2b89b57623272ae847e802246bf786e563f"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:39:40.3034590Z"
+}

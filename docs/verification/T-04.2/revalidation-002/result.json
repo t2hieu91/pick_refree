@@ -1,0 +1,59 @@
+{
+  "base": {
+    "version": "3.14.9",
+    "executable": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe",
+    "prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "base_prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "bits": 64,
+    "ssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "sqlite": "3.50.4",
+    "bundled_pip": "26.2.2"
+  },
+  "output_sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb",
+  "utc": "2026-10-23T00:56:14.0322470Z",
+  "task_id": "T-04.2",
+  "side_effects": [
+    "Four exact smoke reference files repaired; current output projected",
+    "No installation/venv regeneration/dependencies/system config or historical evidence changes"
+  ],
+  "reference_edits": [
+    {
+      "after_sha256": "9872f818c9533a954b30b1bc2e7799102fa9eafc99805d3df952e28a7dbd9b01",
+      "before_sha256": "7730af3fd28181715f51844ed7de9707eb8f4db7f1f3949dcfcf4506cb490543",
+      "replaced": 4,
+      "path": ".tools/smoke/python-3.14.9-venv/pyvenv.cfg"
+    },
+    {
+      "after_sha256": "1c42d34b968a6e0e229a8e8bf11b529e6fcd1b40950bbaff856b34a9ac201d4a",
+      "before_sha256": "eab029be1052893885edbadb057a26e910ad83166f4dc06f72970698e27c661d",
+      "replaced": 2,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate"
+    },
+    {
+      "after_sha256": "abfb4efabc2946ce4bc0570c70a54cee243c2913770562faee544cf25e2fd03d",
+      "before_sha256": "9ad2f52f0de6f3bde35288a5e73318cf4ffe558541842ead7c3b1ec73aa670cd",
+      "replaced": 1,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat"
+    },
+    {
+      "after_sha256": "bfc1c311dddb87f24bdf1ebf5d700f6da6e606f464e5e40c9ff656fdd643584e",
+      "before_sha256": "1f84fbc9036e01811436a42a3757d76298fe44f8f7bfec18442b097ee7af4217",
+      "replaced": 1,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish"
+    }
+  ],
+  "result": "PASS",
+  "venv": {
+    "version": "3.14.9",
+    "executable": "D:\\Projects\\pick_refree\\.tools\\smoke\\python-3.14.9-venv\\Scripts\\python.exe",
+    "prefix": "D:\\Projects\\pick_refree\\.tools\\smoke\\python-3.14.9-venv",
+    "base_prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "bits": 64,
+    "ssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "sqlite": "3.50.4",
+    "bundled_pip": "26.2.2"
+  },
+  "verification_revision": 2,
+  "backend_dependency_compatibility": "NOT_CHECKED",
+  "runtime_files_verified": 2206
+}

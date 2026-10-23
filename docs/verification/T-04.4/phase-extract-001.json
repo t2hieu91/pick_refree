@@ -1,0 +1,19 @@
+{
+  "phase": "Extract",
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "3edd0e",
+    "wall_time_seconds": 3.4103367,
+    "exit_code": 0,
+    "original_token_count": 67,
+    "output": "{\r\n  \"extraction_receipt_sha256\": \"53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb\",\r\n  \"verified_file_count\": 3,\r\n  \"archive_sha256\": \"a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a\",\r\n  \"phase\": \"Extract\",\r\n  \"result\": \"PASS\"\r\n}\r\n"
+  },
+  "observed": {
+    "extraction_receipt_sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb",
+    "verified_file_count": 3,
+    "archive_sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+    "phase": "Extract",
+    "result": "PASS"
+  },
+  "claim_checkpoint_ref": "docs/checkpoints/T-04.4/attempt-002-download-complete-extract-claim.json"
+}

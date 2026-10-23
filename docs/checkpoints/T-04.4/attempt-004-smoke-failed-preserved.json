@@ -1,0 +1,26 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "SMOKE_FAILED_PRESERVED",
+  "last_completed_step": "Smoke actual exit1 at lock help --locked assertion; raw failure preserved; Download/Extract remain actualPASS",
+  "next_safe_action": "Read official uv CLI docs and seek independent diagnosis/correction review; no phase rerun; stop globally if not a scoped known test/implementation issue",
+  "changed_files": [
+    ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip",
+    ".tools/uv-0.13.5/",
+    ".tools/smoke/uv-0.13.5/"
+  ],
+  "checks": [
+    "Smoke FAILED actual exit1; do not claim tool compatibility PASS",
+    "No lock/sync/install or Python-find reached after failing assertion"
+  ],
+  "side_effects": [
+    "Scoped smoke/temp dir created; capture fingerprints before any diagnostic command",
+    "No phase in flight; failed help text not printed by script"
+  ],
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.4/phase-smoke-failure-001.json"
+  ],
+  "saved_at_utc": "2026-10-22T15:01:15.1605370Z"
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_COMPLETED_BEFORE_SMOKE",
+  "last_completed_step": "Existing session2792 finished exit0/PASS; all2206runtime files match pinned archive; extraction receipt SHA256 rechecked; interpreter not yet executed",
+  "next_safe_action": "Run reviewed Smoke phase once; full archive/runtime provenance guard repeats before interpreter; capture actual result/session",
+  "changed_files": [
+    ".tools/python-3.14.9/",
+    "docs/verification/T-04.2/phase-extract-001.json",
+    "docs/verification/T-04.2/extraction-files-001.json"
+  ],
+  "checks": [
+    "Extract actual exit0/PASS and receipt hash a6e412...122f; no extraction retry",
+    "Downloaded archive remains pinned; no unknown command in flight"
+  ],
+  "side_effects": [
+    "Extracted into previously absent workspace target; all files matched verified archive",
+    "No executable/PATH/registry/existing install changes"
+  ],
+  "command_in_flight": null,
+  "phase_evidence_ref": "docs/verification/T-04.2/phase-extract-001.json",
+  "resume_preconditions": [
+    "Runtime/receipt exist; smokeenv absent; no archive/receipt/file drift; no rerun Extract"
+  ],
+  "saved_at_utc": "2026-10-22T14:18:46.6159110Z"
+}

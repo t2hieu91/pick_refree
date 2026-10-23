@@ -1,0 +1,38 @@
+{
+  "task_id": "T-02",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "MANIFEST_REVIEW_PENDING",
+  "last_completed_step": "Read T-02 source questions/stack and shared projections; prepared direct decision transcription, manifest and impact; independent reviewer dispatched",
+  "next_safe_action": "Receive independent manifest/impact/source-record review before ledger/index mutation; verify exact approval hashes",
+  "changed_files": [
+    "docs/decisions/DEC-OPEN10-20261022.md",
+    "docs/changes/CHG-T02-20261022-02.md",
+    "contracts/task-manifests/T-02.json"
+  ],
+  "checks": [
+    "Manifest JSON generated successfully; source/ledger/index read within scope",
+    "No ledger/index changes before approval; existing T-01 hashes remain current"
+  ],
+  "side_effects": [
+    "Independent reviewer read-only active; no product/system mutation"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-02.json",
+      "sha256": "4a239f9105c0d6e87ce760d0e853b0fd108511ac0174a0024b74458fccbaed57"
+    },
+    {
+      "path": "docs/changes/CHG-T02-20261022-02.md",
+      "sha256": "3f07d3878eeb687bc28495bd9e1a31f5a851eadcd58221fc3c6fbe110679524e"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "baseline_ref": "docs/checkpoints/T-02/resume-002-before-decision-record.json",
+  "reviewer_ref": "/root/review_t01",
+  "saved_at_utc": "2026-10-22T13:23:48.2966848Z"
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "SMOKE_COMPLETE",
+  "last_completed_step": "Session78277 terminal exit0/PASS; Node24.19.0x64/crypto and bundled npm11.17.0 observed after full1989file provenance check",
+  "next_safe_action": "Write factual docs/node-runtime.json projection, run reviewed final checker, save actual check and request final independent review",
+  "changed_files": [
+    ".tools/downloads/node-v24.19.0-win-x64.zip",
+    ".tools/node-24.19.0/",
+    ".tools/smoke/node-24.19.0/"
+  ],
+  "checks": [
+    "Download/Extract/Smoke actual exit0/PASS; no in-flight phase"
+  ],
+  "side_effects": [
+    "Isolated runtime executed after full provenance check",
+    "Smoke directory/config only; process-local environment",
+    "No app restore/global install/system config changes"
+  ],
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.3/phase-smoke-001.json"
+  ],
+  "output_fingerprints": {
+    "path": "docs/verification/T-04.3/extraction-files-001.json",
+    "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+  },
+  "saved_at_utc": "2026-10-22T14:45:54.0489828Z"
+}

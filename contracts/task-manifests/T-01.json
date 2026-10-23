@@ -1,0 +1,33 @@
+{
+  "task_id": "T-01",
+  "title": "Requirement index, decision ledger and bootstrap execution metadata",
+  "revision": 1,
+  "definition_revision": 1,
+  "definition_sha256": "a9756b087b4d6686abe3fa32323d5907a09b9a9ba3b7b225ff004273e8430a1d",
+  "objective": "Complete auditable governance bootstrap without changing product requirements or approving OPEN decisions",
+  "requirement_refs": ["requirement.md sections 0, 18, 26 EXEC-01/02/05; 27 AC-46", "plan.md sections 1, 3, 6, 8, T-01 row, 15-17"],
+  "dependencies": [],
+  "dependency_evidence": [],
+  "authority_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+  "inputs": [
+    {"path": "plan.md", "version": "1.1", "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"},
+    {"path": "requirement.md", "version": "1.1", "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"}
+  ],
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "open_gates": {"blocking_for_this_task": [], "preserve_unapproved": ["OPEN-01", "OPEN-02", "OPEN-03", "OPEN-04", "OPEN-05", "OPEN-06", "OPEN-07", "OPEN-08", "OPEN-09", "OPEN-10", "OPEN-11", "OPEN-12", "OPEN-13", "OPEN-14", "OPEN-15", "OPEN-16"]},
+  "allowed_files": ["docs/requirement-index.md", "docs/decisions/ledger.json"],
+  "coordinator_only": ["docs/task-status.json", "docs/task-history.jsonl", "docs/handoff.md", "docs/.coordinator.lock", "docs/checkpoints/T-01/*.json", "docs/verification/T-01/*", "docs/decisions/AUTH-20261022-P0-01.md", "docs/changes/CHG-T01-20261022-01.md", "contracts/task-manifests/T-01.json"],
+  "protected_paths": ["plan.md", "requirement.md", "AGENTS.md", "backend/", "mobile/", "web-admin/", "infra/", "contracts/scoring/", "contracts/events/", "contracts/api/", "contracts/fixtures/"],
+  "preconditions": ["Direct user authority", "Independent manifest approval tied to exact fingerprint", "Reconciled state/history/checkpoint and unchanged scoped inputs", "No other metadata writer; exclusive writer lock during each commit"],
+  "behavior": ["Index source requirement sections and existing IDs with navigable references; distinguish source-approved requirements from proposals", "Record each OPEN separately as OPEN with no approved value/approver/date; preserve source questions and blockers", "Validate and checkpoint bootstrap metadata using plan 15 without pretending T-06 helper exists"],
+  "errors": ["Hash/revision/audit/allowlist mismatch: preserve evidence and stop", "OPEN business question reached in selected task: BLOCKED_DECISION and WAITING_FOR_USER with latch", "Required reviewer missing: BLOCKED_REVIEW and WAITING_FOR_REVIEW"],
+  "checks": ["Read-only PowerShell/.NET JSON/JSONL parsing and assertions described in impact record", "63 task IDs, row SHA256, dependencies and acyclic graph", "Source/baseline fingerprints and scoped diff", "Index section/link/ID coverage and ledger OPEN preservation", "Audit/commit/readback/checkpoint/handoff reconciliation", "Independent output/evidence review"],
+  "existing_project_test_commands": [],
+  "runtime_checks": "NOT_APPLICABLE: no application sources or runtime changes",
+  "outputs": ["docs/requirement-index.md", "docs/decisions/ledger.json", "docs/verification/T-01/ completion checks and independent reviews", "coordinator state/history/handoff/checkpoints"],
+  "reviewer": "Independent reviewer agent, read-only; coordinator persists raw findings; approval must be explicit and fingerprint-bound",
+  "definition_of_done": ["All scoped checks pass on actual output", "Independent manifest and final review complete", "No OPEN closed; no other task promoted", "State/history/handoff/checkpoint coherent, evidence and output hashes saved"],
+  "impact_ref": "docs/changes/CHG-T01-20261022-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-01/",
+  "resume": "Read current state/handoff/active immutable checkpoint and common rules; compare source/manifest/output fingerprints, command side effects and review authority before resuming"
+}

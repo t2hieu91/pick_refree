@@ -1,0 +1,32 @@
+{
+  "task_id": "T-04",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "CHILD_MANIFEST_RESUBMITTED",
+  "last_completed_step": "Preserved v1 failed command/manifest; missing brace corrected; parser actual exit0/PASS without execution; child manifest revision2 refreshed",
+  "next_safe_action": "Independent exact-hash re-review before child claim or discovery command",
+  "changed_files": [
+    "docs/verification/T-04.1/discovery-command.ps1",
+    "contracts/task-manifests/T-04.1.json",
+    "docs/verification/T-04.1/discovery-command-v1.ps1",
+    "docs/verification/T-04.1/manifest-v1.json"
+  ],
+  "checks": [
+    "System.Management.Automation.Language.Parser.ParseFile actual zero errors, command exit0; discovery not executed"
+  ],
+  "side_effects": [
+    "No system/app/cache/install mutation"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.1.json",
+      "sha256": "c3c366993e4c0ab06c53dbdbb74c0c1a78daae949a821e809511fb55e669f3f5"
+    },
+    {
+      "path": "docs/verification/T-04.1/discovery-command.ps1",
+      "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:49:50.5842889Z"
+}

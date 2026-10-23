@@ -1,0 +1,589 @@
+{
+  "versions": [
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14-32",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14-32",
+      "install-for": [
+        "3.14.9-32",
+        "3.14-32",
+        "3-32",
+        "3.14-dev-32",
+        "3-dev-32"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-32.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-32.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-32.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-32.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (32-bit)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-win32.zip",
+      "hash": {
+        "sha256": "ce816d11005249c4d753529f5f9065261146ce889dcd738326d47c40f393f50b"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14-64",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14-64",
+      "install-for": [
+        "3.14.9-64",
+        "3.14-64",
+        "3-64",
+        "3.14-dev-64",
+        "3-dev-64"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-64.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.zip",
+      "hash": {
+        "sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14-arm64",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14-arm64",
+      "install-for": [
+        "3.14.9-arm64",
+        "3.14-arm64",
+        "3-arm64",
+        "3.14-dev-arm64",
+        "3-dev-arm64"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-arm64.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-arm64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-arm64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-arm64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (ARM64)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-arm64.zip",
+      "hash": {
+        "sha256": "af32375db223ff01dfbf556e8bce1e48278da917d31385f411e504a5b999e32c"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14t-32",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14t-32",
+      "install-for": [
+        "3.14.9t-32",
+        "3.14t-32",
+        "3t-32",
+        "3.14t-dev-32",
+        "3t-dev-32"
+      ],
+      "alias": [
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t-32.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t-32.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t-32.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t-32.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (32-bit, free-threaded)",
+      "executable": ".\\python3.14t.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9t-win32.zip",
+      "hash": {
+        "sha256": "2a9521807c7761ffddd71f85404fd75987e306dc6b01fd396e046537e14b4e5c"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14t-64",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14t-64",
+      "install-for": [
+        "3.14.9t-64",
+        "3.14t-64",
+        "3t-64",
+        "3.14t-dev-64",
+        "3t-dev-64"
+      ],
+      "alias": [
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t-64.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t-64.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t-64.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t-64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (free-threaded)",
+      "executable": ".\\python3.14t.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9t-amd64.zip",
+      "hash": {
+        "sha256": "c803a18f3e82a79b46a185e7f7a0d7981c20effbf29a0626279de4b57076bf16"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythoncore-3.14t-arm64",
+      "sort-version": "3.14.9",
+      "company": "PythonCore",
+      "tag": "3.14t-arm64",
+      "install-for": [
+        "3.14.9t-arm64",
+        "3.14t-arm64",
+        "3t-arm64",
+        "3.14t-dev-arm64",
+        "3t-dev-arm64"
+      ],
+      "alias": [
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3.14t-arm64.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t.exe"
+        },
+        {
+          "target": "python3.14t.exe",
+          "name": "python3t-arm64.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3.14t-arm64.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t.exe"
+        },
+        {
+          "target": "pythonw3.14t.exe",
+          "windowed": 1,
+          "name": "pythonw3t-arm64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (ARM64, free-threaded)",
+      "executable": ".\\python3.14t.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9t-arm64.zip",
+      "hash": {
+        "sha256": "4cb6b517668f5760a88996540c824a3a586b05ebe56654dc2ade5b557a334337"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythonembed-3.14-32",
+      "sort-version": "3.14.9",
+      "company": "PythonEmbed",
+      "tag": "3.14-32",
+      "install-for": [
+        "3.14.9-32",
+        "3.14-32",
+        "3-32",
+        "3.14-dev-32",
+        "3-dev-32"
+      ],
+      "alias": [],
+      "display-name": "Python 3.14.9 (32-bit, embeddable)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-embeddable-win32.zip",
+      "hash": {
+        "sha256": "a8344cd46a6cd06d79fb23b53cc8b9b5aadb4bb1ffb725554251ef9907d8387a"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythonembed-3.14-64",
+      "sort-version": "3.14.9",
+      "company": "PythonEmbed",
+      "tag": "3.14-64",
+      "install-for": [
+        "3.14.9-64",
+        "3.14-64",
+        "3-64",
+        "3.14-dev-64",
+        "3-dev-64"
+      ],
+      "alias": [],
+      "display-name": "Python 3.14.9 (embeddable)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-embeddable-amd64.zip",
+      "hash": {
+        "sha256": "f0c8bd86db7ce6336a9686f6fd0c3b71a5a2fac57d1dddc5a8d447e4688ab2dc"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythonembed-3.14-arm64",
+      "sort-version": "3.14.9",
+      "company": "PythonEmbed",
+      "tag": "3.14-arm64",
+      "install-for": [
+        "3.14.9-arm64",
+        "3.14-arm64",
+        "3-arm64",
+        "3.14-dev-arm64",
+        "3-dev-arm64"
+      ],
+      "alias": [],
+      "display-name": "Python 3.14.9 (ARM64, embeddable)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-embeddable-arm64.zip",
+      "hash": {
+        "sha256": "b9b992bc65259d44aab0fbca712b711e53ef11c05484789f3425aafa3e6c3c8a"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythontest-3.14-32",
+      "sort-version": "3.14.9",
+      "company": "PythonTest",
+      "tag": "3.14-32",
+      "install-for": [
+        "3.14.9-32",
+        "3.14-32",
+        "3-32",
+        "3.14-dev-32",
+        "3-dev-32"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-32.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-32.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-32.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-32.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (32-bit, with tests)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-test-win32.zip",
+      "hash": {
+        "sha256": "abd6282cb1b061044e685958b42e2a505a2f7b63e289f0e7cbbfb9b34a144af4"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythontest-3.14-64",
+      "sort-version": "3.14.9",
+      "company": "PythonTest",
+      "tag": "3.14-64",
+      "install-for": [
+        "3.14.9-64",
+        "3.14-64",
+        "3-64",
+        "3.14-dev-64",
+        "3-dev-64"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-64.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (with tests)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-test-amd64.zip",
+      "hash": {
+        "sha256": "0415aaffa9108ed727a87ac0fa3a550842ab30da5d4967baa7024e33644722e9"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "pythontest-3.14-arm64",
+      "sort-version": "3.14.9",
+      "company": "PythonTest",
+      "tag": "3.14-arm64",
+      "install-for": [
+        "3.14.9-arm64",
+        "3.14-arm64",
+        "3-arm64",
+        "3.14-dev-arm64",
+        "3-dev-arm64"
+      ],
+      "alias": [
+        {
+          "target": "python.exe",
+          "name": "python3.14.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.14-arm64.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3.exe"
+        },
+        {
+          "target": "python.exe",
+          "name": "python3-arm64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.14-arm64.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3.exe"
+        },
+        {
+          "target": "pythonw.exe",
+          "windowed": 1,
+          "name": "pythonw3-arm64.exe"
+        }
+      ],
+      "display-name": "Python 3.14.9 (ARM64, with tests)",
+      "executable": ".\\python.exe",
+      "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-test-arm64.zip",
+      "hash": {
+        "sha256": "b10ea9d0a5094d0766fabcc5645f0180f06b9b8ac4561ae8916be7945ed9de72"
+      }
+    }
+  ]
+}

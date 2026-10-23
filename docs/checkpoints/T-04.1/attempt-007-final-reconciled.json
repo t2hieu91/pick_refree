@@ -1,0 +1,22 @@
+{
+  "task_id": "T-04.1",
+  "attempt_id": "T-04.1-A01",
+  "definition_revision": 1,
+  "phase": "FINAL_RECONCILED",
+  "last_completed_step": "Post-VERIFIED checks002 actual exit0/PASS at revision45; root63/effective64 and metadata/hash checks reconcile",
+  "next_safe_action": "Prepare next narrow T-04 child and independently review before installation/command; no app scaffold",
+  "changed_files": [],
+  "checks": [
+    "Actual post-transition PASS checked revision45, 63roots/64effective"
+  ],
+  "side_effects": [
+    "No native command/discovery/install rerun"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": {
+    "path": "docs/toolchain-discovery.json",
+    "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+  },
+  "incident_ref": "docs/verification/T-04.1/metadata-incident-001.json",
+  "saved_at_utc": "2026-10-22T14:00:54.0318304Z"
+}

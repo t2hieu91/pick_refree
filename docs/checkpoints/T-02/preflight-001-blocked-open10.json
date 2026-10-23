@@ -1,0 +1,58 @@
+{
+  "task_id": "T-02",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "BLOCKED_DECISION",
+  "last_completed_step": "T-01 verified evidence/output hashes checked; T-02 selected; source/ledger confirms mandatory OPEN-10 lacks user confirmation",
+  "next_safe_action": "Wait for explicit user confirmation/amendment; record decision source/scope; recheck fingerprints and independently review T-02 manifest before claim",
+  "changed_files": [
+    "docs/changes/CHG-T02-20261022-01.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md"
+  ],
+  "checks": [
+    "T-01 verified_revision1 and current output fingerprints match",
+    "Plan/requirement hashes match snapshot",
+    "OPEN-10 remains OPEN with no confirmation source",
+    "No T-02 implementation/attempt started; no manifest approval invented"
+  ],
+  "side_effects": [
+    "Whole run stopped; no background worker/command; no install/migration/seed/Git initialization/runtime change"
+  ],
+  "command_in_flight": null,
+  "blockers": [
+    {
+      "blocker_id": "BLOCK-T02-OPEN10",
+      "type": "REQUIRED_USER_DECISION",
+      "decision_id": "OPEN-10",
+      "question": "Bạn xác nhận baseline OPEN-10 tại plan.md §2.2: Flutter native Android + Drift/SQLite + Riverpod; Python/FastAPI + SQLAlchemy/Alembic + PostgreSQL local; React/TypeScript/Vite + Tailwind/shadcn/ui + TanStack Query (npm), chạy Windows/LAN? T-04 sẽ kiểm tương thích và khóa exact version; OPEN khác giữ nguyên. Nếu cần đổi, vui lòng nêu thành phần.",
+      "impact": "T-02 cannot record confirmed stack or supply dependency evidence; no code/toolchain bootstrap authorized by this OPEN",
+      "next_safe_action": "Wait for explicit user confirmation/amendment; record decision source/scope; recheck fingerprints and independently review T-02 manifest before claim"
+    }
+  ],
+  "question": "Bạn xác nhận baseline OPEN-10 tại plan.md §2.2: Flutter native Android + Drift/SQLite + Riverpod; Python/FastAPI + SQLAlchemy/Alembic + PostgreSQL local; React/TypeScript/Vite + Tailwind/shadcn/ui + TanStack Query (npm), chạy Windows/LAN? T-04 sẽ kiểm tương thích và khóa exact version; OPEN khác giữ nguyên. Nếu cần đổi, vui lòng nêu thành phần.",
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "version": "1.1",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "version": "1.1",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    }
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-01/output-review-001.md",
+    "docs/verification/T-01/check-results-001.json",
+    "docs/checkpoints/T-01/attempt-005-final-reconciled.json"
+  ],
+  "resume_preconditions": [
+    "Direct user decision resolves OPEN-10",
+    "Checkpoint/state/history/source/output/approval recheck",
+    "Independent manifest approval required before executor writes"
+  ],
+  "saved_at_utc": "2026-10-22T12:35:39.9903406Z"
+}

@@ -1,0 +1,1 @@
+{"operation":"RELOCATION","phase":"COPY_RUNNING","session_id":93492,"command":"copy-verify.ps1 -Phase Copy","next_safe_action":"Collect existing session93492; do not repeat Copy or delete C until terminal result and independent review","side_effects":"D import may be partial; source remains protected by reader lock; preserve both copies"}

@@ -1,0 +1,36 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "FINAL_RECONCILED",
+  "last_completed_step": "Post-VERIFIED checker actual exit0/PASS at revision81; Node/npm pins,current1989files and metadata coherent",
+  "next_safe_action": "Select next narrow T-04 technical unit and save source/preflight checkpoint before preparing manifest; never rerun Node phases",
+  "changed_files": [
+    ".tools/downloads/node-v24.19.0-win-x64.zip",
+    ".tools/node-24.19.0/",
+    ".tools/smoke/node-24.19.0/",
+    "docs/node-runtime.json"
+  ],
+  "checks": [
+    "Post-transition checker actual PASS revision81"
+  ],
+  "side_effects": [
+    "No additional native side effects"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/node-runtime.json",
+      "sha256": "2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c"
+    },
+    {
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe",
+      "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+    },
+    {
+      "path": "docs/verification/T-04.3/extraction-files-001.json",
+      "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:48:23.6489806Z"
+}

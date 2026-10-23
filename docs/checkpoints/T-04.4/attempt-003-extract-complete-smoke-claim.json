@@ -1,0 +1,28 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_COMPLETE_SMOKE_PRECLAIM",
+  "last_completed_step": "Extract actual exit0/PASS;3files matched official pinned archive; receipt persisted",
+  "next_safe_action": "Execute Smoke once; inspect actual uv version/help/Python-selection result before projecting output",
+  "changed_files": [
+    ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip",
+    ".tools/uv-0.13.5/"
+  ],
+  "checks": [
+    "Actual Extract exit0/PASS;3files full provenance"
+  ],
+  "side_effects": [
+    "Scoped runtime extracted; no uv executed yet"
+  ],
+  "command_in_flight": {
+    "status": "CLAIMED_NOT_LAUNCHED",
+    "phase": "Smoke",
+    "command": "runtime-command.ps1 -Phase Smoke"
+  },
+  "output_fingerprints": {
+    "path": "docs/verification/T-04.4/extraction-files-001.json",
+    "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+  },
+  "saved_at_utc": "2026-10-22T15:00:31.4134195Z"
+}

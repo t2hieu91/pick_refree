@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_MANIFEST_PREPARATION_CORRECTION",
+  "last_completed_step": "Runtime command/impact prepared; target absence and parser checks passed; manifest preparation stopped exit1 because backup directory docs/verification/T-04 did not exist; dependent step correctly not run",
+  "next_safe_action": "Create only needed backup directory, preserve parentv1 and finish parent/child manifest preparation; no runtime command/download",
+  "changed_files": [
+    "docs/verification/T-04.2/runtime-command.ps1",
+    "docs/changes/CHG-T04-20261022-02.md"
+  ],
+  "checks": [
+    "Copy-Item exit1 preserved in checkpoint; parent manifest remainsrevision1 and childmanifest absent; no runtime/graph mutation"
+  ],
+  "side_effects": [
+    "Only preparatory command/impact files written; no install/download/runtime creation"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-22T14:06:33.2384777Z"
+}

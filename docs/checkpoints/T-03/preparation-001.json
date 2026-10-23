@@ -1,0 +1,38 @@
+{
+  "task_id": "T-03",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "BEFORE_MANIFEST_PREPARATION",
+  "last_completed_step": "T-01 current revision2 evidence/output hashes valid; T-02 verified; T-03 selected by dependency order",
+  "next_safe_action": "Prepare narrow read-only Windows inventory manifest/impact and command; independent review before inventory execution",
+  "changed_files": [],
+  "checks": [
+    "Dependency current; user P0 scope includes T-03; no OPEN gate for read-only inventory"
+  ],
+  "side_effects": [
+    "No inventory command or installer executed"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "resume_preconditions": [
+    "Independent manifest/impact/command approval"
+  ],
+  "saved_at_utc": "2026-10-22T13:30:26.0620728Z"
+}

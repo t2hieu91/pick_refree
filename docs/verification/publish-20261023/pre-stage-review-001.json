@@ -1,0 +1,24 @@
+{
+  "reviewed_sha256": {
+    "contracts/task-manifests/MAINT-PUBLISH-20261023.json": "b7954189e77fc0de6b7df093b1ba72dcc58cce2abcf9b39463f29e3ef8e3b799",
+    ".gitignore": "3048266360f784a18e001304436d82b80ed6b85290aaf644149df0a68dc14a55",
+    ".gitattributes": "13bf5e0e6ba4dcaa95d3adbaf7191a3d631a93b61ba6d7ac54f57e46841a198a",
+    "docs/task-list-pending.md": "49a1f66b33d8adcfeef8ce67c13acc327633678d0cce40610ab6d39565e129aa",
+    "docs/changes/CHG-PUBLISH-20261023-01.md": "a33e5c51bb0acdd392dac3e9684b0784f859e73c7e321b5eb1d1bc785f923067"
+  },
+  "findings": [
+    "Scoped byte preservation reviewed",
+    "60 pending roots match state124; P0 blocked state unchanged",
+    "No recognized secret patterns/sensitive filenames/oversized candidate files",
+    "No force push, no installation or task execution"
+  ],
+  "utc": "2026-10-23T02:11:17.9491206Z",
+  "remaining_gates": [
+    "ALL staged blob SHA256 equals working file bytes",
+    "Excluded runtime/locks absent",
+    "Normal push actual success; remoteOID equals localHEAD"
+  ],
+  "reviewer": "/root/review_relocation",
+  "result": "APPROVED",
+  "phase": "PRE_STAGE"
+}

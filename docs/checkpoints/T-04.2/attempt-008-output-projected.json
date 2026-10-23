@@ -1,0 +1,35 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "RUNTIME_OUTPUT_PROJECTED",
+  "last_completed_step": "Projected actual runtime/venv evidence with explicit untested backend compatibility and unfinished parent; all3phases actual PASS",
+  "next_safe_action": "Run focused verification of current full runtime hashes, old Python/protected files, root-plus-child graph, actual receipts and metadata; final independent review",
+  "changed_files": [
+    "docs/python-runtime.json"
+  ],
+  "checks": [
+    "No parent/app compatibility or final toolchain lock claimed"
+  ],
+  "side_effects": [
+    "Executed verified isolated interpreter only after full archive file comparison/reparse guards",
+    "Created local --without-pip smoke venv only",
+    "No global/PATH/registry changes, app dependencies, DB migration/seed or license action"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": "docs/verification/T-04.2/extraction-files-001.json",
+      "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:22:39.7613146Z"
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "T-04.1",
+  "attempt_id": "T-04.1-A01",
+  "definition_revision": 1,
+  "phase": "REGISTERED_AFTER_OBSERVATION_INTERRUPTED",
+  "last_completed_step": "Independent metadata recovery APPROVED; current revision39/input/result hashes checked; child registered after actual read-only observation with started_at null; incident retained",
+  "next_safe_action": "Resume only projection/check/final review of captured result; do not rerun discovery or mark parent complete",
+  "changed_files": [
+    "docs/verification/T-04.1/metadata-recovery-review-001.md",
+    "docs/verification/T-04.1/metadata-recovery-parse-001.json",
+    "docs/verification/T-04.1/file-baseline.json"
+  ],
+  "checks": [
+    "Corrected ephemeral coordinator Parser.ParseInput actual exit0, no code execution during parse",
+    "Recovery exact fingerprints and CAS/current revision39 matched",
+    "Root63 preserved; declared child now registered after observation, not retroactively claimed"
+  ],
+  "side_effects": [
+    "Administrative metadata/evidence only; prior reviewed host command read metadata; no native/install/cache/license command"
+  ],
+  "command_in_flight": null,
+  "incident_ref": "docs/verification/T-04.1/metadata-incident-001.json",
+  "recovery_review_ref": "docs/verification/T-04.1/metadata-recovery-review-001.md",
+  "registered_after_observation": true,
+  "saved_at_utc": "2026-10-22T13:55:24.2821500Z"
+}

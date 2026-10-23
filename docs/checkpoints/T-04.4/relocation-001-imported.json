@@ -1,0 +1,29 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "WORKSPACE_RELOCATED",
+  "saved_at_utc": "2026-10-23T00:25:07.7543890Z",
+  "last_completed_step": "4517 source files imported and SHA-verified at D; original D conflicts and source metadata archived; T04.2/3 marked STALE, T04.4 interrupted with FAILED smoke retained",
+  "next_safe_action": "Complete independent relocation/deletion review and fresh source/process checks before deleting exact C root; no P0 task execution",
+  "old_workspace": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree",
+  "canonical_workspace": "D:\\Projects\\pick_refree",
+  "source_deleted": false,
+  "changed_files": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/verification/relocation-20261023/*"
+  ],
+  "checks": [
+    "Imported bytes verified against source manifest; D Git and unique files unchanged",
+    "Source/D revision3 history-prefix proof preserved",
+    "Historical evidence unchanged; no install/migration/seed or P0 phases rerun"
+  ],
+  "side_effects": [
+    "Python smoke venv configuration and historic absolute executable paths need focused relocation revalidation"
+  ],
+  "command_in_flight": null,
+  "impact_ref": "docs/changes/CHG-RELOC-20261023-01.md",
+  "review_ref": "docs/verification/relocation-20261023/copy-review-003.md"
+}

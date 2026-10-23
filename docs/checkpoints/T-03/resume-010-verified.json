@@ -1,0 +1,32 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "VERIFIED_BEFORE_SWITCH",
+  "last_completed_step": "Independent final inventory review APPROVED, focused check rerun exit0/PASS; reviewed output/test hashes rechecked; T-03 verified within inventory scope",
+  "next_safe_action": "Post-transition metadata check, then T-04 narrow child manifest preparation from actual verified inventory",
+  "changed_files": [
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-03/completion.md"
+  ],
+  "checks": [
+    "Independent review explicitly accepts original sandbox failure separation and check-count correction",
+    "Read relevant T-04 environment/script/SDK-license rules only; no task04 implementation yet"
+  ],
+  "side_effects": [
+    "No machine/cache/install/seed/migration/config change; no command in flight"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/windows-inventory.md",
+      "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+    }
+  ],
+  "review_ref": "docs/verification/T-03/output-review-001.md",
+  "saved_at_utc": "2026-10-22T13:44:29.2774684Z"
+}

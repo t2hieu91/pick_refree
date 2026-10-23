@@ -1,0 +1,5 @@
+# Preserve exact bytes of hash-bearing contracts, state and verification evidence.
+/docs/** -text
+/contracts/** -text
+/plan.md -text
+/requirement.md -text

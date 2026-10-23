@@ -1,0 +1,7 @@
+# External preservation baseline correction
+
+Preclaim failed before claim commit/native execution/reference mutation: historical Codex-bundled Node24.19.0 SHA3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237 differs from currently observed external Node24.22.1 SHA6416a2fc6ccaf41d71fc50e3c0ff9074c633249e3c74564d55cd0a5c25b61ecb, filemtime2026-10-22T23:15:55Z; writer UNKNOWN. Do not assert author/update mechanism or unchanged external tool since historical observation.
+
+Independent reviewer assessed known bounded impact: this external executable is never invoked by Python revalidation, which uses pinned project Python/venv only. Project Node24.19.0 remains unchanged. Correct prospective before/after protection snapshot to CURRENT external bytes, preserving old baseline/proposal/failure. This does not change runtime choice, app scope, trusted Python/ZIP/venv pins, prior receipts or OPENs.
+
+Fresh baseline002 requires all original project files (except legitimate state/history/handoff transitions) and other protected tools still match; only named external Node may differ. Store exact proof and current tool snapshot before native activity. New checker002 changes baseline filename only; updated manifest revision5 pins checker2/baseline/source evidence and retains previous proposal archive. Independent exact re-review required. Any additional unexplained drift stops globally. Protected runtime tools must remain byte-identical to this new pre-action snapshot during the task.

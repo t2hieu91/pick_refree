@@ -1,0 +1,131 @@
+{
+  "task_id": "T-04.2",
+  "title": "Isolated CPython3.14.9 full runtime and local smoke",
+  "revision": 3,
+  "definition_revision": 1,
+  "definition_text": "T-04.2 | T-02,T-03,T-04.1 | Extract officially pinned CPython3.14.9 x64 into isolated workspace runtime and smoke local venv | No global config/app deps/DB writes | ENV-01/02/03",
+  "definition_sha256": "261aab699bf30526f16b2b128095846696394f8cf90356c084976dc60e2ce8ef",
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03",
+    "T-04.1"
+  ],
+  "objective": "One isolated exact Python runtime, without altering existing system Python",
+  "requirement_refs": [
+    "ENV-01/02/03",
+    "plan8/13.2/13.3.3/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-04.1/output-review-001.md"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/verification/T-04.2/runtime-command.ps1",
+      "sha256": "781418c8192c447e555acb2dd065032e826c5830d13db5bc23a74f0fed8fbcad"
+    }
+  ],
+  "official_archive": {
+    "sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+    "url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.zip",
+    "tag": "pythoncore-3.14-64",
+    "index_url": "https://www.python.org/ftp/python/3.14.9/windows-3.14.9.json",
+    "version": "3.14.9"
+  },
+  "open_gates": [],
+  "allowed_files": [
+    ".tools/downloads/python-3.14.9-amd64.zip",
+    ".tools/downloads/python-3.14.9-amd64.zip.partial",
+    ".tools/python-3.14.9/*",
+    ".tools/smoke/python-3.14.9-venv/*",
+    "docs/python-runtime.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.2.json",
+    "docs/changes/CHG-T04-20261022-02.md",
+    "docs/verification/T-04/*",
+    "docs/verification/T-04.2/*",
+    "docs/checkpoints/T-04/*.json",
+    "docs/checkpoints/T-04.2/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "docs/decisions/*",
+    "prior task outputs/evidence",
+    "existing Python3.13/manager and all other tool installs",
+    "PATH/registry/OS/Android licenses/services",
+    "backend/",
+    "mobile/",
+    "web-admin/",
+    "infra/"
+  ],
+  "behavior": [
+    "Pin full official runtime by exactSHA before extraction/execution",
+    "Preserve preexisting/partial results; no reinstall/reset",
+    "Separate checkpointed Download/Extract/Smoke phases, inspect every predecessor exit",
+    "No app package restore or backend dependency manager choice yet"
+  ],
+  "preconditions": [
+    "Current reviewed dependencies/inputs",
+    "Independent exact manifest/impact/command review",
+    "Absent target/archivepartial/smoke environment; no reparse escape",
+    "Claim and checkpoint verified successful before every phase"
+  ],
+  "commands": [
+    "runtime-command.ps1 -Phase Download",
+    "runtime-command.ps1 -Phase Extract",
+    "runtime-command.ps1 -Phase Smoke"
+  ],
+  "checks": [
+    "Actual phase exit/result/SHA and local64bit3.14.9 interpreter+venv smoke",
+    "Protected prior workspace/old Python metadata hashes; root-plus-child graph/history/checkpoint/provenance",
+    "Independent final output review"
+  ],
+  "error_cases": [
+    "Source/hash/approval/preexisting effect/environment error => preserve evidence and globally stop",
+    "Do not rerun any phase whose outcome is unverified"
+  ],
+  "output_artifacts": [
+    "Isolated runtime/verified archive/local smoke venv",
+    "docs/python-runtime.json",
+    "actual phase/check/review evidence"
+  ],
+  "definition_of_done": [
+    "All three phases actually pass",
+    "No protected installs/config changed",
+    "Final checks and independent review complete",
+    "Parent remains incomplete for remaining deliverables"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T04-20261022-02.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.2",
+  "resume": "Read actual phase evidence and inspect existing targets/partials/processes before any retry"
+}

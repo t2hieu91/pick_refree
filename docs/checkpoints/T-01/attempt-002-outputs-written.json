@@ -1,0 +1,32 @@
+{
+  "task_id": "T-01",
+  "attempt_id": "T-01-A01",
+  "definition_revision": 1,
+  "phase": "OUTPUTS_WRITTEN",
+  "last_completed_step": "Created source-linked requirement index and separate 16-entry OPEN-only decision ledger",
+  "next_safe_action": "Run saved read-only PowerShell checks-001.ps1; capture actual result and request independent output review",
+  "changed_files": [
+    "docs/requirement-index.md",
+    "docs/decisions/ledger.json",
+    "docs/verification/T-01/checks-001.ps1"
+  ],
+  "checks": [
+    "Output creation completed; focused verification not yet run"
+  ],
+  "side_effects": [
+    "Documentation projections only; no install/migration/seed or runtime process"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\requirement-index.md",
+      "Hash": "4C00B27E2BD60107B53EA3EF084EFB13FD55F4618D212F2FEBC4C6BD725B582C"
+    },
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\decisions\\ledger.json",
+      "Hash": "8BB151FE04B6E1978ED603AA56320A8A0AD04B1502C7F5A159AAB8FF1F6CFA51"
+    }
+  ],
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "saved_at_utc": "2026-10-22T12:32:16.1318641Z"
+}

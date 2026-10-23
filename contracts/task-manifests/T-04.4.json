@@ -1,0 +1,136 @@
+{
+  "task_id": "T-04.4",
+  "title": "Isolated uv0.13.5 backend lock tool and verified Python selection",
+  "revision": 1,
+  "definition_revision": 1,
+  "definition_text": "T-04.4 | T-02,T-03,T-04.1,T-04.2 | Isolated uv0.13.5 backend lock tool and verified Python selection | No app restore/global config/DB writes | ENV-01/02/03",
+  "definition_sha256": "78f08b386c2bcfa9b7895d19fd2cc3d53f4b7570b38c84f4fbfc48a85aff044e",
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03",
+    "T-04.1",
+    "T-04.2"
+  ],
+  "objective": "Choose/install one isolated backend lock tool uv with direct existing Python selection; no app deps yet",
+  "requirement_refs": [
+    "ENV-01/02/03",
+    "plan6.1/8/13.3.3/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-04.1/output-review-001.md",
+    "docs/verification/T-04.2/output-review-001.md"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "inputs": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769",
+      "path": "docs/toolchain-discovery.json"
+    },
+    {
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c",
+      "path": "docs/decisions/ledger.json"
+    },
+    {
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d",
+      "path": "docs/python-runtime.json"
+    },
+    {
+      "sha256": "0ba9f4e3ff3cfba11c956d291afc8a66ed6e93cb1503b1351e1e32d30370b0cf",
+      "path": "docs/verification/T-04.4/runtime-command.ps1"
+    }
+  ],
+  "official_archive": {
+    "version": "0.13.5",
+    "source": "https://github.com/astral-sh/uv/releases/tag/0.13.5",
+    "sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-pc-windows-msvc.zip"
+  },
+  "open_gates": [],
+  "allowed_files": [
+    ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip",
+    ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip.partial",
+    ".tools/uv-0.13.5/*",
+    ".tools/smoke/uv-0.13.5/*",
+    "docs/backend-lock-tool.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.4.json",
+    "docs/changes/CHG-T04-20261022-04.md",
+    "docs/verification/T-04.4/*",
+    "docs/checkpoints/T-04/*.json",
+    "docs/checkpoints/T-04.4/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "docs/decisions/*",
+    "prior task outputs/evidence",
+    "existing Node and Python runtimes/venv",
+    "PATH/registry/OS/Android licenses/services",
+    "backend/",
+    "mobile/",
+    "web-admin/",
+    "infra/"
+  ],
+  "behavior": [
+    "Official ZIP pinnedSHA before extraction; full archive provenance before uv invocation",
+    "Download/Extract/Smoke with strict phase exit gating and preclaims",
+    "Reject prior target/partial/receipt/smoke or reparse escape; preserve effects",
+    "Offline/no-config/no-python-downloads uv version, lock help and absolutePython find only; scoped caches/temp/processenv; no app restore"
+  ],
+  "preconditions": [
+    "Current reviewed dependencies/inputs",
+    "Independent exact manifest/impact/command review",
+    "Absent target/archivepartial/smoke environment; no reparse escape",
+    "Claim and checkpoint verified successful before every phase"
+  ],
+  "commands": [
+    "runtime-command.ps1 -Phase Download",
+    "runtime-command.ps1 -Phase Extract",
+    "runtime-command.ps1 -Phase Smoke"
+  ],
+  "checks": [
+    "Actual phase exits and pinned full extraction receipts",
+    "uv0.13.5 and lock --locked help plus exact existing Python3.14.9 selection",
+    "Protected baselines and root63/effective67 graph/metadata/allowlist",
+    "Independent final output review"
+  ],
+  "error_cases": [
+    "Source/hash/approval/preexisting effect/environment error => preserve evidence and globally stop",
+    "Do not rerun any phase whose outcome is unverified"
+  ],
+  "output_artifacts": [
+    "Isolated uv tool",
+    "docs/backend-lock-tool.json",
+    "Actual phase/check/review evidence"
+  ],
+  "definition_of_done": [
+    "All three phases actualPASS",
+    "Protected source/tools unchanged",
+    "Checker and independent review complete",
+    "Parent and backend lock/restore remain incomplete"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T04-20261022-04.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.4",
+  "resume": "Read actual phase evidence and inspect existing targets/partials/processes before any retry"
+}

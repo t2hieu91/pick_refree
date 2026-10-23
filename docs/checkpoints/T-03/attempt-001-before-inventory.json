@@ -1,0 +1,39 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_READONLY_INVENTORY",
+  "last_completed_step": "Independent v2 manifest/impact/command approval hashes and all source inputs verified; baseline saved; T-03 claimed",
+  "next_safe_action": "Execute exactly inventory-command.ps1 once; capture output/exit and any session before writing report",
+  "changed_files": [
+    "docs/verification/T-03/manifest-review-002.md",
+    "docs/verification/T-03/file-baseline.json"
+  ],
+  "checks": [
+    "Current T-01 revision2, no stop latch, exact approval/input hashes matched"
+  ],
+  "side_effects": [
+    "No inventory probes/install/cache/daemon mutation yet"
+  ],
+  "command_in_flight": null,
+  "command_to_run": "$ErrorActionPreference='Stop'; & ./docs/verification/T-03/inventory-command.ps1",
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/verification/T-03/inventory-command.ps1",
+      "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:33:39.5670335Z"
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_MANIFEST_PREPARATION",
+  "last_completed_step": "Resume revision66 audit/hash/latch/inflight checks passed; official Node24.19.0 release publishes ZIP SHA57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73 and npm11.17.0",
+  "next_safe_action": "Prepare narrow T-04.3 manifest/impact/command, preserve parent revision2, request independent review; no runtime mutation before approval",
+  "changed_files": [],
+  "checks": [
+    "History66/last event and checkpoint/source hashes match",
+    "No recorded command in flight; prior workers completed",
+    "Node official source https://nodejs.org/en/blog/release/v24.19.0 lines81/311; direct web SHASUMS fetch failed only in web reader"
+  ],
+  "side_effects": [
+    "No downloads or executable invocations"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "99489f22f36bc7c22105d4c20595311eb69f01bfc6fd1003e84c4d97ab27a03c"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:29:42.7279987Z"
+}

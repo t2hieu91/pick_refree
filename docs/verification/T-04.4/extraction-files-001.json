@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "sha256": "f45d1cb9d9140ca6d3f4005fdfc0ebeccf849fd04d1dc85804155cb923f1597b",
+      "path": "uv.exe"
+    },
+    {
+      "sha256": "0378ce36ccb73efbdf98f15282fd8467f62c7359321f6b7579eca11284ede8c4",
+      "path": "uvw.exe"
+    },
+    {
+      "sha256": "df072bb833b88deb80ddd1fb44c5d711abdf35ef690331ca6d8af4647a55cfa4",
+      "path": "uvx.exe"
+    }
+  ],
+  "runtime_path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\uv-0.13.5",
+  "archive_sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a"
+}

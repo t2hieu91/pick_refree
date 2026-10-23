@@ -1,0 +1,5 @@
+{
+  "utc": "2026-10-23T00:56:14.0087370Z",
+  "raw_output": "{\"version\": \"3.14.9\", \"executable\": \"D:\\\\Projects\\\\pick_refree\\\\.tools\\\\smoke\\\\python-3.14.9-venv\\\\Scripts\\\\python.exe\", \"prefix\": \"D:\\\\Projects\\\\pick_refree\\\\.tools\\\\smoke\\\\python-3.14.9-venv\", \"base_prefix\": \"D:\\\\Projects\\\\pick_refree\\\\.tools\\\\python-3.14.9\", \"bits\": 64, \"ssl\": \"OpenSSL 3.5.9 29 Sep 2026\", \"sqlite\": \"3.50.4\", \"bundled_pip\": \"26.2.2\"}\r\n",
+  "exit_code": 0
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_PREPARATION",
+  "last_completed_step": "Python revalidated/VERIFIED2 and finalmetadataPASS100; Node remains existingSTALE required2",
+  "next_safe_action": "Prepare exact existing Node/native relocation check with fresh protected baseline and independent review; no installations",
+  "changed_files": [
+    "docs/changes/CHG-T043-REVALIDATE-20261023-01.md"
+  ],
+  "checks": [
+    "Dependency Python current2; no prior native command outstanding"
+  ],
+  "side_effects": [
+    "Planning only"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T00:58:39.7179187Z"
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_COMMAND_IN_FLIGHT",
+  "last_completed_step": "Verified download checkpoint committed; Extract started and returned running session2792 without output at10seconds",
+  "next_safe_action": "Collect existing session2792 until completion; inspect actual receipt/exit, no extraction rerun or Smoke yet",
+  "changed_files": [
+    ".tools/python-3.14.9/ (in-flight extraction/verification)",
+    "docs/verification/T-04.2/extraction-files-001.json (may be produced by session)"
+  ],
+  "checks": [
+    "Previous phase exit0 and checkpoint verified before launch"
+  ],
+  "side_effects": [
+    "Extract session2792 may have created partial/full target; do not infer completion from files"
+  ],
+  "command_in_flight": {
+    "collection_action": "write_stdin session2792 only; never re-execute extraction",
+    "command": "runtime-command.ps1 -Phase Extract",
+    "session_id": 2792,
+    "phase": "Extract"
+  },
+  "resume_preconditions": [
+    "Verify session2792 status/output and actual archive/runtime receipt before further phase"
+  ],
+  "saved_at_utc": "2026-10-22T14:15:27.0450578Z"
+}

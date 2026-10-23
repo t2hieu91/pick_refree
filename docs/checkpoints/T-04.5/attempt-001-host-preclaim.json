@@ -1,0 +1,21 @@
+{
+  "task_id": "T-04.5",
+  "attempt_id": "T-04.5-A01",
+  "definition_revision": 1,
+  "phase": "HOST_LOOKUP_PRECLAIM",
+  "last_completed_step": "Exact approved child/parent/command/input/dependency review current; child registered root63effective68",
+  "next_safe_action": "Run pinned read-only hostdiscovery once; persist actualexit/rawreport before output/checker",
+  "changed_files": [],
+  "checks": [
+    "Preclaim inputs/dependencies match"
+  ],
+  "side_effects": [
+    "No hostregistry/service/executable action yet"
+  ],
+  "command_in_flight": {
+    "command": "T-04.5/discovery.ps1",
+    "scope": "read-only host",
+    "status": "CLAIMED_NOT_LAUNCHED"
+  },
+  "saved_at_utc": "2026-10-23T01:19:54.1660555Z"
+}

@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Final T04.5 lookup APPROVED VERIFIED1. Independent ONLYread-onlychecker actualexit0/PASS chunk987834 wall7.1561304s state122, outputSHAb53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f,63roots/effective68. Read report: all4PGregistryroots absent;3uninstallroots inspected withnoPG;5PATHexe+5knownroots absent, noPGservices/5432listener, no skippedpaths; administratorfalse. Scopeabsence only, no exhaustivefilesystem/no servercompat proof. No protectedruntime/output/evidence drift;15OPENpreserved. Installer scope notapprovedbylookup; follow planofficialWindowsinstaller and actual admin/UAC preconditions, no inferred portablealternative.

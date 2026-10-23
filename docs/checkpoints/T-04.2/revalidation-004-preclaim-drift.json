@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "PRECLAIM_EXTERNAL_TOOL_DRIFT",
+  "last_completed_step": "Preclaim exited1 before commit at revision93: external Codex Node differs; no revalidation/native/reference edits occurred",
+  "next_safe_action": "Independent impact assessment of external Node24.22.1 fingerprint; preserve old/new evidence and stop before mutation until known scoped resolution or user decision",
+  "changed_files": [
+    "docs/verification/T-04.2/revalidation-002/preclaim-failure-001.json"
+  ],
+  "checks": [
+    "Disk93 unchanged; before/result absent",
+    "External file metadata24.22.1 vs historical24.19.0 pin; writer unknown"
+  ],
+  "side_effects": [
+    "Read-only diagnosis/evidence only"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T00:53:01.4533287Z"
+}

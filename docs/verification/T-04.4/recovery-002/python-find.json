@@ -1,0 +1,14 @@
+{
+  "arguments": [
+    "--no-config",
+    "--offline",
+    "--no-python-downloads",
+    "python",
+    "find",
+    "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe"
+  ],
+  "utc": "2026-10-23T01:09:58.5094809Z",
+  "exit_code": 0,
+  "raw_output": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe\r\n",
+  "command": "python-find"
+}

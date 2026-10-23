@@ -1,0 +1,26 @@
+{
+  "selected_python": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe",
+  "parent_task_complete": false,
+  "lock_help_check_flag": true,
+  "observed_status": "TOOL_SMOKE_PASSED",
+  "limits": [
+    "Tool version/help and existing interpreter selection only",
+    "No actual backend lock/sync/package compatibility yet"
+  ],
+  "executable": "D:\\Projects\\pick_refree\\.tools\\uv-0.13.5\\uv.exe",
+  "observed_at_utc": "2026-10-23T01:09:58.5206428Z",
+  "schema_version": 1,
+  "version": "uv 0.13.5 (46776a95d 2026-10-21 x86_64-pc-windows-msvc)",
+  "sync_help_locked_flag": true,
+  "task_id": "T-04.4",
+  "python_verified_revision": 2,
+  "recovery_evidence_ref": "docs/verification/T-04.4/recovery-002/result.json",
+  "app_dependency_compatibility": "NOT_CHECKED",
+  "historical_failure_ref": "docs/verification/T-04.4/phase-smoke-failure-001.json",
+  "python_runtime_ref": "docs/python-runtime.json",
+  "sync_help_frozen_flag": true,
+  "tool": "uv",
+  "archive_sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+  "runtime_path": "D:\\Projects\\pick_refree\\.tools\\uv-0.13.5",
+  "runtime_file_count": 3
+}

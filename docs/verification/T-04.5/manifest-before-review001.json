@@ -1,0 +1,110 @@
+{
+  "task_id": "T-04.5",
+  "title": "Read-only registered PostgreSQL installation lookup",
+  "revision": 1,
+  "definition_revision": 1,
+  "definition_text": "T-04.5 | T-02,T-03 | Read-only registered PostgreSQL installation lookup on Windows before any installation | No executable/database/service/config mutation | ENV-01/03",
+  "definition_sha256": "94400cf1e09abcd570ee02fc624ba08f6fbb2217a722003bef7b72da3fd810b8",
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03"
+  ],
+  "objective": "Identify existing registered PostgreSQL/server tools before separate installation/pathselection",
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "requirement_refs": [
+    "ENV-01/03",
+    "plan8/13.3.4/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md"
+  ],
+  "inputs": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c",
+      "path": "docs/decisions/ledger.json"
+    },
+    {
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062",
+      "path": "docs/windows-inventory.json"
+    },
+    {
+      "sha256": "99314052acfbed0acfb77f2c5c57236c82e51c7bcf5f077adab5c04fe1f6cfa5",
+      "path": "docs/verification/T-04.5/discovery.ps1"
+    },
+    {
+      "sha256": "1efc2a6197e66910eefc13e54ca23c4d9b82beeb72f03bf8dc317d65317bf5f2",
+      "path": "docs/verification/T-04.5/checks.ps1"
+    }
+  ],
+  "open_gates": [],
+  "allowed_files": [
+    "docs/pg-installation-discovery.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.5.json",
+    "docs/changes/CHG-T045-20261023-01.md",
+    "docs/verification/T-04.5/*",
+    "docs/checkpoints/T-04/*.json",
+    "docs/checkpoints/T-04.5/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "All existing runtime/source/evidence/output files",
+    "OS/registry/PATH/services/config/secrets/Git"
+  ],
+  "preconditions": [
+    "Exact independent manifest/command/parent/impact review",
+    "Current input/dependency evidence and protectedbaseline",
+    "Claim/checkpoint before host command",
+    "Host real CIM/registry permissions; failure not hidden"
+  ],
+  "behavior": [
+    "Read-only selectedPG registry/service/PATH/knownroot metadata, no whole drive scan",
+    "Emit selected registry metadata and parsedexe only, no fullserviceargs/credentials",
+    "Coordinator persists actual exit/rawobserved report as output"
+  ],
+  "commands": [
+    "discovery.ps1 (read-only host scope)",
+    "checks.ps1"
+  ],
+  "checks": [
+    "Actual hostexit0/schema/coverage",
+    "Prioroutputs/protectedbaseline/exactallowlist",
+    "Root63effective68DAG and currentaudit/checkpoint",
+    "Independent finalreview"
+  ],
+  "error_cases": [
+    "Missing hostenvironment/rights/unknownimpact => preserveandstop",
+    "No fallbackinstall/executable or config action"
+  ],
+  "output_artifacts": [
+    "docs/pg-installation-discovery.json",
+    "Actualcommand/check/review evidence"
+  ],
+  "definition_of_done": [
+    "Selectedread-only scopes observed and reported accurately",
+    "No protectedmutation or secrets emitted",
+    "Checks/review complete; parentincomplete"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T045-20261023-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.5",
+  "resume": "Inspect terminal command and output fingerprints; no installer/process action"
+}

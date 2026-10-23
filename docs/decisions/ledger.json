@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "requirement.md",
+    "version": "1.1",
+    "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+  },
+  "authority_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+  "source_status_rules": "Source requirements retain original context; current decision status follows explicit recorded user confirmation. Only OPEN-10 has new approval, supported by DEC-OPEN10-20261022; all other OPEN remain unresolved.",
+  "clarifications": [
+    "OPEN-15 includes physical end change, timeout, game/match end and official result Undo boundaries",
+    "OPEN-04/15 stay open despite manual correction requirement",
+    "OPEN-01 does not block current P0 Side-out; OPEN-11/12 do not add iOS-before-macOS or Internet to P0",
+    "OPEN-10 is not approved by existence of baseline or general P0 execution authority"
+  ],
+  "decisions": [
+    {
+      "decision_id": "OPEN-01",
+      "status": "OPEN",
+      "question": "Luật scoring thứ hai sau dòng `2,` trước đó là gì, hay không có?",
+      "impact": "Không được tự thêm Rally Scoring",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-02",
+      "status": "OPEN",
+      "question": "Thể thức ván P0: 1 game/Best of 3/Best of 5; game 11/15/21 cho từng nội dung",
+      "impact": "Config/engine/test",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-03",
+      "status": "OPEN",
+      "question": "Có cho thắng cách biệt 1 theo điều lệ địa phương, ngưỡng trần điểm không?",
+      "impact": "Khác luật USA Pickleball mặc định",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-04",
+      "status": "OPEN",
+      "question": "Quy trình chính thức xác nhận kết quả: trọng tài một bước hay BTC duyệt hai bước?",
+      "impact": "Khóa nhánh và audit",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-05",
+      "status": "OPEN",
+      "question": "Thứ tự tie-break bảng đấu, quy định đồng hạng, Lucky Loser, loại trực tiếp/Play-off/BYE",
+      "impact": "Xếp hạng và nhánh",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-06",
+      "status": "OPEN",
+      "question": "Có bắt buộc giữ đội cùng bảng cách nhau đến chung kết ở mọi giải không?",
+      "impact": "Tính khả thi sơ đồ nhánh",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-07",
+      "status": "OPEN",
+      "question": "Điều lệ thay người, bỏ cuộc, trận xử thua, thay đội giữa vòng",
+      "impact": "Các ngoại lệ liên kết dữ liệu",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-08",
+      "status": "OPEN",
+      "question": "Số sân, trọng tài, trận đang chấm đồng thời; độ trễ kỳ vọng",
+      "impact": "NFR/thiết kế thử tải",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-09",
+      "status": "OPEN",
+      "question": "Thiết bị Android mục tiêu, kích thước màn hình, chính sách Landscape cố định",
+      "impact": "UX responsive",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-10",
+      "question": "Web Admin React+Vite/FastAPI/Drift/etc. là stack cuối cùng hay có thay thế?",
+      "impact": "Những mục này phần lớn là đề xuất kỹ thuật đã được tiếp nhận, chưa được user xác nhận từng package",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "status": "APPROVED",
+      "confirmation_timestamp_precision": "DATE_ONLY",
+      "recorded_at_utc": "2026-10-22T13:26:09.8843798Z",
+      "approved_at_utc": null,
+      "confirmation_date": "2026-10-22",
+      "approved_by": "human user",
+      "approved_value": {
+        "web": "React/TypeScript/Vite; Tailwind; shadcn/ui; TanStack Query; npm; Dashboard inside web-admin",
+        "mobile": "Flutter stable + bundled Dart; native Android first; Drift/SQLite; Riverpod",
+        "backend": "Python/FastAPI modular monolith; SQLAlchemy/Alembic; PostgreSQL local",
+        "runtime": "Git monorepo; direct Windows/LAN; REST JSON + WebSocket Dashboard; Docker not required; no mandatory cloud",
+        "exact_versions": "T-04 compatibility verification and exact version lock still required"
+      },
+      "confirmation_source": "docs/decisions/DEC-OPEN10-20261022.md"
+    },
+    {
+      "decision_id": "OPEN-11",
+      "status": "OPEN",
+      "question": "Có sử dụng ứng dụng iOS để vận hành trước khi có macOS/Xcode không?",
+      "impact": "Khả năng build và phân phối",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-12",
+      "status": "OPEN",
+      "question": "Có yêu cầu Mobile dùng ngoài cùng một LAN và khả năng truy cập từ xa khi laptop ở nhà không?",
+      "impact": "Nếu có, cần thiết kế bảo mật/mạng riêng; **chưa thuộc P0**",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-13",
+      "status": "OPEN",
+      "question": "Lưu giữ sự kiện/backup bao lâu; sao lưu ra đâu?",
+      "impact": "Vận hành và khôi phục",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-14",
+      "status": "OPEN",
+      "question": "Tự động phân lịch mức nào ở P0 so với P1; thời gian nghỉ tối thiểu",
+      "impact": "Phạm vi solver",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-15",
+      "status": "OPEN",
+      "question": "Chi tiết phê duyệt sửa điểm/Undo sau trận, bản ghi biên bản, cần chữ ký hay không",
+      "impact": "Workflow trọng tài/Admin",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    },
+    {
+      "decision_id": "OPEN-16",
+      "status": "OPEN",
+      "question": "Thời hạn quyền chấm offline; xử lý phiên API hết hạn; ai được cưỡng chế bàn giao/correction và quyền can thiệp offline",
+      "impact": "Không được khóa chấm chỉ vì mất mạng, cũng không tự cấp quyền vô hạn hoặc cho ghi chính thức từ phiên đã thu hồi",
+      "source_ref": "requirement.md section 18",
+      "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+      "approved_value": null,
+      "approved_by": null,
+      "approved_at_utc": null,
+      "confirmation_source": null
+    }
+  ]
+}

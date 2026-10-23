@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "13d56b",
+    "wall_time_seconds": 7.3494067,
+    "exit_code": 0,
+    "original_token_count": 139,
+    "output": "{\r\n  \"verification_revision\": 1,\r\n  \"runtime_files\": 3,\r\n  \"checked_state_revision\": 113,\r\n  \"output_sha256\": \"02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8\",\r\n  \"task_id\": \"T-04.4\",\r\n  \"checks\": [\r\n    \"Actual captured version/help/interpreter selection atD with canonical locking flags\",\r\n    \"Original successful download/extract and failedsmoke preserved\",\r\n    \"Protected Python/Node/tool/source files and scopedallowlist\",\r\n    \"Graph/history/checkpoint/OPEN consistent; parent/appcompat incomplete\"\r\n  ],\r\n  \"result\": \"PASS\"\r\n}\r\n"
+  },
+  "observed": {
+    "verification_revision": 1,
+    "runtime_files": 3,
+    "checked_state_revision": 113,
+    "output_sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8",
+    "task_id": "T-04.4",
+    "checks": [
+      "Actual captured version/help/interpreter selection atD with canonical locking flags",
+      "Original successful download/extract and failedsmoke preserved",
+      "Protected Python/Node/tool/source files and scopedallowlist",
+      "Graph/history/checkpoint/OPEN consistent; parent/appcompat incomplete"
+    ],
+    "result": "PASS"
+  }
+}

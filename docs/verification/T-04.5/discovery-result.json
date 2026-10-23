@@ -1,0 +1,123 @@
+{
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "dbc0e5",
+    "wall_time_seconds": 1.8373112,
+    "exit_code": 0,
+    "original_token_count": 731,
+    "output": "{\r\n  \"observed_at_utc\": \"2026-10-23T01:20:07.1092562Z\",\r\n  \"matching_services\": [],\r\n  \"side_effects\": [\r\n    \"Read-only registry/services/PATH/file metadata/port lookup\",\r\n    \"No executable/installer/database/package/service/config/license action\"\r\n  ],\r\n  \"context\": {\r\n    \"workspace\": \"D:\\\\Projects\\\\pick_refree\",\r\n    \"host_scope\": \"Windows host read-only; requested require_escalated\",\r\n    \"administrator\": false\r\n  },\r\n  \"installed_apps\": [],\r\n  \"task_id\": \"T-04.5\",\r\n  \"listeners_5432\": [],\r\n  \"schema_version\": 1,\r\n  \"skipped_paths\": [],\r\n  \"lookup_status\": \"COMPLETED\",\r\n  \"registry_coverage\": [\r\n    {\r\n      \"path\": \"HKLM:\\\\SOFTWARE\\\\PostgreSQL\\\\Installations\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"path\": \"HKLM:\\\\SOFTWARE\\\\WOW6432Node\\\\PostgreSQL\\\\Installations\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"path\": \"HKCU:\\\\SOFTWARE\\\\PostgreSQL\\\\Installations\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"path\": \"HKCU:\\\\SOFTWARE\\\\WOW6432Node\\\\PostgreSQL\\\\Installations\",\r\n      \"exists\": false\r\n    }\r\n  ],\r\n  \"limits\": [\r\n    \"Absence applies to selected local ordinary-path lookup scopes, not exhaustive drive search\",\r\n    \"Unsupported/UNC/device/reparse paths skipped; PATH probes only regular exe files\",\r\n    \"Metadata alone does not prove server availability/compatibility or DB connection\",\r\n    \"Service command arguments and credentials not emitted\"\r\n  ],\r\n  \"uninstall_coverage\": [\r\n    {\r\n      \"path\": \"HKLM:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\",\r\n      \"exists\": true\r\n    },\r\n    {\r\n      \"path\": \"HKLM:\\\\SOFTWARE\\\\WOW6432Node\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\",\r\n      \"exists\": true\r\n    },\r\n    {\r\n      \"path\": \"HKCU:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\",\r\n      \"exists\": true\r\n    }\r\n  ],\r\n  \"known_locations\": [\r\n    {\r\n      \"skipped\": false,\r\n      \"immediate_directories\": [],\r\n      \"path\": \"C:\\\\Program Files\\\\PostgreSQL\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"skipped\": false,\r\n      \"immediate_directories\": [],\r\n      \"path\": \"C:\\\\Program Files (x86)\\\\PostgreSQL\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"skipped\": false,\r\n      \"immediate_directories\": [],\r\n      \"path\": \"C:\\\\PostgreSQL\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"skipped\": false,\r\n      \"immediate_directories\": [],\r\n      \"path\": \"D:\\\\PostgreSQL\",\r\n      \"exists\": false\r\n    },\r\n    {\r\n      \"skipped\": false,\r\n      \"immediate_directories\": [],\r\n      \"path\": \"D:\\\\Program Files\\\\PostgreSQL\",\r\n      \"exists\": false\r\n    }\r\n  ],\r\n  \"registered_installations\": [],\r\n  \"path_tools\": [\r\n    {\r\n      \"name\": \"postgres\",\r\n      \"paths\": []\r\n    },\r\n    {\r\n      \"name\": \"psql\",\r\n      \"paths\": []\r\n    },\r\n    {\r\n      \"name\": \"pg_ctl\",\r\n      \"paths\": []\r\n    },\r\n    {\r\n      \"name\": \"pg_dump\",\r\n      \"paths\": []\r\n    },\r\n    {\r\n      \"name\": \"pg_restore\",\r\n      \"paths\": []\r\n    }\r\n  ],\r\n  \"binary_metadata\": []\r\n}\r\n"
+  },
+  "observed": {
+    "observed_at_utc": "2026-10-23T01:20:07.1092562Z",
+    "matching_services": [],
+    "side_effects": [
+      "Read-only registry/services/PATH/file metadata/port lookup",
+      "No executable/installer/database/package/service/config/license action"
+    ],
+    "context": {
+      "workspace": "D:\\Projects\\pick_refree",
+      "host_scope": "Windows host read-only; requested require_escalated",
+      "administrator": false
+    },
+    "installed_apps": [],
+    "task_id": "T-04.5",
+    "listeners_5432": [],
+    "schema_version": 1,
+    "skipped_paths": [],
+    "lookup_status": "COMPLETED",
+    "registry_coverage": [
+      {
+        "path": "HKLM:\\SOFTWARE\\PostgreSQL\\Installations",
+        "exists": false
+      },
+      {
+        "path": "HKLM:\\SOFTWARE\\WOW6432Node\\PostgreSQL\\Installations",
+        "exists": false
+      },
+      {
+        "path": "HKCU:\\SOFTWARE\\PostgreSQL\\Installations",
+        "exists": false
+      },
+      {
+        "path": "HKCU:\\SOFTWARE\\WOW6432Node\\PostgreSQL\\Installations",
+        "exists": false
+      }
+    ],
+    "limits": [
+      "Absence applies to selected local ordinary-path lookup scopes, not exhaustive drive search",
+      "Unsupported/UNC/device/reparse paths skipped; PATH probes only regular exe files",
+      "Metadata alone does not prove server availability/compatibility or DB connection",
+      "Service command arguments and credentials not emitted"
+    ],
+    "uninstall_coverage": [
+      {
+        "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+        "exists": true
+      },
+      {
+        "path": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+        "exists": true
+      },
+      {
+        "path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+        "exists": true
+      }
+    ],
+    "known_locations": [
+      {
+        "skipped": false,
+        "immediate_directories": [],
+        "path": "C:\\Program Files\\PostgreSQL",
+        "exists": false
+      },
+      {
+        "skipped": false,
+        "immediate_directories": [],
+        "path": "C:\\Program Files (x86)\\PostgreSQL",
+        "exists": false
+      },
+      {
+        "skipped": false,
+        "immediate_directories": [],
+        "path": "C:\\PostgreSQL",
+        "exists": false
+      },
+      {
+        "skipped": false,
+        "immediate_directories": [],
+        "path": "D:\\PostgreSQL",
+        "exists": false
+      },
+      {
+        "skipped": false,
+        "immediate_directories": [],
+        "path": "D:\\Program Files\\PostgreSQL",
+        "exists": false
+      }
+    ],
+    "registered_installations": [],
+    "path_tools": [
+      {
+        "name": "postgres",
+        "paths": []
+      },
+      {
+        "name": "psql",
+        "paths": []
+      },
+      {
+        "name": "pg_ctl",
+        "paths": []
+      },
+      {
+        "name": "pg_dump",
+        "paths": []
+      },
+      {
+        "name": "pg_restore",
+        "paths": []
+      }
+    ],
+    "binary_metadata": []
+  }
+}

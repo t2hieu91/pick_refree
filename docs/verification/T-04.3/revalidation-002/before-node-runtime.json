@@ -1,0 +1,29 @@
+{
+  "task_id": "T-04.3",
+  "observed_at_utc": "2026-10-22T14:46:14.2177450Z",
+  "observed_status": "RUNTIME_SMOKE_PASSED",
+  "runtime_path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\node-24.19.0",
+  "observed_runtime": {
+    "version": "v24.19.0",
+    "arch": "x64",
+    "executable": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\node-24.19.0\\node-v24.19.0-win-x64\\node.exe",
+    "openssl": "3.5.7"
+  },
+  "npm_version": "11.17.0",
+  "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+  "source": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-win-x64.zip",
+  "source_ref": "https://nodejs.org/en/blog/release/v24.19.0",
+  "runtime_file_count": 1989,
+  "extraction_receipt_sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+  "app_dependency_compatibility": "NOT_CHECKED",
+  "parent_task_complete": false,
+  "system_changes": [],
+  "evidence_refs": [
+    "docs/verification/T-04.3/phase-download-001.json",
+    "docs/verification/T-04.3/phase-extract-001.json",
+    "docs/verification/T-04.3/phase-smoke-001.json"
+  ],
+  "limits": [
+    "Runtime smoke only; npm app restore/build and final toolchain lock remain later work"
+  ]
+}

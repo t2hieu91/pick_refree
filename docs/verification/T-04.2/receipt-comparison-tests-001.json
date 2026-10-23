@@ -1,0 +1,11 @@
+{
+  "cases": [
+    "Permuted record/property ordering accepted",
+    "Changed hash rejected",
+    "Duplicate path rejected"
+  ],
+  "command": "Parser.ParseFile plus only local Require-Condition/Compare-FileRecords function AST definitions; no phase body executed",
+  "exit_code": 0,
+  "result": "PASS",
+  "phase_executed": false
+}

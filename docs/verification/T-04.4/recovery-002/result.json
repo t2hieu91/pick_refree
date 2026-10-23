@@ -1,0 +1,17 @@
+{
+  "executable": "D:\\Projects\\pick_refree\\.tools\\uv-0.13.5\\uv.exe",
+  "result": "PASS",
+  "utc": "2026-10-23T01:09:58.5206428Z",
+  "side_effects": [
+    "Existing uv queried offline only after full provenance",
+    "New isolated recovery cwd/temp/cache and factual output",
+    "No install/extract/selfupdate/actual lock/sync/app restore; oldfailure preserved"
+  ],
+  "output_sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8",
+  "selected_python": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe",
+  "lock_help_check_flag": true,
+  "runtime_files_verified": 3,
+  "sync_help_frozen_flag": true,
+  "version": "uv 0.13.5 (46776a95d 2026-10-21 x86_64-pc-windows-msvc)",
+  "sync_help_locked_flag": true
+}

@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "5e647a",
+    "wall_time_seconds": 7.2025377,
+    "exit_code": 0,
+    "original_token_count": 338,
+    "output": "{\r\n  \"result\": \"PASS\",\r\n  \"task_id\": \"T-04.3\",\r\n  \"checked_state_revision\": 81,\r\n  \"runtime_version\": \"v24.19.0\",\r\n  \"runtime_files_verified\": 1989,\r\n  \"root_count\": 63,\r\n  \"effective_task_count\": 66,\r\n  \"checks\": [\r\n    \"Actual Download/Extract/Smoke receipts exit0/PASS and archive/receipt pins\",\r\n    \"Full current runtime file hashes/count/reparse scan and exact Node24.19.0x64/npm11.17.0\",\r\n    \"Prior user Python and protected workspace outputs unchanged, exact allowlist\",\r\n    \"Root63+declaredchild graph with negative unknown/cycle rejection\",\r\n    \"Parent incomplete, no app/backend dependency compatibility claim\",\r\n    \"Audit/snapshot/handoff/checkpoint/input/manifest fingerprints consistent\"\r\n  ],\r\n  \"outputs\": {\r\n    \"sha256\": \"2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c\",\r\n    \"path\": \"docs/node-runtime.json\"\r\n  },\r\n  \"runtime_artifact_fingerprint\": {\r\n    \"extraction_receipt_sha256\": \"ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02\",\r\n    \"archive_sha256\": \"57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73\",\r\n    \"runtime_file_count\": 1989\r\n  },\r\n  \"environment\": {\r\n    \"powershell\": \"7.6.5\",\r\n    \"dotnet\": \"10.0.11\"\r\n  },\r\n  \"limits\": [\r\n    \"Isolated Node/npm runtime only; app compatibility untested\",\r\n    \"ParentT-04 incomplete; T-06 helper not implemented\"\r\n  ]\r\n}\r\n"
+  },
+  "observed": {
+    "result": "PASS",
+    "task_id": "T-04.3",
+    "checked_state_revision": 81,
+    "runtime_version": "v24.19.0",
+    "runtime_files_verified": 1989,
+    "root_count": 63,
+    "effective_task_count": 66,
+    "checks": [
+      "Actual Download/Extract/Smoke receipts exit0/PASS and archive/receipt pins",
+      "Full current runtime file hashes/count/reparse scan and exact Node24.19.0x64/npm11.17.0",
+      "Prior user Python and protected workspace outputs unchanged, exact allowlist",
+      "Root63+declaredchild graph with negative unknown/cycle rejection",
+      "Parent incomplete, no app/backend dependency compatibility claim",
+      "Audit/snapshot/handoff/checkpoint/input/manifest fingerprints consistent"
+    ],
+    "outputs": {
+      "sha256": "2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c",
+      "path": "docs/node-runtime.json"
+    },
+    "runtime_artifact_fingerprint": {
+      "extraction_receipt_sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+      "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+      "runtime_file_count": 1989
+    },
+    "environment": {
+      "powershell": "7.6.5",
+      "dotnet": "10.0.11"
+    },
+    "limits": [
+      "Isolated Node/npm runtime only; app compatibility untested",
+      "ParentT-04 incomplete; T-06 helper not implemented"
+    ]
+  }
+}

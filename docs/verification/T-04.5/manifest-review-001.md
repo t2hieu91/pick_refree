@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Pre-exec changes required: registry BaseDirectory/InstallLocation candidates accept rooted UNC/device paths; knownroot/candidate ancestors lack reparse guards, could leave intended local-host scope. Accept ordinary local drive absolute paths only, reject UNC/device/rootonly and record unsupported/reparse skips before enumeration/binmetadata. Add exactD workspace assertion. Selected registry values/service parsedexe-only privacy design is good; no serviceargs emitted. Remaining checkpoint117pins,parent5,rootdefs,checker/protected/DAG design reviewed with no other blocker.

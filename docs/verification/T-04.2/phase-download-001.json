@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "command": "runtime-command.ps1 -Phase Download",
+  "sandbox_permissions": "require_escalated",
+  "exit_code": 0,
+  "observed": {
+    "phase": "Download",
+    "result": "PASS",
+    "reused_verified_archive": false,
+    "archive_path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\downloads\\python-3.14.9-amd64.zip",
+    "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+    "official_manifest_sha256": "0c41822ce3b7eab1d256fe765eb41a32535c78b466ea6998340eb2a1ca9edda1",
+    "side_effects": [
+      "Allowlisted manifest/archive writes only; no extract/execution/system changes"
+    ]
+  },
+  "expected": "Exact official full runtime archive SHA256 matches reviewed pin; no extraction or execution"
+}

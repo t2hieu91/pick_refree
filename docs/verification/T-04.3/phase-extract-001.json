@@ -1,0 +1,31 @@
+{
+  "phase": "Extract",
+  "exit_code": 0,
+  "session_id": 88292,
+  "launch_result": {
+    "chunk_id": "93d46f",
+    "wall_time_seconds": 10.0051678,
+    "session_id": 88292,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_result": {
+    "chunk_id": "2d9cca",
+    "wall_time_seconds": 5.0848255,
+    "exit_code": 0,
+    "original_token_count": 46,
+    "output": "{\r\n  \"verified_file_count\": 1989,\r\n  \"result\": \"PASS\",\r\n  \"extraction_receipt_sha256\": \"ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02\",\r\n  \"phase\": \"Extract\"\r\n}\r\n"
+  },
+  "observed": {
+    "verified_file_count": 1989,
+    "result": "PASS",
+    "extraction_receipt_sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+    "phase": "Extract"
+  },
+  "claim_checkpoint_ref": "docs/checkpoints/T-04.3/attempt-002-download-complete-extract-claim.json",
+  "observation": {
+    "observed_at_utc": "2026-10-22T14:41:04.9925050Z",
+    "runtime_files": 1989,
+    "receipt_exists": false
+  }
+}

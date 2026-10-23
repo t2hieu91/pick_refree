@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Exact hashes independently confirmed: copy2 a804e49d643324d0640cb46a6a7ae94e4d589279054fd9dc9debfd8ab705c258; inventory2 c96780a07285b479fcb258d06444ad531249e85a10b26003eabf55f32348d507; deletion 69d3c1feda22e369ae270eaad6fa3c1a97739cff7b135c131c1c2e7be1202ef5. Compare original/revised copy shows ONLY inventory filename/pin changes. Rebaseline PASS matches bounded sole D Git config drift with all source4517 unchanged and import not started. APPROVED Copy2 using immutable inventory2; metadata11e6bda50b8998d56df7e7f5b69071dd877baa5e6423fca234a8be2eb8b8fd62 remains approved. Deletion technically reviewed, pending copyPASS and finalstate90 proof.

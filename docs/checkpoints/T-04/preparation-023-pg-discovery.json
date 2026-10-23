@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "POSTGRES_REGISTERED_INSTALL_PREPARATION",
+  "last_completed_step": "Python/Node currentVERIFIED2 and uvVERIFIED1; priorPG observations only PATH/standardroot, registry/services not covered",
+  "next_safe_action": "Prepare one read-only PostgreSQL installation discovery child, independently review before host lookup; no install or database action",
+  "changed_files": [
+    "docs/changes/CHG-T045-20261023-01.md"
+  ],
+  "checks": [
+    "Scoped prior evidence read; no existing PG tool mutation"
+  ],
+  "side_effects": [
+    "Planning only"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T01:13:20.7720062Z"
+}

@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Confirmed actual copyreceiptSHA665bff5f1f58a83eb72b507c2f7b52492e59ebb0ed44b51fd3b652d6d5786d59 PASS:4517files/666dirs source exact,4508new+6same+3metadata, DGit/unique preserved. Dcurrent89 and Cexists. Revised metadataSHAd1b0b11e64e07a180f964ac4e1b71a71c0a94e3f72efcb864b13ed647a3adadd confirmed; conditional review_ref points existing copyreview003 for Imported and finalreview001 for Deleted. APPROVED Imported89→90 transition at exacthash. Fresh fullhash proof already repeated under reviewed Copy2 plus required pre-delete repeats; no extra fullscan needed before metadata.

@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "command": "runtime-command.ps1 -Phase Extract",
+  "session_id": 2792,
+  "exit_code": 0,
+  "observed": {
+    "phase": "Extract",
+    "result": "PASS",
+    "runtime_path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\python-3.14.9",
+    "verified_file_count": 2206,
+    "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+    "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+    "side_effects": [
+      "Extracted into previously absent workspace target; all files matched verified archive",
+      "No executable/PATH/registry/existing install changes"
+    ]
+  },
+  "expected": "Pinned archive extracted into absent target; all runtime files match archive; no interpreter execution"
+}

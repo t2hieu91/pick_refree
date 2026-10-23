@@ -1,0 +1,39 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "UV_MANIFEST_PREPARATION",
+  "last_completed_step": "Official uv stable0.13.5 Windowsx64 archive SHAa38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a located; no uv on enumerated paths/targets",
+  "next_safe_action": "Prepare isolated uv0.13.5 technical child/impact/command and independent review; no backend restores/scaffold",
+  "changed_files": [],
+  "checks": [
+    "Earlier Get-Command absence emitted exit1; no executable launched; repeated explicit absence precheck exit0",
+    "Official GitHub release0.13.5 immutable stable asset SHA and Astral direct-binary installation docs checked",
+    "UV_NO_CONFIG/offline/download control documented"
+  ],
+  "side_effects": [
+    "Read-only metadata/web source queries only"
+  ],
+  "command_in_flight": null,
+  "source_refs": [
+    "https://github.com/astral-sh/uv/releases/tag/0.13.5",
+    "https://github.com/astral-sh/uv/releases/expanded_assets/0.13.5",
+    "https://docs.astral.sh/uv/getting-started/installation/",
+    "https://docs.astral.sh/uv/reference/environment/"
+  ],
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "c805ecb86760a51864929fe1e9d24b4ab828ed2391f4aea89cabbb1b500ff71c"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:55:32.8427773Z"
+}

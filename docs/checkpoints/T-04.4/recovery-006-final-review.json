@@ -1,0 +1,34 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A02",
+  "definition_revision": 1,
+  "phase": "RECOVERY_FINAL_REVIEW",
+  "last_completed_step": "Approved finalchecker actualexit0/PASS113; originalphase success/failure, currentcapturedcapabilities/pins/protectedfiles/audit reconcile",
+  "next_safe_action": "Independent final outputreview before first VERIFIED; no native/recovery/oldphase rerun",
+  "changed_files": [
+    "docs/backend-lock-tool.json",
+    ".tools/smoke/uv-0.13.5-recovery-002/"
+  ],
+  "checks": [
+    "ActualcheckerPASS113; direct versionprojection manuallymatched"
+  ],
+  "side_effects": [
+    "No additional tool effects"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/backend-lock-tool.json",
+      "sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8"
+    },
+    {
+      "path": ".tools/uv-0.13.5/uv.exe",
+      "sha256": "f45d1cb9d9140ca6d3f4005fdfc0ebeccf849fd04d1dc85804155cb923f1597b"
+    },
+    {
+      "path": "docs/verification/T-04.4/extraction-files-001.json",
+      "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:10:40.5035883Z"
+}

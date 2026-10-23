@@ -1,0 +1,29 @@
+{
+  "task_id": "T-01",
+  "attempt_id": "T-01-A01",
+  "definition_revision": 1,
+  "phase": "FINAL_RECONCILED_BEFORE_SWITCH",
+  "last_completed_step": "Post-VERIFIED checks-001.ps1 rerun at revision 10 exit 0 PASS; source/output/manifest/audit/checkpoint/handoff and 63-task graph reconcile",
+  "next_safe_action": "Select T-02; inspect dependency evidence and required OPEN-10; stop globally if confirmation missing",
+  "changed_files": [],
+  "checks": [
+    "Actual post-transition command: checks-001.ps1 | ConvertFrom-Json | Select-Object result,state_revision,task_count,open_count; exit 0; PASS; revision10/tasks63/OPEN16"
+  ],
+  "side_effects": [
+    "No source changes or runtime/system effects since final review"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+    }
+  ],
+  "review_ref": "docs/verification/T-01/output-review-001.md",
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "saved_at_utc": "2026-10-22T12:35:38.3376715Z"
+}

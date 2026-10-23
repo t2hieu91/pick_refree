@@ -1,0 +1,25 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_RUNNING",
+  "last_completed_step": "Extract launched once and yielded session88292 with no terminal output; outcome not known",
+  "next_safe_action": "Collect session88292 via write_stdin; do not rerun Extract or launch Smoke",
+  "changed_files": [
+    ".tools/downloads/node-v24.19.0-win-x64.zip",
+    ".tools/node-24.19.0/ (may be partial)"
+  ],
+  "checks": [
+    "Download previously exit0/PASS"
+  ],
+  "side_effects": [
+    "Extraction may have created runtime; preserve until session terminal result"
+  ],
+  "command_in_flight": {
+    "session_id": 88292,
+    "status": "RUNNING",
+    "phase": "Extract",
+    "command": "runtime-command.ps1 -Phase Extract"
+  },
+  "saved_at_utc": "2026-10-22T14:37:07.8585011Z"
+}

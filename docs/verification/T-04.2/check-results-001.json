@@ -1,0 +1,42 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "command": "Parser.ParseFile then & ./docs/verification/T-04.2/checks-001.ps1",
+  "exit_code": 0,
+  "expected": "PASS: actual three phases/full runtime fingerprints, protected old Python/paths, root-plus-child metadata and parent incomplete",
+  "observed": {
+    "result": "PASS",
+    "task_id": "T-04.2",
+    "checked_state_revision": 62,
+    "runtime_version": "3.14.9",
+    "runtime_files_verified": 2206,
+    "root_count": 63,
+    "effective_task_count": 65,
+    "checks": [
+      "Actual Download/Extract/Smoke receipts exit0/PASS and archive/receipt pins",
+      "Full current runtime file hashes/count/reparse scan and exact3.14.9x64 isolated venv",
+      "Prior user Python and protected workspace outputs unchanged, exact allowlist",
+      "Root63+declaredchild graph with negative unknown/cycle rejection",
+      "Parent incomplete, no app/backend dependency compatibility claim",
+      "Audit/snapshot/handoff/checkpoint/input/manifest fingerprints consistent"
+    ],
+    "outputs": {
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d",
+      "path": "docs/python-runtime.json"
+    },
+    "runtime_artifact_fingerprint": {
+      "runtime_file_count": 2206,
+      "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+      "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191"
+    },
+    "environment": {
+      "powershell": "7.6.5",
+      "dotnet": "10.0.11"
+    },
+    "limits": [
+      "Isolated Python runtime only; backend wheel/lock/app compatibility untested",
+      "ParentT-04 incomplete; T-06 helper not implemented"
+    ]
+  },
+  "review_status": "Independent final review pending"
+}

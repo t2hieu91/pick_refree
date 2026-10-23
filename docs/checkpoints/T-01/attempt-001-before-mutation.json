@@ -1,0 +1,26 @@
+{
+  "task_id": "T-01",
+  "attempt_id": "T-01-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_EXECUTOR_MUTATION",
+  "last_completed_step": "Independent exact-hash manifest/impact approval obtained; source hashes and latch checked; T-01 claimed",
+  "next_safe_action": "Create requirement navigation index and OPEN-only ledger within exact two-file executor allowlist; focused checks then final independent review",
+  "changed_files": [
+    "docs/verification/T-01/manifest-review-002.md",
+    "docs/changes/CHG-T01-20261022-01.md"
+  ],
+  "checks": [
+    "Manifest and impact SHA256 match independent approval",
+    "Source SHA256 unchanged; stop_latch=false",
+    "No dependencies for T-01; no OPEN closure required"
+  ],
+  "side_effects": [
+    "No runtime/system mutation"
+  ],
+  "command_in_flight": null,
+  "manifest_sha256": "d2d37aaaed0c2d1379ac1f7e49346887c7a6db49386e371a44b85e2a5fcbbe07",
+  "impact_sha256": "b76cd9a9ab5bc28b0b75495a728b13e8bc4a7e80f9691ab0ed488dcf7a4fc476",
+  "approval_ref": "docs/verification/T-01/manifest-review-002.md",
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "saved_at_utc": "2026-10-22T12:31:54.0989453Z"
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "POSTGRES_DISCOVERY_GUARDS_REVIEW",
+  "last_completed_step": "Hardened localpath guard further: mapped/networkdrives rejected; root-to-leaf GetAttributes rejectslinks before descendant access; intermediateproposal preserved; parse0",
+  "next_safe_action": "Independent exact re-review before hostlookup/childregistration",
+  "changed_files": [
+    "contracts/task-manifests/T-04.5.json",
+    "docs/verification/T-04.5/discovery.ps1"
+  ],
+  "checks": [
+    "No lookup/executable/service activity occurred"
+  ],
+  "side_effects": [
+    "Proposedguards only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.5.json",
+      "sha256": "df0dab268653be7d3154a64341e5f22b2d1d731cf4ae08c9cc7d13b3e395aec6"
+    },
+    {
+      "path": "docs/verification/T-04.5/discovery.ps1",
+      "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:18:45.6743043Z"
+}

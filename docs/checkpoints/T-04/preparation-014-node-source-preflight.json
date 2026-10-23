@@ -1,0 +1,31 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_CHILD_SOURCE_PREFLIGHT",
+  "last_completed_step": "Isolated Python child verified and post-transition reconciled; current Node is bundled runtime and npm notfound at enumerated paths",
+  "next_safe_action": "Verify official Node24.19.0 Windowsx64 archive/checksum and npm source before preparing one isolated Node/npm child; no download/install yet",
+  "changed_files": [],
+  "checks": [
+    "Previous child current and parent incomplete; no app source/lock install run"
+  ],
+  "side_effects": [
+    "No new runtime/system mutations"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:26:34.2696817Z"
+}

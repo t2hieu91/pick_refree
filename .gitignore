@@ -1,0 +1,6 @@
+# Local runtimes, downloaded archives, caches, smoke environments and receipts.
+/.tools/
+
+# Live coordinator locks are machine-local, not project evidence.
+/docs/.coordinator.lock
+/docs/verification/relocation-20261023/relocation-writer.lock

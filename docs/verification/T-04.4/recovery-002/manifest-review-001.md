@@ -1,0 +1,5 @@
+Independent reviewer /root/review_relocation:
+
+UV pre-exec APPROVED exact manifest12e77ce06db825100b30319d0416a8d6755dc36b3dbe7b6032084e57a34c989f; recover31adb6d6e9397077632dae1c671b12272d6e32074f1b18f1a8a2592d70d4fe7b; checkerf51c03ea099cd5214b12e7118c9f1622a37a45849870639fb1a46cc306add80f; baseline726cf7f5338961979d8054db45e62a75f7becd11c7d2be64b8a4fb417bb320a8; impact978cb38c66f5750495532a72a791965c1356f1dcd164911057399c959a05b48b. Allcheckpoint111pins independently match.
+
+Reviewed existing3runtime/archive/extraction pins, currentPython/Node and external pins, oldfailure/commands immutable, absentnewrecovery/output, processenv/scopedoffline/no-config, immediate percommand exit/rawUTC before canonicalhelp/interpreter assertions, protectedallowlist/DAG/audit. Canonical correction backed by independently read officialdocs; no actual app lock/synccompat claimed. Routine finalreview should compare captured version.raw_output directly to result.version (checker currently checks resultregex and captureexit; code source projectsactual so nonblocking).

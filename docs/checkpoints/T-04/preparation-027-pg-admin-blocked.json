@@ -1,0 +1,45 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "WAITING_FOR_POSTGRES_PREREQUISITE",
+  "last_completed_step": "Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed",
+  "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
+  "changed_files": [
+    "docs/python-runtime.json",
+    "docs/node-runtime.json",
+    "docs/backend-lock-tool.json",
+    "docs/pg-installation-discovery.json",
+    "Four Python smoke reference files",
+    "Scoped smoke/evidence/manifests/checkpoints"
+  ],
+  "checks": [
+    "Python2206files/directbase+venv and independentcheckerPASS99",
+    "Node1989files/directNode/npm and independentcheckerPASS107",
+    "uv3files/capturedversion/canonicalhelp/Pythonselection and independentcheckerPASS114",
+    "PGread-onlyhostscope and independentcheckerPASS122; parentnotcomplete"
+  ],
+  "side_effects": [
+    "No reinstall/download/extract/migration/seed/apprestore/service/firewall or globalconfig changes this continuation",
+    "No PGinstaller/database action; sourceC remains deleted, canonicalworkspaceD",
+    "External CodexNode changed before task; old/new preservation evidence retained, projecttoolsunchanged"
+  ],
+  "command_in_flight": null,
+  "blockers": [
+    {
+      "impact": "PostgreSQL installation prerequisite unresolved; no task may bypass selected parent blocker",
+      "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
+      "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
+      "blocker_id": "ENV-PG-ADMIN-20261023-01",
+      "evidence_refs": [
+        "docs/pg-installation-discovery.json",
+        "docs/verification/T-04.5/output-review-001.md",
+        "docs/verification/T-04/pg-admin-blocker-001.md"
+      ],
+      "type": "ENVIRONMENT_DECISION"
+    }
+  ],
+  "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
+  "stop_latch": true,
+  "saved_at_utc": "2026-10-23T01:24:00.7642446Z"
+}

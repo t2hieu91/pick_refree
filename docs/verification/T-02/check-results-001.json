@@ -1,0 +1,49 @@
+{
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-02/checks-001.ps1",
+  "exit_code": 0,
+  "expected": "PASS for scoped T-02 decision delta and T-01 projection compatibility",
+  "observed": {
+    "result": "PASS",
+    "task_id": "T-02",
+    "checked_state_revision": 16,
+    "task_count": 63,
+    "approved_decisions": [
+      "OPEN-10"
+    ],
+    "unresolved_count": 15,
+    "index_body_preserved": true,
+    "environment": {
+      "powershell": "7.6.5",
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "dotnet": "10.0.11"
+    },
+    "checks": [
+      "Single confirmed decision delta with date-only approval provenance",
+      "Other 15 decision rows exactly preserved",
+      "Source index mapping body unchanged",
+      "63 IDs/row hashes/deps/DAG; other task states preserved",
+      "Manifest/source/decision/checkpoint fingerprints; history/handoff reconciliation",
+      "Baseline protected files and scoped allowlist"
+    ],
+    "outputs": [
+      {
+        "path": "docs/decisions/ledger.json",
+        "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+      },
+      {
+        "path": "docs/requirement-index.md",
+        "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+      },
+      {
+        "path": "docs/decisions/DEC-OPEN10-20261022.md",
+        "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+      }
+    ],
+    "limits": [
+      "No application runtime checks; no application source changed",
+      "T-01 historical all-OPEN check retained and not applicable after confirmed OPEN-10 delta",
+      "T-06 automated fault/concurrency enforcement not implemented"
+    ]
+  },
+  "review_status": "Independent output review pending"
+}

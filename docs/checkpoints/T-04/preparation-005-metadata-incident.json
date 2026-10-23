@@ -1,0 +1,27 @@
+{
+  "task_id": "T-04",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "METADATA_INCIDENT_REVIEW_PENDING",
+  "last_completed_step": "Failed claim command had parse error before any write; exact reviewed read-only child discovery nevertheless ran exit0; actual output and protocol violation preserved; revision38/input hashes/no partial artifacts verified",
+  "next_safe_action": "Independent review of exact metadata recovery proposal/result and protected-state checks; no further host/app command or graph mutation before approval",
+  "changed_files": [
+    "docs/verification/T-04.1/discovery-run-001.json",
+    "docs/verification/T-04.1/metadata-incident-001.json",
+    "docs/verification/T-04.1/metadata-recovery-proposal-001.md"
+  ],
+  "checks": [
+    "Pre-command claim failure exit1; no child record/claim checkpoint/file-baseline from failed command",
+    "Actual host discovery exit0 with captured metadata, not rerun",
+    "Snapshot remained revision38 and all reviewed inputs unchanged before incident checkpoint"
+  ],
+  "side_effects": [
+    "No executables/wrappers/aliases invoked",
+    "No install/download/dependency restore/migration/seed",
+    "No SDK/cache/PATH/registry/firewall/service/license write"
+  ],
+  "command_in_flight": null,
+  "incident_ref": "docs/verification/T-04.1/metadata-incident-001.json",
+  "evidence_ref": "docs/verification/T-04.1/discovery-run-001.json",
+  "saved_at_utc": "2026-10-22T13:53:02.1139856Z"
+}

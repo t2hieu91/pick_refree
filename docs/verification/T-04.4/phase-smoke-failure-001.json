@@ -1,0 +1,21 @@
+{
+  "phase": "Smoke",
+  "exit_code": 1,
+  "raw_result": {
+    "chunk_id": "a49241",
+    "wall_time_seconds": 3.8969389,
+    "exit_code": 1,
+    "original_token_count": 85,
+    "output": "Exception: C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\verification\\T-04.4\\runtime-command.ps1:12\r\nLine |\r\n  12 |  … e-Condition($condition,$message){if(-not $condition){throw $message}}\r\n     |                                                         ~~~~~~~~~~~~~~\r\n     | uv lock help failed or --locked capability absent\r\n"
+  },
+  "claim_checkpoint_ref": "docs/checkpoints/T-04.4/attempt-003-extract-complete-smoke-claim.json",
+  "known_steps": [
+    "Full runtime/receipt/Python executable hash guards passed before version invocation",
+    "Version assertion succeeded before later help assertion",
+    "Smoke directory/temp may exist; no package/install/lock/sync invoked"
+  ],
+  "unknowns": [
+    "Help exit code and text were not printed by failing assertion",
+    "Python find not reached after failed help assertion"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "CHECKS_PASSED_REVIEW_PENDING",
+  "last_completed_step": "checks-002.ps1 actual exit0 PASS on precise16-tool coverage, host evidence/projection, baseline scope, 63-task graph and metadata; prior count-error script/result preserved",
+  "next_safe_action": "Independent final review of host observations, exact projection, scoped checks and count-error correction before VERIFIED",
+  "changed_files": [
+    "docs/verification/T-03/checks-002.ps1",
+    "docs/verification/T-03/check-results-002.json"
+  ],
+  "checks": [
+    "Actual expected/observed/exit/check/environment/output hashes captured in evidence",
+    "No host inventory rerun after authorized run002"
+  ],
+  "side_effects": [
+    "Documentation/evidence/metadata only; no command in flight"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/windows-inventory.md",
+      "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+    }
+  ],
+  "evidence_refs": [
+    "docs/verification/T-03/manifest-review-001.md",
+    "docs/verification/T-03/manifest-review-002.md",
+    "docs/verification/T-03/inventory-run-001.json",
+    "docs/verification/T-03/blocker.md",
+    "docs/verification/T-03/host-resume-review-001.md",
+    "docs/verification/T-03/inventory-run-002.json",
+    "docs/verification/T-03/check-failure-001.json",
+    "docs/verification/T-03/check-results-002.json",
+    "docs/verification/T-03/checks-002.ps1"
+  ],
+  "saved_at_utc": "2026-10-22T13:42:55.3434699Z"
+}

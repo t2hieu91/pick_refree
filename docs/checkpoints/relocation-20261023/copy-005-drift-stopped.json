@@ -1,0 +1,1 @@
+{"operation":"RELOCATION","phase":"COPY_PRECHECK_STOPPED","session_id":93492,"exit_code":1,"command_in_flight":null,"last_completed_step":"Source precheck completed; destination .git/sourcetreeconfig.json changed since inventory so copy refused before import","next_safe_action":"Read-only drift diagnosis and independent review; preserve current D Git; no source deletion"}

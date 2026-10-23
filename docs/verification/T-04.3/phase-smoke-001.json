@@ -1,0 +1,42 @@
+{
+  "phase": "Smoke",
+  "exit_code": 0,
+  "session_id": 78277,
+  "launch_result": {
+    "chunk_id": "748152",
+    "wall_time_seconds": 10.0103367,
+    "session_id": 78277,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_result": {
+    "chunk_id": "771a4a",
+    "wall_time_seconds": 8.8554698,
+    "exit_code": 0,
+    "original_token_count": 206,
+    "output": "{\r\n  \"limits\": [\r\n    \"Runtime only; app build compatibility not verified\"\r\n  ],\r\n  \"phase\": \"Smoke\",\r\n  \"archive_sha256\": \"57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73\",\r\n  \"verified_runtime_file_count\": 1989,\r\n  \"npm_version\": \"11.17.0\",\r\n  \"extraction_receipt_sha256\": \"ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02\",\r\n  \"result\": \"PASS\",\r\n  \"runtime\": {\r\n    \"version\": \"v24.19.0\",\r\n    \"arch\": \"x64\",\r\n    \"executable\": \"C:\\\\Users\\\\Trung Hieu\\\\Documents\\\\ChatGPT\\\\pick_refree\\\\.tools\\\\node-24.19.0\\\\node-v24.19.0-win-x64\\\\node.exe\",\r\n    \"openssl\": \"3.5.7\"\r\n  },\r\n  \"side_effects\": [\r\n    \"Isolated runtime executed after full provenance check\",\r\n    \"Smoke directory/config only; process-local environment\",\r\n    \"No app restore/global install/system config changes\"\r\n  ]\r\n}\r\n"
+  },
+  "observed": {
+    "limits": [
+      "Runtime only; app build compatibility not verified"
+    ],
+    "phase": "Smoke",
+    "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+    "verified_runtime_file_count": 1989,
+    "npm_version": "11.17.0",
+    "extraction_receipt_sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+    "result": "PASS",
+    "runtime": {
+      "version": "v24.19.0",
+      "arch": "x64",
+      "executable": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\node-24.19.0\\node-v24.19.0-win-x64\\node.exe",
+      "openssl": "3.5.7"
+    },
+    "side_effects": [
+      "Isolated runtime executed after full provenance check",
+      "Smoke directory/config only; process-local environment",
+      "No app restore/global install/system config changes"
+    ]
+  },
+  "claim_checkpoint_ref": "docs/checkpoints/T-04.3/attempt-005-extract-complete-smoke-claim.json"
+}

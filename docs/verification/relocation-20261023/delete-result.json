@@ -1,0 +1,12 @@
+{
+  "copy_and_predelete_receipts": [
+    "copy-result.json",
+    "predelete-verified.json"
+  ],
+  "canonical_workspace": "D:\\Projects\\pick_refree",
+  "source_absent": true,
+  "source_files_preserved_at_D": 4517,
+  "deleted_exact_path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree",
+  "result": "PASS",
+  "utc": "2026-10-23T00:26:14.6888706Z"
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04.5",
+  "attempt_id": "T-04.5-A01",
+  "definition_revision": 1,
+  "phase": "HOST_LOOKUP_COMPLETE_CHECK_PRECLAIM",
+  "last_completed_step": "Actualhostlookup exit0/COMPLETED; selectedPGregistries/services/uninstall/PATH/knownroots absent, port5432no listener, administratorfalse; scopedreport projected",
+  "next_safe_action": "Run approvedchecker and independent finalreportreview; no installation or DB/service action",
+  "changed_files": [
+    "docs/pg-installation-discovery.json"
+  ],
+  "checks": [
+    "Actualhostread-only exit0 with selectedscopecoverage and no skippedpaths"
+  ],
+  "side_effects": [
+    "Single report/evidence writes only"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": {
+    "path": "docs/pg-installation-discovery.json",
+    "sha256": "b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f"
+  },
+  "saved_at_utc": "2026-10-23T01:21:16.4645674Z"
+}

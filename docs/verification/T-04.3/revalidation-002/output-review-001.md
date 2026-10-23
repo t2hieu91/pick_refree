@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Final T04.3 output APPROVED for VERIFIED2. Independently ran ONLY reviewed checks.ps1 read-only: chunk9f90fd actualexit0/PASS, wall8.7965064s, checkedstate107,1989runtimefiles, outputSHA2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60. ActualNodev24.19.0x64 executableD/npm11.17.0, observationUTC matches newreceipts, existingarchive/runtime and protectedPython2/currentexternaltools unchanged, oldoutput/evidence retained, allowlist/DAG/audit/checkpoint consistent. Parent/appcompat remains incomplete;uvFAILED/15OPEN preserved. No repeatedphase/install. Ready routine state VERIFIED2 update then separately reviewed uv diagnosis scope.

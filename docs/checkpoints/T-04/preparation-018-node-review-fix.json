@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_REVIEW_FIX",
+  "last_completed_step": "Independent reviewer CHANGES_REQUIRED saved; no graph/phases approved or executed",
+  "next_safe_action": "Apply scoped environment isolation and stronger output projection checks; refresh command input pins/baseline and obtain independent re-review",
+  "changed_files": [
+    "docs/verification/T-04.3/manifest-review-001.md",
+    "docs/verification/T-04.3/*before-review001*"
+  ],
+  "checks": [
+    "Reviewer official source pins confirmed; runtime parse0; no runtime execution"
+  ],
+  "side_effects": [
+    "Evidence backups only"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-22T14:33:54.1811340Z"
+}

@@ -1,0 +1,62 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "BLOCKED_ENVIRONMENT_ACCESS",
+  "last_completed_step": "Reviewed inventory command executed once, exit0 with two explicit CIM access errors; actual output/partial report preserved; source/command/protected hashes and evidence-to-JSON match",
+  "next_safe_action": "Wait for host inventory environment/read access or authoritative host observations; recheck fingerprints and exact command review before any resumed probe; no install/retry now",
+  "changed_files": [
+    "docs/windows-inventory.json",
+    "docs/windows-inventory.md",
+    "docs/verification/T-03/inventory-run-001.json",
+    "docs/verification/T-03/blocker.md"
+  ],
+  "checks": [
+    "Actual command exit0 records per-probe failures; no complete inventory PASS",
+    "Inventory JSON exact projection of captured output",
+    "Reviewed source/command hashes and all protected baseline hashes match",
+    "T-01 revision2 and T-02 remain verified; T-04 not started"
+  ],
+  "side_effects": [
+    "No install/update/restore/migrate/seed or Git initialization",
+    "No Flutter/npm/sdkmanager/adb execution",
+    "No PATH/firewall/service/config writes"
+  ],
+  "command_in_flight": null,
+  "blockers": [
+    {
+      "blocker_id": "BLOCK-T03-ENV-CIM",
+      "type": "ENVIRONMENT_ACCESS_REQUIRED",
+      "question": "T-03 thiếu quyền đọc CIM cho cổng mạng và thiết bị PnP trong môi trường hiện tại. Bạn có muốn tiếp tục inventory ở ngữ cảnh Windows host ngoài sandbox có quyền đọc các mục này, hay cung cấp quan sát host tương ứng? Chưa cần cài hoặc cấu hình lại công cụ.",
+      "observed_errors": [
+        "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\"",
+        "Exception calling \"ProcessRecord\" with \"1\" argument(s): \"Access to a CIM resource was not available to the client.\""
+      ],
+      "impact": "Mandatory port/device inventory surfaces unavailable; T-03 incomplete; T-04 cannot consume it as verified",
+      "next_safe_action": "Wait for host inventory environment/read access or authoritative host observations; recheck fingerprints and exact command review before any resumed probe; no install/retry now"
+    }
+  ],
+  "question": "T-03 thiếu quyền đọc CIM cho cổng mạng và thiết bị PnP trong môi trường hiện tại. Bạn có muốn tiếp tục inventory ở ngữ cảnh Windows host ngoài sandbox có quyền đọc các mục này, hay cung cấp quan sát host tương ứng? Chưa cần cài hoặc cấu hình lại công cụ.",
+  "output_fingerprints": [
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "0f670547b5ace7de3a76b312377577bb262457e4da8c39709977b2b4fe2572a0"
+    },
+    {
+      "path": "docs/windows-inventory.md",
+      "sha256": "39e6699ff62cb9c2098b85d5a7a930f20c86813af88e6b167b08fd1c0e9935b0"
+    }
+  ],
+  "evidence_refs": [
+    "docs/verification/T-03/manifest-review-001.md",
+    "docs/verification/T-03/manifest-review-002.md",
+    "docs/verification/T-03/inventory-run-001.json",
+    "docs/verification/T-03/blocker.md"
+  ],
+  "resume_preconditions": [
+    "Resolve mandatory host inventory read access",
+    "No blind rerun/install/seed/migration",
+    "Review exact command and prior observations before resume"
+  ],
+  "saved_at_utc": "2026-10-22T13:36:09.4902965Z"
+}

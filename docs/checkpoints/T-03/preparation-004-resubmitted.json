@@ -1,0 +1,38 @@
+{
+  "task_id": "T-03",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "MANIFEST_REVIEW_RESUBMITTED",
+  "last_completed_step": "Skipped all .bat/.cmd version wrappers; metadata parse errors now captured; saved original v1 artifacts; refreshed manifest revision2/input hash",
+  "next_safe_action": "Obtain independent review of revised exact manifest/impact/command before inventory execution",
+  "changed_files": [
+    "contracts/task-manifests/T-03.json",
+    "docs/changes/CHG-T03-20261022-01.md",
+    "docs/verification/T-03/inventory-command.ps1",
+    "docs/verification/T-03/manifest-v1.json",
+    "docs/verification/T-03/inventory-command-v1.ps1",
+    "docs/verification/T-03/impact-v1.md"
+  ],
+  "checks": [
+    "Technical correction applied; inventory still not executed"
+  ],
+  "side_effects": [
+    "No system/runtime/cache mutations"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-03.json",
+      "sha256": "e579ee46edf5b29812b145feb5070a3fc58cd8d40fa1776a5b8de0c6ea4118c9"
+    },
+    {
+      "path": "docs/changes/CHG-T03-20261022-01.md",
+      "sha256": "d04a4301e25a8aa0cc643b6c1a80be943e142f51dd3e20403e1b04b60b5cfdde"
+    },
+    {
+      "path": "docs/verification/T-03/inventory-command.ps1",
+      "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:32:39.7415272Z"
+}

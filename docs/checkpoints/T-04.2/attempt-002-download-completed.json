@@ -1,0 +1,25 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "DOWNLOAD_COMPLETED_BEFORE_EXTRACT",
+  "last_completed_step": "Download actual exit0/PASS; official release index and full archive SHA256 match review pin; no runtime extraction/execution yet",
+  "next_safe_action": "Execute reviewed Extract phase once after target/partial/smoke guards; capture receipt then checkpoint before Smoke",
+  "changed_files": [
+    ".tools/downloads/python-3.14.9-amd64.zip",
+    "docs/verification/T-04.2/windows-3.14.9.json",
+    "docs/verification/T-04.2/phase-download-001.json"
+  ],
+  "checks": [
+    "Official archive SHA256 actual matches874d01...0191; index hash0c41822c...edda1; no reused archive"
+  ],
+  "side_effects": [
+    "Allowlisted manifest/archive writes only; no extract/execution/system changes"
+  ],
+  "command_in_flight": null,
+  "phase_evidence_ref": "docs/verification/T-04.2/phase-download-001.json",
+  "resume_preconditions": [
+    "Archive exists verified; target/partial/smoke/receipt remain absent; no download retry"
+  ],
+  "saved_at_utc": "2026-10-22T14:14:51.8802963Z"
+}

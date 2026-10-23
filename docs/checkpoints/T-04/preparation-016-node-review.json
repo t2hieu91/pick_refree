@@ -1,0 +1,41 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_REVIEW_PENDING",
+  "last_completed_step": "Prepared proposed Node child manifest/impact/runtime command; PowerShell parse exit0; preserved parent manifest revision2",
+  "next_safe_action": "Independent exact-hash technical review before child registration or Download; parent planning revision3 not yet approved",
+  "changed_files": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.3.json",
+    "docs/changes/CHG-T04-20261022-03.md",
+    "docs/verification/T-04.3/runtime-command.ps1",
+    "docs/verification/T-04.3/parent-manifest-before.json"
+  ],
+  "checks": [
+    "Parse command has zero errors"
+  ],
+  "side_effects": [
+    "Planning/evidence files only; no download/execution"
+  ],
+  "command_in_flight": null,
+  "proposed_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "c805ecb86760a51864929fe1e9d24b4ab828ed2391f4aea89cabbb1b500ff71c"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.3.json",
+      "sha256": "dbe6bab6a628a3d7cb314516e590429b60b9ae0742eb239ec360be8cb6b677e0"
+    },
+    {
+      "path": "docs/changes/CHG-T04-20261022-03.md",
+      "sha256": "cf502745821cbf1c8fbab80d030394761d6a930e485f75fa4ea979a25363e422"
+    },
+    {
+      "path": "docs/verification/T-04.3/runtime-command.ps1",
+      "sha256": "ea90c93ec20ca2e9c209d72f0f5abb3f485da53b1361a6625da1c31587ae6f91"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:31:50.6417925Z"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "T-04.2",
+  "observed_status": "RUNTIME_SMOKE_PASSED",
+  "runtime_path": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+  "observed_runtime": {
+    "version": "3.14.9",
+    "executable": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9\\python.exe",
+    "prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "base_prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "bits": 64,
+    "ssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "sqlite": "3.50.4",
+    "bundled_pip": "26.2.2"
+  },
+  "observed_venv": {
+    "version": "3.14.9",
+    "executable": "D:\\Projects\\pick_refree\\.tools\\smoke\\python-3.14.9-venv\\Scripts\\python.exe",
+    "prefix": "D:\\Projects\\pick_refree\\.tools\\smoke\\python-3.14.9-venv",
+    "base_prefix": "D:\\Projects\\pick_refree\\.tools\\python-3.14.9",
+    "bits": 64,
+    "ssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "sqlite": "3.50.4",
+    "bundled_pip": "26.2.2"
+  },
+  "official_archive_url": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.zip",
+  "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+  "extraction_receipt_ref": "docs/verification/T-04.2/extraction-files-001.json",
+  "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+  "phase_evidence_refs": [
+    "docs/verification/T-04.2/phase-download-001.json",
+    "docs/verification/T-04.2/phase-extract-001.json",
+    "docs/verification/T-04.2/phase-smoke-001.json"
+  ],
+  "backend_dependency_compatibility": "NOT_CHECKED",
+  "parent_task_complete": false,
+  "limits": [
+    "Isolated runtime and local venv only, no FastAPI/driver/app wheel compatibility yet",
+    "Existing Python3.13/manager/aliases/PATH/registry unchanged",
+    "Not the final parent toolchain lock; remaining children still required"
+  ],
+  "relocation_revalidation_ref": "docs/verification/T-04.2/revalidation-002/result.json",
+  "verification_revision": 2
+}

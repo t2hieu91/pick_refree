@@ -1,0 +1,19 @@
+{
+  "phase": "Download",
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "360d32",
+    "wall_time_seconds": 2.1492269,
+    "exit_code": 0,
+    "original_token_count": 70,
+    "output": "{\r\n  \"result\": \"PASS\",\r\n  \"phase\": \"Download\",\r\n  \"source\": \"https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-pc-windows-msvc.zip\",\r\n  \"archive_sha256\": \"a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a\",\r\n  \"reused_verified_archive\": false\r\n}\r\n"
+  },
+  "observed": {
+    "result": "PASS",
+    "phase": "Download",
+    "source": "https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-pc-windows-msvc.zip",
+    "archive_sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+    "reused_verified_archive": false
+  },
+  "claim_checkpoint_ref": "docs/checkpoints/T-04.4/attempt-001-download-preclaim.json"
+}

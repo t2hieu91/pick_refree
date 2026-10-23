@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_COMPLETE_SMOKE_PRECLAIM",
+  "last_completed_step": "Existing session88292 completed exit0/PASS;1989files verified against pinned archive and receipt saved",
+  "next_safe_action": "Execute reviewed Smoke once; repeats provenance check before Node/npm invocation; record terminal result/session",
+  "changed_files": [
+    ".tools/downloads/node-v24.19.0-win-x64.zip",
+    ".tools/node-24.19.0/"
+  ],
+  "checks": [
+    "Actual extract receipt exit0/PASS; verified1989files",
+    "Pre-terminal read-only count1989; observed receipt absent at probe time; terminal receipt now exists"
+  ],
+  "side_effects": [
+    "Scoped runtime extracted only; no executable yet"
+  ],
+  "command_in_flight": {
+    "status": "CLAIMED_NOT_LAUNCHED",
+    "command": "runtime-command.ps1 -Phase Smoke",
+    "phase": "Smoke"
+  },
+  "evidence_refs": [
+    "docs/verification/T-04.3/phase-extract-001.json"
+  ],
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.3/extraction-files-001.json",
+      "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+    },
+    {
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe",
+      "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:41:28.8849648Z"
+}

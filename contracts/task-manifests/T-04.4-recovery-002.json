@@ -1,0 +1,159 @@
+{
+  "task_id": "T-04.4",
+  "title": "Existing uv bounded smoke recovery with canonical locking CLI",
+  "revision": 2,
+  "definition_revision": 1,
+  "definition_sha256": "78f08b386c2bcfa9b7895d19fd2cc3d53f4b7570b38c84f4fbfc48a85aff044e",
+  "verification_revision": 1,
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03",
+    "T-04.1",
+    "T-04.2"
+  ],
+  "objective": "Complete existing uv tool/interpreter smoke with documented lock/sync help semantics and complete diagnostics; no reinstall or apprestore",
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "requirement_refs": [
+    "ENV-01/02/03",
+    "plan6.1/8/13.3.3/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-04.1/output-review-001.md",
+    "docs/verification/T-04.2/output-review-001.md",
+    "docs/verification/T-04.2/revalidation-002/output-review-001.md",
+    "docs/verification/T-04.3/revalidation-002/output-review-001.md"
+  ],
+  "open_gates": [],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+    },
+    {
+      "path": "docs/node-runtime.json",
+      "sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60"
+    },
+    {
+      "path": "docs/verification/T-04.4/extraction-files-001.json",
+      "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+    },
+    {
+      "path": "docs/verification/T-04.4/phase-download-001.json",
+      "sha256": "663f84a2e326effd93e5d1a64cf59c702f0c43a4c51b70ca32e66255a4c40288"
+    },
+    {
+      "path": "docs/verification/T-04.4/phase-extract-001.json",
+      "sha256": "a757a1940e11f0a5f0f4ee399f95207f908d2646a244625876362b5cb0c26cdd"
+    },
+    {
+      "path": "docs/verification/T-04.4/phase-smoke-failure-001.json",
+      "sha256": "602c470dec562bfcba6c9be6703c9e7d2a5840f3cfc8cf1548dc4954242ae2fe"
+    },
+    {
+      "path": "docs/verification/T-04.4/runtime-command.ps1",
+      "sha256": "0ba9f4e3ff3cfba11c956d291afc8a66ed6e93cb1503b1351e1e32d30370b0cf"
+    },
+    {
+      "path": "docs/verification/T-04.4/recovery-002/recover.ps1",
+      "sha256": "31adb6d6e9397077632dae1c671b12272d6e32074f1b18f1a8a2592d70d4fe7b"
+    },
+    {
+      "path": "docs/verification/T-04.4/recovery-002/checks.ps1",
+      "sha256": "f51c03ea099cd5214b12e7118c9f1622a37a45849870639fb1a46cc306add80f"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\bin\\python.exe",
+      "sha256": "2eed0b75425a581a0c1b69be9745520d13c46b051397d4a81bd232245c572446"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
+      "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "sha256": "6416a2fc6ccaf41d71fc50e3c0ff9074c633249e3c74564d55cd0a5c25b61ecb"
+    }
+  ],
+  "archive_sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+  "allowed_files": [
+    "docs/backend-lock-tool.json",
+    ".tools/smoke/uv-0.13.5-recovery-002/*"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.4-recovery-002.json",
+    "docs/changes/CHG-T044-RECOVER-20261023-01.md",
+    "docs/verification/T-04.4/recovery-002/*",
+    "docs/checkpoints/T-04.4/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Existinguv/Python/Node runtime/archive/output",
+    "All prior evidence/commands/failedsmoke",
+    "User/system tools",
+    "Git/OS/PATH/registry/licenses",
+    "App/infra source"
+  ],
+  "preconditions": [
+    "Exact independently reviewed recovery scripts/inputpins/currentdependencies",
+    "Original effect inspected, newrecovery/output absent",
+    "Claim/checkpoint before native; no pending phase"
+  ],
+  "behavior": [
+    "Verify3fileexistinguv+archive and Pythoninputpins before existingtool invocation",
+    "Offline no-config no-Python-downloads/scopedstorage/processenv",
+    "Capture actualversion/lockhelp/synchelp/pythonfind outputs/exits before assertions",
+    "Requirecanonical lockcheck and sync locked/frozen flags; originalfailure not overwritten"
+  ],
+  "commands": [
+    "recovery-002/recover.ps1",
+    "recovery-002/checks.ps1"
+  ],
+  "checks": [
+    "Currentcapturednativecapabilities/interpreter selection, no appcompatclaim",
+    "PreservehistoricalDownload/ExtractPASS and SmokeFAIL",
+    "Scopedallowlist/protectedsource/toolpins/DAG/audit/checkpoint",
+    "Independentfinaloutputreview"
+  ],
+  "error_cases": [
+    "Knownscopedcorrection only; unknown effect/drift/environment/scope => preservestop"
+  ],
+  "output_artifacts": [
+    "Current docs/backend-lock-tool.json",
+    "Percommand native receipts, recoveryresult/check/review"
+  ],
+  "definition_of_done": [
+    "Originaldownload/extract and actualrecovery smoke complete",
+    "Canonicalrequiredcapabilities+verifiedPythonselection observed",
+    "Originalfailure and allprotectedartifacts preserved",
+    "Finalchecks/reviewpassed; parent/appcompat remainincomplete"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T044-RECOVER-20261023-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.4",
+  "resume": "Inspect percommand version/lockhelp/synchelp/pythonfind/result receipts and newrecoveryeffects before retry; never oldphase replay"
+}

@@ -1,0 +1,14 @@
+{
+  "directories_preserved": true,
+  "utc": "2026-10-23T00:26:12.6298292Z",
+  "destination_git_unique_preserved": true,
+  "result": "PASS",
+  "delete_target": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree",
+  "source_exact_tree": {
+    "directory_count": 666,
+    "expected_files": 4517,
+    "file_count": 4517
+  },
+  "source_process_count": 0,
+  "all4517_source_files_preserved": true
+}

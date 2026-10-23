@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_RUNTIME_REVIEW_RESUBMITTED_V3",
+  "last_completed_step": "Semantic per-path/hash receipt comparison implemented; actual parser/order-permutation acceptance/hash+duplicate rejection tests exit0/PASS; childmanifestrevision3 refreshed; v2 preserved",
+  "next_safe_action": "Independent current exact-hash review before any graph/download/extract/smoke phase",
+  "changed_files": [
+    "docs/verification/T-04.2/runtime-command.ps1",
+    "contracts/task-manifests/T-04.2.json",
+    "docs/verification/T-04.2/receipt-comparison-tests-001.json",
+    "docs/verification/T-04.2/runtime-command-v2.ps1",
+    "docs/verification/T-04.2/manifest-v2.json"
+  ],
+  "checks": [
+    "Only two local function definitions executed for synthetic receipt tests; no runtime phase body",
+    "Exact archive pin and all source expected data unchanged"
+  ],
+  "side_effects": [
+    "No runtime/native/install/download action"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.2.json",
+      "sha256": "87855de049257e2e52f1e4a1accc6773d5d7b32a177c4723ac5243cb5529b96a"
+    },
+    {
+      "path": "docs/verification/T-04.2/runtime-command.ps1",
+      "sha256": "781418c8192c447e555acb2dd065032e826c5830d13db5bc23a74f0fed8fbcad"
+    },
+    {
+      "path": "docs/verification/T-04.2/receipt-comparison-tests-001.json",
+      "sha256": "9dabe3fe9eea50f6c30719a41cac2b613505ef00d93c0f5100b2892ad84995f6"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:12:22.0596188Z"
+}

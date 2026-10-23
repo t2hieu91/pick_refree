@@ -1,0 +1,19 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_RECEIPT_COMPARISON_CORRECTION",
+  "last_completed_step": "Independent review accepts containment/provenance/precondition fixes but requires semantic per-path receipt comparison instead of unordered JSON text",
+  "next_safe_action": "Preservev2 artifacts; implement semantic map comparison, test ordering acceptance plus mismatch/duplicate rejection without phase execution, resubmit",
+  "changed_files": [
+    "docs/verification/T-04.2/manifest-review-002.md"
+  ],
+  "checks": [
+    "No runtimephase/graphaddition; prior exact archive hashes remain unchanged"
+  ],
+  "side_effects": [
+    "Preparation only"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-22T14:12:19.0579387Z"
+}

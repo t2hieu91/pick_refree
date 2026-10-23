@@ -1,0 +1,5 @@
+Independent reviewer /root/review_relocation:
+
+Pre-exec APPROVED exact manifest b7ad459aacb14f1e8def628513aa08ced17b25e3d055e9605570da6a713b4a16, revalidate88b63cd55385679ca15ec5669128fc3b9205ea25207067d68cf0ee26fc75b11d, checkerd55e8ad67426c0376eac3c77af906d3c75d3580f682a45b0ecc32785d7fc9bbc, baselinefa88aa619ae2d935640f5fc75260652e2bc60ff8cadaa4ccda9955910ae61734, impact2dd6fcf22904042931aafda8602dad4ba1d1b9ba7afe7f436dddc305672bd732.
+
+Independently cfg oldroot count4 (coordinator message said3), activate2/bat1/fish1 all match manifest. Venvpython.exe pin39b435… matches trusted relocationinventory. Reviewed provenance all2206+ZIP before native, all5backups before text edits, exactpatch, -I-B/processPYTHONclear, direct D base/venv path assertions, immediate native receipts, protected user Python/manager/bundledNode, scoped allowlist/DAG negative checks/current metadata. No scope ambiguity. Minor reviewer-only diagnostic parser error occurred before any reads/mutations, corrected; no project effect.

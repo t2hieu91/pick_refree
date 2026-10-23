@@ -1,0 +1,22 @@
+{
+  "utc": "2026-10-23T00:21:09.7757099Z",
+  "conflicts_backed_up": [
+    {
+      "destination_sha": "8246da775ae8126baf7790ad57c379a4fa18bb83b205974046e4617add478559",
+      "path": "docs/handoff.md",
+      "source_sha": "c8df8b51856d05b2768cacf3b269ad736afc51a7d38981a7b632d40ca03643b4"
+    },
+    {
+      "destination_sha": "c463b83e61403f4758cb5abe9eef1691f3d96602582695ced78ae5958fb13e11",
+      "path": "docs/task-history.jsonl",
+      "source_sha": "ce4634e43d9307c97aeaf4586d98f80a10c185ff65934a20580450728e093966"
+    },
+    {
+      "destination_sha": "69f035b48a0be3b94fc05c118334d0356bdf7405b9468449e8cc8b433887e196",
+      "path": "docs/task-status.json",
+      "source_sha": "add3ccc127c5706244d9fb3962db35cc90a5a716a64591d8acd3bb5e2e9a5bd8"
+    }
+  ],
+  "source_files": 4517,
+  "phase": "COPY_STARTED"
+}

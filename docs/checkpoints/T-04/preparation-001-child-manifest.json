@@ -1,0 +1,40 @@
+{
+  "task_id": "T-04",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "BEFORE_CHILD_MANIFEST_PREPARATION",
+  "last_completed_step": "T-02/T-03 current verification/output evidence checked; parent T-04 selected; common rules require split before toolchain work",
+  "next_safe_action": "Prepare parent planning manifest and T-04.1 existing-toolchain path/metadata discovery manifest; independently review exact read-only host command before execution",
+  "changed_files": [],
+  "checks": [
+    "OPEN-10 user-confirmed; other OPEN unaffected",
+    "T-04 root definition unchanged; no toolchain install/restore/migration/seed run"
+  ],
+  "side_effects": [
+    "No system/app/tool-cache changes"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    }
+  ],
+  "resume_preconditions": [
+    "Independent child manifest/impact/read-only command review",
+    "Root63 definitions retained; child graph update explicit and reviewed before claim"
+  ],
+  "saved_at_utc": "2026-10-22T13:47:13.7728865Z"
+}

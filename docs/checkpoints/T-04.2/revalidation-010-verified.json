@@ -1,0 +1,54 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A02",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_VERIFIED",
+  "last_completed_step": "Independent checker actualexit0/PASS at99 and finalreview approved; existing Python/venv atD verifiedrevision2",
+  "next_safe_action": "Prepare separately reviewed T-04.3 focused Node relocation revalidation; never replay old native phase/install",
+  "changed_files": [
+    ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+    ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+    "docs/python-runtime.json"
+  ],
+  "checks": [
+    "Independent final checkerPASS99",
+    "All reference/native/output/protected preservation checks satisfied"
+  ],
+  "side_effects": [
+    "No new runtime effects during verification transition"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": "docs/verification/T-04.2/extraction-files-001.json",
+      "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+      "sha256": "9872f818c9533a954b30b1bc2e7799102fa9eafc99805d3df952e28a7dbd9b01"
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+      "sha256": "1c42d34b968a6e0e229a8e8bf11b529e6fcd1b40950bbaff856b34a9ac201d4a"
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+      "sha256": "abfb4efabc2946ce4bc0570c70a54cee243c2913770562faee544cf25e2fd03d"
+    },
+    {
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+      "sha256": "bfc1c311dddb87f24bdf1ebf5d700f6da6e606f464e5e40c9ff656fdd643584e"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T00:57:52.9795354Z"
+}

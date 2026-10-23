@@ -1,0 +1,47 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "POSTGRES_DISCOVERY_REVIEW",
+  "last_completed_step": "Prepared PGlookup child/parentplanning5 with preservedparent4, scriptsparse0 and fresh protectedbaseline; no hostlookup yet",
+  "next_safe_action": "Independent exact review of newchild/parent/impact/scripts/baseline before childregistration and hostnative command",
+  "changed_files": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.5.json",
+    "docs/verification/T-04.5/*"
+  ],
+  "checks": [
+    "Parsers exit0; rootdefinitionsunchanged, proposedchild notyetregistered"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "sha256": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e",
+      "path": "contracts/task-manifests/T-04.json"
+    },
+    {
+      "sha256": "fb0572b4c79bf809ebfef3c386fa5007b78f2df2406fa962cfd1026494fd50de",
+      "path": "contracts/task-manifests/T-04.5.json"
+    },
+    {
+      "sha256": "97b781fc778e40ac8cc5ab40da26a0feedbb4567bf24a7cb76cff499864b4d97",
+      "path": "docs/changes/CHG-T045-20261023-01.md"
+    },
+    {
+      "sha256": "99314052acfbed0acfb77f2c5c57236c82e51c7bcf5f077adab5c04fe1f6cfa5",
+      "path": "docs/verification/T-04.5/discovery.ps1"
+    },
+    {
+      "sha256": "1efc2a6197e66910eefc13e54ca23c4d9b82beeb72f03bf8dc317d65317bf5f2",
+      "path": "docs/verification/T-04.5/checks.ps1"
+    },
+    {
+      "sha256": "242a526ffa77dc7892cad0c20b6bd9a5a815223eff87589a20517703f8dadfb0",
+      "path": "docs/verification/T-04.5/baseline.json"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:15:37.6913800Z"
+}

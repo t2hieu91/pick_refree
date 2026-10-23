@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_COMMAND_REVIEW_CORRECTION",
+  "last_completed_step": "Independent review requires ancestor/leaf reparse guards, runtime provenance verification before execution and phase preconditions before actions; no runtime phases run",
+  "next_safe_action": "Preservev1 command/manifest/impact; implement exact path/provenance/precondition safeguards, parse and resubmit",
+  "changed_files": [
+    "docs/verification/T-04.2/manifest-review-001.md"
+  ],
+  "checks": [
+    "Source pin independently confirmed; command parses but technical safety findings require correction"
+  ],
+  "side_effects": [
+    "No runtime/download/install actions"
+  ],
+  "command_in_flight": null,
+  "review_ref": "docs/verification/T-04.2/manifest-review-001.md",
+  "saved_at_utc": "2026-10-22T14:10:07.5038423Z"
+}

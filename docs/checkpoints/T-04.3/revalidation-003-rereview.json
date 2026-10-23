@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_REREVIEW",
+  "last_completed_step": "Preserved original proposals; fixed reviewer timestamp projection finding; parser0; no runtime execution",
+  "next_safe_action": "Independent exact re-review revised manifest/command/checker; baseline remains prior trusted protectedsnapshot, coordinated script changes allowed/pinned",
+  "changed_files": [
+    "contracts/task-manifests/T-04.3-revalidation-002.json",
+    "docs/verification/T-04.3/revalidation-002/*"
+  ],
+  "checks": [
+    "No native or smoke effects; known projection fix only"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "sha256": "bdc8975fa22ad850965b8d5fa8cfa8d5bc48ba9a1f31c776c9b6b9eb76fe483b",
+      "path": "contracts/task-manifests/T-04.3-revalidation-002.json"
+    },
+    {
+      "sha256": "e914187bce1f73d48e39556085b173344dcba3828081cfe02da7f770562a8e54",
+      "path": "docs/verification/T-04.3/revalidation-002/revalidate.ps1"
+    },
+    {
+      "sha256": "b8f7bdecac6ff4c0256c2bd5573ae42756a3a254c27c5a52ab0de5c52f57c2d0",
+      "path": "docs/verification/T-04.3/revalidation-002/checks.ps1"
+    },
+    {
+      "sha256": "0abd777cf9de30709fa79253bf67f8b4c001d483ce979639caf6047994d68f3b",
+      "path": "docs/verification/T-04.3/revalidation-002/baseline-002.json"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:01:51.9505055Z"
+}

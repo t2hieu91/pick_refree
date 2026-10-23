@@ -1,0 +1,13 @@
+# Bàn giao
+- generated_from_state_revision: 89
+- last_transition_id: EVT-P0-20261022-89
+- Active task: T-04.4; task status: IN_PROGRESS; run_state: DIAGNOSING; stop_latch=False.
+- Source authority: docs/decisions/AUTH-20261022-P0-01.md plus current directly confirmed decisions. Only explicitly confirmed OPEN may close.
+- Checkpoint: docs/checkpoints/T-04.4/attempt-004-smoke-failed-preserved.json (SHA256 6e544742719e77abbd7c806594ecbb8e3e83d4b343f4c391b4c53ebad8ca6454).
+- Last completed: Smoke actual exit1 at lock help --locked assertion; raw failure preserved; Download/Extract remain actualPASS
+- Next safe action: Read official uv CLI docs and seek independent diagnosis/correction review; no phase rerun; stop globally if not a scoped known test/implementation issue
+- Stop reason: 
+- Pending questions: 
+- Task states/evidence are in task-status.json; immutable historical evidence is never overwritten.
+- See checkpoint for actual changed files, commands/checks, fingerprints and side effects. Do not repeat install/migration/seed without verifying prior effects.
+- Bootstrap metadata writes use coordinator OS lock/CAS/atomic snapshot/readback. T-06 helper does not yet exist.

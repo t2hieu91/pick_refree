@@ -1,0 +1,40 @@
+{
+  "task_id": "T-02",
+  "attempt_id": "T-02-A01",
+  "definition_revision": 1,
+  "phase": "CHECKS_PASSED_REVIEW_PENDING",
+  "last_completed_step": "checks-001.ps1 actual exit0 PASS at revision16: single OPEN-10 confirmed; remaining15 unchanged; index body preserved; metadata/DAG/allowlist passed",
+  "next_safe_action": "Independent T-02 output review plus explicit T-01 revision2 projection compatibility review; no task switch before review",
+  "changed_files": [
+    "docs/verification/T-02/check-results-001.json",
+    "docs/verification/T-02/checks-001.ps1"
+  ],
+  "checks": [
+    "Actual expected/observed/command/exit/environment/output hashes captured in evidence"
+  ],
+  "side_effects": [
+    "No runtime/system mutation; no command in flight"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "evidence_refs": [
+    "docs/verification/T-02/manifest-review-001.md",
+    "docs/verification/T-02/check-results-001.json",
+    "docs/verification/T-02/checks-001.ps1",
+    "docs/verification/T-02/input-baseline.json"
+  ],
+  "saved_at_utc": "2026-10-22T13:26:32.1313388Z"
+}

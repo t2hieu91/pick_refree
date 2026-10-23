@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04.1",
+  "attempt_id": "T-04.1-A01",
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-04.1/checks-002.ps1",
+  "exit_code": 0,
+  "expected": "PASS for actual observed output and root-plus-child metadata/protected scope",
+  "observed": {
+    "result": "PASS",
+    "task_id": "T-04.1",
+    "checked_state_revision": 43,
+    "root_count": 63,
+    "effective_task_count": 64,
+    "checks": [
+      "Exact captured output projection, mandatory host system and parsed metadata",
+      "Root63 hashes/dependencies unchanged; declared child graph and effective defaults",
+      "Negative in-memory unknown dependency and cycle rejected",
+      "Incident/result preserved, honest post-observation registration/baseline",
+      "Protected-file/allowlist/current dependency fingerprints",
+      "Audit/snapshot/handoff/checkpoint coherent; parent not VERIFIED"
+    ],
+    "outputs": {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    "environment": {
+      "dotnet": "10.0.11",
+      "powershell": "7.6.5"
+    },
+    "limits": [
+      "Metadata discovery only, no version selection/compatibility or installation",
+      "Administrative recovery does not erase prior protocol violation",
+      "No T-06 automated enforcement claim"
+    ]
+  },
+  "prior_failure_ref": "docs/verification/T-04.1/check-failure-001.json",
+  "incident_ref": "docs/verification/T-04.1/metadata-incident-001.json",
+  "review_status": "Independent final review pending"
+}

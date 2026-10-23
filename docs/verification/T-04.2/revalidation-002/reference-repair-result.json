@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+  "utc": "2026-10-23T00:56:12.2846078Z",
+  "edits": [
+    {
+      "after_sha256": "9872f818c9533a954b30b1bc2e7799102fa9eafc99805d3df952e28a7dbd9b01",
+      "before_sha256": "7730af3fd28181715f51844ed7de9707eb8f4db7f1f3949dcfcf4506cb490543",
+      "replaced": 4,
+      "path": ".tools/smoke/python-3.14.9-venv/pyvenv.cfg"
+    },
+    {
+      "after_sha256": "1c42d34b968a6e0e229a8e8bf11b529e6fcd1b40950bbaff856b34a9ac201d4a",
+      "before_sha256": "eab029be1052893885edbadb057a26e910ad83166f4dc06f72970698e27c661d",
+      "replaced": 2,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate"
+    },
+    {
+      "after_sha256": "abfb4efabc2946ce4bc0570c70a54cee243c2913770562faee544cf25e2fd03d",
+      "before_sha256": "9ad2f52f0de6f3bde35288a5e73318cf4ffe558541842ead7c3b1ec73aa670cd",
+      "replaced": 1,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat"
+    },
+    {
+      "after_sha256": "bfc1c311dddb87f24bdf1ebf5d700f6da6e606f464e5e40c9ff656fdd643584e",
+      "before_sha256": "1f84fbc9036e01811436a42a3757d76298fe44f8f7bfec18442b097ee7af4217",
+      "replaced": 1,
+      "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish"
+    }
+  ],
+  "result": "PASS",
+  "runtime_files_verified": 2206
+}

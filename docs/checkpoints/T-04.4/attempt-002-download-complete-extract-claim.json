@@ -1,0 +1,27 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "DOWNLOAD_COMPLETE_EXTRACT_PRECLAIM",
+  "last_completed_step": "Official uv Download actual exit0/PASS and exactSHA; no archive reuse/execution",
+  "next_safe_action": "Execute Extract once; save actual terminal outcome/session before Smoke",
+  "changed_files": [
+    ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip"
+  ],
+  "checks": [
+    "Actual Download exit0/PASS and expectedSHA"
+  ],
+  "side_effects": [
+    "Scoped official ZIP only"
+  ],
+  "command_in_flight": {
+    "status": "CLAIMED_NOT_LAUNCHED",
+    "command": "runtime-command.ps1 -Phase Extract",
+    "phase": "Extract"
+  },
+  "output_fingerprints": {
+    "path": ".tools/downloads/uv-0.13.5-x86_64-pc-windows-msvc.zip",
+    "sha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a"
+  },
+  "saved_at_utc": "2026-10-22T15:00:09.7591085Z"
+}

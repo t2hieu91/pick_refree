@@ -1,0 +1,1327 @@
+{
+  "schema_version": 1,
+  "project_id": "pick_refree",
+  "state_revision": 58,
+  "updated_at_utc": "2026-10-22T14:18:11.7008756Z",
+  "source_documents": {
+    "plan": {
+      "path": "plan.md",
+      "version": "1.1",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    "requirement": {
+      "path": "requirement.md",
+      "version": "1.1",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    }
+  },
+  "run_control": {
+    "run_state": "RUNNING",
+    "run_id": "RUN-20261022-P0-01",
+    "owner_run_id": "RUN-20261022-P0-01",
+    "active_task_id": "T-04.2",
+    "next_candidate_task_id": "T-04",
+    "autorun_authorized": true,
+    "authorized_scope": [
+      "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+    ],
+    "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+    "stop_latch": false,
+    "stop_reason": null,
+    "pending_questions": [],
+    "unresolved_project_decision_ids": [
+      "OPEN-01",
+      "OPEN-02",
+      "OPEN-03",
+      "OPEN-04",
+      "OPEN-05",
+      "OPEN-06",
+      "OPEN-07",
+      "OPEN-08",
+      "OPEN-09",
+      "OPEN-11",
+      "OPEN-12",
+      "OPEN-13",
+      "OPEN-14",
+      "OPEN-15",
+      "OPEN-16"
+    ],
+    "resume_condition": "Execute exactly reviewed host inventory once; actual environment failures stop globally; final independent review required"
+  },
+  "task_field_defaults": {
+    "implementation_state": "NOT_STARTED",
+    "attempts": 0,
+    "attempt_id": null,
+    "owner_run_id": null,
+    "manifest_ref": null,
+    "manifest_fingerprint": null,
+    "approval_ref": null,
+    "approved_scope": [],
+    "decision_refs": [],
+    "parent_task_id": null,
+    "subtask_ids": [],
+    "started_at_utc": null,
+    "updated_at_utc": null,
+    "checkpoint_ref": null,
+    "last_completed_step": null,
+    "next_safe_action": null,
+    "changed_files": [],
+    "command_in_flight": null,
+    "side_effects": [],
+    "resume_preconditions": [],
+    "required_verification_revision": 1,
+    "verified_revision": null,
+    "verification_state": "NOT_RUN",
+    "evidence_refs": [],
+    "reviewer_ref": null,
+    "dependency_evidence_refs": [],
+    "input_fingerprints": [],
+    "output_fingerprints": [],
+    "test_fingerprints": [],
+    "environment_fingerprints": [],
+    "blockers": [],
+    "impact_change_refs": [],
+    "checkpoint_sha256": null
+  },
+  "tasks": {
+    "T-01": {
+      "definition_revision": 1,
+      "definition_sha256": "a9756b087b4d6686abe3fa32323d5907a09b9a9ba3b7b225ff004273e8430a1d",
+      "depends_on": [],
+      "manifest_fingerprint": "d2d37aaaed0c2d1379ac1f7e49346887c7a6db49386e371a44b85e2a5fcbbe07",
+      "manifest_ref": "contracts/task-manifests/T-01.json",
+      "attempt_id": "T-01-A01",
+      "started_at_utc": "2026-10-22T12:31:54.0462787Z",
+      "owner_run_id": null,
+      "decision_refs": [
+        "docs/decisions/AUTH-20261022-P0-01.md"
+      ],
+      "approved_scope": [
+        "docs/requirement-index.md",
+        "docs/decisions/ledger.json"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "approval_ref": "docs/verification/T-01/manifest-review-002.md",
+      "attempts": 1,
+      "changed_files": [
+        "docs/requirement-index.md",
+        "docs/decisions/ledger.json"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "version": "1.1",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "version": "1.1",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        }
+      ],
+      "environment_fingerprints": {
+        "powershell": "7.6.5",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "dotnet": "10.0.11"
+      },
+      "updated_at_utc": "2026-10-22T12:35:38.3376715Z",
+      "checkpoint_ref": "docs/checkpoints/T-01/attempt-005-final-reconciled.json",
+      "checkpoint_sha256": "fe26cca88d2843d14330f452ff14bc9e63944c017301b2feb38d3f015bdcdd8b",
+      "impact_change_refs": [
+        "docs/changes/CHG-T01-20261022-01.md",
+        "docs/changes/CHG-T02-20261022-02.md"
+      ],
+      "status": "VERIFIED",
+      "test_fingerprints": [
+        {
+          "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\verification\\T-01\\checks-001.ps1",
+          "Hash": "BFB6461DDCEF735B7FE80A1A80D106B7623F8C21474D09F92009EFCCB78AB548"
+        },
+        {
+          "path": "docs/verification/T-02/checks-001.ps1",
+          "sha256": "3c8e50f95759e4ce0d0f54f15b3ec0ff6ad72fed883263748fa988935f273f62"
+        }
+      ],
+      "next_safe_action": "No reimplementation; use current revision2 projection evidence with T-02 provenance",
+      "verified_revision": 2,
+      "evidence_refs": [
+        "docs/verification/T-01/check-results-001.json",
+        "docs/verification/T-01/checks-001.ps1",
+        "docs/verification/T-01/manifest-review-001.md",
+        "docs/verification/T-01/manifest-review-002.md",
+        "docs/verification/T-01/output-review-001.md",
+        "docs/verification/T-01/completion.md",
+        "docs/verification/T-02/check-results-001.json",
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/completion.md"
+      ],
+      "verification_state": "PASSED",
+      "output_fingerprints": [
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+        }
+      ],
+      "last_completed_step": "Selective shared projection compatibility revalidated at revision2 by T-02 checks and independent review; original bootstrap evidence preserved",
+      "reviewer_ref": "docs/verification/T-02/output-review-001.md",
+      "required_verification_revision": 2
+    },
+    "T-02": {
+      "definition_revision": 1,
+      "definition_sha256": "8ec20e42f35723486f6f2d3c44ba1a8c5dbe3410235d2bf9fb5fac0922ce4008",
+      "depends_on": [
+        "T-01"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-01/output-review-001.md",
+        "docs/verification/T-01/check-results-001.json",
+        "docs/checkpoints/T-01/attempt-005-final-reconciled.json"
+      ],
+      "manifest_fingerprint": "4a239f9105c0d6e87ce760d0e853b0fd108511ac0174a0024b74458fccbaed57",
+      "approved_scope": [
+        "docs/decisions/ledger.json",
+        "docs/requirement-index.md",
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "attempts": 1,
+      "started_at_utc": "2026-10-22T13:26:08.4203631Z",
+      "impact_change_refs": [
+        "docs/changes/CHG-T02-20261022-02.md"
+      ],
+      "approval_ref": "docs/verification/T-02/manifest-review-001.md",
+      "manifest_ref": "contracts/task-manifests/T-02.json",
+      "blockers": [],
+      "decision_refs": [
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "attempt_id": "T-02-A01",
+      "changed_files": [
+        "docs/decisions/ledger.json",
+        "docs/requirement-index.md",
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "environment_fingerprints": {
+        "powershell": "7.6.5",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "dotnet": "10.0.11"
+      },
+      "test_fingerprints": {
+        "path": "docs/verification/T-02/checks-001.ps1",
+        "sha256": "3c8e50f95759e4ce0d0f54f15b3ec0ff6ad72fed883263748fa988935f273f62"
+      },
+      "output_fingerprints": [
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+        },
+        {
+          "path": "docs/decisions/DEC-OPEN10-20261022.md",
+          "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+        }
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+        },
+        {
+          "path": "docs/decisions/DEC-OPEN10-20261022.md",
+          "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+        }
+      ],
+      "verified_revision": 1,
+      "evidence_refs": [
+        "docs/verification/T-02/manifest-review-001.md",
+        "docs/verification/T-02/check-results-001.json",
+        "docs/verification/T-02/checks-001.ps1",
+        "docs/verification/T-02/input-baseline.json",
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/completion.md"
+      ],
+      "verification_state": "PASSED",
+      "reviewer_ref": "docs/verification/T-02/output-review-001.md",
+      "status": "VERIFIED",
+      "required_verification_revision": 1,
+      "owner_run_id": null,
+      "checkpoint_sha256": "0d10eabec27a7a3c858c6ab8e680c8e2ceb3441e05f04c275de97b2959a8bda8",
+      "last_completed_step": "Post-VERIFIED focused check at revision18 exit0 PASS; unresolved15; metadata/current hashes reconcile",
+      "updated_at_utc": "2026-10-22T13:28:38.0863669Z",
+      "checkpoint_ref": "docs/checkpoints/T-02/attempt-005-final-reconciled.json",
+      "next_safe_action": "Select T-03, save preparation checkpoint and obtain independent inventory manifest review"
+    },
+    "T-03": {
+      "definition_revision": 1,
+      "definition_sha256": "881ed5754850f4fcdfb0124cc5b88a2bcb934da5b6d7e9748301d26a222365b2",
+      "depends_on": [
+        "T-01"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/verification/T-03/inventory-command.ps1",
+          "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+        }
+      ],
+      "approved_scope": [
+        "docs/windows-inventory.json",
+        "docs/windows-inventory.md"
+      ],
+      "manifest_fingerprint": "e579ee46edf5b29812b145feb5070a3fc58cd8d40fa1776a5b8de0c6ea4118c9",
+      "attempt_id": "T-03-A01",
+      "manifest_ref": "contracts/task-manifests/T-03.json",
+      "started_at_utc": "2026-10-22T13:33:39.4992767Z",
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/check-results-001.json"
+      ],
+      "attempts": 1,
+      "command_in_flight": null,
+      "side_effects": [
+        "No install/update/restore/migrate/seed or Git initialization",
+        "No Flutter/npm/sdkmanager/adb execution",
+        "No PATH/firewall/service/config writes"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T03-20261022-01.md",
+        "docs/verification/T-03/host-resume-impact-001.md"
+      ],
+      "approval_ref": "docs/verification/T-03/host-resume-review-001.md",
+      "changed_files": [
+        "docs/windows-inventory.json",
+        "docs/windows-inventory.md"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "output_fingerprints": [
+        {
+          "path": "docs/windows-inventory.json",
+          "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+        },
+        {
+          "path": "docs/windows-inventory.md",
+          "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+        }
+      ],
+      "environment_fingerprints": {
+        "dotnet": "10.0.11",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "host_request": "require_escalated",
+        "powershell": "7.6.5",
+        "mandatory_host_CIM_probe_errors": null
+      },
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-03/inventory-command.ps1",
+          "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+        },
+        {
+          "path": "docs/verification/T-03/checks-002.ps1",
+          "sha256": "0514997ca3cdb43d902a6fd8cd60b37665cf7435baadb2f278ddd3174e9d083e"
+        }
+      ],
+      "status": "VERIFIED",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-03/manifest-review-001.md",
+        "docs/verification/T-03/manifest-review-002.md",
+        "docs/verification/T-03/inventory-run-001.json",
+        "docs/verification/T-03/blocker.md",
+        "docs/verification/T-03/host-resume-review-001.md",
+        "docs/verification/T-03/inventory-run-002.json",
+        "docs/verification/T-03/check-failure-001.json",
+        "docs/verification/T-03/check-results-002.json",
+        "docs/verification/T-03/checks-002.ps1",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-03/completion.md"
+      ],
+      "required_verification_revision": 1,
+      "verified_revision": 1,
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-03/output-review-001.md",
+      "checkpoint_sha256": "a9c1d726e2c204fdedf1fd99ca0d2a9283cf23ae1f023babc07600b50268ecd9",
+      "next_safe_action": "Select T-04 and prepare one technical child manifest with exact scope before any toolchain mutation",
+      "updated_at_utc": "2026-10-22T13:44:31.971253Z",
+      "last_completed_step": "Post-VERIFIED checks002 at revision33 actual exit0/PASS; current output/source/command and metadata reconcile",
+      "checkpoint_ref": "docs/checkpoints/T-03/resume-011-final-reconciled.json"
+    },
+    "T-04": {
+      "definition_revision": 1,
+      "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
+      "depends_on": [
+        "T-02",
+        "T-03"
+      ],
+      "verification_state": "NOT_RUN",
+      "manifest_ref": "contracts/task-manifests/T-04.json",
+      "implementation_state": "PARTIAL",
+      "status": "IN_PROGRESS",
+      "attempt_id": "T-04-A01",
+      "started_at_utc": "2026-10-22T13:56:05.4443845Z",
+      "owner_run_id": "RUN-20261022-P0-01",
+      "attempts": 1,
+      "next_safe_action": "Independent current exact-hash review before any graph/download/extract/smoke phase",
+      "checkpoint_ref": "docs/checkpoints/T-04/preparation-013-runtime-v3-resubmitted.json",
+      "checkpoint_sha256": "3d4477855d8f94884e116b28c5f9e279613f3103d203d38328b9992f93c17221",
+      "updated_at_utc": "2026-10-22T14:12:22.0596188Z",
+      "subtask_ids": [
+        "T-04.1",
+        "T-04.2"
+      ],
+      "last_completed_step": "T-04.1 verified; T-04.2 isolated runtime child claimed after review; parent incomplete",
+      "manifest_fingerprint": "99489f22f36bc7c22105d4c20595311eb69f01bfc6fd1003e84c4d97ab27a03c",
+      "approval_ref": "docs/verification/T-04.2/manifest-review-003.md"
+    },
+    "T-05": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "016b381eacc9917d0a8c1456043abe2c9e2f096a2e5f17cfb03a2d46873f0c3c",
+      "depends_on": [
+        "T-04"
+      ]
+    },
+    "T-06": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "8fb48a9bfa074c6dd97f6b55f6475525c6b1c9f45251415b1359f2f00a3f40c1",
+      "depends_on": [
+        "T-05",
+        "T-07"
+      ]
+    },
+    "T-07": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "8c350c54872cdc4b8dde5008e7fa204d5d7e721d17ee4ddf83fede24a17253d4",
+      "depends_on": [
+        "T-01",
+        "T-02"
+      ]
+    },
+    "T-08": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "ff70a8077acefb5a62edc6f851b95a1be43dbd44b2d9d775b64e637ec75ad67a",
+      "depends_on": [
+        "T-05",
+        "T-07"
+      ]
+    },
+    "T-09": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "f82bbe2311e39dc010e5454401a2b08f56487686acaa26839486b2624a5048ca",
+      "depends_on": [
+        "T-07",
+        "T-08"
+      ]
+    },
+    "T-10": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "55a7b31a7bc542a1f1d07b696af16476acdf6f1efb356b69183b0329d69389e1",
+      "depends_on": [
+        "T-06",
+        "T-08"
+      ]
+    },
+    "T-11": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "d52c903f45d19248a34422c20e653e82b851190b57cd65fc131d0e8a08dcd7e2",
+      "depends_on": [
+        "T-10"
+      ]
+    },
+    "T-12": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "559d7c23dc9f09af2485c3e90390113ecfb4bf91a82dbdb6feef3e7e9d048ef1",
+      "depends_on": [
+        "T-06",
+        "T-08"
+      ]
+    },
+    "T-13": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "470808055d3b38c422a678af72b7bc498fbf15df991688f29bf9e59583572670",
+      "depends_on": [
+        "T-06",
+        "T-08"
+      ]
+    },
+    "T-14": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "9932ca596526352d488c8acd8efb8e35d6a9aedaa39896c2643ee73749f0592c",
+      "depends_on": [
+        "T-10",
+        "T-11"
+      ]
+    },
+    "T-15": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "c107fbdf7444d6b5ca9a9a7faafa54ac71184090004b5f7cc792d8b6309daa22",
+      "depends_on": [
+        "T-10",
+        "T-11",
+        "T-14"
+      ]
+    },
+    "T-16": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "932889c2f867b76e4bcef67e6f654561ac07613401d610dba8cdc44f99a5c794",
+      "depends_on": [
+        "T-11",
+        "T-14",
+        "T-15"
+      ]
+    },
+    "T-17": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "89d11f95eee11f8007a215f41495d0b3a7056c2a9cfab1ab9bc38aeaff18d1fb",
+      "depends_on": [
+        "T-09"
+      ]
+    },
+    "T-18": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "7a20dacc422ed9323de69da7371da7ddace52105230191f20ae650f63afbabf4",
+      "depends_on": [
+        "T-09"
+      ]
+    },
+    "T-19": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "c7e20bd956fd6c4180acb68d3edca7e1d63fccbde60c908b69ff9f58febdc0c5",
+      "depends_on": [
+        "T-17",
+        "T-18"
+      ]
+    },
+    "T-20": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "81489f9ff3c6879e228009b79f40395381acc5588ddf7d9f703899a761b3dba7",
+      "depends_on": [
+        "T-08",
+        "T-13"
+      ]
+    },
+    "T-21": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "c93e6b4f3e01e2054918d5e031d6d93868dbffa2e8b129a8ad517a95881b5e6d",
+      "depends_on": [
+        "T-19",
+        "T-20"
+      ]
+    },
+    "T-22": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "dd113a8441f678d8399108d8c16001d0c6b97f930d6b88c791c13577e49b8de7",
+      "depends_on": [
+        "T-21"
+      ]
+    },
+    "T-23": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "1381184171929c9b1d6839cca507ee6eaf80d41cab5ac7e58ea56af1f1aa9499",
+      "depends_on": [
+        "T-10",
+        "T-11",
+        "T-16",
+        "T-19"
+      ]
+    },
+    "T-24": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "a1d91c890db62d468ec1d970c1ad74f8f90dafeaabf7bc800d76a7cda077b600",
+      "depends_on": [
+        "T-10",
+        "T-11",
+        "T-19",
+        "T-23"
+      ]
+    },
+    "T-25": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "97958d1a695ac802dc5386733451655555c6f9370dd1b3c4e4e898ff646e0e6f",
+      "depends_on": [
+        "T-21",
+        "T-22",
+        "T-24"
+      ]
+    },
+    "T-26": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "662b9b982e21f750e630986879d282c4e35de3eec1857b0282ac6ed8b2f00fb0",
+      "depends_on": [
+        "T-23",
+        "T-25"
+      ]
+    },
+    "T-27": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "0ab842437ca828859091369b1d9c1f1299fc742b8e731948fbb53cc00c15644b",
+      "depends_on": [
+        "T-23",
+        "T-24",
+        "T-26"
+      ]
+    },
+    "T-28": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "cd85cecf7da887c40d99255838dd31c6b0cf956e1aa3db58bb4342a142157893",
+      "depends_on": [
+        "T-13",
+        "T-15",
+        "T-16",
+        "T-23",
+        "T-25"
+      ]
+    },
+    "T-29": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "4be1a710d0b2f9032f20b84a94af276895a61f25d2a1a0fef3d90931dd30e696",
+      "depends_on": [
+        "T-19",
+        "T-21",
+        "T-28"
+      ]
+    },
+    "T-30": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "f555cf5a010938549baf07d667533b2a80ace075b8d3760c6bc4ad6d793b69ef",
+      "depends_on": [
+        "T-22",
+        "T-29"
+      ]
+    },
+    "T-31": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "4a4f184c40f67f7b93b408e25e23f25a5e3dff17e62485c66d5bb34a02af7fc6",
+      "depends_on": [
+        "T-19",
+        "T-25",
+        "T-29"
+      ]
+    },
+    "T-32": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "6eda20878c7559628ba5699fb75aaa1d0b82db6e03eda00805f03e3d028388be",
+      "depends_on": [
+        "T-11",
+        "T-27",
+        "T-31"
+      ]
+    },
+    "T-33": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "ef4811e5469b111f405d033aabec48322f9e37637864564a7fa5adc0ba4d00a9",
+      "depends_on": [
+        "T-10",
+        "T-11",
+        "T-24"
+      ]
+    },
+    "T-34": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "ef8e89dbe9eb5657850cd5fd5d478cf057eb4bc37d25e8195464b8502dc20ebf",
+      "depends_on": [
+        "T-12",
+        "T-14",
+        "T-16",
+        "T-33"
+      ]
+    },
+    "T-35": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "e6a62914725efdef8d00a6bf829e009226caa9979fd9252ac7d9fc58d85cdc2d",
+      "depends_on": [
+        "T-25",
+        "T-33",
+        "T-34"
+      ]
+    },
+    "T-36": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "2d1b60438409aa8659f1842d2574aecff0d532f5af6c99086193226798df0938",
+      "depends_on": [
+        "T-26",
+        "T-27",
+        "T-28",
+        "T-29",
+        "T-30",
+        "T-31",
+        "T-32",
+        "T-33",
+        "T-34",
+        "T-35"
+      ]
+    },
+    "T-37": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "d7bb52072233187f3265bb72579169b989899b29d672592ee670138996de6ee9",
+      "depends_on": [
+        "T-10",
+        "T-14",
+        "T-15"
+      ]
+    },
+    "T-38": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "227e7a9891396c1d005692ed76e5cba397ce8b5b6a3f6d8841eebdd918eb2428",
+      "depends_on": [
+        "T-37"
+      ]
+    },
+    "T-39": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "e61ed7dbf9cbdadb236c1ac8657aaaa10df065904089a9aaea6913cb306b8962",
+      "depends_on": [
+        "T-08",
+        "T-37"
+      ]
+    },
+    "T-40": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "4746b4bca7b443b263ff8032d99e0586bb2405e0336f5f81f12eafceaf9f20bb",
+      "depends_on": [
+        "T-08",
+        "T-37"
+      ]
+    },
+    "T-41": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "d0ea0b2460ff16298d558f243837f9c07d47bf06f65f69e20f43b16b043b3946",
+      "depends_on": [
+        "T-39",
+        "T-40"
+      ]
+    },
+    "T-42": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "bcfeb142d538bf9619afb69916261cbd6d08bcc9cc682f5e3cfa66d10b59c276",
+      "depends_on": [
+        "T-11",
+        "T-23",
+        "T-40",
+        "T-41"
+      ]
+    },
+    "T-43": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "21089cbbf3b6996d9f7d0e52b772050fb0a589d4fd3ca90297f33c5ae0e7d976",
+      "depends_on": [
+        "T-16",
+        "T-38",
+        "T-40"
+      ]
+    },
+    "T-44": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "4185f1e3c1cd737c420ce1a9f8f6e8c103c99629ca551160375b55a2a035f254",
+      "depends_on": [
+        "T-23",
+        "T-43"
+      ]
+    },
+    "T-45": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "97c2300d3caac060b5b119b16ad91f0318dcb22925453974a8c876c7c2a04a6f",
+      "depends_on": [
+        "T-19",
+        "T-25",
+        "T-30",
+        "T-31"
+      ]
+    },
+    "T-46": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "e75db937bcf422250077ccf2eb6486d7de156c0d71f4eba9827229b3b92926bf",
+      "depends_on": [
+        "T-11",
+        "T-39",
+        "T-41",
+        "T-45"
+      ]
+    },
+    "T-47": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "568488bbc41226a0d93834811a9e1d78bdb7fcb9179fe485edb380f8b626e35c",
+      "depends_on": [
+        "T-41",
+        "T-42",
+        "T-44",
+        "T-46"
+      ]
+    },
+    "T-48": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "0c6c4413c52d0e0c1363a0ac10d60c12921e45941f6fca2520ec8b86565991a4",
+      "depends_on": [
+        "T-32",
+        "T-42",
+        "T-47"
+      ]
+    },
+    "T-49": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "1951a4bbfe2956ce4c60f42afe861025a710faeae869c56f5a623552dd1c7149",
+      "depends_on": [
+        "T-27",
+        "T-48"
+      ]
+    },
+    "T-50": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "e084556782ea3ed8f6e2c292390d82202ba14816f7a43690dc44fcd70e12ae8f",
+      "depends_on": [
+        "T-12",
+        "T-14",
+        "T-15"
+      ]
+    },
+    "T-51": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "eb3f301894a31c50b71fa55f2fbffead3159e9a7219c3acd467a87113fd2003a",
+      "depends_on": [
+        "T-12",
+        "T-37",
+        "T-38",
+        "T-39"
+      ]
+    },
+    "T-52": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "a8e1f7e4c16a57fcaba57b41d1d28e066192ecaa113adfba91107a65a62900c4",
+      "depends_on": [
+        "T-12",
+        "T-40",
+        "T-41",
+        "T-42"
+      ]
+    },
+    "T-53": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "14ff331213fed200937bf47d37de949577e98b4ff0a4057b96c67c98e744c7ac",
+      "depends_on": [
+        "T-12",
+        "T-16",
+        "T-43",
+        "T-44"
+      ]
+    },
+    "T-54": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "a80e302f93c20235156e543bdd6dd6272c1d090da25fb6a3d38f3c3041bc7bc5",
+      "depends_on": [
+        "T-12",
+        "T-34",
+        "T-46",
+        "T-47",
+        "T-48",
+        "T-49"
+      ]
+    },
+    "T-55": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "c384dd6cf5d6dc281ba800f8fe5204bffd6e619ec99e3de9af0fb6fca1d86368",
+      "depends_on": [
+        "T-04",
+        "T-05",
+        "T-10",
+        "T-11",
+        "T-33",
+        "T-50"
+      ]
+    },
+    "T-56": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "b7d8a347aad9cd3e482de01507fa40a9dd2669d59f722a3577de146236b44a8e",
+      "depends_on": [
+        "T-10",
+        "T-24",
+        "T-27",
+        "T-33",
+        "T-47",
+        "T-55"
+      ]
+    },
+    "T-57": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "a59dcf663c4f9aad96d09a4c235e441773afc5458700fb64efc88b8e4f1b42ca",
+      "depends_on": [
+        "T-04",
+        "T-55"
+      ]
+    },
+    "T-58": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "352cae358d744496dbaa8ba0f94f44acc0799648b4cdadae2ec814652c5104f0",
+      "depends_on": [
+        "T-50",
+        "T-51",
+        "T-52",
+        "T-53",
+        "T-54",
+        "T-55"
+      ]
+    },
+    "T-59": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "b09d3e700048f844dfc5f1e28c206c2240f2e880c97b3b7ae422ae43674d85f9",
+      "depends_on": [
+        "T-26",
+        "T-27",
+        "T-28",
+        "T-29",
+        "T-30",
+        "T-31",
+        "T-32",
+        "T-45",
+        "T-55"
+      ]
+    },
+    "T-60": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "41cdd14ef0efd51868b184639882c6edaf2893581946893c221d249d0ea43e26",
+      "depends_on": [
+        "T-27",
+        "T-35",
+        "T-55",
+        "T-56"
+      ]
+    },
+    "T-61": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "9d63121a62ef92f66313c64470870beba6eec4ca2f244e13f2377ccb50f39e57",
+      "depends_on": [
+        "T-36",
+        "T-37",
+        "T-38",
+        "T-39",
+        "T-40",
+        "T-41",
+        "T-42",
+        "T-43",
+        "T-44",
+        "T-45",
+        "T-46",
+        "T-47",
+        "T-48",
+        "T-49",
+        "T-50",
+        "T-51",
+        "T-52",
+        "T-53",
+        "T-54",
+        "T-55",
+        "T-56",
+        "T-57",
+        "T-58",
+        "T-59",
+        "T-60"
+      ]
+    },
+    "T-62": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "68172c76b799d62a63089f8c783b8b481a7f9e43997c5ce8f51df75646c8769c",
+      "depends_on": [
+        "T-35",
+        "T-47",
+        "T-55"
+      ]
+    },
+    "T-63": {
+      "status": "NOT_STARTED",
+      "definition_revision": 1,
+      "definition_sha256": "0fb65f44aa211a05b2ea06b2f0cd54f95d2e6b165238c1d2aeb9fd023d072a52",
+      "depends_on": [
+        "T-61",
+        "T-62"
+      ]
+    },
+    "T-04.1": {
+      "definition_revision": 1,
+      "definition_sha256": "86ba892e592451f6bf85a454548615ffc1fe53ae0984d489f4bc5a585c210a48",
+      "depends_on": [
+        "T-02",
+        "T-03"
+      ],
+      "parent_task_id": "T-04",
+      "attempts": 1,
+      "attempt_id": "T-04.1-A01",
+      "manifest_ref": "contracts/task-manifests/T-04.1.json",
+      "manifest_fingerprint": "c3c366993e4c0ab06c53dbdbb74c0c1a78daae949a821e809511fb55e669f3f5",
+      "approval_ref": "docs/verification/T-04.1/manifest-review-002.md",
+      "approved_scope": [
+        "docs/toolchain-discovery.json"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-03/check-results-002.json"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/windows-inventory.json",
+          "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/verification/T-04.1/discovery-command.ps1",
+          "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+        }
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-01.md",
+        "docs/verification/T-04.1/metadata-recovery-proposal-001.md"
+      ],
+      "started_at_utc": null,
+      "registered_at_utc": "2026-10-22T13:55:24.2295083Z",
+      "registered_after_observation": true,
+      "resumed_for_projection_at_utc": "2026-10-22T13:56:05.4313896Z",
+      "output_fingerprints": {
+        "path": "docs/toolchain-discovery.json",
+        "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+      },
+      "implementation_state": "IMPLEMENTED",
+      "changed_files": [
+        "docs/toolchain-discovery.json"
+      ],
+      "environment_fingerprints": {
+        "dotnet": "10.0.11",
+        "powershell": "7.6.5"
+      },
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-04.1/checks-002.ps1",
+          "sha256": "5830b4713bfdefcf5396fa5df14bf97406c77b3204af48fb1727b116463509e2"
+        },
+        {
+          "path": "docs/verification/T-04.1/discovery-command.ps1",
+          "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+        }
+      ],
+      "verified_revision": 1,
+      "status": "VERIFIED",
+      "verification_state": "PASSED",
+      "evidence_refs": [
+        "docs/verification/T-04.1/discovery-run-001.json",
+        "docs/verification/T-04.1/metadata-incident-001.json",
+        "docs/verification/T-04.1/metadata-recovery-review-001.md",
+        "docs/verification/T-04.1/metadata-recovery-parse-001.json",
+        "docs/verification/T-04.1/check-failure-001.json",
+        "docs/verification/T-04.1/check-results-002.json",
+        "docs/verification/T-04.1/checks-002.ps1",
+        "docs/verification/T-04.1/output-review-001.md",
+        "docs/verification/T-04.1/completion.md"
+      ],
+      "required_verification_revision": 1,
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-04.1/output-review-001.md",
+      "checkpoint_sha256": "2c9ba64eefb58480b8b920ae1771926836ed3ca0644343878c21663043abfab9",
+      "checkpoint_ref": "docs/checkpoints/T-04.1/attempt-007-final-reconciled.json",
+      "next_safe_action": "Prepare next narrow T-04 child and independently review before installation/command; no app scaffold",
+      "last_completed_step": "Post-VERIFIED checks002 actual exit0/PASS at revision45; root63/effective64 and metadata/hash checks reconcile",
+      "updated_at_utc": "2026-10-22T14:00:54.0318304Z"
+    },
+    "T-04.2": {
+      "status": "IN_PROGRESS",
+      "definition_revision": 1,
+      "definition_sha256": "261aab699bf30526f16b2b128095846696394f8cf90356c084976dc60e2ce8ef",
+      "depends_on": [
+        "T-02",
+        "T-03",
+        "T-04.1"
+      ],
+      "parent_task_id": "T-04",
+      "attempts": 1,
+      "attempt_id": "T-04.2-A01",
+      "owner_run_id": "RUN-20261022-P0-01",
+      "manifest_ref": "contracts/task-manifests/T-04.2.json",
+      "manifest_fingerprint": "87855de049257e2e52f1e4a1accc6773d5d7b32a177c4723ac5243cb5529b96a",
+      "approval_ref": "docs/verification/T-04.2/manifest-review-003.md",
+      "approved_scope": [
+        ".tools/downloads/python-3.14.9-amd64.zip",
+        ".tools/downloads/python-3.14.9-amd64.zip.partial",
+        ".tools/python-3.14.9/*",
+        ".tools/smoke/python-3.14.9-venv/*",
+        "docs/python-runtime.json"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-04.1/output-review-001.md"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/toolchain-discovery.json",
+          "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/verification/T-04.2/runtime-command.ps1",
+          "sha256": "781418c8192c447e555acb2dd065032e826c5830d13db5bc23a74f0fed8fbcad"
+        }
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-02.md"
+      ],
+      "started_at_utc": "2026-10-22T14:14:07.253229Z",
+      "verification_state": "NOT_RUN",
+      "evidence_refs": [
+        "docs/verification/T-04.2/manifest-review-003.md",
+        "docs/verification/T-04.2/file-baseline.json",
+        "docs/verification/T-04.2/phase-download-001.json"
+      ],
+      "implementation_state": "PARTIAL",
+      "command_in_flight": {
+        "collection_action": "write_stdin session2792 only; never re-execute extraction",
+        "command": "runtime-command.ps1 -Phase Extract",
+        "session_id": 2792,
+        "phase": "Extract"
+      },
+      "updated_at_utc": "2026-10-22T14:18:11.7008756Z",
+      "next_safe_action": "Collect existing session2792; do not infer extraction completion or start Smoke before actual exit/receipt",
+      "checkpoint_sha256": "a081fd59f27d35a4762f0950a9230ab7eb10ada68d0c392b888ea4c70b3559f2",
+      "checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json",
+      "last_completed_step": "Read-only monitor exit0 at ~138seconds since inflight checkpoint: pinned archive has2206entries, runtime target exists, extraction receipt not yet produced; session2792 still running"
+    }
+  },
+  "checkpoint_index": {
+    "active_checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json",
+    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json"
+  },
+  "last_transition": {
+    "event_id": "EVT-P0-20261022-58",
+    "event_type": "RUNTIME_EXTRACTION_MONITORED",
+    "previous_state_revision": 57,
+    "state_revision": 58,
+    "occurred_at_utc": "2026-10-22T14:18:11.7008756Z",
+    "actor": "coordinator",
+    "run_id": "RUN-20261022-P0-01",
+    "task_id": "T-04.2",
+    "attempt_id": "T-04.2-A01",
+    "reason": "Persist actual read-only monitor result and running-session resume instruction",
+    "changes": {
+      "checkpoint_index": {
+        "active_checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json",
+        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json"
+      },
+      "tasks": {
+        "T-04.2": {
+          "status": "IN_PROGRESS",
+          "definition_revision": 1,
+          "definition_sha256": "261aab699bf30526f16b2b128095846696394f8cf90356c084976dc60e2ce8ef",
+          "depends_on": [
+            "T-02",
+            "T-03",
+            "T-04.1"
+          ],
+          "parent_task_id": "T-04",
+          "attempts": 1,
+          "attempt_id": "T-04.2-A01",
+          "owner_run_id": "RUN-20261022-P0-01",
+          "manifest_ref": "contracts/task-manifests/T-04.2.json",
+          "manifest_fingerprint": "87855de049257e2e52f1e4a1accc6773d5d7b32a177c4723ac5243cb5529b96a",
+          "approval_ref": "docs/verification/T-04.2/manifest-review-003.md",
+          "approved_scope": [
+            ".tools/downloads/python-3.14.9-amd64.zip",
+            ".tools/downloads/python-3.14.9-amd64.zip.partial",
+            ".tools/python-3.14.9/*",
+            ".tools/smoke/python-3.14.9-venv/*",
+            "docs/python-runtime.json"
+          ],
+          "dependency_evidence_refs": [
+            "docs/verification/T-02/output-review-001.md",
+            "docs/verification/T-03/output-review-001.md",
+            "docs/verification/T-04.1/output-review-001.md"
+          ],
+          "input_fingerprints": [
+            {
+              "path": "plan.md",
+              "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+            },
+            {
+              "path": "requirement.md",
+              "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+            },
+            {
+              "path": "docs/toolchain-discovery.json",
+              "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+            },
+            {
+              "path": "docs/decisions/ledger.json",
+              "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+            },
+            {
+              "path": "docs/verification/T-04.2/runtime-command.ps1",
+              "sha256": "781418c8192c447e555acb2dd065032e826c5830d13db5bc23a74f0fed8fbcad"
+            }
+          ],
+          "impact_change_refs": [
+            "docs/changes/CHG-T04-20261022-02.md"
+          ],
+          "started_at_utc": "2026-10-22T14:14:07.253229Z",
+          "verification_state": "NOT_RUN",
+          "evidence_refs": [
+            "docs/verification/T-04.2/manifest-review-003.md",
+            "docs/verification/T-04.2/file-baseline.json",
+            "docs/verification/T-04.2/phase-download-001.json"
+          ],
+          "implementation_state": "PARTIAL",
+          "command_in_flight": {
+            "collection_action": "write_stdin session2792 only; never re-execute extraction",
+            "command": "runtime-command.ps1 -Phase Extract",
+            "session_id": 2792,
+            "phase": "Extract"
+          },
+          "updated_at_utc": "2026-10-22T14:18:11.7008756Z",
+          "next_safe_action": "Collect existing session2792; do not infer extraction completion or start Smoke before actual exit/receipt",
+          "checkpoint_sha256": "a081fd59f27d35a4762f0950a9230ab7eb10ada68d0c392b888ea4c70b3559f2",
+          "checkpoint_ref": "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json",
+          "last_completed_step": "Read-only monitor exit0 at ~138seconds since inflight checkpoint: pinned archive has2206entries, runtime target exists, extraction receipt not yet produced; session2792 still running"
+        }
+      },
+      "run_control": {
+        "run_state": "RUNNING",
+        "run_id": "RUN-20261022-P0-01",
+        "owner_run_id": "RUN-20261022-P0-01",
+        "active_task_id": "T-04.2",
+        "next_candidate_task_id": "T-04",
+        "autorun_authorized": true,
+        "authorized_scope": [
+          "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+        ],
+        "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+        "stop_latch": false,
+        "stop_reason": null,
+        "pending_questions": [],
+        "unresolved_project_decision_ids": [
+          "OPEN-01",
+          "OPEN-02",
+          "OPEN-03",
+          "OPEN-04",
+          "OPEN-05",
+          "OPEN-06",
+          "OPEN-07",
+          "OPEN-08",
+          "OPEN-09",
+          "OPEN-11",
+          "OPEN-12",
+          "OPEN-13",
+          "OPEN-14",
+          "OPEN-15",
+          "OPEN-16"
+        ],
+        "resume_condition": "Execute exactly reviewed host inventory once; actual environment failures stop globally; final independent review required"
+      }
+    },
+    "evidence_refs": [
+      "docs/checkpoints/T-04.2/attempt-004-extract-monitored.json"
+    ]
+  }
+}

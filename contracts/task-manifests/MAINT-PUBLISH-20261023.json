@@ -1,0 +1,38 @@
+{
+  "branch": "master",
+  "objective": "Commit/push authorized current project artifacts and list unfinished tasks",
+  "protected_artifacts": [
+    "Original plan/requirement/source/evidence bytes",
+    "P0 state/history/handoff/blocker/OPENs",
+    "Local runtime binaries/cache"
+  ],
+  "state_revision_preserved": 124,
+  "authority": "Direct user request2026-10-23",
+  "commands": [
+    "git add explicit paths",
+    "staged content/ignore/secret checks",
+    "git commit",
+    "git push origin HEAD:refs/heads/master",
+    "git ls-remote/clean-tree verification"
+  ],
+  "reviewer": "Independent publication reviewer",
+  "operation_id": "MAINT-PUBLISH-20261023",
+  "completion_gate": "Normal push actualsuccess and remoteOID=localHEAD; no false app/test/task-completion claim",
+  "impact_ref": "docs/changes/CHG-PUBLISH-20261023-01.md",
+  "exclude_paths": [
+    ".tools/",
+    "docs/.coordinator.lock",
+    "docs/verification/relocation-20261023/relocation-writer.lock"
+  ],
+  "stage_paths": [
+    ".gitignore",
+    ".gitattributes",
+    "plan.md",
+    "requirement.md",
+    "contracts",
+    "docs"
+  ],
+  "remote": "https://github.com/t2hieu91/pick_refree",
+  "stop_latch_preserved": true,
+  "byte_preservation": "Disable conversion for docs/contracts/plan.md/requirement.md. Existing plan rawblob differs from HEAD due prior normalization; stage current unchanged working bytes. README/LICENSE untouched; no global Git config change."
+}

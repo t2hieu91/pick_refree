@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "RECOVERY_MANIFEST_PREPARATION",
+  "last_completed_step": "Oldfailedsmoke has only emptytemp; newrecovery/output absent; official CLI canonical lockcheck semantics identified; existing runtime3file receipt preserved",
+  "next_safe_action": "Prepare separately reviewed recovery manifest/native/check scripts and current baseline; no oldphase/install",
+  "changed_files": [
+    "docs/changes/CHG-T044-RECOVER-20261023-01.md"
+  ],
+  "checks": [
+    "Read-only failure/scope/preexisting-effect checks",
+    "Primary uvdocs distinguish lock --check vs othercommand --locked"
+  ],
+  "side_effects": [
+    "No native command or app restore"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T01:06:06.5626093Z"
+}

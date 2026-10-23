@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A02",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_RUNNING",
+  "last_completed_step": "Reviewed script launched once, yielded session83405 with no terminal output",
+  "next_safe_action": "Collect session83405 only; inspect per-command/repair receipts before any retry",
+  "changed_files": [
+    "Four reference files/output may be partial"
+  ],
+  "checks": [
+    "Preclaim96 current pins passed"
+  ],
+  "side_effects": [
+    "Repair/native execution outcome not yet known; preserve effects"
+  ],
+  "command_in_flight": {
+    "session_id": 83405,
+    "status": "RUNNING",
+    "command": "revalidation-002/revalidate.ps1"
+  },
+  "saved_at_utc": "2026-10-23T00:56:13.8472577Z"
+}

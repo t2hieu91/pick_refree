@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "session_id": 9461,
+  "raw_result": {
+    "chunk_id": "78140f",
+    "wall_time_seconds": 7.4801742,
+    "exit_code": 0,
+    "original_token_count": 188,
+    "output": "{\r\n  \"runtime\": {\r\n    \"version\": \"v24.19.0\",\r\n    \"arch\": \"x64\",\r\n    \"executable\": \"D:\\\\Projects\\\\pick_refree\\\\.tools\\\\node-24.19.0\\\\node-v24.19.0-win-x64\\\\node.exe\",\r\n    \"openssl\": \"3.5.7\"\r\n  },\r\n  \"side_effects\": [\r\n    \"Existing runtime executed only after full provenance checks\",\r\n    \"New isolated smoke config/cache/temp and current output only\",\r\n    \"No install/download/extract/apprestore/registry/PATH global or oldphase actions\"\r\n  ],\r\n  \"npm_version\": \"11.17.0\",\r\n  \"utc\": \"2026-10-23T01:03:02.8088902Z\",\r\n  \"app_dependency_compatibility\": \"NOT_CHECKED\",\r\n  \"result\": \"PASS\",\r\n  \"output_sha256\": \"2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60\",\r\n  \"runtime_files_verified\": 1989,\r\n  \"verification_revision\": 2\r\n}\r\n"
+  }
+}

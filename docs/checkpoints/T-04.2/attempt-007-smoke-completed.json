@@ -1,0 +1,24 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "SMOKE_COMPLETED_BEFORE_PROJECTION",
+  "last_completed_step": "Existing session16704 finished exit0/PASS; full2206file provenance repeated; Python3.14.9x64 standard-library imports and isolated localvenv succeeded",
+  "next_safe_action": "Project actual runtime receipt, run focused current-artifact/protected-file/metadata checks, independent final review",
+  "changed_files": [
+    ".tools/smoke/python-3.14.9-venv/",
+    "docs/verification/T-04.2/phase-smoke-001.json"
+  ],
+  "checks": [
+    "Actual Python3.14.9x64, OpenSSL3.5.9, SQLite3.50.4, bundledpip26.2.2 observed",
+    "Venv prefix differs and base_prefix exact workspace runtime; no runtime/extract retry"
+  ],
+  "side_effects": [
+    "Executed verified isolated interpreter only after full archive file comparison/reparse guards",
+    "Created local --without-pip smoke venv only",
+    "No global/PATH/registry changes, app dependencies, DB migration/seed or license action"
+  ],
+  "command_in_flight": null,
+  "phase_evidence_ref": "docs/verification/T-04.2/phase-smoke-001.json",
+  "saved_at_utc": "2026-10-22T14:22:39.6009036Z"
+}

@@ -1,0 +1,3 @@
+# T-04.3 completion
+
+Scoped official portable Node24.19.0 x64 with bundled npm11.17.0 installed under .tools; all three actual phases exit0/PASS, 1989files verified, final checker PASS and independent reviewer approved. Exact official source/pins and factual output in docs/node-runtime.json. Process-local npm/Node isolation; protected baselines unchanged, no global OS changes/app restore/DB/Git/license mutation. Original review001 findings/proposals retained; corrections independently reviewed before execution. Sessions88292/78277 terminal, never rerun phases. Parent T-04 and app dependency/build compatibility remain incomplete. Future T-05 must ignore .tools before Git staging.

@@ -1,0 +1,36 @@
+{
+  "task_id": "T-02",
+  "attempt_id": "T-02-A01",
+  "definition_revision": 1,
+  "phase": "OUTPUTS_WRITTEN",
+  "last_completed_step": "Recorded only contextual OPEN-10 approval with date-only confirmation precision; updated index intro; T-01 shared projection marked STALE revision2",
+  "next_safe_action": "Run scoped T-02 checks and independent final review including T-01 projection compatibility; no downstream consumption yet",
+  "changed_files": [
+    "docs/decisions/ledger.json",
+    "docs/requirement-index.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "checks": [
+    "Mutation completed within exact allowlist; focused assertions not yet run"
+  ],
+  "side_effects": [
+    "Documentation projections only; no app/init/install/migrate/seed"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "historical_evidence": "T-01 old check/evidence unchanged, valid for historical all-OPEN baseline only",
+  "saved_at_utc": "2026-10-22T13:26:09.9856934Z"
+}

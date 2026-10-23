@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Pre-exec Node revalidation APPROVED exact manifestbdc8975fa22ad850965b8d5fa8cfa8d5bc48ba9a1f31c776c9b6b9eb76fe483b; commande914187bce1f73d48e39556085b173344dcba3828081cfe02da7f770562a8e54; checkerb8f7bdecac6ff4c0256c2bd5573ae42756a3a254c27c5a52ab0de5c52f57c2d0; baseline0abd777cf9de30709fa79253bf67f8b4c001d483ce979639caf6047994d68f3b. All checkpoint103pins independently match. Timestamp fix projects actual currentUTC and checker ties both native receipt times. Prior review applies all1989runtime+ZIPpins, isolatedofflineConfig/processEnv, immediate directNode/npmCLI receipts, currentexternal protectedpins, preservedoldoutput/Python2/evidence, scoped changes/DAG. No downloads/install/oldphase or appcompat claim.

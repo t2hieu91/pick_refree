@@ -1,0 +1,25 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "SMOKE_RUNNING",
+  "last_completed_step": "Reviewed Smoke launched once; yielded session78277, terminal result unknown",
+  "next_safe_action": "Collect session78277 only; do not rerun any phase or project app source before terminal outcome",
+  "changed_files": [
+    ".tools/downloads/node-v24.19.0-win-x64.zip",
+    ".tools/node-24.19.0/"
+  ],
+  "checks": [
+    "Extract actual exit0/PASS previously saved"
+  ],
+  "side_effects": [
+    "Smoke may create scoped config/cache; preserve until terminal result"
+  ],
+  "command_in_flight": {
+    "session_id": 78277,
+    "command": "runtime-command.ps1 -Phase Smoke",
+    "status": "RUNNING",
+    "phase": "Smoke"
+  },
+  "saved_at_utc": "2026-10-22T14:41:59.0075795Z"
+}

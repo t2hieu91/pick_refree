@@ -1,0 +1,26 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_RUNTIME_CHILD_MANIFEST_PREPARATION",
+  "last_completed_step": "Official Python3.14.9 release/docs/windows-manifest sources checked; full x64 runtimeZIP SHA256 pinned; no installer/download performed",
+  "next_safe_action": "Prepare/review T-04.2 isolated CPython3.14.9 ZIP extraction and local runtime/venv smoke manifest; no PATH/registry/global Python change",
+  "changed_files": [],
+  "checks": [
+    "Official release Oct21 2026 verified at python.org/downloads/release/python-3149",
+    "Official windows-3.14.9.json selects pythoncore-3.14-64 fullZIP, SHA256 874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+    "Official Windows documentation allows direct extraction/direct executable launch without registration; not embedded minimal distribution"
+  ],
+  "side_effects": [
+    "Web reads only; no download/install/restore/migration/seed"
+  ],
+  "command_in_flight": null,
+  "official_sources": [
+    "https://www.python.org/downloads/release/python-3149/",
+    "https://www.python.org/ftp/python/3.14.9/windows-3.14.9.json",
+    "https://docs.python.org/3.14/using/windows.html"
+  ],
+  "planned_archive": "https://www.python.org/ftp/python/3.14.9/python-3.14.9-amd64.zip",
+  "planned_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+  "saved_at_utc": "2026-10-22T14:05:08.2544211Z"
+}

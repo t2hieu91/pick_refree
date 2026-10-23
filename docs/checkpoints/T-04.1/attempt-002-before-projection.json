@@ -1,0 +1,18 @@
+{
+  "task_id": "T-04.1",
+  "attempt_id": "T-04.1-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_CAPTURED_OUTPUT_PROJECTION",
+  "last_completed_step": "Post-observation registration saved under independent recovery; resume claims projection only, not host command",
+  "next_safe_action": "Project captured discovery-run-001 observed JSON once; no discovery rerun",
+  "changed_files": [],
+  "checks": [
+    "Recovered child/parent state checked; source captured output exists; no unknown command in flight"
+  ],
+  "side_effects": [
+    "Projection-only resume, no system commands"
+  ],
+  "command_in_flight": null,
+  "incident_ref": "docs/verification/T-04.1/metadata-incident-001.json",
+  "saved_at_utc": "2026-10-22T13:56:05.5010204Z"
+}

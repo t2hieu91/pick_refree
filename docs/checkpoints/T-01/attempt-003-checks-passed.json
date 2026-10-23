@@ -1,0 +1,33 @@
+{
+  "task_id": "T-01",
+  "attempt_id": "T-01-A01",
+  "definition_revision": 1,
+  "phase": "CHECKS_PASSED_REVIEW_PENDING",
+  "last_completed_step": "Executed checks-001.ps1 exit 0: 63 task hashes/DAG, 71 sections, 270 ID declarations, 16 unchanged OPEN, metadata/hash/allowlist checks passed",
+  "next_safe_action": "Independent reviewer inspect outputs and reproduce scoped checks; do not mark VERIFIED until approval",
+  "changed_files": [
+    "docs/requirement-index.md",
+    "docs/decisions/ledger.json",
+    "docs/verification/T-01/checks-001.ps1",
+    "docs/verification/T-01/check-results-001.json"
+  ],
+  "checks": [
+    "check-results-001.json contains command/exit/observed/expected/environment/output hashes"
+  ],
+  "side_effects": [
+    "No install/migration/seed/runtime mutations"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+    }
+  ],
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "saved_at_utc": "2026-10-22T12:32:45.4197741Z"
+}

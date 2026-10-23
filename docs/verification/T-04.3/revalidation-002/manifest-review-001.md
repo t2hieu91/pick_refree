@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Exact5checkpoint102pins match; technical/provenance/config/env/native/allowlist design sound. One pre-exec correctness issue: copied docs/node-runtime.json has observed_at_utc from oldC smoke, while command replaces observed_runtime/currentpath but leaves oldtimestamp. Set observed_at_utc to actual currentUTC (same observation timestamp used result/native provenance) before writing current output; optional explicit checker timestamp projection. Within approved currentprojection scope, no binary/install change. Send revised script/manifest/checker exact pins; all other review passed.

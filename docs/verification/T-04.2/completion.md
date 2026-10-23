@@ -1,0 +1,9 @@
+# T-04.2 actual completion — isolated runtime only
+
+Official full CPython3.14.9 x64 archive downloaded once, SHA256 verified against pinned official release manifest. Extract phase created previously absent `.tools/python-3.14.9`; all2,206files matched archive before execution. Smoke repeated archive/file/receipt/reparse validation, then actual isolated interpreter reported3.14.9x64, OpenSSL3.5.9, SQLite3.50.4, bundledpip26.2.2 and successfully created/launched the exact local --without-pip venv. Download/Extract/Smoke receipts, active sessions and checkpoints preserved; no phase rerun or command remains in flight.
+
+Focused final checker and independent rerun exit0/PASS: full current runtime file hashes/count/reparse scan, exact observed output and phase provenance, protected existing Python3.13/manager and prior task outputs, allowlist, root63 plus2declared children, negative unknown/cycle rejection and metadata reconciliation. Review artifacts preserve the corrected containment/provenance/precondition/receipt-order findings. Expected archive hashes were never weakened.
+
+Actual mutations limited to the approved archive/manifest, isolated runtime/smoke venv and `docs/python-runtime.json`, plus coordinator manifests/records/checkpoints/reviews/evidence. No global interpreter registration, PATH, registry, oldPython, Android license, app dependency, product source, database migration/seed or Git initialization. Local `.tools` artifacts must remain excluded before any future T-05 Git staging.
+
+Parent T-04 remains unfinished: backend dependency compatibility/lock-tool choice, remaining toolchains, exact combined toolchain lock and real doctor/bootstrap work require separately reviewed children. This completion verifies no app/backend build and no T-06 automatic enforcement. Existing business decisions unchanged; fifteen OPENs remain unresolved.

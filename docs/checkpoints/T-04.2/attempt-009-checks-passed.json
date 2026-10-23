@@ -1,0 +1,39 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "CHECKS_PASSED_REVIEW_PENDING",
+  "last_completed_step": "Focused check actual exit0/PASS: current2206runtime hashes/reparse scan, exact version/venv/receipts, unchanged userPython/protected outputs, allowlist/root63+2children/metadata all passed",
+  "next_safe_action": "Independent final runtime output/phase/scope review; no phase rerun; parent remains unfinished",
+  "changed_files": [
+    "docs/verification/T-04.2/checks-001.ps1",
+    "docs/verification/T-04.2/check-results-001.json"
+  ],
+  "checks": [
+    "Actual expected/observed/exit/environment/artifact fingerprints saved; no skipped mandatory checks"
+  ],
+  "side_effects": [
+    "Only isolated runtime/archive/local smokeenv and declared records; old3.13 unchanged; no command in flight"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": "docs/verification/T-04.2/extraction-files-001.json",
+      "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+    }
+  ],
+  "runtime_artifact_fingerprint": {
+    "runtime_file_count": 2206,
+    "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+    "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191"
+  },
+  "saved_at_utc": "2026-10-22T14:23:39.8165406Z"
+}

@@ -1,0 +1,11 @@
+{
+  "arguments": [
+    "--no-config",
+    "--offline",
+    "--version"
+  ],
+  "utc": "2026-10-23T01:09:57.9241394Z",
+  "exit_code": 0,
+  "raw_output": "uv 0.13.5 (46776a95d 2026-10-21 x86_64-pc-windows-msvc)\r\n",
+  "command": "version"
+}

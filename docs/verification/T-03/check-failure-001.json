@@ -1,0 +1,8 @@
+{
+  "task_id": "T-03",
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-03/checks-001.ps1",
+  "exit_code": 1,
+  "observed": "Exception: C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\verification\\T-03\\checks-001.ps1:2\r\nLine |\r\n   2 |  function Assert($v,$why){if(-not $v){throw $why}}\r\n     |                                       ~~~~~~~~~~\r\n     | Tool coverage\r\n",
+  "reason": "Verification command had an incorrect count assertion of 17 tools. The independently approved inventory command declares 16 tool names, and host evidence includes exactly those 16. No inventory output or approved source command will be changed.",
+  "correction": "Preserve checks-001.ps1 and failed result; create checks-002.ps1 with explicit exact approved 16 tool-name sequence, rerun scoped verification, require independent final review."
+}

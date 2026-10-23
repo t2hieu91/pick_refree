@@ -1,0 +1,35 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A02",
+  "definition_revision": 1,
+  "phase": "RECOVERY_CHECK_PRECLAIM",
+  "last_completed_step": "Recovery actualexit0/PASS with four immediate native receipts; version/helpcanonical flags and explicitD Python observed",
+  "next_safe_action": "Run reviewed finalchecker; save actualresult then independent finalreview; no repeat recovery or oldphases",
+  "changed_files": [
+    "docs/backend-lock-tool.json",
+    ".tools/smoke/uv-0.13.5-recovery-002/"
+  ],
+  "checks": [
+    "Direct versioncapture matches result.version exactly",
+    "No apprestore/install/actual lock/sync; oldfailure unchanged"
+  ],
+  "side_effects": [
+    "New isolatedrecoverydir/factual output only"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/backend-lock-tool.json",
+      "sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8"
+    },
+    {
+      "path": ".tools/uv-0.13.5/uv.exe",
+      "sha256": "f45d1cb9d9140ca6d3f4005fdfc0ebeccf849fd04d1dc85804155cb923f1597b"
+    },
+    {
+      "path": "docs/verification/T-04.4/extraction-files-001.json",
+      "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:10:16.7763939Z"
+}

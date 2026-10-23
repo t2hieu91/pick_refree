@@ -1,0 +1,46 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "command": "$ErrorActionPreference='Stop'; & ./docs/verification/T-03/checks-002.ps1",
+  "exit_code": 0,
+  "expected": "PASS on exact reviewed inventory tool set, actual host observations/projection, protected files and metadata",
+  "observed": {
+    "result": "PASS",
+    "task_id": "T-03",
+    "checked_state_revision": 31,
+    "scope": "Inventory evidence and metadata only",
+    "host_probe_errors": {
+      "ports": null,
+      "pnp": null
+    },
+    "checks": [
+      "Actual host exit0 and mandatory probes without access errors",
+      "Exact host JSON projection and separate original sandbox failure evidence",
+      "Reviewed manifest/command/input/host-impact fingerprints",
+      "Protected baseline/scoped new-file allowlist",
+      "63 task definitions/deps/DAG, T-01/T-02 current evidence",
+      "Audit/newline/history/snapshot/handoff/checkpoint identity and hash"
+    ],
+    "environment": {
+      "powershell": "7.6.5",
+      "dotnet": "10.0.11"
+    },
+    "outputs": [
+      {
+        "path": "docs/windows-inventory.json",
+        "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+      },
+      {
+        "path": "docs/windows-inventory.md",
+        "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+      }
+    ],
+    "limits": [
+      "Tool availability observation is not compatibility/build/device/LAN verification",
+      "No install or system mutation performed",
+      "T-06 automatic enforcement not implemented"
+    ]
+  },
+  "review_status": "Independent final review pending",
+  "prior_failure_ref": "docs/verification/T-03/check-failure-001.json"
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_REVIEW_PENDING",
+  "last_completed_step": "Prepared Node manifest/scripts with parserexit0 and actual current-tool/project baseline; Python remainsVERIFIED2",
+  "next_safe_action": "Independent exact review before claim/native execution; no download/install/oldphase rerun",
+  "changed_files": [
+    "contracts/task-manifests/T-04.3-revalidation-002.json",
+    "docs/verification/T-04.3/revalidation-002/*"
+  ],
+  "checks": [
+    "Current source/tool pins captured; script parser0"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.3-revalidation-002.json",
+      "sha256": "52170da7fe61ca78218d7d6cac0b856e51d18be39e2ed2918dbf2676a0757b9e"
+    },
+    {
+      "path": "docs/changes/CHG-T043-REVALIDATE-20261023-01.md",
+      "sha256": "d8f8b7696a90c2a6d781b70f356d3699d07a7c0ab082c82eb9f7ef689315a99b"
+    },
+    {
+      "path": "docs/verification/T-04.3/revalidation-002/revalidate.ps1",
+      "sha256": "c346dca2c8b29c8586efdcb688f7562da92e15d24b53893c37b591316fa99e25"
+    },
+    {
+      "path": "docs/verification/T-04.3/revalidation-002/checks.ps1",
+      "sha256": "8ad826fb8023ae4dcb8523023974d7aa353295513c32e1ad4c8bffd1cb55bfae"
+    },
+    {
+      "path": "docs/verification/T-04.3/revalidation-002/baseline-002.json",
+      "sha256": "0abd777cf9de30709fa79253bf67f8b4c001d483ce979639caf6047994d68f3b"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:00:33.2635172Z"
+}

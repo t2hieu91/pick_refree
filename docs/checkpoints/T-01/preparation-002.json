@@ -1,0 +1,46 @@
+{
+  "task_id": "T-01",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "MANIFEST_REVIEW_PENDING",
+  "last_completed_step": "Prepared authorization transcription, exact T-01 manifest and impact record; independent reviewer review_t01 dispatched",
+  "next_safe_action": "Receive independent review; recheck reviewed hashes; only then claim T-01",
+  "changed_files": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "contracts/task-manifests/T-01.json",
+    "docs/changes/CHG-T01-20261022-01.md"
+  ],
+  "checks": [
+    "Manifest JSON syntax parse pending below; requirement section 18 source OPEN questions read",
+    "No executor output written before manifest approval"
+  ],
+  "side_effects": [
+    "Independent read-only reviewer active; coordinator remains sole metadata writer"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\plan.md",
+      "Hash": "37953D9235031963E8C43838F635A8BB298995CA9FC49965699109204A73584C"
+    },
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\requirement.md",
+      "Hash": "BDDDF56CF65E94D99FFB4A36BCE54191B2BA8C7C24EF6D1B52E1FEA99A03C058"
+    },
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\contracts\\task-manifests\\T-01.json",
+      "Hash": "D2D37AAAED0C2D1379AC1F7E49346887C7A6DB49386E371A44B85E2A5FCBBE07"
+    },
+    {
+      "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\changes\\CHG-T01-20261022-01.md",
+      "Hash": "F5FD1F561F628624AD5402D64672FF44AE8704DD3B1E6E5AD5AAABFA9E11877A"
+    }
+  ],
+  "reviewer_ref": "/root/review_t01",
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "resume_preconditions": [
+    "Read reviewer report; exact reviewed hashes must match",
+    "No OPEN approval inferred"
+  ],
+  "saved_at_utc": "2026-10-22T12:28:45.1188578Z"
+}

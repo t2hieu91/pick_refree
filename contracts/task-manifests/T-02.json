@@ -1,0 +1,117 @@
+{
+  "task_id": "T-02",
+  "title": "Record user-confirmed stack without closing other OPENs",
+  "revision": 1,
+  "definition_revision": 1,
+  "definition_sha256": "8ec20e42f35723486f6f2d3c44ba1a8c5dbe3410235d2bf9fb5fac0922ce4008",
+  "objective": "Record contextual OPEN-10 confirmation and maintain compatible shared governance projections",
+  "requirement_refs": [
+    "requirement.md 0/2.1/18/EXEC-01/AC-46",
+    "plan.md 2.2/2.3/T-02/15-17"
+  ],
+  "depends_on": [
+    "T-01"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-01/output-review-001.md",
+    "docs/verification/T-01/check-results-001.json",
+    "docs/checkpoints/T-01/attempt-005-final-reconciled.json"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+    },
+    {
+      "path": "docs/requirement-index.md",
+      "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    }
+  ],
+  "open_gates": {
+    "resolved_by_user": "OPEN-10",
+    "all_other_open": "Preserve exactly without values/approvers"
+  },
+  "allowed_files": [
+    "docs/decisions/ledger.json",
+    "docs/requirement-index.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-02.json",
+    "docs/changes/CHG-T02-20261022-02.md",
+    "docs/verification/T-02/*",
+    "docs/checkpoints/T-02/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "contracts/task-manifests/T-01.json",
+    "docs/verification/T-01/*",
+    "backend/",
+    "mobile/",
+    "web-admin/",
+    "infra/",
+    "AGENTS.md"
+  ],
+  "behavior": [
+    "Only OPEN-10 transitions OPEN to APPROVED with recorded direct user source and plan baseline value",
+    "Index intro refers to current ledger; section and ID index content unchanged",
+    "Shared T-01 projection verification becomes stale only during changed-output revalidation, then independent compatibility review required"
+  ],
+  "preconditions": [
+    "Current T-01 pre-mutation evidence valid",
+    "Exact-hash independent manifest and impact approval",
+    "Direct user decision recorded and source hashes matched before latch release",
+    "Exclusive metadata writer lock and CAS, checkpoint before mutation"
+  ],
+  "error_cases": [
+    "Unexpected delta/provenance mismatch/unknown impact => stop preserve diff",
+    "Missing reviewer/environment => proper blocker, never self approve"
+  ],
+  "checks": [
+    "Read-only PowerShell single-decision delta, exact other-15 preservation, index-body compare",
+    "63 task IDs/row hashes/dependencies/DAG, source/manifest/decision fingerprints",
+    "snapshot/history/checkpoint/handoff and file allowlist",
+    "Independent T-02 final review plus T-01 revision2 projection compatibility"
+  ],
+  "existing_project_test_commands": [],
+  "test_scope": "New scoped evidence assertions under docs/verification/T-02; historical T-01 all-OPEN check not applicable after intentional decision delta",
+  "output_artifacts": [
+    "updated ledger",
+    "index intro",
+    "decision source",
+    "actual command/result evidence",
+    "independent reviews",
+    "completion addendum"
+  ],
+  "reviewer": "Independent technical reviewer, read-only, exact-hash approval; not coordinator self approval",
+  "definition_of_done": [
+    "Only confirmed OPEN-10 approved with provenance",
+    "Checks and independent output/consumer review pass",
+    "T-01 current projections revalidated at revision2 retaining original historical evidence",
+    "State/history/handoff/checkpoints saved before next task"
+  ],
+  "impact_ref": "docs/changes/CHG-T02-20261022-02.md",
+  "checkpoint_directory": "docs/checkpoints/T-02",
+  "resume": "State-first; check latch/decision/manifest/output hashes and old side effects; do not install/migrate/seed"
+}

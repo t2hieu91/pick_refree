@@ -1,0 +1,48 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "DOWNLOAD_PRECLAIM",
+  "last_completed_step": "Independent exact technical review approved; child registered with current dependencies/targets/input pins",
+  "next_safe_action": "Execute reviewed Download once; save actual outcome before Extract",
+  "changed_files": [],
+  "checks": [
+    "SourceSHA/approval/input/dependency checks current",
+    "Targets absent per saved preflight"
+  ],
+  "side_effects": [
+    "No native/tool mutation yet"
+  ],
+  "command_in_flight": {
+    "status": "CLAIMED_NOT_LAUNCHED",
+    "command": "runtime-command.ps1 -Phase Download",
+    "phase": "Download"
+  },
+  "input_fingerprints": [
+    {
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+      "path": "plan.md"
+    },
+    {
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+      "path": "requirement.md"
+    },
+    {
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769",
+      "path": "docs/toolchain-discovery.json"
+    },
+    {
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c",
+      "path": "docs/decisions/ledger.json"
+    },
+    {
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d",
+      "path": "docs/python-runtime.json"
+    },
+    {
+      "sha256": "0ba9f4e3ff3cfba11c956d291afc8a66ed6e93cb1503b1351e1e32d30370b0cf",
+      "path": "docs/verification/T-04.4/runtime-command.ps1"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:59:45.4284897Z"
+}

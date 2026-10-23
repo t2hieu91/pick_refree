@@ -1,0 +1,138 @@
+{
+  "task_id": "T-04.3",
+  "title": "Existing Node/npm relocation revalidation",
+  "revision": 3,
+  "definition_revision": 1,
+  "definition_sha256": "b9f836f4a6399418200c5eda3efbc47bcac1ef2b7792756e8aa4762508db29dc",
+  "verification_revision": 2,
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03",
+    "T-04.1",
+    "T-04.2"
+  ],
+  "objective": "Verify existing exact Node/npm atD with isolated no-network config and update current projection; no installation",
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md"
+  ],
+  "requirement_refs": [
+    "ENV-01/02/03",
+    "plan8/13.2/13.3.2/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-04.1/output-review-001.md",
+    "docs/verification/T-04.2/output-review-001.md",
+    "docs/verification/T-04.2/revalidation-002/output-review-001.md"
+  ],
+  "open_gates": [],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/node-runtime.json",
+      "sha256": "2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+    },
+    {
+      "path": "docs/verification/T-04.3/extraction-files-001.json",
+      "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+    },
+    {
+      "path": "docs/verification/T-04.3/revalidation-002/revalidate.ps1",
+      "sha256": "c346dca2c8b29c8586efdcb688f7562da92e15d24b53893c37b591316fa99e25"
+    },
+    {
+      "path": "docs/verification/T-04.3/revalidation-002/checks.ps1",
+      "sha256": "8ad826fb8023ae4dcb8523023974d7aa353295513c32e1ad4c8bffd1cb55bfae"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\bin\\python.exe",
+      "sha256": "2eed0b75425a581a0c1b69be9745520d13c46b051397d4a81bd232245c572446"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
+      "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "sha256": "6416a2fc6ccaf41d71fc50e3c0ff9074c633249e3c74564d55cd0a5c25b61ecb"
+    }
+  ],
+  "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+  "node_sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+  "allowed_files": [
+    "docs/node-runtime.json",
+    ".tools/smoke/node-24.19.0-revalidation-002/*"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.3-revalidation-002.json",
+    "docs/changes/CHG-T043-REVALIDATE-20261023-01.md",
+    "docs/verification/T-04.3/revalidation-002/*",
+    "docs/checkpoints/T-04.3/*.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Runtime/archive binary files",
+    "Python runtime/venv/currentoutput",
+    "All prior receipts/evidence",
+    "User/system tools",
+    "Git/OS/PATH/registry/licenses",
+    "App/infra source"
+  ],
+  "preconditions": [
+    "Current approved inputs/runtime/tool fingerprints and reviewed scoped manifest",
+    "Recovery smoke/backup absent and old phase outcomes known",
+    "Claim/checkpoint before native"
+  ],
+  "behavior": [
+    "Verify existing archive/extractionreceipt and1989currentfiles before native",
+    "Use explicit executable/npmCLI offline with cleared NODE/npm env and new scoped storage",
+    "Capture immediate native exits/output; preserve old output and project actual current observations"
+  ],
+  "commands": [
+    "revalidation-002/revalidate.ps1",
+    "revalidation-002/checks.ps1"
+  ],
+  "checks": [
+    "Exact native version/path/npm and provenance pins",
+    "All protected source/tools/allowlist,root67graph/audit/checkpoint",
+    "Independent final review requiredrevision2"
+  ],
+  "error_cases": [
+    "No rerun with partial effects; preserve and stop on unknown drift/environment/scope"
+  ],
+  "output_artifacts": [
+    "Current docs/node-runtime.json",
+    "Native/provenance/check/review evidence"
+  ],
+  "definition_of_done": [
+    "Actual scoped nativechecks pass atD",
+    "Protected files unchanged",
+    "Independent final approval coversrevision2",
+    "Parent/appcompat remains incomplete"
+  ],
+  "reviewer": "Independent technical reviewer",
+  "impact_ref": "docs/changes/CHG-T043-REVALIDATE-20261023-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.3",
+  "resume": "Inspect backup/native/result/session before any retry"
+}

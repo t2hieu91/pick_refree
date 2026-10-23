@@ -1,0 +1,7 @@
+{
+  "command": "Parser.ParseInput of corrected ephemeral coordinator code; no code execution",
+  "exit_code": 0,
+  "observed": "Zero parse errors",
+  "correction": "Use JavaScript function replacer returning literal PowerShell text; inspect every dependent command exit before invoking next step",
+  "limit": "Syntax check is not T-06 runtime/concurrency enforcement"
+}

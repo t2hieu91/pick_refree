@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_RUNTIME_REVIEW_RESUBMITTED",
+  "last_completed_step": "Added complete ancestor/leaf reparse containment and phase-first preconditions; extraction/smoke full file comparison against SHA-pinned archive and immutable receipt; preservedv1; script parsePASS",
+  "next_safe_action": "Independent exact-hash review of corrected childrevision2/impact/runtime command; no runtime phase before approval",
+  "changed_files": [
+    "docs/verification/T-04.2/runtime-command.ps1",
+    "contracts/task-manifests/T-04.2.json",
+    "docs/changes/CHG-T04-20261022-02.md",
+    "docs/verification/T-04.2/runtime-command-v1.ps1",
+    "docs/verification/T-04.2/manifest-v1.json",
+    "docs/verification/T-04.2/impact-v1.md"
+  ],
+  "checks": [
+    "Parser actual zero errors/exit0; no runtime phases run"
+  ],
+  "side_effects": [
+    "Preparation only, no tool/install/system mutations"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.2.json",
+      "sha256": "a09a3d52a8c505b24d989af57e88ba29cf606ac95f9e3295f91510b7fc2a00f1"
+    },
+    {
+      "path": "docs/changes/CHG-T04-20261022-02.md",
+      "sha256": "1b7b468b1e299660faf9ff3ebeefed8942532d15e0502074bda6168c56f1ab08"
+    },
+    {
+      "path": "docs/verification/T-04.2/runtime-command.ps1",
+      "sha256": "77e7442dad94fa2efcd47ae87228ab2a9104573160f42a3227e475fc8bd62e9f"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:10:10.2543841Z"
+}

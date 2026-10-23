@@ -1,0 +1,38 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_PREPARATION",
+  "last_completed_step": "State91/source/output/checkpoint hashes and history match; no recorded command active; cfg+3activation files retain former root",
+  "next_safe_action": "Prepare narrow reviewed relocation revalidation manifest/script/baseline; do not install or replay any phase",
+  "changed_files": [
+    "docs/changes/CHG-T042-REVALIDATE-20261023-01.md"
+  ],
+  "checks": [
+    "Resume preflight read-only PASS",
+    "Git diff is declared relocation/imported task work; no reset"
+  ],
+  "side_effects": [
+    "Planning/checkpoint only; Python not yet executed"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+    },
+    {
+      "path": "docs/verification/T-04.2/extraction-files-001.json",
+      "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T00:47:05.3748020Z"
+}

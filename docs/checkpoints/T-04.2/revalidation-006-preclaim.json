@@ -1,0 +1,21 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A02",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_PRECLAIM",
+  "last_completed_step": "Re-review002 exact manifest/checker/baseline approved; current tools/input/reference/dependency pins match; prior failed preclaim had zero repair effects",
+  "next_safe_action": "Execute reviewed revalidate script once; capture receipts/session before final checker; no installs or phase replay",
+  "changed_files": [],
+  "checks": [
+    "Current all protected tools and inputs match independently approved baseline2",
+    "Definition/DAG unchanged; requiredrevision2"
+  ],
+  "side_effects": [
+    "No native/recovery mutation yet"
+  ],
+  "command_in_flight": {
+    "command": "revalidation-002/revalidate.ps1",
+    "status": "CLAIMED_NOT_LAUNCHED"
+  },
+  "saved_at_utc": "2026-10-23T00:55:54.2534525Z"
+}

@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "error": "PowerShell ParserError in generated coordinator command: Unexpected token CAS. The pre-command claim/checkpoint command did not execute. Orchestration continued to already-reviewed host read-only command without checking prior exit.",
+  "root_cause": "JavaScript String.replace replacement-string interpreted $' inside a PowerShell regex as replacement suffix token, corrupting ephemeral coordinator code. Use function replacer returning literal text.",
+  "actual_graph": "Child not registered/claimed before host observation; state remained revision38. No File.Replace/history/checkpoint mutation from failed command."
+}

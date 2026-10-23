@@ -1,0 +1,25 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_RUNNING",
+  "last_completed_step": "Session88292 still running with no terminal output; read-only probe confirms target exists and extraction receipt absent, archive2454entries",
+  "next_safe_action": "Collect existing session88292 only; never repeat Extract or start Smoke until actual terminal result",
+  "changed_files": [
+    ".tools/node-24.19.0/ (unverified)"
+  ],
+  "checks": [
+    "Read-only target/receipt observation exit0",
+    "Archive entry-count probe2454; runtime-file Count formatting yielded per-item counts and is NOT a validated file count"
+  ],
+  "side_effects": [
+    "Runtime may be complete or partial; not verified"
+  ],
+  "command_in_flight": {
+    "session_id": 88292,
+    "status": "RUNNING",
+    "phase": "Extract",
+    "command": "runtime-command.ps1 -Phase Extract"
+  },
+  "saved_at_utc": "2026-10-22T14:40:20.2909602Z"
+}

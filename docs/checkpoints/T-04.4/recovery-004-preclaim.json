@@ -1,0 +1,20 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A02",
+  "definition_revision": 1,
+  "phase": "RECOVERY_PRECLAIM",
+  "last_completed_step": "Independent exact pre-exec review approved; current source/tool/dependency pins match; originalfailedattempt retained",
+  "next_safe_action": "Run reviewed bounded recovery once; capture per-command and terminal results/session; no install or oldphase",
+  "changed_files": [],
+  "checks": [
+    "ActualPython/Node current2 and oldphase outcomes known"
+  ],
+  "side_effects": [
+    "No recovery native effects yet"
+  ],
+  "command_in_flight": {
+    "status": "CLAIMED_NOT_LAUNCHED",
+    "command": "recovery-002/recover.ps1"
+  },
+  "saved_at_utc": "2026-10-23T01:09:53.7468449Z"
+}

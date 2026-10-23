@@ -1,0 +1,48 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "UV_REVIEW_PENDING",
+  "last_completed_step": "Prepared uv child/impact/command/checker; parse0 both scripts; preserved parent revision3 and immutable file/tool baseline",
+  "next_safe_action": "Independent exact review before uv child registration or phases; no backend restore or installer script",
+  "changed_files": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.4.json",
+    "docs/changes/CHG-T04-20261022-04.md",
+    "docs/verification/T-04.4/*"
+  ],
+  "checks": [
+    "Scripts parse0; target preflight absent; baseline captured"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "f9d23908449755090b904d85e9d3c8b0ba527ba6fa59fd3d9a324425532f494d"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.4.json",
+      "sha256": "faff7a074a9ae635348a31a983faa117428be25eda524b3d12b37b04596f2e0b"
+    },
+    {
+      "path": "docs/changes/CHG-T04-20261022-04.md",
+      "sha256": "83cd293eb5c1db7d498f24c6c7271e78d2dcf80d0e7c49784afed6eec47ab7f3"
+    },
+    {
+      "path": "docs/verification/T-04.4/runtime-command.ps1",
+      "sha256": "0ba9f4e3ff3cfba11c956d291afc8a66ed6e93cb1503b1351e1e32d30370b0cf"
+    },
+    {
+      "path": "docs/verification/T-04.4/checks-001.ps1",
+      "sha256": "1da44d704ca9605429e08e3a620178de89ad82398550ebd18e07764d2775d900"
+    },
+    {
+      "path": "docs/verification/T-04.4/file-baseline.json",
+      "sha256": "d92410538ea141bc5667956ae96634c9e3b6bb5e5edda6c46c1e3bf60616a28c"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:57:26.0964131Z"
+}

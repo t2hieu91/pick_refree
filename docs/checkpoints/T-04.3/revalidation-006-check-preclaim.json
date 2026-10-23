@@ -1,0 +1,34 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A02",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_CHECK_PRECLAIM",
+  "last_completed_step": "Session9461 terminalexit0/PASS; actual Node24.19.0x64/npm11.17.0 atD;1989files pinned and oldoutput archived",
+  "next_safe_action": "Run reviewed checker; save actual result before independent final review",
+  "changed_files": [
+    "docs/node-runtime.json",
+    ".tools/smoke/node-24.19.0-revalidation-002/"
+  ],
+  "checks": [
+    "Direct Node/npm immediate native receipts exit0"
+  ],
+  "side_effects": [
+    "Scoped new smoke config and current output only"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60",
+      "path": "docs/node-runtime.json"
+    },
+    {
+      "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe"
+    },
+    {
+      "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+      "path": "docs/verification/T-04.3/extraction-files-001.json"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:03:18.3387146Z"
+}

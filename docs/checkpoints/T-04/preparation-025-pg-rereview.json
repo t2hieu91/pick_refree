@@ -1,0 +1,43 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "POSTGRES_DISCOVERY_REREVIEW",
+  "last_completed_step": "Preserved proposals; implemented reviewer localpath/reparse/canonicalworkspace guards; PATH now regular localexe metadata only; parse0",
+  "next_safe_action": "Independent exact re-review before registeringchild/host lookup",
+  "changed_files": [
+    "contracts/task-manifests/T-04.5.json",
+    "docs/verification/T-04.5/discovery.ps1",
+    "docs/verification/T-04.5/*review001*"
+  ],
+  "checks": [
+    "No hostlookup/native/server action yet"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.5.json",
+      "sha256": "8da4dd701e1ad3d7cc6ac146c34159c94c9e33cfb0fe0b663c4f13a9da2e70ea"
+    },
+    {
+      "path": "docs/verification/T-04.5/discovery.ps1",
+      "sha256": "1b21036e6d9491f529419ec7a0a5ec8081df65e49ca36cd3a7c97130fe434eea"
+    },
+    {
+      "path": "docs/verification/T-04.5/checks.ps1",
+      "sha256": "1efc2a6197e66910eefc13e54ca23c4d9b82beeb72f03bf8dc317d65317bf5f2"
+    },
+    {
+      "path": "docs/verification/T-04.5/baseline.json",
+      "sha256": "242a526ffa77dc7892cad0c20b6bd9a5a815223eff87589a20517703f8dadfb0"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:17:46.5601017Z"
+}

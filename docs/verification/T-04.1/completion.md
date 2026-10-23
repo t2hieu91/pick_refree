@@ -1,0 +1,9 @@
+# T-04.1 actual completion
+
+Output `docs/toolchain-discovery.json` exactly projects the one captured approved host read-only discovery. It identifies existing CPython 3.13.16, interpreter-manager/shim metadata, npm absence at enumerated paths, JBR 25.0.2, installed Android package revisions/license-file presence, Flutter cache artifacts and Windows hardware/disk metadata. These are observations only; no final version selection, license acceptance, executable smoke, installation, app source or toolchain lock is claimed.
+
+The pre-command claim/checkpoint parse failure and orchestration sequencing violation remain recorded in metadata-incident-001.json. Administrative recovery independently verified current revision39, approved unchanged inputs/result and registered the interrupted child after observation with no fabricated start time. Projection/check-only resume then proceeded; discovery was not rerun. This completion does not retroactively make the failed sequence compliant.
+
+Scoped check002 and independent rerun exit0/PASS cover exact projection, 63 unchanged root tasks plus explicit child graph, negative unknown-dependency/cycle rejection, effective defaults, protected paths, prior verification outputs and audit/checkpoint/handoff. Earlier helper alias error in check001 and its raw result remain preserved; only helper naming changed for check002. Parent T-04 remains incomplete, requiring separate reviewed installation/compatibility/lock/script children. No user business OPEN changed. T-01/T-02/T-03 current outputs remain valid.
+
+Actual artifact changes are the discovery projection and approved coordinator manifests/graph/checkpoints/reviews/evidence. Original source/plan/requirement/decision/inventory and SDK/tool/cache/license/system content remain outside mutation scope. Next action is post-transition reconciliation, then one separately reviewed narrow T-04 child based on these observations.

@@ -1,0 +1,50 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_REVIEW_PENDING",
+  "last_completed_step": "Applied review001 isolation/projection fixes; preserved original proposals; both PowerShell scripts parse0; baseline002 captured",
+  "next_safe_action": "Independent exact re-review of revised child2/impact/command/checker/baseline002 before registration/download",
+  "changed_files": [
+    "contracts/task-manifests/T-04.3.json",
+    "docs/changes/CHG-T04-20261022-03.md",
+    "docs/verification/T-04.3/runtime-command.ps1",
+    "docs/verification/T-04.3/checks-001.ps1",
+    "docs/verification/T-04.3/file-baseline-002.json"
+  ],
+  "checks": [
+    "No runtime invocation or downloads",
+    "Parser exit0 both scripts"
+  ],
+  "side_effects": [
+    "Proposed planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "c805ecb86760a51864929fe1e9d24b4ab828ed2391f4aea89cabbb1b500ff71c"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.3.json",
+      "sha256": "257129db2226a20bb4e7f06bdbf5922c47a5152e6a3fc060c23adc67058c3467"
+    },
+    {
+      "path": "docs/changes/CHG-T04-20261022-03.md",
+      "sha256": "59e4f514ef7f24f0b1b6d0da3155d049ae28518b9c404fb752e9c42ce85b9f8c"
+    },
+    {
+      "path": "docs/verification/T-04.3/runtime-command.ps1",
+      "sha256": "6435cfd62ab566b4ec9e164612aa9af0659352e446c4352c68ac63072bd95517"
+    },
+    {
+      "path": "docs/verification/T-04.3/checks-001.ps1",
+      "sha256": "52837c91ca5228bc3feda39088f218dc20adb9f2141bef4c4d1fc71dee201c99"
+    },
+    {
+      "path": "docs/verification/T-04.3/file-baseline-002.json",
+      "sha256": "845c8ce621d41bca1f65decbfc09ba9863ac1aca69f138b81ce1b62e62d4d065"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:34:37.9601119Z"
+}

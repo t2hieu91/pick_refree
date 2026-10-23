@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Final T04.2 revalidation output APPROVED for VERIFIED revision2. Independently executed ONLY reviewed checks-002.ps1 read-only: tool chunkf55d7f wall7.8383892s exit0/PASS atstate99, runtimefiles2206, outputSHAdaea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb. Read nativebase/venv/result/output actual3.14.9x64 atD, exact4file8replacement patch with archived originals, ZIP/runtimepins preserved, protecteduserPython/manager/currentexternalNode unchanged DURING action. Historical externaldrift/failure preserved; parentpartial/backendNOT_CHECKED, NodeSTALE,uvFAILED,15OPEN unchanged. No phase rerun/install. Approval limitedT04.2; Node requires separately reviewed focused manifest.

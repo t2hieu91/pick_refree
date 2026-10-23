@@ -1,0 +1,21 @@
+{
+  "task_id": "T-03",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "MANIFEST_CORRECTION",
+  "last_completed_step": "Independent review requires skip all .bat/.cmd probes and explicit metadata parse error status; inventory not run",
+  "next_safe_action": "Correct read-only command/impact, refresh manifest revision and fingerprint, resubmit independent review",
+  "changed_files": [
+    "docs/verification/T-03/manifest-review-001.md"
+  ],
+  "checks": [
+    "Review found Dart wrapper cache mutation risk and swallowed metadata error",
+    "Earlier JS orchestration parse error prevented batch execution; no effects from failed batch"
+  ],
+  "side_effects": [
+    "No system/runtime mutation"
+  ],
+  "command_in_flight": null,
+  "review_ref": "docs/verification/T-03/manifest-review-001.md",
+  "saved_at_utc": "2026-10-22T13:32:37.4350923Z"
+}

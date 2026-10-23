@@ -1,0 +1,43 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "RECOVERY_REVIEW_PENDING",
+  "last_completed_step": "Prepared bounded canonical-CLI recoverymanifest/scripts/parser0/currentbaseline; originalfailedsmoke unchanged",
+  "next_safe_action": "Independent exact review before nativeclaim; no oldphase/download/install",
+  "changed_files": [
+    "contracts/task-manifests/T-04.4-recovery-002.json",
+    "docs/verification/T-04.4/recovery-002/*"
+  ],
+  "checks": [
+    "Primarydocssemantic correction and preexistingeffects inspected",
+    "Scripts parse0"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.4-recovery-002.json",
+      "sha256": "12e77ce06db825100b30319d0416a8d6755dc36b3dbe7b6032084e57a34c989f"
+    },
+    {
+      "path": "docs/changes/CHG-T044-RECOVER-20261023-01.md",
+      "sha256": "978cb38c66f5750495532a72a791965c1356f1dcd164911057399c959a05b48b"
+    },
+    {
+      "path": "docs/verification/T-04.4/recovery-002/recover.ps1",
+      "sha256": "31adb6d6e9397077632dae1c671b12272d6e32074f1b18f1a8a2592d70d4fe7b"
+    },
+    {
+      "path": "docs/verification/T-04.4/recovery-002/checks.ps1",
+      "sha256": "f51c03ea099cd5214b12e7118c9f1622a37a45849870639fb1a46cc306add80f"
+    },
+    {
+      "path": "docs/verification/T-04.4/recovery-002/baseline-002.json",
+      "sha256": "726cf7f5338961979d8054db45e62a75f7becd11c7d2be64b8a4fb417bb320a8"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T01:08:34.9485057Z"
+}

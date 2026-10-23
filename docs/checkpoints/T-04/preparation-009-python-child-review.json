@@ -1,0 +1,39 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "PYTHON_CHILD_REVIEW_PENDING",
+  "last_completed_step": "Needed parent backup directory created; parentv1 preserved; T-04.2 exact runtime manifest and parent planningrevision2 prepared; no runtime download or graphaddition",
+  "next_safe_action": "Independent exact-hash source/parent/child/impact/command review before any runtime phase or child registration",
+  "changed_files": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.2.json",
+    "docs/verification/T-04/parent-manifest-v1.json"
+  ],
+  "checks": [
+    "Manifest preparation command actual exit0; source/script parser and targetabsence previously passed"
+  ],
+  "side_effects": [
+    "Administrative metadata prep only; existing Python3.13/runtime paths untouched"
+  ],
+  "command_in_flight": null,
+  "input_fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "99489f22f36bc7c22105d4c20595311eb69f01bfc6fd1003e84c4d97ab27a03c"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.2.json",
+      "sha256": "83e2622f356c410f2565d5c484bb9190889f2ff5b27239bfcfb240e4dda21167"
+    },
+    {
+      "path": "docs/changes/CHG-T04-20261022-02.md",
+      "sha256": "ce9ce11a5a52725c8f3b322df407dd0888a5b7cf95243f3ab12e4018cbaf2082"
+    },
+    {
+      "path": "docs/verification/T-04.2/runtime-command.ps1",
+      "sha256": "770c6b55ad0363dcbb17614ec12ff52d70c9c3f09902d6ca6915824b55a4a77f"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:06:35.5254468Z"
+}

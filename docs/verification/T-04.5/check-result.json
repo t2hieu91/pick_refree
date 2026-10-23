@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "9faa9c",
+    "wall_time_seconds": 7.495734,
+    "exit_code": 0,
+    "original_token_count": 205,
+    "output": "{\r\n  \"effective_task_count\": 68,\r\n  \"output_sha256\": \"b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f\",\r\n  \"checked_state_revision\": 121,\r\n  \"limits\": [\r\n    \"Absence applies to selected local ordinary-path lookup scopes, not exhaustive drive search\",\r\n    \"Unsupported/UNC/device/reparse paths skipped; PATH probes only regular exe files\",\r\n    \"Metadata alone does not prove server availability/compatibility or DB connection\",\r\n    \"Service command arguments and credentials not emitted\"\r\n  ],\r\n  \"checks\": [\r\n    \"Actual hostexit0 and selectedscope coverage\",\r\n    \"Read-only output without full serviceargs\",\r\n    \"Protected source/tool/allowlist and existing child outputs\",\r\n    \"Root63effective68graph/audit/checkpoint/15OPEN consistent\"\r\n  ],\r\n  \"result\": \"PASS\",\r\n  \"task_id\": \"T-04.5\"\r\n}\r\n"
+  },
+  "observed": {
+    "effective_task_count": 68,
+    "output_sha256": "b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f",
+    "checked_state_revision": 121,
+    "limits": [
+      "Absence applies to selected local ordinary-path lookup scopes, not exhaustive drive search",
+      "Unsupported/UNC/device/reparse paths skipped; PATH probes only regular exe files",
+      "Metadata alone does not prove server availability/compatibility or DB connection",
+      "Service command arguments and credentials not emitted"
+    ],
+    "checks": [
+      "Actual hostexit0 and selectedscope coverage",
+      "Read-only output without full serviceargs",
+      "Protected source/tool/allowlist and existing child outputs",
+      "Root63effective68graph/audit/checkpoint/15OPEN consistent"
+    ],
+    "result": "PASS",
+    "task_id": "T-04.5"
+  }
+}

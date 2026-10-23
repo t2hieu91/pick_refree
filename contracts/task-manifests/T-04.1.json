@@ -1,0 +1,116 @@
+{
+  "task_id": "T-04.1",
+  "title": "Discover existing toolchain paths and metadata",
+  "revision": 2,
+  "definition_revision": 1,
+  "definition_text": "T-04.1 | T-02,T-03 | Read-only host discovery of existing Python/npm/JBR/Android SDK/Flutter cache paths and metadata | No executables, installs, licenses or system changes | ENV-01/02/03/12",
+  "definition_sha256": "86ba892e592451f6bf85a454548615ffc1fe53ae0984d489f4bc5a585c210a48",
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-02",
+    "T-03"
+  ],
+  "objective": "One read-only discovery output to avoid redundant installation and choose later toolchain work from evidence",
+  "requirement_refs": [
+    "ENV-01/02/03/12",
+    "plan8/13.2/13.3/15-17"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-02/output-review-001.md",
+    "docs/verification/T-03/output-review-001.md",
+    "docs/verification/T-03/check-results-002.json"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-20261022-P0-01.md",
+    "docs/decisions/DEC-OPEN10-20261022.md",
+    "docs/verification/T-03/host-resume-impact-001.md"
+  ],
+  "inputs": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/verification/T-04.1/discovery-command.ps1",
+      "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+    }
+  ],
+  "open_gates": [],
+  "allowed_files": [
+    "docs/toolchain-discovery.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.1.json",
+    "docs/changes/CHG-T04-20261022-01.md",
+    "docs/checkpoints/T-04/*.json",
+    "docs/checkpoints/T-04.1/*.json",
+    "docs/verification/T-04/*",
+    "docs/verification/T-04.1/*",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "docs/decisions/*",
+    "docs/windows-inventory.*",
+    "docs/requirement-index.md",
+    "prior verification evidence",
+    "backend/",
+    "mobile/",
+    "web-admin/",
+    "infra/",
+    "all SDK/tool/cache/license/registry/OS content"
+  ],
+  "behavior": [
+    "Read exactly reviewed metadata paths; no native executable/wrapper/alias invocation",
+    "Record missing/error/unknown honestly, no install or license acceptance",
+    "Add explicit child record; preserve63root definitions/dependencies; parent remains unfinished"
+  ],
+  "preconditions": [
+    "Current T-02/T-03 evidence and inputs",
+    "Independent exact-hash parent/child/impact/command review",
+    "Metadata lock/CAS and checkpoint before graph/command"
+  ],
+  "commands": [
+    "$ErrorActionPreference='Stop'; & ./docs/verification/T-04.1/discovery-command.ps1"
+  ],
+  "checks": [
+    "Actual host output/errors and exact projection",
+    "63root-plus-child graph/defaults/history/checkpoint/source/allowlist",
+    "Independent output review; no parent VERIFIED from discovery"
+  ],
+  "output_artifacts": [
+    "docs/toolchain-discovery.json",
+    "captured raw command evidence",
+    "focused checks/review"
+  ],
+  "error_cases": [
+    "Missing mandatory host access/reviewer or unknown impact => globally stop",
+    "Missing packages are observations only, no implicit install"
+  ],
+  "definition_of_done": [
+    "Observed existing path metadata, errors explicit",
+    "Checks and independent review pass",
+    "Parent remains unfinished, next work separately scoped"
+  ],
+  "reviewer": "Independent technical reviewer, read-only",
+  "impact_ref": "docs/changes/CHG-T04-20261022-01.md",
+  "checkpoint_directory": "docs/checkpoints/T-04.1",
+  "resume": "State/checkpoint-first; verify actual command effects and reviewed hashes before any retry"
+}

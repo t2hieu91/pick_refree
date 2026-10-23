@@ -1,0 +1,24 @@
+{
+  "exit_code": 0,
+  "raw_result": {
+    "chunk_id": "c128a3",
+    "wall_time_seconds": 8.40547,
+    "exit_code": 0,
+    "original_token_count": 139,
+    "output": "{\r\n  \"checks\": [\r\n    \"Existing runtime/venv actual smoke at D, exact reference patch and original backups\",\r\n    \"Protected user/system/project files and approved allowlist\",\r\n    \"Historical evidence unchanged; no parent/backend compatibility claim\",\r\n    \"State/history/checkpoint/handoff and unresolvedOPEN consistent\"\r\n  ],\r\n  \"verification_revision\": 2,\r\n  \"result\": \"PASS\",\r\n  \"output_sha256\": \"daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb\",\r\n  \"runtime_files\": 2206,\r\n  \"checked_state_revision\": 98,\r\n  \"task_id\": \"T-04.2\"\r\n}\r\n"
+  },
+  "observed": {
+    "checks": [
+      "Existing runtime/venv actual smoke at D, exact reference patch and original backups",
+      "Protected user/system/project files and approved allowlist",
+      "Historical evidence unchanged; no parent/backend compatibility claim",
+      "State/history/checkpoint/handoff and unresolvedOPEN consistent"
+    ],
+    "verification_revision": 2,
+    "result": "PASS",
+    "output_sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb",
+    "runtime_files": 2206,
+    "checked_state_revision": 98,
+    "task_id": "T-04.2"
+  }
+}

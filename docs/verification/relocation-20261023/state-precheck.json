@@ -1,0 +1,11 @@
+{
+  "source_history_count": 89,
+  "inflight_count": 0,
+  "checked_at_utc": "2026-10-23T00:12:15.1078985Z",
+  "destination_history_count": 3,
+  "checkpoint_sha256": "6e544742719e77abbd7c806594ecbb8e3e83d4b343f4c391b4c53ebad8ca6454",
+  "destination_revision": 3,
+  "history_prefix_exact": true,
+  "source_revision": 89,
+  "exclusive_source_coordinator_lock_available": true
+}

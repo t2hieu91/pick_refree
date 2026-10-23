@@ -1,0 +1,58 @@
+{
+  "task_id": "T-01",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "PREPARING_MANIFEST",
+  "last_completed_step": "Read common rules; reconcile revision 3/history/handoff, 63 row hashes/dependencies/DAG and source hashes",
+  "next_safe_action": "Prepare bootstrap manifest/impact and obtain independent review before executor mutation",
+  "changed_files": [],
+  "checks": [
+    "63 row hashes/dependencies/DAG and source hashes PASS",
+    "No product checkpoint or active worker in state",
+    "git status exit 128: not a Git repository",
+    "First preflight aborted on PowerShell collection Count expression before any writes; corrected by explicit array enumeration"
+  ],
+  "side_effects": [
+    "Read-only preflight; no install/migration/seed/process launched"
+  ],
+  "command_in_flight": null,
+  "baseline_files": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/handoff.md",
+      "sha256": "8246da775ae8126baf7790ad57c379a4fa18bb83b205974046e4617add478559"
+    },
+    {
+      "path": "docs/task-history.jsonl",
+      "sha256": "c463b83e61403f4758cb5abe9eef1691f3d96602582695ced78ae5958fb13e11"
+    },
+    {
+      "path": "docs/task-status.json",
+      "sha256": "69f035b48a0be3b94fc05c118334d0356bdf7405b9468449e8cc8b433887e196"
+    },
+    {
+      "path": "docs/changes/CHG-DOC-20261022-01.md",
+      "sha256": "f8bb4573242cd2977764aed81bd87f73810818466205b61ee6e70d4de7cd7b87"
+    },
+    {
+      "path": "docs/checkpoints/metadata-repair/state-r1-before-finalization.json",
+      "sha256": "f1dc0b1998e7bf5332418ee10ca5690b10dff94c7e5f4e942ef6729534a2948d"
+    },
+    {
+      "path": "docs/checkpoints/metadata-repair/state-r2-before-repair-record.json",
+      "sha256": "9731c0f85a2f90666195fb337473f4785d1fe016ad404c8e879a63698d1a0a95"
+    }
+  ],
+  "resume_preconditions": [
+    "Reconcile state/history/checkpoint hashes",
+    "Independent manifest approval before claim"
+  ],
+  "saved_at_utc": "2026-10-22T12:27:11.8834341Z"
+}

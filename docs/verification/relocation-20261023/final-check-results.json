@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "checked_at_utc": "2026-10-23T00:26:50.8006332Z",
+  "canonical_workspace": "D:\\Projects\\pick_refree",
+  "source_absent": true,
+  "source_files_preserved": 4517,
+  "state_revision": 91,
+  "history_count": 91,
+  "git_unique_files_preserved": true,
+  "active_checkpoint": "docs/checkpoints/T-04.4/relocation-002-complete.json",
+  "runtime_revalidation": "REQUIRED_AT_NEW_PATH",
+  "uv_smoke": "FAILED_PRESERVED",
+  "remaining_OPEN": 15,
+  "checks": [
+    "Copy/predelete full-source/D hashes PASS",
+    "Literal C deletion actual exit0/absence verified",
+    "Snapshot/history/handoff/checkpoint and owners/stale projections reconcile",
+    "D Git/README/LICENSE preserved; no app installs or task phases rerun"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "REVALIDATION_REVIEW_PENDING",
+  "last_completed_step": "Prepared narrow manifest/scripts and preserved pre-mutation baseline; venv executable matches trusted relocation inventory",
+  "next_safe_action": "Independent exact manifest/impact/scripts review before claim or any reference mutation/native execution",
+  "changed_files": [
+    "contracts/task-manifests/T-04.2-revalidation-002.json",
+    "docs/verification/T-04.2/revalidation-002/*"
+  ],
+  "checks": [
+    "Script parse precheck exit0; inputs/reference fingerprints captured"
+  ],
+  "side_effects": [
+    "Planning/evidence only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.2-revalidation-002.json",
+      "sha256": "b7ad459aacb14f1e8def628513aa08ced17b25e3d055e9605570da6a713b4a16"
+    },
+    {
+      "path": "docs/changes/CHG-T042-REVALIDATE-20261023-01.md",
+      "sha256": "2dd6fcf22904042931aafda8602dad4ba1d1b9ba7afe7f436dddc305672bd732"
+    },
+    {
+      "path": "docs/verification/T-04.2/revalidation-002/revalidate.ps1",
+      "sha256": "88b63cd55385679ca15ec5669128fc3b9205ea25207067d68cf0ee26fc75b11d"
+    },
+    {
+      "path": "docs/verification/T-04.2/revalidation-002/checks.ps1",
+      "sha256": "d55e8ad67426c0376eac3c77af906d3c75d3580f682a45b0ecc32785d7fc9bbc"
+    },
+    {
+      "path": "docs/verification/T-04.2/revalidation-002/baseline.json",
+      "sha256": "fa88aa619ae2d935640f5fc75260652e2bc60ff8cadaa4ccda9955910ae61734"
+    }
+  ],
+  "saved_at_utc": "2026-10-23T00:50:31.3079811Z"
+}

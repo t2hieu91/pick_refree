@@ -1,0 +1,12 @@
+{
+  "stop_latch_preserved": true,
+  "remote_master": "d9545a24741290b09a22a620b7bea087f86540df",
+  "ls_remote_exit": 0,
+  "core_autocrlf": "true",
+  "sensitive_filenames_found": 0,
+  "utc": "2026-10-23T02:09:32.4297347Z",
+  "command_in_flight": null,
+  "state_revision": 124,
+  "phase": "PREFLIGHT_COMPLETED",
+  "next_safe_action": "Wait for independent publication review including scoped byte-preservation attributes, then explicit staging"
+}

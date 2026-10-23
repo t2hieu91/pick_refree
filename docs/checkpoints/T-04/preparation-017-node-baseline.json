@@ -1,0 +1,31 @@
+{
+  "task_id": "T-04",
+  "attempt_id": "T-04-A01",
+  "definition_revision": 1,
+  "phase": "NODE_REVIEW_PENDING",
+  "last_completed_step": "Node scoped target/partial/output absence preflight and checker parse exit0; immutable workspace/tools baseline captured",
+  "next_safe_action": "Wait independent technical exact-hash review; do not download/extract/execute before approval",
+  "changed_files": [
+    "docs/verification/T-04.3/checks-001.ps1",
+    "docs/verification/T-04.3/file-baseline.json"
+  ],
+  "checks": [
+    "All5 target/archive/partial/smoke/output paths absent",
+    "Checker syntax clean; no runtime checks claimed"
+  ],
+  "side_effects": [
+    "Baseline/evidence files only"
+  ],
+  "command_in_flight": null,
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04.3/checks-001.ps1",
+      "sha256": "e9795124d73b6d2faf1c25f50c012675380fcf46bf6d913bb223f386be0346cb"
+    },
+    {
+      "path": "docs/verification/T-04.3/file-baseline.json",
+      "sha256": "913a5dfeb543be91d46fd31e97f514b032fea1a4f4a64da5e87196e8c7092576"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:33:00.1459952Z"
+}

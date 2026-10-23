@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 3,
-  "updated_at_utc": "2026-10-22T08:55:34Z",
+  "state_revision": 124,
+  "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,17 +16,17 @@
     }
   },
   "run_control": {
-    "run_state": "IDLE",
-    "run_id": null,
-    "owner_run_id": null,
-    "active_task_id": null,
-    "next_candidate_task_id": "T-01",
-    "autorun_authorized": false,
-    "authorized_scope": [],
-    "authorization_ref": null,
-    "stop_latch": false,
-    "stop_reason": "Product execution has not been authorized; only documentation and execution metadata were updated.",
-    "pending_questions": [],
+    "run_id": "RUN-20261023-P0-02",
+    "active_task_id": "T-04",
+    "next_candidate_task_id": "T-04",
+    "autorun_authorized": true,
+    "authorized_scope": [
+      "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+    ],
+    "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+    "pending_questions": [
+      "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?"
+    ],
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-02",
@@ -37,7 +37,6 @@
       "OPEN-07",
       "OPEN-08",
       "OPEN-09",
-      "OPEN-10",
       "OPEN-11",
       "OPEN-12",
       "OPEN-13",
@@ -45,7 +44,11 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "resume_condition": "Receive an execution request with explicit scope; prepare/review the T-01 bootstrap manifest before product execution. Do not infer approval from this metadata."
+    "owner_run_id": null,
+    "stop_reason": "ENV-PG-ADMIN-20261023-01: official Windows PostgreSQL installer needs admin/UAC, host is not elevated; alternative method requires user decision",
+    "resume_condition": "Specific human response resolving Windows admin/UAC capability or explicitly authorizing alternative PostgreSQL deployment; generic continuation is insufficient",
+    "run_state": "WAITING_FOR_USER",
+    "stop_latch": true
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -84,35 +87,340 @@
   },
   "tasks": {
     "T-01": {
-      "status": "NOT_STARTED",
       "definition_revision": 1,
       "definition_sha256": "a9756b087b4d6686abe3fa32323d5907a09b9a9ba3b7b225ff004273e8430a1d",
-      "depends_on": []
+      "depends_on": [],
+      "manifest_fingerprint": "d2d37aaaed0c2d1379ac1f7e49346887c7a6db49386e371a44b85e2a5fcbbe07",
+      "manifest_ref": "contracts/task-manifests/T-01.json",
+      "attempt_id": "T-01-A01",
+      "started_at_utc": "2026-10-22T12:31:54.0462787Z",
+      "owner_run_id": null,
+      "decision_refs": [
+        "docs/decisions/AUTH-20261022-P0-01.md"
+      ],
+      "approved_scope": [
+        "docs/requirement-index.md",
+        "docs/decisions/ledger.json"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "approval_ref": "docs/verification/T-01/manifest-review-002.md",
+      "attempts": 1,
+      "changed_files": [
+        "docs/requirement-index.md",
+        "docs/decisions/ledger.json"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "version": "1.1",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "version": "1.1",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        }
+      ],
+      "environment_fingerprints": {
+        "powershell": "7.6.5",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "dotnet": "10.0.11"
+      },
+      "updated_at_utc": "2026-10-22T12:35:38.3376715Z",
+      "checkpoint_ref": "docs/checkpoints/T-01/attempt-005-final-reconciled.json",
+      "checkpoint_sha256": "fe26cca88d2843d14330f452ff14bc9e63944c017301b2feb38d3f015bdcdd8b",
+      "impact_change_refs": [
+        "docs/changes/CHG-T01-20261022-01.md",
+        "docs/changes/CHG-T02-20261022-02.md"
+      ],
+      "status": "VERIFIED",
+      "test_fingerprints": [
+        {
+          "Path": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\docs\\verification\\T-01\\checks-001.ps1",
+          "Hash": "BFB6461DDCEF735B7FE80A1A80D106B7623F8C21474D09F92009EFCCB78AB548"
+        },
+        {
+          "path": "docs/verification/T-02/checks-001.ps1",
+          "sha256": "3c8e50f95759e4ce0d0f54f15b3ec0ff6ad72fed883263748fa988935f273f62"
+        }
+      ],
+      "next_safe_action": "No reimplementation; use current revision2 projection evidence with T-02 provenance",
+      "verified_revision": 2,
+      "evidence_refs": [
+        "docs/verification/T-01/check-results-001.json",
+        "docs/verification/T-01/checks-001.ps1",
+        "docs/verification/T-01/manifest-review-001.md",
+        "docs/verification/T-01/manifest-review-002.md",
+        "docs/verification/T-01/output-review-001.md",
+        "docs/verification/T-01/completion.md",
+        "docs/verification/T-02/check-results-001.json",
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/completion.md"
+      ],
+      "verification_state": "PASSED",
+      "output_fingerprints": [
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+        }
+      ],
+      "last_completed_step": "Selective shared projection compatibility revalidated at revision2 by T-02 checks and independent review; original bootstrap evidence preserved",
+      "reviewer_ref": "docs/verification/T-02/output-review-001.md",
+      "required_verification_revision": 2
     },
     "T-02": {
-      "status": "NOT_STARTED",
       "definition_revision": 1,
       "definition_sha256": "8ec20e42f35723486f6f2d3c44ba1a8c5dbe3410235d2bf9fb5fac0922ce4008",
       "depends_on": [
         "T-01"
-      ]
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-01/output-review-001.md",
+        "docs/verification/T-01/check-results-001.json",
+        "docs/checkpoints/T-01/attempt-005-final-reconciled.json"
+      ],
+      "manifest_fingerprint": "4a239f9105c0d6e87ce760d0e853b0fd108511ac0174a0024b74458fccbaed57",
+      "approved_scope": [
+        "docs/decisions/ledger.json",
+        "docs/requirement-index.md",
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "attempts": 1,
+      "started_at_utc": "2026-10-22T13:26:08.4203631Z",
+      "impact_change_refs": [
+        "docs/changes/CHG-T02-20261022-02.md"
+      ],
+      "approval_ref": "docs/verification/T-02/manifest-review-001.md",
+      "manifest_ref": "contracts/task-manifests/T-02.json",
+      "blockers": [],
+      "decision_refs": [
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "attempt_id": "T-02-A01",
+      "changed_files": [
+        "docs/decisions/ledger.json",
+        "docs/requirement-index.md",
+        "docs/decisions/DEC-OPEN10-20261022.md"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "environment_fingerprints": {
+        "powershell": "7.6.5",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "dotnet": "10.0.11"
+      },
+      "test_fingerprints": {
+        "path": "docs/verification/T-02/checks-001.ps1",
+        "sha256": "3c8e50f95759e4ce0d0f54f15b3ec0ff6ad72fed883263748fa988935f273f62"
+      },
+      "output_fingerprints": [
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "757ccf506809cb8e97d05d74d08ae827f02a35719b9e9c1160d3eea2c726b969"
+        },
+        {
+          "path": "docs/decisions/DEC-OPEN10-20261022.md",
+          "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+        }
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "8bb151fe04b6e1978ed603aa56320a8a0ad04b1502c7f5a159aab8ff1f6cfa51"
+        },
+        {
+          "path": "docs/requirement-index.md",
+          "sha256": "4c00b27e2bd60107b53ea3ef084efb13fd55f4618d212f2febc4c6bd725b582c"
+        },
+        {
+          "path": "docs/decisions/DEC-OPEN10-20261022.md",
+          "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+        }
+      ],
+      "verified_revision": 1,
+      "evidence_refs": [
+        "docs/verification/T-02/manifest-review-001.md",
+        "docs/verification/T-02/check-results-001.json",
+        "docs/verification/T-02/checks-001.ps1",
+        "docs/verification/T-02/input-baseline.json",
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/completion.md"
+      ],
+      "verification_state": "PASSED",
+      "reviewer_ref": "docs/verification/T-02/output-review-001.md",
+      "status": "VERIFIED",
+      "required_verification_revision": 1,
+      "owner_run_id": null,
+      "checkpoint_sha256": "0d10eabec27a7a3c858c6ab8e680c8e2ceb3441e05f04c275de97b2959a8bda8",
+      "last_completed_step": "Post-VERIFIED focused check at revision18 exit0 PASS; unresolved15; metadata/current hashes reconcile",
+      "updated_at_utc": "2026-10-22T13:28:38.0863669Z",
+      "checkpoint_ref": "docs/checkpoints/T-02/attempt-005-final-reconciled.json",
+      "next_safe_action": "Select T-03, save preparation checkpoint and obtain independent inventory manifest review"
     },
     "T-03": {
-      "status": "NOT_STARTED",
       "definition_revision": 1,
       "definition_sha256": "881ed5754850f4fcdfb0124cc5b88a2bcb934da5b6d7e9748301d26a222365b2",
       "depends_on": [
         "T-01"
-      ]
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/verification/T-03/inventory-command.ps1",
+          "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+        }
+      ],
+      "approved_scope": [
+        "docs/windows-inventory.json",
+        "docs/windows-inventory.md"
+      ],
+      "manifest_fingerprint": "e579ee46edf5b29812b145feb5070a3fc58cd8d40fa1776a5b8de0c6ea4118c9",
+      "attempt_id": "T-03-A01",
+      "manifest_ref": "contracts/task-manifests/T-03.json",
+      "started_at_utc": "2026-10-22T13:33:39.4992767Z",
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-02/check-results-001.json"
+      ],
+      "attempts": 1,
+      "command_in_flight": null,
+      "side_effects": [
+        "No install/update/restore/migrate/seed or Git initialization",
+        "No Flutter/npm/sdkmanager/adb execution",
+        "No PATH/firewall/service/config writes"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T03-20261022-01.md",
+        "docs/verification/T-03/host-resume-impact-001.md"
+      ],
+      "approval_ref": "docs/verification/T-03/host-resume-review-001.md",
+      "changed_files": [
+        "docs/windows-inventory.json",
+        "docs/windows-inventory.md"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "output_fingerprints": [
+        {
+          "path": "docs/windows-inventory.json",
+          "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+        },
+        {
+          "path": "docs/windows-inventory.md",
+          "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+        }
+      ],
+      "environment_fingerprints": {
+        "dotnet": "10.0.11",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "host_request": "require_escalated",
+        "powershell": "7.6.5",
+        "mandatory_host_CIM_probe_errors": null
+      },
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-03/inventory-command.ps1",
+          "sha256": "e292204e3d08602a4a84cb7485b328fbb1d79428e061308cafe879613f44d9b4"
+        },
+        {
+          "path": "docs/verification/T-03/checks-002.ps1",
+          "sha256": "0514997ca3cdb43d902a6fd8cd60b37665cf7435baadb2f278ddd3174e9d083e"
+        }
+      ],
+      "status": "VERIFIED",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-03/manifest-review-001.md",
+        "docs/verification/T-03/manifest-review-002.md",
+        "docs/verification/T-03/inventory-run-001.json",
+        "docs/verification/T-03/blocker.md",
+        "docs/verification/T-03/host-resume-review-001.md",
+        "docs/verification/T-03/inventory-run-002.json",
+        "docs/verification/T-03/check-failure-001.json",
+        "docs/verification/T-03/check-results-002.json",
+        "docs/verification/T-03/checks-002.ps1",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-03/completion.md"
+      ],
+      "required_verification_revision": 1,
+      "verified_revision": 1,
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-03/output-review-001.md",
+      "checkpoint_sha256": "a9c1d726e2c204fdedf1fd99ca0d2a9283cf23ae1f023babc07600b50268ecd9",
+      "next_safe_action": "Select T-04 and prepare one technical child manifest with exact scope before any toolchain mutation",
+      "updated_at_utc": "2026-10-22T13:44:31.971253Z",
+      "last_completed_step": "Post-VERIFIED checks002 at revision33 actual exit0/PASS; current output/source/command and metadata reconcile",
+      "checkpoint_ref": "docs/checkpoints/T-03/resume-011-final-reconciled.json"
     },
     "T-04": {
-      "status": "NOT_STARTED",
       "definition_revision": 1,
       "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
       "depends_on": [
         "T-02",
         "T-03"
-      ]
+      ],
+      "verification_state": "NOT_RUN",
+      "manifest_ref": "contracts/task-manifests/T-04.json",
+      "implementation_state": "PARTIAL",
+      "attempt_id": "T-04-A01",
+      "started_at_utc": "2026-10-22T13:56:05.4443845Z",
+      "attempts": 1,
+      "manifest_fingerprint": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e",
+      "approval_ref": "docs/verification/T-04.5/manifest-review-002.md",
+      "subtask_ids": [
+        "T-04.1",
+        "T-04.2",
+        "T-04.3",
+        "T-04.4",
+        "T-04.5"
+      ],
+      "blockers": [
+        {
+          "impact": "PostgreSQL installation prerequisite unresolved; no task may bypass selected parent blocker",
+          "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
+          "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
+          "blocker_id": "ENV-PG-ADMIN-20261023-01",
+          "evidence_refs": [
+            "docs/pg-installation-discovery.json",
+            "docs/verification/T-04.5/output-review-001.md",
+            "docs/verification/T-04/pg-admin-blocker-001.md"
+          ],
+          "type": "ENVIRONMENT_DECISION"
+        }
+      ],
+      "status": "BLOCKED_DECISION",
+      "owner_run_id": null,
+      "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
+      "checkpoint_sha256": "984775771c9c72bf0627c50b1875a0cc8008ac67501cd754ef59689fcd5943c9",
+      "checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
+      "last_completed_step": "Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed",
+      "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response"
     },
     "T-05": {
       "status": "NOT_STARTED",
@@ -731,38 +1039,766 @@
         "T-61",
         "T-62"
       ]
+    },
+    "T-04.1": {
+      "definition_revision": 1,
+      "definition_sha256": "86ba892e592451f6bf85a454548615ffc1fe53ae0984d489f4bc5a585c210a48",
+      "depends_on": [
+        "T-02",
+        "T-03"
+      ],
+      "parent_task_id": "T-04",
+      "attempts": 1,
+      "attempt_id": "T-04.1-A01",
+      "manifest_ref": "contracts/task-manifests/T-04.1.json",
+      "manifest_fingerprint": "c3c366993e4c0ab06c53dbdbb74c0c1a78daae949a821e809511fb55e669f3f5",
+      "approval_ref": "docs/verification/T-04.1/manifest-review-002.md",
+      "approved_scope": [
+        "docs/toolchain-discovery.json"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-03/check-results-002.json"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/windows-inventory.json",
+          "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/verification/T-04.1/discovery-command.ps1",
+          "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+        }
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-01.md",
+        "docs/verification/T-04.1/metadata-recovery-proposal-001.md"
+      ],
+      "started_at_utc": null,
+      "registered_at_utc": "2026-10-22T13:55:24.2295083Z",
+      "registered_after_observation": true,
+      "resumed_for_projection_at_utc": "2026-10-22T13:56:05.4313896Z",
+      "output_fingerprints": {
+        "path": "docs/toolchain-discovery.json",
+        "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+      },
+      "implementation_state": "IMPLEMENTED",
+      "changed_files": [
+        "docs/toolchain-discovery.json"
+      ],
+      "environment_fingerprints": {
+        "dotnet": "10.0.11",
+        "powershell": "7.6.5"
+      },
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-04.1/checks-002.ps1",
+          "sha256": "5830b4713bfdefcf5396fa5df14bf97406c77b3204af48fb1727b116463509e2"
+        },
+        {
+          "path": "docs/verification/T-04.1/discovery-command.ps1",
+          "sha256": "9972d04de987055f13fbd29b0be1c7c459ebfd252c55e271ae14d2cc37876785"
+        }
+      ],
+      "verified_revision": 1,
+      "status": "VERIFIED",
+      "verification_state": "PASSED",
+      "evidence_refs": [
+        "docs/verification/T-04.1/discovery-run-001.json",
+        "docs/verification/T-04.1/metadata-incident-001.json",
+        "docs/verification/T-04.1/metadata-recovery-review-001.md",
+        "docs/verification/T-04.1/metadata-recovery-parse-001.json",
+        "docs/verification/T-04.1/check-failure-001.json",
+        "docs/verification/T-04.1/check-results-002.json",
+        "docs/verification/T-04.1/checks-002.ps1",
+        "docs/verification/T-04.1/output-review-001.md",
+        "docs/verification/T-04.1/completion.md"
+      ],
+      "required_verification_revision": 1,
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-04.1/output-review-001.md",
+      "checkpoint_sha256": "2c9ba64eefb58480b8b920ae1771926836ed3ca0644343878c21663043abfab9",
+      "checkpoint_ref": "docs/checkpoints/T-04.1/attempt-007-final-reconciled.json",
+      "next_safe_action": "Prepare next narrow T-04 child and independently review before installation/command; no app scaffold",
+      "last_completed_step": "Post-VERIFIED checks002 actual exit0/PASS at revision45; root63/effective64 and metadata/hash checks reconcile",
+      "updated_at_utc": "2026-10-22T14:00:54.0318304Z"
+    },
+    "T-04.2": {
+      "definition_revision": 1,
+      "definition_sha256": "261aab699bf30526f16b2b128095846696394f8cf90356c084976dc60e2ce8ef",
+      "depends_on": [
+        "T-02",
+        "T-03",
+        "T-04.1"
+      ],
+      "parent_task_id": "T-04",
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-04.1/output-review-001.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-02.md",
+        "docs/changes/CHG-T042-REVALIDATE-20261023-01.md",
+        "docs/changes/CHG-T042-REVALIDATE-20261023-02.md"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "runtime_artifact_fingerprint": {
+        "runtime_file_count": 2206,
+        "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+        "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191"
+      },
+      "environment_fingerprints": {
+        "powershell": "7.6.5",
+        "dotnet": "10.0.11"
+      },
+      "evidence_refs": [
+        "docs/verification/T-04.2/manifest-review-003.md",
+        "docs/verification/T-04.2/file-baseline.json",
+        "docs/verification/T-04.2/phase-download-001.json",
+        "docs/verification/T-04.2/phase-extract-001.json",
+        "docs/verification/T-04.2/extraction-files-001.json",
+        "docs/verification/T-04.2/phase-smoke-001.json",
+        "docs/verification/T-04.2/checks-001.ps1",
+        "docs/verification/T-04.2/check-results-001.json",
+        "docs/verification/T-04.2/output-review-001.md",
+        "docs/verification/T-04.2/completion.md",
+        "docs/verification/T-04.2/revalidation-002/manifest-review-002.md",
+        "docs/verification/T-04.2/revalidation-002/result.json",
+        "docs/verification/T-04.2/revalidation-002/command-result.json",
+        "docs/verification/T-04.2/revalidation-002/check-result.json",
+        "docs/verification/T-04.2/revalidation-002/output-review-001.md",
+        "docs/verification/T-04.2/revalidation-002/completion.md"
+      ],
+      "resume_preconditions": [
+        "Review CHG-RELOC-20261023-01 and relocation receipts",
+        "Revalidate changed workspace-dependent environment; do not reinstall or rerun completed phases"
+      ],
+      "required_verification_revision": 2,
+      "manifest_ref": "contracts/task-manifests/T-04.2-revalidation-002.json",
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/python-runtime.json",
+          "sha256": "be6852d25b5452eece0650d869c0d8bcc589f24594e64f63ef4b9d6000d8fd2d"
+        },
+        {
+          "path": "docs/verification/T-04.2/extraction-files-001.json",
+          "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+        },
+        {
+          "path": "docs/verification/T-04.2/revalidation-002/revalidate.ps1",
+          "sha256": "88b63cd55385679ca15ec5669128fc3b9205ea25207067d68cf0ee26fc75b11d"
+        },
+        {
+          "sha256": "39b4356886ae73a32a1048851100d2bc39f72ecebd2b760208af2aa8389e7c9a",
+          "path": ".tools/smoke/python-3.14.9-venv/Scripts/python.exe"
+        },
+        {
+          "sha256": "d55e8ad67426c0376eac3c77af906d3c75d3580f682a45b0ecc32785d7fc9bbc",
+          "path": "docs/verification/T-04.2/revalidation-002/checks.ps1"
+        },
+        {
+          "path": "docs/verification/T-04.2/revalidation-002/checks-002.ps1",
+          "sha256": "c819cb2f8463860df2d18a7f6d05752893c7f8f8e750ef1ed6ae9b3d6d3f45cb"
+        }
+      ],
+      "started_at_utc": "2026-10-23T00:55:54.1262362Z",
+      "attempt_id": "T-04.2-A02",
+      "attempts": 2,
+      "approved_scope": [
+        ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+        "docs/python-runtime.json"
+      ],
+      "manifest_fingerprint": "718d8efdbd3ca43a27db9171bcbf4cdb962f58d40b9f788a7c28bbd6bca112c5",
+      "command_in_flight": null,
+      "approval_ref": "docs/verification/T-04.2/revalidation-002/manifest-review-002.md",
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-04.2/revalidation-002/revalidate.ps1",
+          "sha256": "88b63cd55385679ca15ec5669128fc3b9205ea25207067d68cf0ee26fc75b11d"
+        },
+        {
+          "path": "docs/verification/T-04.2/revalidation-002/checks-002.ps1",
+          "sha256": "c819cb2f8463860df2d18a7f6d05752893c7f8f8e750ef1ed6ae9b3d6d3f45cb"
+        }
+      ],
+      "changed_files": [
+        ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+        ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+        "docs/python-runtime.json"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "docs/python-runtime.json",
+          "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+        },
+        {
+          "path": ".tools/python-3.14.9/python.exe",
+          "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+        },
+        {
+          "path": "docs/verification/T-04.2/extraction-files-001.json",
+          "sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f"
+        },
+        {
+          "path": ".tools/smoke/python-3.14.9-venv/pyvenv.cfg",
+          "sha256": "9872f818c9533a954b30b1bc2e7799102fa9eafc99805d3df952e28a7dbd9b01"
+        },
+        {
+          "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate",
+          "sha256": "1c42d34b968a6e0e229a8e8bf11b529e6fcd1b40950bbaff856b34a9ac201d4a"
+        },
+        {
+          "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.bat",
+          "sha256": "abfb4efabc2946ce4bc0570c70a54cee243c2913770562faee544cf25e2fd03d"
+        },
+        {
+          "path": ".tools/smoke/python-3.14.9-venv/Scripts/activate.fish",
+          "sha256": "bfc1c311dddb87f24bdf1ebf5d700f6da6e606f464e5e40c9ff656fdd643584e"
+        }
+      ],
+      "verified_revision": 2,
+      "reviewer_ref": "docs/verification/T-04.2/revalidation-002/output-review-001.md",
+      "owner_run_id": null,
+      "status": "VERIFIED",
+      "verification_state": "PASSED",
+      "checkpoint_sha256": "c1d9e465a8fb19270d3ca4fc8e6a99153c53f67661be2af2925d090e41b1095a",
+      "updated_at_utc": "2026-10-23T00:57:52.9795354Z",
+      "last_completed_step": "Independent checker actualexit0/PASS at99 and finalreview approved; existing Python/venv atD verifiedrevision2",
+      "next_safe_action": "Prepare separately reviewed T-04.3 focused Node relocation revalidation; never replay old native phase/install",
+      "checkpoint_ref": "docs/checkpoints/T-04.2/revalidation-010-verified.json"
+    },
+    "T-04.3": {
+      "definition_revision": 1,
+      "definition_sha256": "b9f836f4a6399418200c5eda3efbc47bcac1ef2b7792756e8aa4762508db29dc",
+      "depends_on": [
+        "T-02",
+        "T-03",
+        "T-04.1",
+        "T-04.2"
+      ],
+      "parent_task_id": "T-04",
+      "implementation_state": "IMPLEMENTED",
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-04.1/output-review-001.md",
+        "docs/verification/T-04.2/output-review-001.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-03.md",
+        "docs/changes/CHG-T043-REVALIDATE-20261023-01.md"
+      ],
+      "side_effects": [],
+      "runtime_artifact_fingerprint": {
+        "runtime_file_count": 1989,
+        "archive_sha256": "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73",
+        "extraction_receipt_sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+      },
+      "environment_fingerprints": {
+        "dotnet": "10.0.11",
+        "powershell": "7.6.5"
+      },
+      "evidence_refs": [
+        "docs/verification/T-04.3/manifest-review-002.md",
+        "docs/verification/T-04.3/file-baseline-002.json",
+        "docs/verification/T-04.3/phase-download-001.json",
+        "docs/verification/T-04.3/phase-extract-001.json",
+        "docs/verification/T-04.3/extraction-files-001.json",
+        "docs/verification/T-04.3/phase-smoke-001.json",
+        "docs/verification/T-04.3/checks-001.ps1",
+        "docs/verification/T-04.3/check-results-001.json",
+        "docs/verification/T-04.3/output-review-001.md",
+        "docs/verification/T-04.3/completion.md",
+        "docs/verification/T-04.3/metadata-failure-001.json",
+        "docs/verification/T-04.3/check-results-002-final.json",
+        "docs/verification/T-04.3/revalidation-002/manifest-review-002.md",
+        "docs/verification/T-04.3/revalidation-002/result.json",
+        "docs/verification/T-04.3/revalidation-002/command-result.json",
+        "docs/verification/T-04.3/revalidation-002/check-result.json",
+        "docs/verification/T-04.3/revalidation-002/output-review-001.md",
+        "docs/verification/T-04.3/revalidation-002/completion.md"
+      ],
+      "resume_preconditions": [
+        "Review CHG-RELOC-20261023-01 and relocation receipts",
+        "Revalidate changed workspace-dependent environment; do not reinstall or rerun completed phases"
+      ],
+      "required_verification_revision": 2,
+      "attempts": 2,
+      "manifest_fingerprint": "bdc8975fa22ad850965b8d5fa8cfa8d5bc48ba9a1f31c776c9b6b9eb76fe483b",
+      "manifest_ref": "contracts/task-manifests/T-04.3-revalidation-002.json",
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/node-runtime.json",
+          "sha256": "2f2b63ba31244eaabd5ad4e75ce62a594dfdf598963101ce4aa89c14f3205d0c"
+        },
+        {
+          "path": "docs/python-runtime.json",
+          "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+        },
+        {
+          "path": "docs/verification/T-04.3/extraction-files-001.json",
+          "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02"
+        },
+        {
+          "path": "docs/verification/T-04.3/revalidation-002/revalidate.ps1",
+          "sha256": "e914187bce1f73d48e39556085b173344dcba3828081cfe02da7f770562a8e54"
+        },
+        {
+          "path": "docs/verification/T-04.3/revalidation-002/checks.ps1",
+          "sha256": "b8f7bdecac6ff4c0256c2bd5573ae42756a3a254c27c5a52ab0de5c52f57c2d0"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\bin\\python.exe",
+          "sha256": "2eed0b75425a581a0c1b69be9745520d13c46b051397d4a81bd232245c572446"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
+          "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+          "sha256": "6416a2fc6ccaf41d71fc50e3c0ff9074c633249e3c74564d55cd0a5c25b61ecb"
+        }
+      ],
+      "command_in_flight": null,
+      "approval_ref": "docs/verification/T-04.3/revalidation-002/manifest-review-002.md",
+      "approved_scope": [
+        "docs/node-runtime.json",
+        ".tools/smoke/node-24.19.0-revalidation-002/*"
+      ],
+      "started_at_utc": "2026-10-23T01:02:34.8540477Z",
+      "attempt_id": "T-04.3-A02",
+      "output_fingerprints": [
+        {
+          "sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60",
+          "path": "docs/node-runtime.json"
+        },
+        {
+          "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+          "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe"
+        },
+        {
+          "sha256": "ad7ed45cbc58eaeb6b824b44f8a60b3c3da7fa2c460977302520dbca01753f02",
+          "path": "docs/verification/T-04.3/extraction-files-001.json"
+        }
+      ],
+      "changed_files": [
+        "docs/node-runtime.json",
+        ".tools/smoke/node-24.19.0-revalidation-002/"
+      ],
+      "test_fingerprints": [
+        {
+          "sha256": "e914187bce1f73d48e39556085b173344dcba3828081cfe02da7f770562a8e54",
+          "path": "docs/verification/T-04.3/revalidation-002/revalidate.ps1"
+        },
+        {
+          "sha256": "b8f7bdecac6ff4c0256c2bd5573ae42756a3a254c27c5a52ab0de5c52f57c2d0",
+          "path": "docs/verification/T-04.3/revalidation-002/checks.ps1"
+        }
+      ],
+      "verified_revision": 2,
+      "status": "VERIFIED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-04.3/revalidation-002/output-review-001.md",
+      "last_completed_step": "Independent actualcheckerPASS107 and finalreview approved; Node/npm atD VERIFIEDrevision2",
+      "updated_at_utc": "2026-10-23T01:04:31.439288Z",
+      "checkpoint_sha256": "6bf09b9b2a4628facb7f37b8b6bcba31ed5606845f62c5c1bc740bba3f47132a",
+      "next_safe_action": "Resume T-04.4 reviewed diagnosis from preserved failedsmoke, refresh legitimate Python input pin and manifest; never repeat oldphases",
+      "checkpoint_ref": "docs/checkpoints/T-04.3/revalidation-008-verified.json"
+    },
+    "T-04.4": {
+      "definition_revision": 1,
+      "definition_sha256": "78f08b386c2bcfa9b7895d19fd2cc3d53f4b7570b38c84f4fbfc48a85aff044e",
+      "depends_on": [
+        "T-02",
+        "T-03",
+        "T-04.1",
+        "T-04.2"
+      ],
+      "parent_task_id": "T-04",
+      "implementation_state": "IMPLEMENTED",
+      "required_verification_revision": 1,
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md",
+        "docs/verification/T-04.1/output-review-001.md",
+        "docs/verification/T-04.2/output-review-001.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-20261022-04.md",
+        "docs/changes/CHG-T044-RECOVER-20261023-01.md"
+      ],
+      "side_effects": [],
+      "attempt_id": "T-04.4-A02",
+      "command_in_flight": null,
+      "manifest_ref": "contracts/task-manifests/T-04.4-recovery-002.json",
+      "approval_ref": "docs/verification/T-04.4/recovery-002/manifest-review-001.md",
+      "approved_scope": [
+        "docs/backend-lock-tool.json",
+        ".tools/smoke/uv-0.13.5-recovery-002/*"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "docs/decisions/ledger.json",
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+        },
+        {
+          "path": "docs/python-runtime.json",
+          "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+        },
+        {
+          "path": "docs/node-runtime.json",
+          "sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60"
+        },
+        {
+          "path": "docs/verification/T-04.4/extraction-files-001.json",
+          "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+        },
+        {
+          "path": "docs/verification/T-04.4/phase-download-001.json",
+          "sha256": "663f84a2e326effd93e5d1a64cf59c702f0c43a4c51b70ca32e66255a4c40288"
+        },
+        {
+          "path": "docs/verification/T-04.4/phase-extract-001.json",
+          "sha256": "a757a1940e11f0a5f0f4ee399f95207f908d2646a244625876362b5cb0c26cdd"
+        },
+        {
+          "path": "docs/verification/T-04.4/phase-smoke-failure-001.json",
+          "sha256": "602c470dec562bfcba6c9be6703c9e7d2a5840f3cfc8cf1548dc4954242ae2fe"
+        },
+        {
+          "path": "docs/verification/T-04.4/runtime-command.ps1",
+          "sha256": "0ba9f4e3ff3cfba11c956d291afc8a66ed6e93cb1503b1351e1e32d30370b0cf"
+        },
+        {
+          "path": "docs/verification/T-04.4/recovery-002/recover.ps1",
+          "sha256": "31adb6d6e9397077632dae1c671b12272d6e32074f1b18f1a8a2592d70d4fe7b"
+        },
+        {
+          "path": "docs/verification/T-04.4/recovery-002/checks.ps1",
+          "sha256": "f51c03ea099cd5214b12e7118c9f1622a37a45849870639fb1a46cc306add80f"
+        },
+        {
+          "path": ".tools/python-3.14.9/python.exe",
+          "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\bin\\python.exe",
+          "sha256": "2eed0b75425a581a0c1b69be9745520d13c46b051397d4a81bd232245c572446"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
+          "sha256": "31fe10b4ed82a2f960af0ef9931f46a4b84ff286f8b6ffd9dee098cf4f10f17f"
+        },
+        {
+          "path": "C:\\Users\\Trung Hieu\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+          "sha256": "6416a2fc6ccaf41d71fc50e3c0ff9074c633249e3c74564d55cd0a5c25b61ecb"
+        }
+      ],
+      "manifest_fingerprint": "12e77ce06db825100b30319d0416a8d6755dc36b3dbe7b6032084e57a34c989f",
+      "attempts": 2,
+      "started_at_utc": "2026-10-23T01:09:53.6210566Z",
+      "output_fingerprints": [
+        {
+          "path": "docs/backend-lock-tool.json",
+          "sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8"
+        },
+        {
+          "path": ".tools/uv-0.13.5/uv.exe",
+          "sha256": "f45d1cb9d9140ca6d3f4005fdfc0ebeccf849fd04d1dc85804155cb923f1597b"
+        },
+        {
+          "path": "docs/verification/T-04.4/extraction-files-001.json",
+          "sha256": "53c9733f590f68bda9fd456921473898fac27448a5e8bdba7c42f37dca9bc8cb"
+        }
+      ],
+      "changed_files": [
+        "docs/backend-lock-tool.json",
+        ".tools/smoke/uv-0.13.5-recovery-002/"
+      ],
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-04.4/recovery-002/recover.ps1",
+          "sha256": "31adb6d6e9397077632dae1c671b12272d6e32074f1b18f1a8a2592d70d4fe7b"
+        },
+        {
+          "path": "docs/verification/T-04.4/recovery-002/checks.ps1",
+          "sha256": "f51c03ea099cd5214b12e7118c9f1622a37a45849870639fb1a46cc306add80f"
+        }
+      ],
+      "evidence_refs": [
+        "docs/verification/T-04.4/manifest-review-001.md",
+        "docs/verification/T-04.4/phase-download-001.json",
+        "docs/verification/T-04.4/phase-extract-001.json",
+        "docs/verification/T-04.4/extraction-files-001.json",
+        "docs/verification/T-04.4/phase-smoke-failure-001.json",
+        "docs/verification/T-04.4/recovery-002/manifest-review-001.md",
+        "docs/verification/T-04.4/recovery-002/version.json",
+        "docs/verification/T-04.4/recovery-002/lock-help.json",
+        "docs/verification/T-04.4/recovery-002/sync-help.json",
+        "docs/verification/T-04.4/recovery-002/python-find.json",
+        "docs/verification/T-04.4/recovery-002/result.json",
+        "docs/verification/T-04.4/recovery-002/check-result.json",
+        "docs/verification/T-04.4/recovery-002/output-review-001.md",
+        "docs/verification/T-04.4/recovery-002/completion.md"
+      ],
+      "status": "VERIFIED",
+      "owner_run_id": null,
+      "verification_state": "PASSED",
+      "reviewer_ref": "docs/verification/T-04.4/recovery-002/output-review-001.md",
+      "verified_revision": 1,
+      "last_completed_step": "Independent actualcheckerPASS114 and versionprojection/finalreview approved; uv tool/interpreter child VERIFIED1 with oldfailure retained",
+      "updated_at_utc": "2026-10-23T01:11:35.7224895Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.4/recovery-007-verified.json",
+      "next_safe_action": "Prepare next one-behavior remaining T-04 unit using existing evidence; parent still incomplete, no blanket installation or apprestore",
+      "checkpoint_sha256": "960193f2ff7b8078afbffdcaa8643f629c308a8f868cf4119c63231b5c09e007"
+    },
+    "T-04.5": {
+      "definition_revision": 1,
+      "definition_sha256": "94400cf1e09abcd570ee02fc624ba08f6fbb2217a722003bef7b72da3fd810b8",
+      "depends_on": [
+        "T-02",
+        "T-03"
+      ],
+      "parent_task_id": "T-04",
+      "implementation_state": "IMPLEMENTED",
+      "required_verification_revision": 1,
+      "attempts": 1,
+      "attempt_id": "T-04.5-A01",
+      "started_at_utc": "2026-10-23T01:19:54.0704392Z",
+      "manifest_ref": "contracts/task-manifests/T-04.5.json",
+      "manifest_fingerprint": "df0dab268653be7d3154a64341e5f22b2d1d731cf4ae08c9cc7d13b3e395aec6",
+      "approval_ref": "docs/verification/T-04.5/manifest-review-002.md",
+      "approved_scope": [
+        "docs/pg-installation-discovery.json"
+      ],
+      "input_fingerprints": [
+        {
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
+          "path": "plan.md"
+        },
+        {
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058",
+          "path": "requirement.md"
+        },
+        {
+          "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c",
+          "path": "docs/decisions/ledger.json"
+        },
+        {
+          "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062",
+          "path": "docs/windows-inventory.json"
+        },
+        {
+          "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f",
+          "path": "docs/verification/T-04.5/discovery.ps1"
+        },
+        {
+          "sha256": "1efc2a6197e66910eefc13e54ca23c4d9b82beeb72f03bf8dc317d65317bf5f2",
+          "path": "docs/verification/T-04.5/checks.ps1"
+        }
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-02/output-review-001.md",
+        "docs/verification/T-03/output-review-001.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T045-20261023-01.md"
+      ],
+      "command_in_flight": null,
+      "side_effects": [],
+      "output_fingerprints": {
+        "path": "docs/pg-installation-discovery.json",
+        "sha256": "b53a5758cb71c98aeb2fa316b2f506afc39925a50ebfe193c78ce432b8883b2f"
+      },
+      "test_fingerprints": [
+        {
+          "path": "docs/verification/T-04.5/discovery.ps1",
+          "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+        },
+        {
+          "path": "docs/verification/T-04.5/checks.ps1",
+          "sha256": "1efc2a6197e66910eefc13e54ca23c4d9b82beeb72f03bf8dc317d65317bf5f2"
+        }
+      ],
+      "changed_files": [
+        "docs/pg-installation-discovery.json"
+      ],
+      "evidence_refs": [
+        "docs/verification/T-04.5/manifest-review-002.md",
+        "docs/verification/T-04.5/discovery-result.json",
+        "docs/verification/T-04.5/check-result.json",
+        "docs/verification/T-04.5/output-review-001.md",
+        "docs/verification/T-04.5/completion.md"
+      ],
+      "owner_run_id": null,
+      "reviewer_ref": "docs/verification/T-04.5/output-review-001.md",
+      "status": "VERIFIED",
+      "verified_revision": 1,
+      "verification_state": "PASSED",
+      "last_completed_step": "IndependentactualcheckerPASS122 and finalreview approved; scopedPGlookup VERIFIED1, no PGobserved and hostadminfalse",
+      "updated_at_utc": "2026-10-23T01:23:04.0778215Z",
+      "next_safe_action": "Assess selected parentT04 officialinstaller prerequisite; no installation until actual Windowsadmin/UAC capability is provided or userdecides alternative scope",
+      "checkpoint_ref": "docs/checkpoints/T-04.5/attempt-004-verified.json",
+      "checkpoint_sha256": "7d0725335cd07e567f867ddf6a455033c05a514fb1f2205d0db782c1d3af8040"
     }
   },
   "checkpoint_index": {
-    "active_checkpoint_ref": null,
-    "last_saved_task_checkpoint_ref": null
+    "active_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
+    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
   },
   "last_transition": {
-    "event_id": "EVT-STATE-METADATA-REPAIR-20261022-003",
-    "event_type": "METADATA_WRITE_ORDER_CORRECTED",
-    "previous_state_revision": 2,
-    "state_revision": 3,
-    "occurred_at_utc": "2026-10-22T08:55:34Z",
-    "actor": "documentation-maintenance",
-    "run_id": null,
-    "task_id": null,
-    "attempt_id": null,
-    "reason": "A File.Replace error left revision 2 audit ahead of snapshot. The exact validated staged snapshot was promoted with an explicit backup path, all task data and authority unchanged. This event records the controlled metadata repair; history is preserved.",
-    "change_ref": "docs/changes/CHG-DOC-20261022-01.md",
+    "event_id": "EVT-P0-20261023-124",
+    "event_type": "P0_STOPPED_ENVIRONMENT_DECISION",
+    "previous_state_revision": 123,
+    "state_revision": 124,
+    "occurred_at_utc": "2026-10-23T01:24:00.7642446Z",
+    "actor": "coordinator",
+    "run_id": "RUN-20261023-P0-02",
+    "task_id": "T-04",
+    "attempt_id": "T-04-A01",
+    "reason": "Mandatory selected-task prerequisite unresolved; preserve evidence and stop globally",
     "changes": {
-      "repaired_event_id": "EVT-STATE-DOC-FINAL-20261022-002",
-      "plan_sha256_before": "361bfec1cc6535d4b9a9b9b7b7c38c57c16fbbdbcf57b7635a6a585bff231468",
-      "plan_sha256_after": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c",
-      "task_status_changes": [],
-      "product_tasks_completed": 0,
-      "product_implementation_authorized": false,
-      "preserved_snapshot_refs": [
-        "docs/checkpoints/metadata-repair/state-r1-before-finalization.json",
-        "docs/checkpoints/metadata-repair/state-r2-before-repair-record.json"
-      ]
+      "run_control": {
+        "run_id": "RUN-20261023-P0-02",
+        "active_task_id": "T-04",
+        "next_candidate_task_id": "T-04",
+        "autorun_authorized": true,
+        "authorized_scope": [
+          "Clear P0 tasks in plan.md in dependency order; OPEN unchanged; stop on selected-task blocker"
+        ],
+        "authorization_ref": "docs/decisions/AUTH-20261022-P0-01.md",
+        "pending_questions": [
+          "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?"
+        ],
+        "unresolved_project_decision_ids": [
+          "OPEN-01",
+          "OPEN-02",
+          "OPEN-03",
+          "OPEN-04",
+          "OPEN-05",
+          "OPEN-06",
+          "OPEN-07",
+          "OPEN-08",
+          "OPEN-09",
+          "OPEN-11",
+          "OPEN-12",
+          "OPEN-13",
+          "OPEN-14",
+          "OPEN-15",
+          "OPEN-16"
+        ],
+        "owner_run_id": null,
+        "stop_reason": "ENV-PG-ADMIN-20261023-01: official Windows PostgreSQL installer needs admin/UAC, host is not elevated; alternative method requires user decision",
+        "resume_condition": "Specific human response resolving Windows admin/UAC capability or explicitly authorizing alternative PostgreSQL deployment; generic continuation is insufficient",
+        "run_state": "WAITING_FOR_USER",
+        "stop_latch": true
+      },
+      "checkpoint_index": {
+        "active_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
+        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
+      },
+      "tasks": {
+        "T-04": {
+          "definition_revision": 1,
+          "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ],
+          "verification_state": "NOT_RUN",
+          "manifest_ref": "contracts/task-manifests/T-04.json",
+          "implementation_state": "PARTIAL",
+          "attempt_id": "T-04-A01",
+          "started_at_utc": "2026-10-22T13:56:05.4443845Z",
+          "attempts": 1,
+          "manifest_fingerprint": "4a37fd48fb9cbb0daeedbdbc414f87f09585528294f14d75aaaec6d847f3785e",
+          "approval_ref": "docs/verification/T-04.5/manifest-review-002.md",
+          "subtask_ids": [
+            "T-04.1",
+            "T-04.2",
+            "T-04.3",
+            "T-04.4",
+            "T-04.5"
+          ],
+          "blockers": [
+            {
+              "impact": "PostgreSQL installation prerequisite unresolved; no task may bypass selected parent blocker",
+              "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response",
+              "question": "Bạn sẽ cung cấp quyền Windows Administrator/UAC để tiếp tục cài PostgreSQL theo installer của plan, hay muốn duyệt phương án PostgreSQL portable cục bộ thay cho cách cài đó?",
+              "blocker_id": "ENV-PG-ADMIN-20261023-01",
+              "evidence_refs": [
+                "docs/pg-installation-discovery.json",
+                "docs/verification/T-04.5/output-review-001.md",
+                "docs/verification/T-04/pg-admin-blocker-001.md"
+              ],
+              "type": "ENVIRONMENT_DECISION"
+            }
+          ],
+          "status": "BLOCKED_DECISION",
+          "owner_run_id": null,
+          "updated_at_utc": "2026-10-23T01:24:00.7642446Z",
+          "checkpoint_sha256": "984775771c9c72bf0627c50b1875a0cc8008ac67501cd754ef59689fcd5943c9",
+          "checkpoint_ref": "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json",
+          "last_completed_step": "Python/Node revalidated atD VERIFIED2; uvrecovery VERIFIED1 with oldfailurepreserved; scopedPGlookup VERIFIED1 and finalmetadataPASS123; officialinstaller administrator prerequisite confirmed",
+          "next_safe_action": "Wait for specific admin/UAC capability or approved alternative installation method; prepare/review exact unit only after response"
+        }
+      }
     },
     "evidence_refs": [
-      "docs/changes/CHG-DOC-20261022-01.md"
+      "docs/checkpoints/T-04/preparation-027-pg-admin-blocked.json"
     ]
   }
 }

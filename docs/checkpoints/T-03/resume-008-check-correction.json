@@ -1,0 +1,30 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "VERIFICATION_COMMAND_CORRECTION",
+  "last_completed_step": "Focused checks-001.ps1 failed exit1 on Tool coverage: verification script incorrectly expected17 instead of16 explicitly approved names; failure saved",
+  "next_safe_action": "Preserve failed script/result; create checks-002.ps1 asserting exact reviewed16-name sequence, rerun, final independent review; do not rerun host inventory or change observed data",
+  "changed_files": [
+    "docs/verification/T-03/checks-001.ps1",
+    "docs/verification/T-03/check-failure-001.json"
+  ],
+  "checks": [
+    "Actual check exit1 retained; error is local verification assertion, not inventory command/data failure"
+  ],
+  "side_effects": [
+    "No host rerun or runtime/system mutation"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/windows-inventory.md",
+      "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:42:34.1695836Z"
+}

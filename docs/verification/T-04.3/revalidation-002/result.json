@@ -1,0 +1,20 @@
+{
+  "runtime": {
+    "version": "v24.19.0",
+    "arch": "x64",
+    "executable": "D:\\Projects\\pick_refree\\.tools\\node-24.19.0\\node-v24.19.0-win-x64\\node.exe",
+    "openssl": "3.5.7"
+  },
+  "side_effects": [
+    "Existing runtime executed only after full provenance checks",
+    "New isolated smoke config/cache/temp and current output only",
+    "No install/download/extract/apprestore/registry/PATH global or oldphase actions"
+  ],
+  "npm_version": "11.17.0",
+  "utc": "2026-10-23T01:03:02.8088902Z",
+  "app_dependency_compatibility": "NOT_CHECKED",
+  "result": "PASS",
+  "output_sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60",
+  "runtime_files_verified": 1989,
+  "verification_revision": 2
+}

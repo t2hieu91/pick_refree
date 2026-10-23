@@ -1,0 +1,44 @@
+{
+  "task_id": "T-04.3",
+  "attempt_id": "T-04.3-A01",
+  "definition_revision": 1,
+  "phase": "DOWNLOAD_PRECLAIM",
+  "last_completed_step": "Independent exact review002 approved; dependencies and absent targets checked; child registered and Download claimed",
+  "next_safe_action": "Execute reviewed Download once, inspect actual exit/session and save receipt/checkpoint before Extract",
+  "changed_files": [],
+  "checks": [
+    "Review hashes/input pins and current dependencies confirmed",
+    "Preexisting target/partial/smoke/output all absent"
+  ],
+  "side_effects": [
+    "No runtime mutation yet"
+  ],
+  "command_in_flight": {
+    "phase": "Download",
+    "command": "runtime-command.ps1 -Phase Download",
+    "status": "CLAIMED_NOT_LAUNCHED"
+  },
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/verification/T-04.3/runtime-command.ps1",
+      "sha256": "6435cfd62ab566b4ec9e164612aa9af0659352e446c4352c68ac63072bd95517"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T14:36:04.1875237Z"
+}

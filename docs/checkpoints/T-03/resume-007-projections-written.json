@@ -1,0 +1,32 @@
+{
+  "task_id": "T-03",
+  "attempt_id": "T-03-A01",
+  "definition_revision": 1,
+  "phase": "HOST_OUTPUTS_PROJECTED",
+  "last_completed_step": "Projected host run002 JSON and honest report; original sandbox report/evidence preserved; no source/command changes",
+  "next_safe_action": "Run focused inventory evidence/protected-file/audit/graph checks and independent final review",
+  "changed_files": [
+    "docs/windows-inventory.json",
+    "docs/windows-inventory.md"
+  ],
+  "checks": [
+    "Projection generation completed; focused checks not yet run"
+  ],
+  "side_effects": [
+    "No install/update/restore/migrate/seed or Git initialization",
+    "No Flutter/npm/sdkmanager/adb execution",
+    "No PATH/firewall/service/config writes"
+  ],
+  "command_in_flight": null,
+  "output_fingerprints": [
+    {
+      "path": "docs/windows-inventory.json",
+      "sha256": "d179886026f3109cc2bfd8996fe255831355f31a24a0ba065d7b63786d7ef062"
+    },
+    {
+      "path": "docs/windows-inventory.md",
+      "sha256": "6bd6cda21c294ac36ecfa3eb3ada1c7128a2b71c390123eaf54c7f7cf86ae4ff"
+    }
+  ],
+  "saved_at_utc": "2026-10-22T13:40:58.6077807Z"
+}

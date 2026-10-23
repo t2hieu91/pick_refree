@@ -1,0 +1,49 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "BEFORE_DOWNLOAD",
+  "last_completed_step": "Exact parent/child/impact/command approval and source/dependencies checked; baseline/old Python hashes captured; absent effect targets checked; child claimed before phase",
+  "next_safe_action": "Execute only reviewed Download phase; capture actual output/session then checkpoint before Extract",
+  "changed_files": [
+    "docs/verification/T-04.2/manifest-review-003.md",
+    "docs/verification/T-04.2/file-baseline.json"
+  ],
+  "checks": [
+    "All review/source fingerprints match",
+    "Old Python executables unchanged and target/partial/smoke absent",
+    "63 roots plus2declared children; parent remains incomplete"
+  ],
+  "side_effects": [
+    "No runtime phase run yet; only graph/metadata/evidence writes"
+  ],
+  "command_in_flight": null,
+  "command_to_run": "runtime-command.ps1 -Phase Download",
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/decisions/ledger.json",
+      "sha256": "86098bb88c072858d93e443927169aaddf6024c7a88f23da6b5720576647970c"
+    },
+    {
+      "path": "docs/verification/T-04.2/runtime-command.ps1",
+      "sha256": "781418c8192c447e555acb2dd065032e826c5830d13db5bc23a74f0fed8fbcad"
+    }
+  ],
+  "resume_preconditions": [
+    "Inspect actual phase output/session/partial before retry",
+    "Never issue dependent command unless predecessor exit0 and receipt consistent"
+  ],
+  "saved_at_utc": "2026-10-22T14:14:07.3076099Z"
+}

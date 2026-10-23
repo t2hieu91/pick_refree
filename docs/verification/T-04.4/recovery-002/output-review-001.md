@@ -1,0 +1,3 @@
+Independent reviewer /root/review_relocation:
+
+Final UV output APPROVED for first VERIFIEDrevision1. Independent ONLY read-onlychecker and capturedversionprojection assertion: chunka26a5c actualexit0/PASS wall7.0995631s state114,3runtimefiles, outputSHA02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8. Capturedversion equalsresult uv0.13.5, canonical lockhelp--check/synchelp--locked+--frozen+explicit D verifiedPython selection actual. Original PASSdownload/extract and FAILEDsmoke/emptytemp retained, all protectedPython2/Node2/currentexternaltools/evidence unchanged, allowlist/DAG/history/checkpoint/15OPEN consistent. Limits remain tool/help/interpreter smoke only; no functional appdependency lock/synccompat or parentcompletion. No install/phase rerun.

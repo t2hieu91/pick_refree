@@ -1,0 +1,36 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "command": "runtime-command.ps1 -Phase Smoke",
+  "session_id": 16704,
+  "exit_code": 0,
+  "observed": {
+    "phase": "Smoke",
+    "result": "PASS",
+    "runtime": {
+      "version": "3.14.9",
+      "executable": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\python-3.14.9\\python.exe",
+      "bits": 64,
+      "ssl": "OpenSSL 3.5.9 29 Sep 2026",
+      "sqlite": "3.50.4",
+      "bundled_pip": "26.2.2"
+    },
+    "venv": {
+      "version": "3.14.9 (tags/v3.14.9:ead82c0, Oct 21 2026, 06:26:14) [MSC v.1944 64 bit (AMD64)]",
+      "prefix": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\smoke\\python-3.14.9-venv",
+      "base_prefix": "C:\\Users\\Trung Hieu\\Documents\\ChatGPT\\pick_refree\\.tools\\python-3.14.9"
+    },
+    "archive_sha256": "874d01bac04b470c6e1422dfccb9e182b9efe90c6a8adc5fc50d66bf84c40191",
+    "verified_runtime_file_count": 2206,
+    "extraction_receipt_sha256": "a6e41206f3b8ff0c89d84b5a012c544d57e55e678a706dcd5828cd1ff488122f",
+    "side_effects": [
+      "Executed verified isolated interpreter only after full archive file comparison/reparse guards",
+      "Created local --without-pip smoke venv only",
+      "No global/PATH/registry changes, app dependencies, DB migration/seed or license action"
+    ],
+    "limits": [
+      "Runtime smoke only; backend wheel/lock compatibility remains later work"
+    ]
+  },
+  "expected": "Full verified runtime provenance before execution; Python3.14.9x64 imports and exact isolated --without-pip venv pass"
+}

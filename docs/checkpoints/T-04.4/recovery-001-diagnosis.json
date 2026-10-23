@@ -1,0 +1,17 @@
+{
+  "task_id": "T-04.4",
+  "attempt_id": "T-04.4-A01",
+  "definition_revision": 1,
+  "phase": "RECOVERY_DIAGNOSIS",
+  "last_completed_step": "Python/Node both currentVERIFIED2 after relocation; old uvsmokeFAILED preserved, no command active",
+  "next_safe_action": "Read scoped failure/manifest/runtime receipts and primary CLI docs; prepare independently reviewed bounded recovery command, preserving original failures",
+  "changed_files": [],
+  "checks": [
+    "Dependencies now current2; oldphases terminal"
+  ],
+  "side_effects": [
+    "No uv native/installation activity yet"
+  ],
+  "command_in_flight": null,
+  "saved_at_utc": "2026-10-23T01:04:57.8712999Z"
+}

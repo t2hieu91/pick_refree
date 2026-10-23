@@ -1,0 +1,23 @@
+{
+  "task_id": "T-01",
+  "attempt_id": null,
+  "definition_revision": 1,
+  "phase": "MANIFEST_CORRECTION",
+  "last_completed_step": "Independent manifest review 001 requires T-07 direct consumer assessment; raw report preserved",
+  "next_safe_action": "Correct impact direct DAG list to T-02/T-03/T-07, assess T-07, resubmit exact hashes; no executor mutation",
+  "changed_files": [
+    "docs/verification/T-01/manifest-review-001.md"
+  ],
+  "checks": [
+    "Read source requirement OPEN questions and heading/ID declarations for planned index",
+    "Review CHANGES_REQUIRED: omitted T-07 consumer",
+    "An orchestration JS syntax error prevented an earlier tool batch from executing; no file writes occurred in that batch"
+  ],
+  "side_effects": [
+    "No executor outputs or install/migration/seed"
+  ],
+  "command_in_flight": null,
+  "review_ref": "docs/verification/T-01/manifest-review-001.md",
+  "baseline_ref": "docs/checkpoints/T-01/preparation-001.json",
+  "saved_at_utc": "2026-10-22T12:30:17.4262627Z"
+}

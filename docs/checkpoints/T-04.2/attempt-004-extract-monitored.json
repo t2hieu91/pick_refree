@@ -1,0 +1,24 @@
+{
+  "task_id": "T-04.2",
+  "attempt_id": "T-04.2-A01",
+  "definition_revision": 1,
+  "phase": "EXTRACT_COMMAND_MONITORED",
+  "last_completed_step": "Read-only monitor exit0 at ~138seconds since inflight checkpoint: pinned archive has2206entries, runtime target exists, extraction receipt not yet produced; session2792 still running",
+  "next_safe_action": "Collect existing session2792; do not infer extraction completion or start Smoke before actual exit/receipt",
+  "changed_files": [
+    ".tools/python-3.14.9/ (in-flight)"
+  ],
+  "checks": [
+    "Monitor opened archive read-only and disposed it; did not rerun extraction",
+    "No completion/PASS inferred from target presence"
+  ],
+  "side_effects": [
+    "Existing session may be verifying extracted files; no new runtime action from monitor"
+  ],
+  "command_in_flight": {
+    "session_id": 2792,
+    "phase": "Extract",
+    "collection_action": "Collect existing session; never re-execute extraction"
+  },
+  "saved_at_utc": "2026-10-22T14:18:11.7008756Z"
+}
