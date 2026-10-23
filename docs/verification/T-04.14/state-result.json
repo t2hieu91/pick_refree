@@ -1,0 +1,8 @@
+{
+  "action": "finish",
+  "state_revision": 169,
+  "task_id": "T-04.14",
+  "task_status": "VERIFIED",
+  "parent_verified": false,
+  "state_sha256": "60e8b4343838c13d4390b142db4f6cbcd9179b6420fa116b0e11926feba1351b"
+}

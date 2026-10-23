@@ -1,0 +1,151 @@
+{
+  "task_id": "T-04.14",
+  "attempt_id": "T-04.14-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_INSTALLED_SDK_READONLY_ASSESSMENT_ONLY",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.14.json",
+      "sha256": "f790878a84eb33b498e5a905be581912786b36cc7c372f51b85ddbcd560dedca"
+    },
+    {
+      "path": "docs/verification/T-04.14/assess.py",
+      "sha256": "243d0e1cd7ce3bcebc807fd5f02f3ffa17dc6af10321c6a6142d9e3d78bdfe62"
+    },
+    {
+      "path": "docs/changes/CHG-T04-SDK-ASSESSMENT-20261023-01.md",
+      "sha256": "0fcdd58586696f5e9237953f8cc9e4ae994e594f9b819c7ceed52bf199fe2e90"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/decisions/DEC-OPEN10-20261022.md",
+      "sha256": "736004238b21c1188f006b87c10c4505209690fbf2d9f985e264a1aed10e66f4"
+    },
+    {
+      "path": "docs/toolchain-discovery.json",
+      "sha256": "6ee799185c0175cdea69f428c7f55e0ef1becd31ccf860172f2b08057dc5a769"
+    },
+    {
+      "path": "docs/verification/T-04.13/result.json",
+      "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
+    },
+    {
+      "path": "docs/verification/T-04.13/output-review-001.json",
+      "sha256": "5f67fa926d06d56613ee7d9c4e8f3c96799be53d388b40f1157db0f99f68a8fe"
+    }
+  ],
+  "external_fingerprints": [
+    {
+      "path": "D:\\flutter\\bin\\cache\\flutter.version.json",
+      "sha256": "112d2d9d97282042e4e9bdd14164a27733d44c0a4bc9888c2df44cead5ae4f04"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\flutter_tools.snapshot",
+      "sha256": "e23d8914698f5c9012fc6cbe0d1d7f2bfe0d38c5f4bc31c3c22dbd530910254b"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\dart-sdk\\bin\\dart.exe",
+      "sha256": "dd9afe096dd8687de3cab9e8a0fbad8320fd5f12bd47ff5c6cb417d180846693"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\.dart_tool\\package_config.json",
+      "sha256": "8ee5204ef158ea10a476fdb8f69ae86a5fb885c399633364d8002a94d3ff342d"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\engine.stamp",
+      "sha256": "3bc3429fed66bb7a1b3716b98f803ff7000f6aa660b1940fed345e9f6f4183c5"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\engine_stamp.stamp",
+      "sha256": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\flutter_sdk.stamp",
+      "sha256": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc"
+    },
+    {
+      "path": "D:\\flutter\\bin\\cache\\android-sdk.stamp",
+      "sha256": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\commands\\doctor.dart",
+      "sha256": "a9d8af631249af8ca831e5d88529eeca6662a9c212f098577afae1d37e60cbc6"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\runner\\flutter_command_runner.dart",
+      "sha256": "90f312078eb7ea124d46f66beecfa351fd9f0836f1d66470945bd49822dbb2d9"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\runner\\flutter_command.dart",
+      "sha256": "4fe6647749ce088128fc642ca6afe12c2e3e855f8fa3d265ffe42c871aacd78a"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\cache.dart",
+      "sha256": "453ec94b8504e6c6f89e2c27c2d29f9e9eda46d18a65fc45a44e852efdfdb311"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\flutter_cache.dart",
+      "sha256": "e64e4386dc73839cc24287008f5ab6ed4f056595e9da66a11aee850d07df0d01"
+    },
+    {
+      "path": "D:\\flutter\\packages\\flutter_tools\\lib\\src\\android\\gradle_utils.dart",
+      "sha256": "430d501a5fb8189b2715631c1c052055d802fd46ada66e6c840869f603d6360c"
+    },
+    {
+      "path": "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe",
+      "sha256": "a30935e793fb625671509b10b852f1e126dc579206204f4c6bc20a11dbe40bf3"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe",
+      "sha256": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "sha256": "b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f"
+    },
+    {
+      "path": "C:\\Program Files\\Android\\Android Studio\\product-info.json",
+      "sha256": "61513cff856e58c8d8ea4810809b36d5885a9077621f8839728025137470889c"
+    },
+    {
+      "path": "C:\\Program Files\\Android\\Android Studio\\jbr\\release",
+      "sha256": "2440b49a294e251645f2c154df39c222639720593f28e72da0fa85c649b07302"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platforms\\android-36\\package.xml",
+      "sha256": "018f4d90ac85f10a1cd2975d1982f8af6210f278d12a0539e91d546e1fc18e87"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\build-tools\\36.0.0\\package.xml",
+      "sha256": "737904dbcee0845bc18385d3627cd6238bf5f1395f07c7300f88db717b7303b7"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platform-tools\\package.xml",
+      "sha256": "55d46ccebf3bba4ad4349d3747643bb0ed38aac843ce6c87782b009328f73e1e"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\cmdline-tools\\latest\\package.xml",
+      "sha256": "d858d03eff40b6a97068b85ba29a67ce34dca6c1790d798d05586861c15a70f5"
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358\\package.xml",
+      "sha256": "e755b0af09d7c9c5cbeaf17b0cdb6a0f8e10dcc381c7b7a6d8ab33871e410071"
+    }
+  ],
+  "checks": [
+    "Independently read exact manifest, source, impact and inert descriptor; AST syntax valid.",
+    "Verified actual revision167 and exact CAS, verified dependencies, and independently recomputed parent transformation hashes.",
+    "Read/hash pinned 24 existing external binary/source/artifact/component files; ancestor-first ordinary-path checks passed.",
+    "Four fixed absolute binary version-only commands; no Flutter wrapper/snapshot execution, Gradle, SDKmanager, ADB server or network command.",
+    "Exact source validates all external pins before native launch; records true native PID/exit and preserves pending/failure without retry.",
+    "Selected Flutter files compared before/after; existing SDK component and Gradle metadata evidence bounded to eligibility."
+  ],
+  "constraints": [
+    "Run under default sandbox only; no sandbox escalation, updater, installation, upgrade, SDK repair, license acceptance or environment configuration.",
+    "Existing common coordinator lock/CAS protocol required before runtime; only descriptor output paths writable.",
+    "No full doctor/build/compatibility proof or parent verification; original PostgreSQL failures/history unchanged."
+  ]
+}

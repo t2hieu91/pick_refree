@@ -71,7 +71,8 @@
     "Exact source/manifest/coordination approval and claim; verified dependencies",
     "Ordinary exact installed paths; fixed Flutter3.47.1/Dart3.13.1 and coherent existing engine stamps",
     "All selected expected Androidtemplate components already installed; otherwise stop before dependent work",
-    "No wrapper/snapshot/SDKmanager/ADBserver/Gradle command or network dependency operation"
+    "No wrapper/snapshot/SDKmanager/ADBserver/Gradle command or network dependency operation",
+    "Reviewer external_fingerprints pins existing four version binaries at minimum; runtime validates all external pins before native use, no unknown swapped exes"
   ],
   "command": "Pinned Python -I -B docs/verification/T-04.14/assess.py; existing dart --version, java -version, aapt2 version, adb version only",
   "checks": [

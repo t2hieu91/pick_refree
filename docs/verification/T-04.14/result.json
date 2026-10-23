@@ -1,0 +1,186 @@
+{
+  "task_id": "T-04.14",
+  "result": "INSTALLED_SDK_READONLY_ASSESSMENT",
+  "observed_at_utc": "2026-10-23T17:05:07.361725+00:00",
+  "flutter_cached_metadata": {
+    "frameworkVersion": "3.47.1",
+    "channel": "stable",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "6655482ec06e547f90abf8ae7590466f4415978d",
+    "frameworkCommitDate": "2026-08-19 10:07:23 -0700",
+    "engineRevision": "5d531788691ec3404cac0cee66ead4007b177363",
+    "engineCommitDate": "2026-08-18 23:36:01.000Z",
+    "engineContentHash": "11d79658c444477b06513d32b52c8c4ccb7276b0",
+    "engineBuildDate": "2026-08-19 10:19:20.672",
+    "dartSdkVersion": "3.13.1",
+    "devToolsVersion": "2.60.0",
+    "flutterVersion": "3.47.1"
+  },
+  "cached_source_and_artifact_hashes": {
+    "D:\\flutter\\bin\\cache\\flutter.version.json": "112d2d9d97282042e4e9bdd14164a27733d44c0a4bc9888c2df44cead5ae4f04",
+    "D:\\flutter\\bin\\cache\\flutter_tools.snapshot": "e23d8914698f5c9012fc6cbe0d1d7f2bfe0d38c5f4bc31c3c22dbd530910254b",
+    "D:\\flutter\\bin\\cache\\dart-sdk\\bin\\dart.exe": "dd9afe096dd8687de3cab9e8a0fbad8320fd5f12bd47ff5c6cb417d180846693",
+    "D:\\flutter\\packages\\flutter_tools\\.dart_tool\\package_config.json": "8ee5204ef158ea10a476fdb8f69ae86a5fb885c399633364d8002a94d3ff342d",
+    "D:\\flutter\\bin\\cache\\engine.stamp": "3bc3429fed66bb7a1b3716b98f803ff7000f6aa660b1940fed345e9f6f4183c5",
+    "D:\\flutter\\bin\\cache\\engine_stamp.stamp": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc",
+    "D:\\flutter\\bin\\cache\\flutter_sdk.stamp": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc",
+    "D:\\flutter\\bin\\cache\\android-sdk.stamp": "4265bd2bacade5dd70abaa36105d7e0c6559180808a6ac13c127dd4b823ba3cc",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\commands\\doctor.dart": "a9d8af631249af8ca831e5d88529eeca6662a9c212f098577afae1d37e60cbc6",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\runner\\flutter_command_runner.dart": "90f312078eb7ea124d46f66beecfa351fd9f0836f1d66470945bd49822dbb2d9",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\runner\\flutter_command.dart": "4fe6647749ce088128fc642ca6afe12c2e3e855f8fa3d265ffe42c871aacd78a",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\cache.dart": "453ec94b8504e6c6f89e2c27c2d29f9e9eda46d18a65fc45a44e852efdfdb311",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\flutter_cache.dart": "e64e4386dc73839cc24287008f5ab6ed4f056595e9da66a11aee850d07df0d01",
+    "D:\\flutter\\packages\\flutter_tools\\lib\\src\\android\\gradle_utils.dart": "430d501a5fb8189b2715631c1c052055d802fd46ada66e6c840869f603d6360c"
+  },
+  "selected_sdk_files_unchanged": true,
+  "engine_stamps": {
+    "engine.stamp": "5d531788691ec3404cac0cee66ead4007b177363",
+    "engine_stamp.stamp": "5d531788691ec3404cac0cee66ead4007b177363",
+    "flutter_sdk.stamp": "5d531788691ec3404cac0cee66ead4007b177363",
+    "android-sdk.stamp": "5d531788691ec3404cac0cee66ead4007b177363"
+  },
+  "template_versions": {
+    "templateDefaultGradleVersion": "9.3.1",
+    "templateAndroidGradlePluginVersion": "9.1.0",
+    "templateKotlinGradlePluginVersion": "2.4.0",
+    "ndkVersion": "28.2.13676358",
+    "targetSdkVersion": "36"
+  },
+  "android_studio": {
+    "name": "Android Studio",
+    "version": "AI-261.26222.65.2613.16025427",
+    "build_number": "261.26222.65.2613.16025427"
+  },
+  "jbr_release": {
+    "JAVA_VERSION": "\"25.0.2\"",
+    "MODULES": "\"java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.cryptoki jdk.crypto.ec jdk.dynalink jdk.hotspot.agent jdk.httpserver jdk.internal.ed jdk.internal.le jdk.internal.md jdk.internal.vm.ci jdk.jartool jdk.javadoc jdk.jcmd jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.localedata jdk.management jdk.management.agent jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom\"",
+    "IMPLEMENTOR": "\"JetBrains s.r.o.\"",
+    "JAVA_RUNTIME_VERSION": "\"25.0.2+-15348964-b329.117\"",
+    "LIBC": "\"default\"",
+    "OS_ARCH": "\"x86_64\"",
+    "OS_NAME": "\"Windows\"",
+    "SOURCE": "\".:git:3cf398e84a39\""
+  },
+  "android_components": [
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platforms\\android-36\\package.xml",
+      "sha256": "018f4d90ac85f10a1cd2975d1982f8af6210f278d12a0539e91d546e1fc18e87",
+      "package_id": "platforms;android-36",
+      "revision": {
+        "major": "2"
+      }
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\build-tools\\36.0.0\\package.xml",
+      "sha256": "737904dbcee0845bc18385d3627cd6238bf5f1395f07c7300f88db717b7303b7",
+      "package_id": "build-tools;36.0.0",
+      "revision": {
+        "major": "36",
+        "minor": "0",
+        "micro": "0"
+      }
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platform-tools\\package.xml",
+      "sha256": "55d46ccebf3bba4ad4349d3747643bb0ed38aac843ce6c87782b009328f73e1e",
+      "package_id": "platform-tools",
+      "revision": {
+        "major": "37",
+        "minor": "0",
+        "micro": "1"
+      }
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\cmdline-tools\\latest\\package.xml",
+      "sha256": "d858d03eff40b6a97068b85ba29a67ce34dca6c1790d798d05586861c15a70f5",
+      "package_id": "cmdline-tools;latest",
+      "revision": {
+        "major": "22",
+        "minor": "0"
+      }
+    },
+    {
+      "path": "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358\\package.xml",
+      "sha256": "e755b0af09d7c9c5cbeaf17b0cdb6a0f8e10dcc381c7b7a6d8ab33871e410071",
+      "package_id": "ndk;28.2.13676358",
+      "revision": {
+        "major": "28",
+        "minor": "2",
+        "micro": "13676358"
+      }
+    }
+  ],
+  "existing_gradle_distribution": "C:\\Users\\Trung Hieu\\.gradle\\wrapper\\dists\\gradle-9.3.1-all\\9ot9r568e8zfvvd4mn8rbu1j0\\gradle-9.3.1",
+  "license_file_metadata_only": [
+    {
+      "name": "android-googletv-license",
+      "bytes": 42
+    },
+    {
+      "name": "android-googlexr-license",
+      "bytes": 42
+    },
+    {
+      "name": "android-sdk-arm-dbt-license",
+      "bytes": 42
+    },
+    {
+      "name": "android-sdk-license",
+      "bytes": 42
+    },
+    {
+      "name": "android-sdk-preview-license",
+      "bytes": 42
+    },
+    {
+      "name": "google-gdk-license",
+      "bytes": 42
+    },
+    {
+      "name": "mips-android-sysimage-license",
+      "bytes": 42
+    }
+  ],
+  "native_version_results": [
+    {
+      "kind": "DART",
+      "returncode": 0,
+      "stdout": "Dart SDK version: 3.13.1 (stable) (Tue Aug 18 01:00:59 2026 -0700) on \"windows_x64\"",
+      "stderr": "",
+      "binary_sha256": "dd9afe096dd8687de3cab9e8a0fbad8320fd5f12bd47ff5c6cb417d180846693"
+    },
+    {
+      "kind": "JBR",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "openjdk version \"25.0.2\" 2026-01-20\r\nOpenJDK Runtime Environment (build 25.0.2+-15348964-b329.117)\r\nOpenJDK 64-Bit Server VM (build 25.0.2+-15348964-b329.117, mixed mode)",
+      "binary_sha256": "a30935e793fb625671509b10b852f1e126dc579206204f4c6bc20a11dbe40bf3"
+    },
+    {
+      "kind": "ANDROID_AAPT2",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Android Asset Packaging Tool (aapt) 2.20-13193326",
+      "binary_sha256": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608"
+    },
+    {
+      "kind": "ADB_VERSION_ONLY",
+      "returncode": 0,
+      "stdout": "Android Debug Bridge version 1.0.41\r\nVersion 37.0.1-15733141\r\nInstalled as C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe\r\nRunning on Windows 10.0.26300",
+      "stderr": "",
+      "binary_sha256": "b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f"
+    }
+  ],
+  "not_run": [
+    "Flutter wrapper/doctor/snapshot/cacheupdate",
+    "SDKmanager/license acceptance",
+    "ADB devices/server/start",
+    "Gradle wrapper/build/dependency download",
+    "Any install/update/upgrade or system config change"
+  ],
+  "limits": [
+    "Cached metadata and existing artifacts are not complete Flutter/Android build proof",
+    "License file presence is not a legal acceptance statement",
+    "Full compatibility smoke and product restore are separate gated units"
+  ]
+}

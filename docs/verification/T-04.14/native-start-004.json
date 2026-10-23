@@ -1,0 +1,9 @@
+{
+  "kind": "ADB_VERSION_ONLY",
+  "pid": 17768,
+  "argv": [
+    "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "version"
+  ],
+  "binary_sha256": "b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f"
+}

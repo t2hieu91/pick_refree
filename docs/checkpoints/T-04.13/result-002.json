@@ -1,0 +1,17 @@
+{
+  "task_id": "T-04.13",
+  "attempt_id": "T-04.13-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T17:01:45.194830Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Independent current output review completed: Assess ordered actual GUI log and original initdb/config chronology for first-start boundary",
+  "next_safe_action": "Prepare/review installed Flutter/Android and isolated compatibility units under no-update/upgrade scope; no T05",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.13/manifest-review-001.json",
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/native-start-001.json",
+    "docs/verification/T-04.13/native-exit-001.json",
+    "docs/verification/T-04.13/output-review-001.json"
+  ]
+}

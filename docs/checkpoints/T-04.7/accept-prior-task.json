@@ -1,0 +1,133 @@
+{
+  "definition_revision": 1,
+  "definition_sha256": "282fc68fe0051fbdba380956062d7f3e0ce64c7d4f57b076d79e06acc6c25258",
+  "depends_on": [
+    "T-04.6"
+  ],
+  "parent_task_id": "T-04",
+  "required_verification_revision": 1,
+  "manifest_ref": "contracts/task-manifests/T-04.7.json",
+  "decision_refs": [
+    "docs/decisions/DEC-OPEN10-20261022.md",
+    "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.6/output-review-001.json",
+    "docs/verification/T-04/uac-preflight-001/output-review-001.json"
+  ],
+  "candidate_attempt_id": "T-04.7-A03",
+  "impact_change_refs": [
+    "docs/changes/CHG-T047-20261023-01.md",
+    "docs/changes/CHG-T047-A02-20261023-01.md",
+    "docs/changes/CHG-T047-A03-20261023-01.md"
+  ],
+  "candidate_manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+  "attempt_id": "T-04.7-A03",
+  "candidate_review_state": "APPROVED_EXACT_PRE_EXECUTION_SCOPE",
+  "attempts": 3,
+  "blockers": [],
+  "verification_state": "FAILED",
+  "manifest_fingerprint": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c",
+  "approval_ref": "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+  "owner_run_id": null,
+  "started_at_utc": "2026-10-23T06:17:14.9872186Z",
+  "approved_scope": [
+    ".tools/pg-first-start-003/stage/**",
+    ".tools/pg-first-start-003/temp/**",
+    ".tools/pg-first-start-003/logs/**",
+    "docs/postgres-staging.json",
+    "docs/verification/T-04.7/attempt-003/launch-start.json",
+    "docs/verification/T-04.7/attempt-003/launch-return.json",
+    "docs/verification/T-04.7/attempt-003/launch-pending.json",
+    "docs/verification/T-04.7/attempt-003/launch-completed.json",
+    "docs/verification/T-04.7/attempt-003/launch-error.json",
+    "docs/verification/T-04.7/attempt-003/child-start.json",
+    "docs/verification/T-04.7/attempt-003/child-failure.json",
+    "docs/verification/T-04.7/attempt-003/host-before.json",
+    "docs/verification/T-04.7/attempt-003/host-after.json",
+    "docs/verification/T-04.7/attempt-003/extract-start.json",
+    "docs/verification/T-04.7/attempt-003/native-process.json",
+    "docs/verification/T-04.7/attempt-003/native-exit.json",
+    "docs/verification/T-04.7/attempt-003/extract-pending.json",
+    "docs/verification/T-04.7/attempt-003/extract-failure.json",
+    "docs/verification/T-04.7/attempt-003/extracted-files.json",
+    "docs/verification/T-04.7/attempt-003/extract-result.json"
+  ],
+  "status": "FAILED",
+  "input_fingerprints": [
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "docs/postgres-installer.json",
+      "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
+    },
+    {
+      "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
+      "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
+    },
+    {
+      "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
+      "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
+    },
+    {
+      "path": "docs/verification/T-04.5/discovery.ps1",
+      "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
+    }
+  ],
+  "changed_files": [
+    ".tools/pg-first-start-002/temp (empty)",
+    ".tools/pg-first-start-002/logs (empty)",
+    "A02 immutable failure receipts/review",
+    "A03 manifest/scripts/impact/preparation; not executed",
+    ".tools/pg-first-start-003 temp/log/stage in progress",
+    "A03 immutable runtime receipts in progress"
+  ],
+  "evidence_refs": [
+    "docs/verification/T-04.7/manifest-review-003.json",
+    "docs/verification/T-04.7/launch-error.json",
+    "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
+    "docs/verification/T-04.7/failure-review-001.json",
+    "docs/verification/T-04.7/attempt-002/launch-start.json",
+    "docs/verification/T-04.7/attempt-002/launch-return.json",
+    "docs/verification/T-04.7/attempt-002/launch-completed.json",
+    "docs/verification/T-04.7/attempt-002/launch-error.json",
+    "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
+    "docs/verification/T-04.7/attempt-002/failure-review-001.json",
+    "docs/verification/T-04.7/attempt-003/preparation-001.json",
+    "docs/verification/T-04.7/attempt-003/preparation-002.json",
+    "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
+    "docs/verification/T-04.7/attempt-003/launch-start.json",
+    "docs/verification/T-04.7/attempt-003/launch-return.json",
+    "docs/verification/T-04.7/attempt-003/child-start.json",
+    "docs/verification/T-04.7/attempt-003/host-before.json",
+    "docs/verification/T-04.7/attempt-003/extract-start.json",
+    "docs/verification/T-04.7/attempt-003/native-process.json",
+    "docs/verification/T-04.7/reconcile-001/manifest-review-002.json",
+    "docs/verification/T-04.7/reconcile-001/metadata-repair-review-001.json",
+    "docs/checkpoints/T-04.7/reconcile-state-before-r148.json",
+    "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
+    "docs/verification/T-04.7/reconcile-001/observation.json",
+    "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+  ],
+  "side_effects": [
+    "A03 UAC accepted; elevated child PID 8148 proves Administrator token and expected process-only policy scopes",
+    "Official signed installer extraction-only process PID 2864 running",
+    "No initdb/server/service/final GUI installation authorized by this unit"
+  ],
+  "command_in_flight": null,
+  "implementation_state": "FAILED",
+  "next_safe_action": "Prepare/review distinct recovery assessment from preserved stage; never infer original native exit or rerun A03",
+  "updated_at_utc": "2026-10-23T11:18:37.572991Z",
+  "checkpoint_ref": "docs/checkpoints/T-04.7/reconcile-005-result.json",
+  "last_completed_step": "A03 wrapper FAILED/native UNKNOWN reconciled; historical failure retained and observation independently reviewed",
+  "checkpoint_sha256": "861fd0f365f3466c6fe3b131a3bc2c01ae19ae7bff759ed2b36383c050aa2b24",
+  "reconciliation_manifest_ref": "contracts/task-manifests/T-04.7-reconcile-002.json",
+  "reconciliation_approval_ref": "docs/verification/T-04.7/reconcile-001/execution-review-003.json"
+}

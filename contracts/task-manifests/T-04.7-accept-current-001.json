@@ -1,0 +1,76 @@
+{
+  "task_id": "T-04.7",
+  "parent_task_id": "T-04",
+  "revision": 6,
+  "definition_revision": 2,
+  "title": "Accept current usable PostgreSQL staging outcome from reviewed provenance and downstream functional evidence",
+  "objective": "User-approved current outcome acceptance only; original A03 extraction execution remains FAILED/nativeUNKNOWN",
+  "depends_on": [
+    "T-04.6",
+    "T-04.8",
+    "T-04.9",
+    "T-04.11",
+    "T-04.13"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-04",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T047-CURRENT-ACCEPTANCE-20261024-01.md",
+  "input_files": [
+    "docs/verification/T-04.6/output-review-001.json",
+    "docs/verification/T-04.7/reconcile-001/observation.json",
+    "docs/verification/T-04.7/reconcile-001/output-review-001.json",
+    "docs/verification/T-04.8/assessment.json",
+    "docs/verification/T-04.8/output-review-001.json",
+    "docs/verification/T-04.9/version-report.json",
+    "docs/verification/T-04.9/output-review-001.json",
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json",
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/output-review-001.json"
+  ],
+  "open_gates": [],
+  "allowed_files": [],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.7-accept-current-001.json",
+    "docs/verification/T-04.7/accept-current-001/*",
+    "docs/verification/T-04/coordinate-t047-accept.py",
+    "docs/checkpoints/T-04.7/current-acceptance-006.json",
+    "docs/checkpoints/T-04.7/accept-state-before-r169.json",
+    "docs/checkpoints/T-04.7/accept-prior-task.json",
+    "docs/checkpoints/T-04.7/accept-prior-manifest.json",
+    "docs/.task-status-t04-r170.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Original .7manifest, scripts and A03/other attempt evidence",
+    "plan.md",
+    "requirement.md",
+    "All other tasks, OPEN, parent manifest and every external runtime/file/config/ACL/secret"
+  ],
+  "behavior": "Metadata169->170 only after independent review; archive prior state/manifest, current definition2 verified from existing functional evidence, preserve old FAILED/nativeUNKNOWN, disable further autorun",
+  "checks": [
+    "Independent current acceptance/evidence/consumergraph review",
+    "CAS/history/checkpoint/handoff/source fingerprints and JSON/DAG guards",
+    "Only .7 and parent status-summary/runcontrol metadata change; .10 unchanged",
+    "Atomic snapshot readback before history/handoff and final independent readback"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Current .7 definition2 VERIFIED with independent acceptance review, historical A03 results immutable; root T04 incomplete and no runtime/task continuation",
+  "resume": "Status-only change complete; wait for explicit new user instruction before any other task/runtime action"
+}

@@ -1,0 +1,111 @@
+{
+  "result": "APPROVED_T047_CURRENT_ACCEPTANCE_ONLY",
+  "task_id": "T-04.7",
+  "definition_revision": 2,
+  "state_revision": 169,
+  "state_sha256": "60e8b4343838c13d4390b142db4f6cbcd9179b6420fa116b0e11926feba1351b",
+  "reviewer": "/root/t04_reviewer",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.7-accept-current-001.json",
+      "sha256": "8114fa8c56f7e55bc61284b1f2d742c8be082d7b480945fa902e06c9ff35e88f"
+    },
+    {
+      "path": "docs/verification/T-04.6/output-review-001.json",
+      "sha256": "773a7a55d8bc30a10d870525ecd15f3163cd37e6b36b30a5485d7ba770573c5c"
+    },
+    {
+      "path": "docs/verification/T-04.7/reconcile-001/observation.json",
+      "sha256": "0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf"
+    },
+    {
+      "path": "docs/verification/T-04.7/reconcile-001/output-review-001.json",
+      "sha256": "a896e2533f90f330b7cb3a857dd89b87fe4222b85782ab83ce8ff3b6d87a9769"
+    },
+    {
+      "path": "docs/verification/T-04.8/assessment.json",
+      "sha256": "f9dfb120ac267cc0280ce4385d101c66e4b9b12232536635a664556bbd13f9a3"
+    },
+    {
+      "path": "docs/verification/T-04.8/output-review-001.json",
+      "sha256": "26555207f7382681c762ed3b0aed16be156cd170c08ca9e447ec5120e4836604"
+    },
+    {
+      "path": "docs/verification/T-04.9/version-report.json",
+      "sha256": "8b40d7de599a656695144444226a2862bcc24a971708b87fc51fffca60c575bb"
+    },
+    {
+      "path": "docs/verification/T-04.9/output-review-001.json",
+      "sha256": "86faa24a00b139d9709b0b0c4fd9b972e80c3c3b4558f3795832f67bb62d5508"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/observation.json",
+      "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
+      "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
+    },
+    {
+      "path": "docs/verification/T-04.13/result.json",
+      "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
+    },
+    {
+      "path": "docs/verification/T-04.13/output-review-001.json",
+      "sha256": "5f67fa926d06d56613ee7d9c4e8f3c96799be53d388b40f1157db0f99f68a8fe"
+    },
+    {
+      "path": "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
+      "sha256": "103b831560ba4d083d42a7695747239650d5411bc9d80dfc0b5a0ac67bbdc54e"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/changes/CHG-T047-CURRENT-ACCEPTANCE-20261024-01.md",
+      "sha256": "930153d267c5903dc157fc85a537c09477c1a198d433c068e1e26db73ab7444a"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-t047-accept.py",
+      "sha256": "97b4e1d30c0e09abc3bbe6deea6ed6ffa815a7be38bc8f0d7a4715a549cf7cc1"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-unit.py",
+      "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.7.json",
+      "sha256": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045"
+    }
+  ],
+  "checks": [
+    "Read exact new current-acceptance manifest/authority/impact and metadata-only coordinator; Python AST syntax valid.",
+    "Direct user .7 status-acceptance instruction permits narrow new current outcome definition; plan16.4 requires and implementation preserves full prior definition/manifest/task/evidence.",
+    "Independently verified source review-to-output SHA256 pins for reconciliation, source assessment, six-tool runtime probes, installed manual-state observation and bounded forensic assessment.",
+    "Reconciliation recorded20740-file inventory; separate staged six versions actual0 and installed69bin integrity/authenticated both-loopback SQL support usable current artifact outcome, without fabricating A03 native exit.",
+    "Current169 CAS/history169/previouschain/last-event/originalmanifest pins verified; all new dependency tasks VERIFIED and no DAG consumer depends_on .7; parent includes .7 and stays IN_PROGRESS.",
+    "Reviewed coordinator pins, immutable archive writes, standard JSON helper, DAG/other-task/source/OPEN guards and atomic-readback-before-audit behavior; no native execution/installer/SQL/service/ACL/config operation.",
+    "Only current .7 definition2 metadata acceptance plus parent summary/runcontrol allowed; .10 and other tasks unchanged; explicit autorun_authorized false and next instruction required."
+  ],
+  "accepted_scope": "T-04.7 definition2 current artifact-outcome acceptance only. A04 is METADATA_ACCEPTANCE_ONLY_NO_INSTALLER_EXECUTION; it does not certify execution of original A03.",
+  "limitations": [
+    "Original definition1 A03 wrapper failure and nativeUNKNOWN remain immutable; original nonnull native0/wrapper0 execution criterion was not met.",
+    "No runtime checks rerun in this acceptance; existing independently reviewed outcomes used within their scope, not converted into retrospective PASS.",
+    "Historical first socket/listener attestation remains unproven; .13 conditional timezone registration is about3597.8seconds after observed postmaster, so cross-clock chronology is not established.",
+    "No requirement/security/loopback/OPEN waiver and no product/T05/current .10 status change.",
+    "Exclusive existing coordinator lock required externally; final independent readback remains mandatory; root T-04 incomplete and all further work stopped."
+  ]
+}

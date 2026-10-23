@@ -1,0 +1,57 @@
+{
+  "task_id": "T-04.14",
+  "attempt_id": "T-04.14-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T04_UNIT_OUTPUT_ONLY",
+  "manifest_sha256": "f790878a84eb33b498e5a905be581912786b36cc7c372f51b85ddbcd560dedca",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.14/result.json",
+      "sha256": "0f73015645d317dce0ef191a1ed68f508e00f8a1876b65188b6d340be8996bb5"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-start-001.json",
+      "sha256": "1920d9cd0906d84c53b080fdc9decb5218545a2302e7eef3aa5969220207a3ab"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-exit-001.json",
+      "sha256": "e2817ee1d7d057082f4d6adffa44bedcffde0cc1726052261165b6284a680f01"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-start-002.json",
+      "sha256": "497092aca2be5f7da40cbca0157798115fd6e63a363e894d83e09d1ee35a99c1"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-exit-002.json",
+      "sha256": "532916c32b314f5463dc679b8f81d0a414a4005394a9141e8e9fb1114a50519a"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-start-003.json",
+      "sha256": "37135527d6cedf631d46cad621bb3d50f86926a804e5a2c6bf9b8520453a8968"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-exit-003.json",
+      "sha256": "91953cda20fe977f2bbd4f123c73ebeac963657a05fa06406c9e67c76d549cf3"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-start-004.json",
+      "sha256": "6ec78793a149a4108ab3e999d8d6cf5b10e7c9fba631ebc9361113685a764878"
+    },
+    {
+      "path": "docs/verification/T-04.14/native-exit-004.json",
+      "sha256": "1aa2dd27d461a1c0630c635ddf0ce7002837838be80e1c9f10e495889471c114"
+    }
+  ],
+  "checks": [
+    "Read complete current result and four native-start/exit pairs; matching PIDs/kinds, all actual exit0 and exact reviewed binaries.",
+    "Fresh independent rehash of all24 reviewed external binary/source/artifact/component pins passed; selected14 SDK hashes match output.",
+    "Observed Dart3.13.1, JBR25.0.2, AAPT2 2.20-13193326 and ADB37.0.1; Flutter metadata3.47.1 stable and coherent engine stamps.",
+    "Read current installed Android36/buildtools36.0.0/NDK28.2 and cached Gradle9.3.1 template eligibility evidence; no runtime build compatibility inference.",
+    "Independent revision168 comparison to immutable167 backup: other tasks unchanged; source documents and OPEN decision IDs unchanged; no failure/pending receipt."
+  ],
+  "limits": [
+    "Version/metadata assessment only; Flutter doctor, Flutter snapshot execution, actual Gradle/Android build and compatibility smoke remain unperformed.",
+    "License filenames do not establish legal acceptance; no update/upgrade authorized.",
+    "Parent T-04 incomplete and original .7/.10 failed evidence preserved."
+  ]
+}

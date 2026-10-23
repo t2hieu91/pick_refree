@@ -1,0 +1,23 @@
+{
+  "task_id": "T-04.14",
+  "attempt_id": "T-04.14-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T17:08:36.873698Z",
+  "status": "VERIFIED",
+  "last_completed_step": "Independent current output review completed: Read-only installed Flutter Android JBR and cached-build-tool eligibility assessment",
+  "next_safe_action": "Prepare/review isolated exact backend/web/mobile compatibility and actual bootstrap/doctor deliverables; no update/upgrade of installed tools or T05",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.14/manifest-review-001.json",
+    "docs/verification/T-04.14/result.json",
+    "docs/verification/T-04.14/native-start-001.json",
+    "docs/verification/T-04.14/native-exit-001.json",
+    "docs/verification/T-04.14/native-start-002.json",
+    "docs/verification/T-04.14/native-exit-002.json",
+    "docs/verification/T-04.14/native-start-003.json",
+    "docs/verification/T-04.14/native-exit-003.json",
+    "docs/verification/T-04.14/native-start-004.json",
+    "docs/verification/T-04.14/native-exit-004.json",
+    "docs/verification/T-04.14/output-review-001.json"
+  ]
+}

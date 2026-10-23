@@ -1,0 +1,13 @@
+{
+  "task_id": "T-04.14",
+  "attempt_id": "T-04.14-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-23T17:05:05.768784Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact independently reviewed Read-only installed Flutter Android JBR and cached-build-tool eligibility assessment",
+  "next_safe_action": "Run exact SDK readonly assessment under default sandbox; four native version commands only, no SDK updater/wrapper/network or upgrade",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.14/manifest-review-001.json"
+  ]
+}

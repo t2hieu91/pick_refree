@@ -25,6 +25,9 @@ def main():
  assert Path.cwd()==ROOT and not any((EV/n).exists() for n in ('result.json','failure.json','pending.json')) and not list(EV.glob('native-*.json'))
  approval=load(EV/'manifest-review-001.json');assert approval['result']=='APPROVED_INSTALLED_SDK_READONLY_ASSESSMENT_ONLY'
  for v in approval['fingerprints']:assert sha(read(ROOT/v['path']))==v['sha256']
+ for v in approval['external_fingerprints']:assert sha(read(Path(v['path'])))==v['sha256']
+ required_binaries={FLUTTER/'bin/cache/dart-sdk/bin/dart.exe',STUDIO/'jbr/bin/java.exe',SDK/'build-tools/36.0.0/aapt2.exe',SDK/'platform-tools/adb.exe'}
+ assert required_binaries.issubset({Path(v['path']) for v in approval['external_fingerprints']})
  state=load(ROOT/'docs/task-status.json');assert state['tasks']['T-04.14']['status']=='IN_PROGRESS' and state['tasks']['T-04.13']['status']=='VERIFIED'
  version=load(FLUTTER/'bin/cache/flutter.version.json');assert version['frameworkVersion']=='3.47.1' and version['dartSdkVersion']=='3.13.1' and version['channel']=='stable'
  selected=[FLUTTER/p for p in ('bin/cache/flutter.version.json','bin/cache/flutter_tools.snapshot','bin/cache/dart-sdk/bin/dart.exe','packages/flutter_tools/.dart_tool/package_config.json','bin/cache/engine.stamp','bin/cache/engine_stamp.stamp','bin/cache/flutter_sdk.stamp','bin/cache/android-sdk.stamp','packages/flutter_tools/lib/src/commands/doctor.dart','packages/flutter_tools/lib/src/runner/flutter_command_runner.dart','packages/flutter_tools/lib/src/runner/flutter_command.dart','packages/flutter_tools/lib/src/cache.dart','packages/flutter_tools/lib/src/flutter_cache.dart','packages/flutter_tools/lib/src/android/gradle_utils.dart')]

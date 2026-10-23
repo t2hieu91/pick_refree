@@ -1,0 +1,9 @@
+{
+  "kind": "JBR",
+  "pid": 4436,
+  "argv": [
+    "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe",
+    "-version"
+  ],
+  "binary_sha256": "a30935e793fb625671509b10b852f1e126dc579206204f4c6bc20a11dbe40bf3"
+}

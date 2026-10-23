@@ -1,0 +1,42 @@
+{
+  "task_id": "T-04.13",
+  "attempt_id": "T-04.13-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T04_UNIT_OUTPUT_ONLY",
+  "manifest_sha256": "375e5e56331817364626b3bca120e2133ff18d236d672699976050b6dd0e4516",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.13/result.json",
+      "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
+    },
+    {
+      "path": "docs/verification/T-04.13/native-start-001.json",
+      "sha256": "7957926faae522473dd39b465739d917feb7815be5ad7a36473a5a622cc4973d"
+    },
+    {
+      "path": "docs/verification/T-04.13/native-exit-001.json",
+      "sha256": "e314cbf34ab32aa31b28d11a76f46d38f408dcfee41ecdcfb3bbe1d2c8b97d14"
+    }
+  ],
+  "checks": [
+    "Independent result/native/hash validationPASS; timezoneprobePID19300 trueexit0/empty stderr",
+    "Independent166 snapshot/event/parenthash consistencyPASS",
+    "All8 narrowly defined machinechecks true; config/HBA/autoconf hashes match .11 and every mtime lies within original successful initdb interval before observedpostmaster",
+    "Ordered actual installerlog markers119/181 exact preexistingdata precede NetworkService registration5178/completion5221/exit0at5223; matches independent sanitized log read",
+    "Pinned vendor source sets IsUpgrade1 at marker and skips initcluster when upgrade; sole initcluster log mention previously independently identified as unpacking, not execution",
+    "Original initdb0 explicit loopback/SCRAM/UTC flags and current .11both-loopback authenticated SQL/current config corroborate preserved prepared-cluster installation"
+  ],
+  "supported_conclusion": "Actual GUI recognized the already initialized selected cluster before service registration. Combined source/log/config evidence supports the intended existing-cluster path preserving loopback configuration before the observed running instance; this is bounded causal corroboration, not retroactive success of failed attempts or an absolute historical socket attestation.",
+  "temporal_inconsistency": {
+    "recorded_current_windows_offset_minutes": 420,
+    "conditional_registration_after_observed_postmaster_seconds": 3597.818503,
+    "assessment": "Current +07 rules map registration to14:32:46UTC but postmaster began13:32:48UTC. Therefore the conditional wall-clock conversion cannot establish historical cross-clock chronology; rely on within-log ordering and independently UTC-stamped initdb/config/postmaster evidence."
+  },
+  "limits": [
+    "Current timezone setting/rules do not prove historical setting; concrete ~1hour discrepancy retained, not hidden",
+    "Filesystem mtimes corroborate provenance but are not cryptographic historical attestation",
+    "Earlier .11 historical_first_start_loopback_proven=false and all .7/.10/.11A01 failures remain immutable; no retrospectivePASS or security waiver",
+    "No reinstall required merely to reproduce history; any additional selected event evidence needs its own reviewed scope",
+    "This is evidence-assessment verification only; parent incomplete and no runtime/update/upgrade mutation"
+  ]
+}

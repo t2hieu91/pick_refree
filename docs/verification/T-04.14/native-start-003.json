@@ -1,0 +1,9 @@
+{
+  "kind": "ANDROID_AAPT2",
+  "pid": 3452,
+  "argv": [
+    "C:\\Users\\Trung Hieu\\AppData\\Local\\Android\\Sdk\\build-tools\\36.0.0\\aapt2.exe",
+    "version"
+  ],
+  "binary_sha256": "babf3122e515ddb954c5ac4669e085ce990536c035e3072de30127bddd6e3608"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "DART",
+  "pid": 1720,
+  "argv": [
+    "D:\\flutter\\bin\\cache\\dart-sdk\\bin\\dart.exe",
+    "--version"
+  ],
+  "binary_sha256": "dd9afe096dd8687de3cab9e8a0fbad8320fd5f12bd47ff5c6cb417d180846693"
+}

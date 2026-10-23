@@ -1,0 +1,12 @@
+{
+  "state_revision": 170,
+  "task_id": "T-04.7",
+  "status": "VERIFIED",
+  "definition_revision": 2,
+  "historical_A03_status": "FAILED",
+  "historical_native_exit": "UNKNOWN",
+  "T-04.10_unchanged": true,
+  "parent_verified": false,
+  "runtime_executed": false,
+  "state_sha256": "b1101ffdcda47cda4a3eb03122d06d20eda38be9e0091ace8ab3e533e10ee00a"
+}

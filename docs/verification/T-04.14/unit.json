@@ -1,0 +1,24 @@
+{
+  "task_id": "T-04.14",
+  "attempt_id": "T-04.14-A01",
+  "manifest_ref": "contracts/task-manifests/T-04.14.json",
+  "manifest_review_ref": "docs/verification/T-04.14/manifest-review-001.json",
+  "manifest_approval_result": "APPROVED_INSTALLED_SDK_READONLY_ASSESSMENT_ONLY",
+  "claim_from_revision": 167,
+  "claim_state_sha256": "b97e2de8dbe096dec3a3e7b6da87e42f74cb7c0950489211bec07f60c2f4b9c4",
+  "parent_before_sha256": "ef3be04d160dba16724fb7bcec85e3f0426a50a52e8b874a04916de5b0401d8b",
+  "parent_after_sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045",
+  "output_refs": [
+    "docs/verification/T-04.14/result.json",
+    "docs/verification/T-04.14/native-start-001.json",
+    "docs/verification/T-04.14/native-exit-001.json",
+    "docs/verification/T-04.14/native-start-002.json",
+    "docs/verification/T-04.14/native-exit-002.json",
+    "docs/verification/T-04.14/native-start-003.json",
+    "docs/verification/T-04.14/native-exit-003.json",
+    "docs/verification/T-04.14/native-start-004.json",
+    "docs/verification/T-04.14/native-exit-004.json"
+  ],
+  "execute_next_action": "Run exact SDK readonly assessment under default sandbox; four native version commands only, no SDK updater/wrapper/network or upgrade",
+  "finish_next_action": "Prepare/review isolated exact backend/web/mobile compatibility and actual bootstrap/doctor deliverables; no update/upgrade of installed tools or T05"
+}
