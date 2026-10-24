@@ -1,0 +1,46 @@
+{
+  "catalog_version": "2",
+  "decision_ref": "../../../docs/decisions/DEC-T09-FIRST-TO-CAP-20261024.md",
+  "state_schema_ref": "../state.schema.json",
+  "selection": "Only ACTIVE entries are current golden profiles; do not glob historical JSON as active inputs.",
+  "profiles": [
+    {
+      "status": "ACTIVE",
+      "profile_id": "SINGLE_GAME_11_SIDEOUT_FIRST_TO_CAP",
+      "target_score": 11,
+      "score_cap": 11,
+      "win_by": 1,
+      "fixture_ref": "single-game-first-to-11.json"
+    },
+    {
+      "status": "ACTIVE",
+      "profile_id": "SINGLE_GAME_15_SIDEOUT_FIRST_TO_CAP",
+      "target_score": 15,
+      "score_cap": 15,
+      "win_by": 1,
+      "fixture_ref": "single-game-first-to-15.json"
+    },
+    {
+      "status": "ACTIVE",
+      "profile_id": "SINGLE_GAME_21_SIDEOUT_FIRST_TO_CAP",
+      "target_score": 21,
+      "score_cap": 21,
+      "win_by": 1,
+      "fixture_ref": "single-game-first-to-21.json"
+    }
+  ],
+  "history": [
+    {
+      "status": "SUPERSEDED",
+      "profile_id": "SINGLE_GAME_11_SIDEOUT_WIN_BY_2_NO_CAP",
+      "fixture_ref": "single-game-11.json",
+      "sha256": "f6e65e37a091de4c44d238a5708b8e7f0d9fe21f72e57620e68967ead7fb99f4",
+      "state_schema_ref": "../state-v1.schema.json"
+    },
+    {
+      "status": "SUPERSEDED",
+      "fixture_ref": "../../fixtures/sync/cases-win-by-two-v1.json",
+      "sha256": "5763eb47a45e25c4e3b7eec333d3f76efb808664e5144e9e7fd2024342f4716d"
+    }
+  ]
+}

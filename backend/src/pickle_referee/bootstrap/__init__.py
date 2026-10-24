@@ -1,16 +1,32 @@
 """Application composition; no business mutation belongs here."""
 
 from fastapi import FastAPI
+from fastapi.openapi.utils import get_openapi
 
 from pickle_referee import __version__
+from pickle_referee.shared.contracts.export import contract_schemas
+from pickle_referee.shared.contracts.models import HealthResponse
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Pickle Referee API", version=__version__)
 
-    @app.get("/health", tags=["system"])
+    @app.get("/health", tags=["system"], response_model=HealthResponse,
+             operation_id="get_health")
     def health() -> dict[str, str]:
         """Process liveness only; does not claim database/schema readiness."""
         return {"status": "ok", "service": "backend"}
+
+    def openapi() -> dict:
+        if app.openapi_schema is None:
+            schema = get_openapi(title=app.title, version=app.version, routes=app.routes)
+            schema.setdefault("components", {}).setdefault("schemas", {}).update(
+                contract_schemas()
+            )
+            schema["x-wire-contract-version"] = "1"
+            app.openapi_schema = schema
+        return app.openapi_schema
+
+    app.openapi = openapi
 
     return app

@@ -1,0 +1,131 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'serializers.dart';
+
+// **************************************************************************
+// BuiltValueGenerator
+// **************************************************************************
+
+Serializers _$serializers =
+    (Serializers().toBuilder()
+          ..add(AcceptedReceipt.serializer)
+          ..add(ApiError.serializer)
+          ..add(ApiErrorContractVersionEnum.serializer)
+          ..add(ApiErrorDetails.serializer)
+          ..add(CandidatesInner.serializer)
+          ..add(CorrectionCandidate.serializer)
+          ..add(CorrectionCandidateEventTypeEnum.serializer)
+          ..add(CorrectionCandidatePayloadVersionEnum.serializer)
+          ..add(CorrectionPayload.serializer)
+          ..add(EndChangeCandidate.serializer)
+          ..add(EndChangeCandidateEventTypeEnum.serializer)
+          ..add(EndChangeCandidatePayloadVersionEnum.serializer)
+          ..add(EndChangePayload.serializer)
+          ..add(EndChangePayloadTeamAEndAfterEnum.serializer)
+          ..add(EndChangePayloadTeamAEndBeforeEnum.serializer)
+          ..add(ErrorCode.serializer)
+          ..add(ExecutionHead.serializer)
+          ..add(GameScore.serializer)
+          ..add(GameSetup.serializer)
+          ..add(GameSetupTeamAEndEnum.serializer)
+          ..add(HealthResponse.serializer)
+          ..add(HealthResponseServiceEnum.serializer)
+          ..add(HealthResponseStatusEnum.serializer)
+          ..add(MatchState.serializer)
+          ..add(MatchStateGamePhaseEnum.serializer)
+          ..add(MatchStateInterruptionEnum.serializer)
+          ..add(MatchStateLifecycleEnum.serializer)
+          ..add(MatchStateTeamAEndEnum.serializer)
+          ..add(PauseEndCandidate.serializer)
+          ..add(PauseEndCandidateEventTypeEnum.serializer)
+          ..add(PauseEndCandidatePayloadVersionEnum.serializer)
+          ..add(PauseStartCandidate.serializer)
+          ..add(PauseStartCandidateEventTypeEnum.serializer)
+          ..add(PauseStartCandidatePayloadVersionEnum.serializer)
+          ..add(PolicyDetails.serializer)
+          ..add(PolicyDetailsKindEnum.serializer)
+          ..add(ProcessingStatus.serializer)
+          ..add(RallyCandidate.serializer)
+          ..add(RallyCandidateEventTypeEnum.serializer)
+          ..add(RallyCandidatePayloadVersionEnum.serializer)
+          ..add(RallyPayload.serializer)
+          ..add(ReasonPayload.serializer)
+          ..add(RecoveryDetails.serializer)
+          ..add(RecoveryDetailsKindEnum.serializer)
+          ..add(ReplayCandidate.serializer)
+          ..add(ReplayCandidateEventTypeEnum.serializer)
+          ..add(ReplayCandidatePayloadVersionEnum.serializer)
+          ..add(RevisionDetails.serializer)
+          ..add(RevisionDetailsKindEnum.serializer)
+          ..add(SequenceDetails.serializer)
+          ..add(SequenceDetailsKindEnum.serializer)
+          ..add(SetupCandidate.serializer)
+          ..add(SetupCandidateEventTypeEnum.serializer)
+          ..add(SetupCandidatePayloadVersionEnum.serializer)
+          ..add(SetupPayload.serializer)
+          ..add(StartCandidate.serializer)
+          ..add(StartCandidateEventTypeEnum.serializer)
+          ..add(StartCandidatePayloadVersionEnum.serializer)
+          ..add(SubmitCandidate.serializer)
+          ..add(SubmitCandidateEventTypeEnum.serializer)
+          ..add(SubmitCandidatePayloadVersionEnum.serializer)
+          ..add(SubmitPayload.serializer)
+          ..add(TimeoutEndCandidate.serializer)
+          ..add(TimeoutEndCandidateEventTypeEnum.serializer)
+          ..add(TimeoutEndCandidatePayloadVersionEnum.serializer)
+          ..add(TimeoutStartCandidate.serializer)
+          ..add(TimeoutStartCandidateEventTypeEnum.serializer)
+          ..add(TimeoutStartCandidatePayloadVersionEnum.serializer)
+          ..add(TimeoutStartPayload.serializer)
+          ..add(TimerEndPayload.serializer)
+          ..add(TransitionDetails.serializer)
+          ..add(TransitionDetailsKindEnum.serializer)
+          ..add(UndoCandidate.serializer)
+          ..add(UndoCandidateEventTypeEnum.serializer)
+          ..add(UndoCandidatePayloadVersionEnum.serializer)
+          ..add(UndoPayload.serializer)
+          ..add(UploadCommand.serializer)
+          ..add(UploadCommandContractVersionEnum.serializer)
+          ..add(UploadResponse.serializer)
+          ..add(UploadResponseContractVersionEnum.serializer)
+          ..add(ValidationDetails.serializer)
+          ..add(ValidationDetailsKindEnum.serializer)
+          ..add(ValidationIssue.serializer)
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(AcceptedReceipt)]),
+            () => ListBuilder<AcceptedReceipt>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(CandidatesInner)]),
+            () => ListBuilder<CandidatesInner>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GameScore)]),
+            () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GameScore)]),
+            () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(ValidationIssue)]),
+            () => ListBuilder<ValidationIssue>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType(String),
+            ]),
+            () => MapBuilder<String, String>(),
+          ))
+        .build();
+
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

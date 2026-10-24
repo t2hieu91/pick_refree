@@ -1,0 +1,2717 @@
+{
+  "fixture_version": "2",
+  "scoring_fixture_ref": "../../scoring/fixtures/single-game-first-to-11.json",
+  "ids": {
+    "match": "00000000-0000-4000-8000-000000000100",
+    "actor": "00000000-0000-4000-8000-000000000030",
+    "device": "00000000-0000-4000-8000-000000000031",
+    "manifest": "00000000-0000-4000-8000-000000000050",
+    "grant": "00000000-0000-4000-8000-000000000040",
+    "generation": "00000000-0000-4000-8000-000000000060",
+    "new_generation": "00000000-0000-4000-8000-000000000061",
+    "team_a": "00000000-0000-4000-8000-000000000001",
+    "team_b": "00000000-0000-4000-8000-000000000002"
+  },
+  "oracle_origin": "Expected protocol outcomes authored from plan11.5.4/11.14 and CONS/SYNC. No engine/server output used as oracle. Seed prefixes/historical barriers are immutable synthetic input, not production authorization.",
+  "events": {
+    "E101": {
+      "event_id": "00000000-0000-4000-8000-000000000101",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 101,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "E102": {
+      "event_id": "00000000-0000-4000-8000-000000000102",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 102,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000002"
+      }
+    },
+    "E103": {
+      "event_id": "00000000-0000-4000-8000-000000000103",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 103,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000002"
+      }
+    },
+    "E104": {
+      "event_id": "00000000-0000-4000-8000-000000000104",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 104,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "E105": {
+      "event_id": "00000000-0000-4000-8000-000000000105",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 105,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "E106": {
+      "event_id": "00000000-0000-4000-8000-000000000106",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 106,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "E107": {
+      "event_id": "00000000-0000-4000-8000-000000000107",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 107,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    "E108": {
+      "event_id": "00000000-0000-4000-8000-000000000108",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 108,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000002"
+      }
+    },
+    "E109": {
+      "event_id": "00000000-0000-4000-8000-000000000109",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 109,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000002"
+      }
+    },
+    "E110": {
+      "event_id": "00000000-0000-4000-8000-000000000110",
+      "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "event_seq": 110,
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "actor_id": "00000000-0000-4000-8000-000000000030",
+      "payload_version": "1",
+      "base_match_revision_at_creation": 40,
+      "anchor_event_seq_at_creation": 100,
+      "client_created_at": "2026-10-24T00:00:00Z",
+      "event_type": "RALLY_WON",
+      "payload": {
+        "winning_team_id": "00000000-0000-4000-8000-000000000002"
+      }
+    }
+  },
+  "upload_requests": {
+    "A": {
+      "request_id": "00000000-0000-4000-8000-000000000301",
+      "contract_version": "1",
+      "recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "base_match_revision": 40,
+      "anchor_event_seq": 100,
+      "anchor_receipt_or_snapshot_id": "00000000-0000-4000-8000-000000000400",
+      "candidates": [
+        {
+          "event_id": "00000000-0000-4000-8000-000000000101",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 101,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000102",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 102,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000103",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 103,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000104",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 104,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000105",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 105,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        }
+      ]
+    },
+    "B": {
+      "request_id": "00000000-0000-4000-8000-000000000302",
+      "contract_version": "1",
+      "recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "base_match_revision": 40,
+      "anchor_event_seq": 100,
+      "anchor_receipt_or_snapshot_id": "00000000-0000-4000-8000-000000000400",
+      "candidates": [
+        {
+          "event_id": "00000000-0000-4000-8000-000000000101",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 101,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000102",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 102,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000103",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 103,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000104",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 104,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000105",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 105,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000106",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 106,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000107",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 107,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000108",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 108,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000109",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 109,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000110",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 110,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        }
+      ]
+    },
+    "C": {
+      "request_id": "00000000-0000-4000-8000-000000000303",
+      "contract_version": "1",
+      "recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "manifest_id": "00000000-0000-4000-8000-000000000050",
+      "manifest_revision": 1,
+      "grant_id": "00000000-0000-4000-8000-000000000040",
+      "writer_epoch": 7,
+      "device_id": "00000000-0000-4000-8000-000000000031",
+      "base_match_revision": 41,
+      "anchor_event_seq": 105,
+      "anchor_receipt_or_snapshot_id": "00000000-0000-4000-8000-000000000401",
+      "candidates": [
+        {
+          "event_id": "00000000-0000-4000-8000-000000000106",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 106,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000107",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 107,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000001"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000108",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 108,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000109",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 109,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        },
+        {
+          "event_id": "00000000-0000-4000-8000-000000000110",
+          "recovery_generation_at_creation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "manifest_id": "00000000-0000-4000-8000-000000000050",
+          "manifest_revision": 1,
+          "grant_id": "00000000-0000-4000-8000-000000000040",
+          "event_seq": 110,
+          "writer_epoch": 7,
+          "device_id": "00000000-0000-4000-8000-000000000031",
+          "actor_id": "00000000-0000-4000-8000-000000000030",
+          "payload_version": "1",
+          "base_match_revision_at_creation": 40,
+          "anchor_event_seq_at_creation": 100,
+          "client_created_at": "2026-10-24T00:00:00Z",
+          "event_type": "RALLY_WON",
+          "payload": {
+            "winning_team_id": "00000000-0000-4000-8000-000000000002"
+          }
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "R101": {
+      "event_id": "00000000-0000-4000-8000-000000000101",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 101,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 41,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "657393a4eb7fe0392888985e3fbf0e4947459216dad6f6e7df8d1d121480f851"
+    },
+    "R102": {
+      "event_id": "00000000-0000-4000-8000-000000000102",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 102,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 41,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "1ed565b5cb667849ea49a7222ad617da9a10a83d81bf451dcf36dc78ccce8cee"
+    },
+    "R103": {
+      "event_id": "00000000-0000-4000-8000-000000000103",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 103,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 41,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "1277702c1844746ef66b34f801c4bdaf9696a46138f87758883a8b5074f22ed3"
+    },
+    "R104": {
+      "event_id": "00000000-0000-4000-8000-000000000104",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 104,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 41,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "c268a4ea78a545349ac97cecb3e399f8f8d7d7d9a91982515d3bb6f1b66bdb9e"
+    },
+    "R105": {
+      "event_id": "00000000-0000-4000-8000-000000000105",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 105,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 41,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "551fbf76c5cc58fca1b0133d9cff5196456257bbe841e26c3c4ccdafeead88fb"
+    },
+    "R106": {
+      "event_id": "00000000-0000-4000-8000-000000000106",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 106,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 42,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "f57432e4e327703c329ecd5725dd3f9f1c9a2f99e851c9e9b363862bb9a9e411"
+    },
+    "R107": {
+      "event_id": "00000000-0000-4000-8000-000000000107",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 107,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 42,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "2aa577c3c734c644dc826d77bc47a919132be88a808d283e6934f46c1bab1b62"
+    },
+    "R108": {
+      "event_id": "00000000-0000-4000-8000-000000000108",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 108,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 42,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "9cbe95d69ec635caefc08def8fb8f5c1c60981a65513b6751f03db12ea835770"
+    },
+    "R109": {
+      "event_id": "00000000-0000-4000-8000-000000000109",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 109,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 42,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "7e6528d0df57e2e318c01b965052cf8aa2f72518d79e1c944d63fe65b0670484"
+    },
+    "R110": {
+      "event_id": "00000000-0000-4000-8000-000000000110",
+      "accepted_recovery_generation": "00000000-0000-4000-8000-000000000060",
+      "match_id": "00000000-0000-4000-8000-000000000100",
+      "event_seq": 110,
+      "writer_epoch_at_acceptance": 7,
+      "accepted_match_revision": 42,
+      "accepted_at": "2026-10-24T00:01:00Z",
+      "fingerprint": "ff9d527932f3aa6e6c24da40a955d362e960ef425606537378038c9ee7ace3e8"
+    }
+  },
+  "snapshots": {
+    "HEAD100": {
+      "generation": "00000000-0000-4000-8000-000000000060",
+      "event_seq": 100,
+      "match_revision": 40,
+      "writer_epoch": 7,
+      "accepted_prefix_ref": "SEED_PREFIX_1_100",
+      "accepted_suffix_ids": [],
+      "scoring_state_ref": "s0",
+      "capability": "EXECUTE_MATCH",
+      "resource_reserved": true,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CURRENT",
+      "journal_cursor": 50
+    },
+    "HEAD105": {
+      "generation": "00000000-0000-4000-8000-000000000060",
+      "event_seq": 105,
+      "match_revision": 41,
+      "writer_epoch": 7,
+      "accepted_prefix_ref": "SEED_PREFIX_1_100",
+      "accepted_suffix_ids": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105"
+      ],
+      "scoring_state_ref": "s5",
+      "capability": "EXECUTE_MATCH",
+      "resource_reserved": true,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CURRENT",
+      "journal_cursor": 51
+    },
+    "BARRIER106": {
+      "generation": "00000000-0000-4000-8000-000000000060",
+      "event_seq": 106,
+      "match_revision": 42,
+      "writer_epoch": 8,
+      "accepted_prefix_ref": "SEED_PREFIX_1_100",
+      "accepted_suffix_ids": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "BARRIER106"
+      ],
+      "scoring_state_ref": "s5",
+      "capability": "REVOKED_OLD_OWNER",
+      "resource_reserved": true,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CURRENT",
+      "journal_cursor": 52
+    },
+    "FINISHED200": {
+      "generation": "00000000-0000-4000-8000-000000000060",
+      "event_seq": 200,
+      "match_revision": 60,
+      "writer_epoch": 7,
+      "accepted_prefix_ref": "SEED_PREFIX_1_200",
+      "accepted_suffix_ids": [],
+      "scoring_state_ref": "d11win",
+      "capability": "EXECUTE_MATCH",
+      "resource_reserved": true,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CURRENT",
+      "journal_cursor": 70
+    },
+    "SETUP100": {
+      "generation": "00000000-0000-4000-8000-000000000060",
+      "event_seq": 100,
+      "match_revision": 40,
+      "writer_epoch": 7,
+      "accepted_prefix_ref": "SEED_SETUP_PREFIX_1_100",
+      "accepted_suffix_ids": [],
+      "scoring_state_ref": "ready",
+      "capability": "SETUP_ONLY",
+      "resource_reserved": false,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CURRENT",
+      "journal_cursor": 50
+    },
+    "RESTORED98": {
+      "generation": "00000000-0000-4000-8000-000000000061",
+      "event_seq": 98,
+      "match_revision": 39,
+      "writer_epoch": 8,
+      "accepted_prefix_ref": "RESTORED_PREFIX_1_98",
+      "accepted_suffix_ids": [],
+      "scoring_state_ref": "s0",
+      "capability": "REVOKED_OLD_OWNER",
+      "resource_reserved": true,
+      "segment_sealed": false,
+      "result_status": "NONE",
+      "result_version": 0,
+      "dependency_status": "CONFLICT",
+      "journal_cursor": 48
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SY-01",
+      "plan11_14_item": 1,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101",
+        "E102"
+      ],
+      "stimulus": {
+        "kind": "LOCAL_TX_FAILURE",
+        "params": {
+          "fail_local_commit_for": "E102"
+        }
+      },
+      "expected": {
+        "processing_outcome": "NOT_SENT",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-02",
+      "plan11_14_item": 2,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "CRASH_AFTER_LOCAL_COMMIT",
+        "params": {
+          "crash_before": "redraw",
+          "restart": true,
+          "next_local_event_seq": 102
+        }
+      },
+      "expected": {
+        "processing_outcome": "NOT_SENT",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-03",
+      "plan11_14_item": 3,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105"
+      ],
+      "stimulus": {
+        "kind": "COMMIT_LOST_ACK_RETRY",
+        "params": {
+          "request_ref": "A",
+          "drop_first_response": true,
+          "retry_same_request_id": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "DUPLICATE",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-04",
+      "plan11_14_item": 4,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "STALE_ANCHOR_PREFIX_THEN_REANCHOR",
+        "params": {
+          "ordered_request_refs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "drop_response_for": "A"
+        }
+      },
+      "expected": {
+        "processing_outcome": "ACCEPTED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 110,
+          "match_revision": 42,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105",
+            "E106",
+            "E107",
+            "E108",
+            "E109",
+            "E110"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105",
+          "R106",
+          "R107",
+          "R108",
+          "R109",
+          "R110"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s10",
+        "server_scoring_state_ref": "s10",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": [],
+      "stages": [
+        {
+          "request_ref": "A",
+          "expected_status": "ACCEPTED",
+          "head_seq": 105,
+          "match_revision": 41,
+          "receipt_refs": [
+            "R101",
+            "R102",
+            "R103",
+            "R104",
+            "R105"
+          ],
+          "server_scoring_state_ref": "s5",
+          "response_lost": true
+        },
+        {
+          "request_ref": "B",
+          "expected_status": "REANCHOR_REQUIRED",
+          "head_seq": 105,
+          "match_revision": 41,
+          "receipt_refs": [
+            "R101",
+            "R102",
+            "R103",
+            "R104",
+            "R105"
+          ],
+          "accepted_suffix_ids": [],
+          "server_scoring_state_ref": "s5"
+        },
+        {
+          "request_ref": "C",
+          "expected_status": "ACCEPTED",
+          "head_seq": 110,
+          "match_revision": 42,
+          "receipt_refs": [
+            "R106",
+            "R107",
+            "R108",
+            "R109",
+            "R110"
+          ],
+          "server_scoring_state_ref": "s10"
+        }
+      ]
+    },
+    {
+      "case_id": "SY-05",
+      "plan11_14_item": 5,
+      "initial_snapshot_ref": "BARRIER106",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "BARRIER_BETWEEN_PREFIX_AND_SUFFIX",
+        "params": {
+          "request_ref": "B",
+          "barrier_is_preexisting_committed_input": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "OWNERSHIP_REVOKED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 106,
+          "match_revision": 42,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105",
+            "BARRIER106"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105"
+        ],
+        "local_pending_after": [
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-06",
+      "plan11_14_item": 6,
+      "initial_snapshot_ref": "BARRIER106",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105"
+      ],
+      "stimulus": {
+        "kind": "ALL_DUPLICATES_AFTER_OLD_EPOCH_REVOKED",
+        "params": {
+          "request_ref": "A",
+          "receipt_read_authorized": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "DUPLICATE",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 106,
+          "match_revision": 42,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105",
+            "BARRIER106"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-07",
+      "plan11_14_item": 7,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "EVENT_ID_CONTENT_MISMATCH",
+        "params": {
+          "authorized_variants": [
+            "changed_payload",
+            "changed_epoch_with_matching_transport",
+            "changed_match_with_both_scopes_authorized"
+          ],
+          "original_receipt_immutable": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "EVENT_ID_PAYLOAD_MISMATCH",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-08",
+      "plan11_14_item": 8,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "SEQUENCE_ORDER_AND_TWO_WORKERS",
+        "params": {
+          "variants": {
+            "gap": "MISSING_SEQUENCE",
+            "out_of_order": "VALIDATION_FAILED",
+            "new_duplicate_new": "VALIDATION_FAILED",
+            "two_identical_workers": [
+              "ACCEPTED",
+              "DUPLICATE"
+            ]
+          },
+          "gap_order_variants_have_zero_new_effect": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "ACCEPTED_OR_DUPLICATE_FOR_IDENTICAL_WORKERS_ONLY",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105"
+        ],
+        "local_pending_after": [
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true,
+        "applies_to_variant": "two_identical_workers only; gap/out-of-order variants keep HEAD100 unchanged"
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-09",
+      "plan11_14_item": 9,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "INVALID_MIDDLE_SUFFIX_ATOMIC",
+        "params": {
+          "request_ref": "B",
+          "mutate_event": "E108",
+          "winning_team_id": "00000000-0000-4000-8000-000000000999",
+          "expected_no_new_suffix": [
+            "E106",
+            "E107",
+            "E108",
+            "E109",
+            "E110"
+          ]
+        }
+      },
+      "expected": {
+        "processing_outcome": "INVALID_TRANSITION",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105"
+        ],
+        "local_pending_after": [
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-10",
+      "plan11_14_item": 10,
+      "initial_snapshot_ref": "BARRIER106",
+      "local_pending_before": [
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "SEQUENCE_ACROSS_EPOCH",
+        "params": {
+          "new_owner_next_seq": 107,
+          "old_pending_not_renumbered": true,
+          "second_game_attempt": "INVALID_TRANSITION",
+          "multigame_success_excluded": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "OLD_SUFFIX_RETAINED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 106,
+          "match_revision": 42,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105",
+            "BARRIER106"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true,
+        "new_owner_first_candidate_seq": 107,
+        "old_pending_sequences_unchanged": [
+          106,
+          107,
+          108,
+          109,
+          110
+        ]
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-11",
+      "plan11_14_item": 11,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [
+        "UNDO106"
+      ],
+      "stimulus": {
+        "kind": "UNDO_WITHOUT_APPROVED_POLICY",
+        "params": {
+          "target": "E105",
+          "queue_and_receipts_preserved": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "POLICY_NOT_CONFIGURED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "UNDO106"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": [
+        "OPEN-15"
+      ],
+      "conditional_invariant": "After OPEN-15 defines a valid current-segment target, append compensation and preserve original receipts; active fixture above remains POLICY_NOT_CONFIGURED."
+    },
+    {
+      "case_id": "SY-12",
+      "plan11_14_item": 12,
+      "initial_snapshot_ref": "FINISHED200",
+      "local_pending_before": [
+        "SUBMIT201"
+      ],
+      "stimulus": {
+        "kind": "SUBMIT_SEAL_LOST_ACK_RETRY",
+        "params": {
+          "confirmed_event_seq": 200,
+          "retry_same_submit": true,
+          "rally_after_seal": "LOG_SEALED"
+        }
+      },
+      "expected": {
+        "processing_outcome": "DUPLICATE",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 201,
+          "match_revision": 61,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_200",
+          "suffix_ids": [
+            "SUBMIT201"
+          ]
+        },
+        "receipt_refs": [
+          "SUBMIT201_RECEIPT"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "d11win",
+        "server_scoring_state_ref": "d11win",
+        "evidence_retained": true,
+        "result_status": "SUBMITTED",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": true,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-13",
+      "plan11_14_item": 13,
+      "initial_snapshot_ref": "FINISHED200",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "CONCURRENT_CONFIRM_WITHOUT_POLICY",
+        "params": {
+          "concurrent_commands": [
+            "CONFIRM_A",
+            "CONFIRM_B"
+          ],
+          "both_rejected": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "POLICY_NOT_CONFIGURED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 200,
+          "match_revision": 60,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_200",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "d11win",
+        "server_scoring_state_ref": "d11win",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": [
+        "OPEN-04"
+      ],
+      "conditional_invariant": "After OPEN-04 approves authority/workflow, two authorized confirms have at most one effective result version/standing/advance. No actor role or one/two-step policy selected here."
+    },
+    {
+      "case_id": "SY-14",
+      "plan11_14_item": 14,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "CORRECTION_CHECKOUT_RACE_GATE",
+        "params": {
+          "interleavings": [
+            "correction_first",
+            "checkout_first"
+          ],
+          "target_snapshot_must_not_change_after_checkout": true,
+          "choose_A_or_B": false
+        }
+      },
+      "expected": {
+        "processing_outcome": "POLICY_NOT_CONFIGURED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": [
+        "OPEN-15"
+      ],
+      "conditional_invariant": "After OPEN-15 approval: correction-first invalidates stale checkout; checkout-first preserves protected snapshot and blocks automatic propagation. No selection of correction A/B."
+    },
+    {
+      "case_id": "SY-15",
+      "plan11_14_item": 15,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "DOWNSTREAM_START_OFFLINE_AFTER_CHECKOUT",
+        "params": {
+          "downstream_checked_out": true,
+          "server_has_seen_start": false,
+          "physical_start_offline": true,
+          "correction_must_not_replace_participants": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "POLICY_NOT_CONFIGURED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": [
+        "OPEN-15"
+      ]
+    },
+    {
+      "case_id": "SY-16",
+      "plan11_14_item": 16,
+      "initial_snapshot_ref": "BARRIER106",
+      "local_pending_before": [
+        "E106"
+      ],
+      "stimulus": {
+        "kind": "REVOKED_DEVICE_LOCAL_CANDIDATE",
+        "params": {
+          "old_device_unaware_of_revocation": true,
+          "server_must_keep_evidence": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "OWNERSHIP_REVOKED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 106,
+          "match_revision": 42,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105",
+            "BARRIER106"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E106"
+        ],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-17",
+      "plan11_14_item": 17,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "SESSION_EXPIRED_VALID_OFFLINE_GRANT",
+        "params": {
+          "explicit_valid_grant_supplied": true,
+          "do_not_infer_validity_from_null_expiry": true,
+          "api_session_expired": true,
+          "local_commit_allowed": true,
+          "upload_requires_login": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "AUTH_REQUIRED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-18",
+      "plan11_14_item": 18,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "AUTH_SCOPE_DEVICE_CSRF_ORIGIN",
+        "params": {
+          "variants": [
+            "wrong_tournament",
+            "wrong_match",
+            "spoofed_actor",
+            "spoofed_device",
+            "csrf_missing",
+            "ws_origin_invalid"
+          ],
+          "public_head_disclosed": false
+        }
+      },
+      "expected": {
+        "processing_outcome": "FORBIDDEN",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s0",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": false
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-19",
+      "plan11_14_item": 19,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "OUTBOX_SEND_CRASH_BEFORE_MARK",
+        "params": {
+          "notifications": [
+            "CURSOR51",
+            "CURSOR51"
+          ],
+          "domain_apply_count": 1,
+          "projection_apply_count": 1
+        }
+      },
+      "expected": {
+        "processing_outcome": "NOTIFICATION_DUPLICATE",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s5",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-20",
+      "plan11_14_item": 20,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "JOURNAL_COMMIT_ORDER",
+        "params": {
+          "transaction_start_order": [
+            "A",
+            "B"
+          ],
+          "scope_lock_commit_order": [
+            "B",
+            "A"
+          ],
+          "expected_committed_cursors": {
+            "B": 51,
+            "A": 52
+          },
+          "snapshot_at": 51,
+          "replay_after_51": [
+            "A52"
+          ],
+          "max_allocated_sequence_is_not_cursor": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "COMMITTED_IN_SCOPE_ORDER",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s0",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-21",
+      "plan11_14_item": 21,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "SNAPSHOT_SUBSCRIBE_BUFFER",
+        "params": {
+          "snapshot_cursor": 51,
+          "caught_up_cursor": 52,
+          "buffered_messages": [
+            51,
+            52,
+            52
+          ],
+          "expected_applied_after_snapshot": [
+            52
+          ],
+          "gap53_before52": "RECONCILING_REQUEST_REPLAY52"
+        }
+      },
+      "expected": {
+        "processing_outcome": "CAUGHT_UP",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s0",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-22",
+      "plan11_14_item": 22,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "JOURNAL_RETENTION_OR_STREAM_RESET",
+        "params": {
+          "variants": [
+            "cursor_below_retention",
+            "stream_id_changed"
+          ],
+          "require_snapshot": true,
+          "jump_to_largest_cursor": false
+        }
+      },
+      "expected": {
+        "processing_outcome": "RESET_REQUIRED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-23",
+      "plan11_14_item": 23,
+      "initial_snapshot_ref": "HEAD105",
+      "local_pending_before": [
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "WEBSOCKET_UP_PHONE_OFFLINE",
+        "params": {
+          "websocket_connected": true,
+          "phone_seen_fresh": false,
+          "display_source": "last_accepted_server_only"
+        }
+      },
+      "expected": {
+        "processing_outcome": "STALE_SOURCE",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 105,
+          "match_revision": 41,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": [
+            "E101",
+            "E102",
+            "E103",
+            "E104",
+            "E105"
+          ]
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s10",
+        "server_scoring_state_ref": "s5",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-24",
+      "plan11_14_item": 24,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "LOCALE_AND_ROTATION_PREFERENCE",
+        "params": {
+          "locales": [
+            "vi",
+            "en",
+            "vi"
+          ],
+          "rotations": [
+            0,
+            180,
+            0
+          ],
+          "new_match_event_count": 0,
+          "names_preserve_unicode": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "LOCAL_PRESENTATION_ONLY",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "STALE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-25",
+      "plan11_14_item": 25,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [
+        "E101"
+      ],
+      "stimulus": {
+        "kind": "UNSUPPORTED_SNAPSHOT_ENGINE_VERSION",
+        "params": {
+          "incoming_engine_spec_version": "UNSUPPORTED",
+          "erase_or_migrate_queue": false,
+          "new_unsafe_action_allowed": false
+        }
+      },
+      "expected": {
+        "processing_outcome": "UNSUPPORTED_VERSION",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101"
+        ],
+        "local_scoring_state_ref": "s1",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-26",
+      "plan11_14_item": 26,
+      "initial_snapshot_ref": "HEAD100",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "DELAYED_REST_AFTER_NEWER_WS",
+        "params": {
+          "arrival_order": [
+            "WS_R11_TOMBSTONE",
+            "REST_R10"
+          ],
+          "expected_entity_revision": 11,
+          "tombstone_retained": true,
+          "merge_fields_from_different_revisions": false
+        }
+      },
+      "expected": {
+        "processing_outcome": "OLD_RESPONSE_IGNORED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 100,
+          "match_revision": 40,
+          "writer_epoch": 7
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_PREFIX_1_100",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "s0",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-27",
+      "plan11_14_item": 27,
+      "initial_snapshot_ref": "SETUP100",
+      "local_pending_before": [
+        "SETUP101"
+      ],
+      "stimulus": {
+        "kind": "UPGRADE_SETUP_GRANT_HANDSHAKE",
+        "params": {
+          "attempt_with_pending": "MATCH_NOT_OFFLINE_READY",
+          "then_ack_setup": true,
+          "upgrade_retry_same_command": true,
+          "barrier_seq": 102,
+          "current_grant_count": 1,
+          "current_capability": "EXECUTE_MATCH"
+        }
+      },
+      "expected": {
+        "processing_outcome": "UPGRADE_RECEIPT_RECOVERED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 102,
+          "match_revision": 42,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_SETUP_PREFIX_1_100",
+          "suffix_ids": [
+            "SETUP101",
+            "UPGRADE_BARRIER102"
+          ]
+        },
+        "receipt_refs": [
+          "SETUP101_RECEIPT",
+          "UPGRADE_COMMAND_RECEIPT"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "ready",
+        "server_scoring_state_ref": "ready",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true,
+        "current_capability": "EXECUTE_MATCH",
+        "active_execution_grant_count": 1
+      },
+      "unapproved_policy_ids": []
+    },
+    {
+      "case_id": "SY-28",
+      "plan11_14_item": 28,
+      "initial_snapshot_ref": "SETUP100",
+      "local_pending_before": [],
+      "stimulus": {
+        "kind": "SAME_COURT_EXECUTION_RESERVATION",
+        "params": {
+          "cached_setup_matches": [
+            "M1",
+            "M2"
+          ],
+          "first_execution_grant": "M1",
+          "second_execution_grant": "MATCH_NOT_OFFLINE_READY",
+          "heartbeat_or_planned_end_auto_release": false,
+          "forced_attempt_without_policy": "POLICY_NOT_CONFIGURED",
+          "forced_risk_evidence_must_be_retained": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "ONE_EXECUTION_HOLDER",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000060",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 101,
+          "match_revision": 41,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "SEED_SETUP_PREFIX_1_100",
+          "suffix_ids": [
+            "M1_UPGRADE_BARRIER101"
+          ]
+        },
+        "receipt_refs": [
+          "M1_UPGRADE_RECEIPT"
+        ],
+        "local_pending_after": [],
+        "local_scoring_state_ref": "ready",
+        "server_scoring_state_ref": "ready",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "LIVE",
+        "resource_execution_holders": [
+          "M1"
+        ],
+        "public_head_disclosed": true,
+        "second_match_capability": "SETUP_ONLY",
+        "active_execution_grant_count": 1
+      },
+      "unapproved_policy_ids": [
+        "OPEN-16"
+      ]
+    },
+    {
+      "case_id": "SY-29",
+      "plan11_14_item": 29,
+      "initial_snapshot_ref": "RESTORED98",
+      "local_pending_before": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110"
+      ],
+      "stimulus": {
+        "kind": "RESTORE_MISSING_HISTORICAL_ACK",
+        "params": {
+          "historical_receipt_refs": [
+            "R101",
+            "R102",
+            "R103",
+            "R104",
+            "R105"
+          ],
+          "current_anchor_may_advance": false,
+          "client_synced": false,
+          "renumber_events": false,
+          "route_to_recovery_intake": true
+        }
+      },
+      "expected": {
+        "processing_outcome": "RECOVERY_RECONCILIATION_REQUIRED",
+        "current_head": {
+          "recovery_generation": "00000000-0000-4000-8000-000000000061",
+          "match_id": "00000000-0000-4000-8000-000000000100",
+          "event_seq": 98,
+          "match_revision": 39,
+          "writer_epoch": 8
+        },
+        "accepted_log": {
+          "unchanged_seed_prefix_ref": "RESTORED_PREFIX_1_98",
+          "suffix_ids": []
+        },
+        "receipt_refs": [],
+        "local_pending_after": [
+          "E101",
+          "E102",
+          "E103",
+          "E104",
+          "E105",
+          "E106",
+          "E107",
+          "E108",
+          "E109",
+          "E110"
+        ],
+        "local_scoring_state_ref": "s10",
+        "server_scoring_state_ref": "s0",
+        "evidence_retained": true,
+        "result_status": "NONE",
+        "effective_result_version": 0,
+        "standing_contributions": 0,
+        "branch_ready": false,
+        "segment_sealed": false,
+        "dashboard_freshness": "RECONCILING",
+        "resource_execution_holders": [
+          "CURRENT_MATCH"
+        ],
+        "public_head_disclosed": true
+      },
+      "unapproved_policy_ids": []
+    }
+  ],
+  "receipt_labels": {
+    "SUBMIT201_RECEIPT": {
+      "kind": "accepted_submit_event",
+      "event_id": "00000000-0000-4000-8000-000000000201",
+      "event_seq": 201,
+      "accepted_match_revision": 61,
+      "writer_epoch_at_acceptance": 7,
+      "generation": "00000000-0000-4000-8000-000000000060"
+    },
+    "SETUP101_RECEIPT": {
+      "kind": "accepted_setup_event",
+      "event_id": "00000000-0000-4000-8000-000000000801",
+      "event_seq": 101,
+      "accepted_match_revision": 41,
+      "writer_epoch_at_acceptance": 7,
+      "generation": "00000000-0000-4000-8000-000000000060"
+    },
+    "UPGRADE_COMMAND_RECEIPT": {
+      "kind": "idempotent_capability_command",
+      "command_id": "00000000-0000-4000-8000-000000000802",
+      "barrier_event_seq": 102,
+      "match_revision": 42,
+      "writer_epoch_after": 8,
+      "new_grant_id": "00000000-0000-4000-8000-000000000804"
+    },
+    "M1_UPGRADE_RECEIPT": {
+      "kind": "idempotent_capability_command",
+      "command_id": "00000000-0000-4000-8000-000000000805",
+      "barrier_event_seq": 101,
+      "match_revision": 41,
+      "writer_epoch_after": 8,
+      "new_grant_id": "00000000-0000-4000-8000-000000000806"
+    }
+  },
+  "control_event_labels": {
+    "BARRIER106": {
+      "event_id": "00000000-0000-4000-8000-000000000900",
+      "event_seq": 106,
+      "match_revision": 42,
+      "writer_epoch_after": 8,
+      "preexisting_historical_barrier": true
+    },
+    "SUBMIT201": {
+      "event_id": "00000000-0000-4000-8000-000000000201",
+      "event_seq": 201,
+      "kind": "SUBMIT_RESULT",
+      "confirmed_event_seq": 200
+    },
+    "SETUP101": {
+      "event_id": "00000000-0000-4000-8000-000000000801",
+      "event_seq": 101,
+      "kind": "GAME_SETUP_RECORDED"
+    },
+    "UPGRADE_BARRIER102": {
+      "event_id": "00000000-0000-4000-8000-000000000803",
+      "event_seq": 102,
+      "writer_epoch_after": 8
+    },
+    "M1_UPGRADE_BARRIER101": {
+      "event_id": "00000000-0000-4000-8000-000000000807",
+      "event_seq": 101,
+      "writer_epoch_after": 8
+    },
+    "UNDO106": {
+      "event_id": "00000000-0000-4000-8000-000000000808",
+      "event_seq": 106,
+      "kind": "UNDO_APPLIED",
+      "target_event_id": "00000000-0000-4000-8000-000000000105"
+    }
+  },
+  "profile_id": "SINGLE_GAME_11_SIDEOUT_FIRST_TO_CAP",
+  "rule_decision_ref": "../../../docs/decisions/DEC-T09-FIRST-TO-CAP-20261024.md",
+  "profile_variants": [
+    {
+      "profile_id": "SINGLE_GAME_15_SIDEOUT_FIRST_TO_CAP",
+      "scoring_fixture_ref": "../../scoring/fixtures/single-game-first-to-15.json",
+      "finished_state_ref": "winA",
+      "note": "Protocol invariants unchanged; detailed A/B/C wire example remains profile11, full integration for every target is not claimed."
+    },
+    {
+      "profile_id": "SINGLE_GAME_21_SIDEOUT_FIRST_TO_CAP",
+      "scoring_fixture_ref": "../../scoring/fixtures/single-game-first-to-21.json",
+      "finished_state_ref": "winA",
+      "note": "Protocol invariants unchanged; detailed A/B/C wire example remains profile11, full integration for every target is not claimed."
+    }
+  ]
+}

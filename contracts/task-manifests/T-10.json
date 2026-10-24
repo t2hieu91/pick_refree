@@ -1,0 +1,17 @@
+{
+  "task_id": "T-10",
+  "definition_revision": 2,
+  "objective": "PostgreSQL schema/constraints and immutable Alembic revisions; synchronous SQLAlchemy unit of work, commit-ordered tournament journal/outbox and active execution reservation primitive",
+  "authority": "Người dùng yêu cầu bắt đầu task tiếp theo; T-10 đủ dependency T-06/T-08. Kiểm chứng DB thật trong cluster test riêng, không DB giải thật",
+  "depends_on": ["T-06", "T-08"],
+  "requirement_refs": ["DATA-01..04", "CONS-01/04/08", "ADM-05", "plan4/7.1/9 T-10/11.10/12.B", "docs/ownership-locking.md"],
+  "allowed_files": ["backend/alembic.ini", "backend/migrations/**", "backend/src/pickle_referee/shared/persistence/**", "backend/README.md", "contracts/task-manifests/T-10.json", "docs/verification/T-10.md", "docs/task-status.json", "docs/task-history.jsonl", "docs/handoff.md", "docs/task-list-pending.md", ".tools/t10/**"],
+  "protected": ["plan.md", "requirement.md", "decision ledger/OPEN", "existing golden fixtures and T-08 contracts/generated clients", "already applied migration content", "live PostgreSQL service/data/config/roles", "backend dependency manifests/locks", "mobile/**", "web-admin/**", ".vscode/**", "user changes and existing caches"],
+  "open_gates": [],
+  "technical_choices": "Synchronous SQLAlchemy Session/psycopg only. Domain tables/guard primitives do not grant user permission or select OPEN policy. New migration revisions become immutable after successful application; fixes append a revision.",
+  "environment": "Existing PostgreSQL18.6 binaries; isolated disposable cluster .tools/t10, loopback ephemeral port, synthetic test databases pick_refree_test_t10_* only. Local trust authentication confined to temporary test cluster; never production baseline. No system service install/config change, no download/upgrade, no secrets in command output.",
+  "risk": "High: schema/migration/concurrency/data integrity; real PostgreSQL clean+upgrade, rollback, cross-scope/unique constraints, journal commit order and resource conflict races required",
+  "checks": ["PostgreSQL clean migration and incremental upgrade, schema constraints and restricted active-resource uniqueness", "Real concurrent sessions: journal lock before entity/resource locks; B cannot commit higher cursor while A holds scope head, rollback cursor/outbox/domain together", "Atomic reservation acquisition/release and conflicting court/player/referee holders, rollback under conflict; no expiry/heartbeat release", "Append-only accepted history/audit protections and scoped foreign keys; no real data", "Report actual results/skips; no unit test/checker/helper/review framework; stop on failed issue handling/download/decision gap"],
+  "done": "Schema/migrations and primitives support later T-14/T-24 without waiting T-33; required real-DB evidence passes and owned test server is stopped; no auth/scoring/checkout business handler claim",
+  "resume": "Stop if initialization or issue handling fails or mandatory decision missing; preserve data/evidence and ask; do not commit/push or start T-11"
+}

@@ -1,0 +1,2667 @@
+{
+  "fixture_version": "1",
+  "profile": {
+    "profile_id": "SINGLE_GAME_11_SIDEOUT_WIN_BY_2_NO_CAP",
+    "scoring": "SIDE_OUT_DOUBLES",
+    "games_to_win": 1,
+    "target_score": 11,
+    "win_by": 2,
+    "score_cap": null,
+    "standard_timeouts_per_team": 2,
+    "standard_timeout_seconds": 60,
+    "change_ends_at": 6
+  },
+  "ids": {
+    "A": "00000000-0000-4000-8000-000000000001",
+    "B": "00000000-0000-4000-8000-000000000002",
+    "A1": "00000000-0000-4000-8000-000000000011",
+    "A2": "00000000-0000-4000-8000-000000000012",
+    "B1": "00000000-0000-4000-8000-000000000021",
+    "B2": "00000000-0000-4000-8000-000000000022",
+    "match": "00000000-0000-4000-8000-000000000100"
+  },
+  "participants": {
+    "team_a": {
+      "team_id": "00000000-0000-4000-8000-000000000001",
+      "player_ids": [
+        "00000000-0000-4000-8000-000000000011",
+        "00000000-0000-4000-8000-000000000012"
+      ],
+      "membership_revision": 1
+    },
+    "team_b": {
+      "team_id": "00000000-0000-4000-8000-000000000002",
+      "player_ids": [
+        "00000000-0000-4000-8000-000000000021",
+        "00000000-0000-4000-8000-000000000022"
+      ],
+      "membership_revision": 1
+    }
+  },
+  "oracle_origin": "Literal states authored from requirement9.5, approved profile and rule mapping in spec.md; no engine computed these expected rows.",
+  "states": {
+    "ready": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "NOT_STARTED",
+        "game_phase": "READY",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-0-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s0": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-0-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 1,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-0-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 1,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000021",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000012",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s3": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 1,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000021",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000011",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s4": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 1,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000012",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-1-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s5": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 1,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s6": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s7": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "3-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s8": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "3-1-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s9": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000012",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "s10": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 2
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000011",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s11": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 2
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000021",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000012",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-3-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "s12": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 2
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "3-2-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "opening_loss": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000021",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000011",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-0-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "alt0": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000012",
+          "starting_server_b": "00000000-0000-4000-8000-000000000022",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000002",
+          "team_a_end": "END_B"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 0
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000012",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-0-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "alt1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000012",
+          "starting_server_b": "00000000-0000-4000-8000-000000000022",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000002",
+          "team_a_end": "END_B"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000011",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "1-0-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "alt2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000012",
+          "starting_server_b": "00000000-0000-4000-8000-000000000022",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000002",
+          "team_a_end": "END_B"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 0,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "0-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "e5": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 5,
+            "team_b_score": 3
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "5-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "e6pending": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "CHANGE_ENDS_PENDING",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 6,
+            "team_b_score": 3
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": {
+        "kind": "END_CHANGE",
+        "team_id": null,
+        "start_event_id": "00000000-0000-4000-8000-000000000703",
+        "started_at": "2026-10-24T00:05:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": true,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "6-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "e6done": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 6,
+            "team_b_score": 3
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "6-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "e7done": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 7,
+            "team_b_score": 3
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "7-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "late7": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "CHANGE_ENDS_PENDING",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 7,
+            "team_b_score": 3
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": {
+        "kind": "END_CHANGE",
+        "team_id": null,
+        "start_event_id": "00000000-0000-4000-8000-000000000703",
+        "started_at": "2026-10-24T00:05:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": true,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "7-3-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "d10": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 10,
+            "team_b_score": 10
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "10-10-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "d11": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 11,
+            "team_b_score": 10
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "11-10-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "d12win": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "FINISHED",
+        "game_phase": "FINISHED",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 12,
+            "team_b_score": 10
+          }
+        ],
+        "serving_team_id": null,
+        "server_player_id": null,
+        "receiver_player_id": null,
+        "server_number": null,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": "00000000-0000-4000-8000-000000000001",
+      "score_call": null,
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "x12": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 12,
+            "team_b_score": 12
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "12-12-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "x13": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 13,
+            "team_b_score": 12
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000011",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000022",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "13-12-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "x14win": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "FINISHED",
+        "game_phase": "FINISHED",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 14,
+            "team_b_score": 12
+          }
+        ],
+        "serving_team_id": null,
+        "server_player_id": null,
+        "receiver_player_id": null,
+        "server_number": null,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": "00000000-0000-4000-8000-000000000001",
+      "score_call": null,
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "timeout1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "TIMEOUT",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 1,
+        "timeouts_used_b": 0
+      },
+      "timer": {
+        "kind": "STANDARD",
+        "team_id": "00000000-0000-4000-8000-000000000001",
+        "start_event_id": "00000000-0000-4000-8000-000000000700",
+        "started_at": "2026-10-24T00:00:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "used1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 1,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "timeout2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "TIMEOUT",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 2,
+        "timeouts_used_b": 0
+      },
+      "timer": {
+        "kind": "STANDARD",
+        "team_id": "00000000-0000-4000-8000-000000000001",
+        "start_event_id": "00000000-0000-4000-8000-000000000701",
+        "started_at": "2026-10-24T00:02:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "used2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 2,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "paused": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "PAUSED",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 2,
+        "timeouts_used_b": 0
+      },
+      "timer": {
+        "kind": "PAUSE",
+        "team_id": null,
+        "start_event_id": "00000000-0000-4000-8000-000000000702",
+        "started_at": "2026-10-24T00:04:00Z",
+        "duration_seconds": null
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "b10": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 10
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000002",
+        "server_player_id": "00000000-0000-4000-8000-000000000022",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000011",
+        "server_number": 2,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000021",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": null,
+      "score_call": "10-3-2",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000021",
+        "team_b_left": "00000000-0000-4000-8000-000000000022"
+      }
+    },
+    "b11win": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "FINISHED",
+        "game_phase": "FINISHED",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 3,
+            "team_b_score": 11
+          }
+        ],
+        "serving_team_id": null,
+        "server_player_id": null,
+        "receiver_player_id": null,
+        "server_number": null,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000012",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_B",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 0
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": true
+      },
+      "winner_team_id": "00000000-0000-4000-8000-000000000002",
+      "score_call": null,
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000012",
+        "team_a_left": "00000000-0000-4000-8000-000000000011",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "btimeout1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "TIMEOUT",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 1
+      },
+      "timer": {
+        "kind": "STANDARD",
+        "team_id": "00000000-0000-4000-8000-000000000002",
+        "start_event_id": "00000000-0000-4000-8000-000000000704",
+        "started_at": "2026-10-24T00:06:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "bused1": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 1
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "btimeout2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "TIMEOUT",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 2
+      },
+      "timer": {
+        "kind": "STANDARD",
+        "team_id": "00000000-0000-4000-8000-000000000002",
+        "start_event_id": "00000000-0000-4000-8000-000000000705",
+        "started_at": "2026-10-24T00:08:00Z",
+        "duration_seconds": 60
+      },
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    },
+    "bused2": {
+      "state_version": "1",
+      "execution": {
+        "lifecycle": "IN_PROGRESS",
+        "game_phase": "PLAYING",
+        "interruption": "NONE",
+        "game_setup": {
+          "game_number": 1,
+          "starting_server_a": "00000000-0000-4000-8000-000000000011",
+          "starting_server_b": "00000000-0000-4000-8000-000000000021",
+          "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+          "team_a_end": "END_A"
+        },
+        "game_scores": [
+          {
+            "game_number": 1,
+            "team_a_score": 2,
+            "team_b_score": 1
+          }
+        ],
+        "serving_team_id": "00000000-0000-4000-8000-000000000001",
+        "server_player_id": "00000000-0000-4000-8000-000000000012",
+        "receiver_player_id": "00000000-0000-4000-8000-000000000021",
+        "server_number": 1,
+        "team_a_right_player_id": "00000000-0000-4000-8000-000000000011",
+        "team_b_right_player_id": "00000000-0000-4000-8000-000000000022",
+        "team_a_end": "END_A",
+        "timeouts_used_a": 0,
+        "timeouts_used_b": 2
+      },
+      "timer": null,
+      "end_change": {
+        "threshold": 6,
+        "pending": false,
+        "completed": false
+      },
+      "winner_team_id": null,
+      "score_call": "2-1-1",
+      "positions": {
+        "team_a_right": "00000000-0000-4000-8000-000000000011",
+        "team_a_left": "00000000-0000-4000-8000-000000000012",
+        "team_b_right": "00000000-0000-4000-8000-000000000022",
+        "team_b_left": "00000000-0000-4000-8000-000000000021"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SC-START",
+      "initial_state_ref": "ready",
+      "steps": [
+        {
+          "action": {
+            "event_type": "GAME_STARTED",
+            "payload": {
+              "setup": {
+                "game_number": 1,
+                "starting_server_a": "00000000-0000-4000-8000-000000000011",
+                "starting_server_b": "00000000-0000-4000-8000-000000000021",
+                "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+                "team_a_end": "END_A"
+              }
+            }
+          },
+          "expected_state_ref": "s0",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-TRACE",
+      "initial_state_ref": "s0",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "s2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "s3",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s4",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s5",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s6",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s7",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "s8",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "s9",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "s10",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s11",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "s12",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-OPENING-LOSS",
+      "initial_state_ref": "s0",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "opening_loss",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ORDER"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-ALTERNATE",
+      "initial_state_ref": "alt0",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "alt1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-POSITION"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "alt2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ORDER",
+            "R-POSITION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-REPLAY",
+      "initial_state_ref": "s4",
+      "steps": [
+        {
+          "action": {
+            "event_type": "REPLAY_RECORDED",
+            "payload": {
+              "reason": null
+            }
+          },
+          "expected_state_ref": "s4",
+          "expected_error": null,
+          "rule_refs": [
+            "R-REPLAY"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-WIN-BY-TWO",
+      "initial_state_ref": "d10",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "d11",
+          "expected_error": null,
+          "rule_refs": [
+            "R-WIN"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "d12win",
+          "expected_error": null,
+          "rule_refs": [
+            "R-WIN"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "d12win",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-WIN"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-NO-CAP",
+      "initial_state_ref": "x12",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "x13",
+          "expected_error": null,
+          "rule_refs": [
+            "R-WIN"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "x14win",
+          "expected_error": null,
+          "rule_refs": [
+            "R-WIN"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-ENDS",
+      "initial_state_ref": "e5",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            },
+            "event_id": "00000000-0000-4000-8000-000000000703",
+            "client_created_at": "2026-10-24T00:05:00Z"
+          },
+          "expected_state_ref": "e6pending",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ENDS"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "e6pending",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-ENDS"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "END_CHANGE_CONFIRMED",
+            "payload": {
+              "game_number": 1,
+              "team_a_end_before": "END_A",
+              "team_a_end_after": "END_B",
+              "reason": "THRESHOLD_6"
+            }
+          },
+          "expected_state_ref": "e6done",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ENDS"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "e7done",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ENDS",
+            "R-POINT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "END_CHANGE_CONFIRMED",
+            "payload": {
+              "game_number": 1,
+              "team_a_end_before": "END_B",
+              "team_a_end_after": "END_A",
+              "reason": "THRESHOLD_6"
+            }
+          },
+          "expected_state_ref": "e7done",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-ENDS"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-LATE-ENDS",
+      "seed_note": "Already missed physical end change detected at7; no command scores through a visible pending gate.",
+      "initial_state_ref": "late7",
+      "steps": [
+        {
+          "action": {
+            "event_type": "END_CHANGE_CONFIRMED",
+            "payload": {
+              "game_number": 1,
+              "team_a_end_before": "END_A",
+              "team_a_end_after": "END_B",
+              "reason": "LATE_DETECTION"
+            }
+          },
+          "expected_state_ref": "e7done",
+          "expected_error": null,
+          "rule_refs": [
+            "R-ENDS"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-TIMEOUT",
+      "initial_state_ref": "s6",
+      "steps": [
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "event_id": "00000000-0000-4000-8000-000000000700",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000001",
+              "started_at": "2026-10-24T00:00:00Z"
+            }
+          },
+          "expected_state_ref": "timeout1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "stimulus": "TIMER_OBSERVED",
+            "at": "2026-10-24T00:00:45Z"
+          },
+          "expected_state_ref": "timeout1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ],
+          "expected_timer_view": {
+            "remaining_seconds": 15,
+            "warning": true,
+            "auto_resume": false
+          }
+        },
+        {
+          "action": {
+            "stimulus": "TIMER_OBSERVED",
+            "at": "2026-10-24T00:01:00Z"
+          },
+          "expected_state_ref": "timeout1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ],
+          "expected_timer_view": {
+            "remaining_seconds": 0,
+            "warning": true,
+            "auto_resume": false
+          }
+        },
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          "expected_state_ref": "timeout1",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_ENDED",
+            "payload": {
+              "start_event_id": "00000000-0000-4000-8000-000000000700",
+              "ended_at": "2026-10-24T00:01:00Z"
+            }
+          },
+          "expected_state_ref": "used1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "event_id": "00000000-0000-4000-8000-000000000701",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000001",
+              "started_at": "2026-10-24T00:02:00Z"
+            }
+          },
+          "expected_state_ref": "timeout2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_ENDED",
+            "payload": {
+              "start_event_id": "00000000-0000-4000-8000-000000000701",
+              "ended_at": "2026-10-24T00:03:00Z"
+            }
+          },
+          "expected_state_ref": "used2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000001",
+              "started_at": "2026-10-24T00:03:30Z"
+            }
+          },
+          "expected_state_ref": "used2",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "PAUSE_STARTED",
+            "event_id": "00000000-0000-4000-8000-000000000702",
+            "client_created_at": "2026-10-24T00:04:00Z",
+            "payload": {
+              "reason": "Thiết bị cần hỗ trợ"
+            }
+          },
+          "expected_state_ref": "paused",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "PAUSE_ENDED",
+            "payload": {
+              "start_event_id": "00000000-0000-4000-8000-000000000702",
+              "ended_at": "2026-10-24T00:04:30Z"
+            }
+          },
+          "expected_state_ref": "used2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-UNDO-GATE",
+      "initial_state_ref": "s6",
+      "steps": [
+        {
+          "action": {
+            "event_type": "UNDO_APPLIED",
+            "payload": {
+              "target_event_id": "00000000-0000-4000-8000-000000000106",
+              "reason": null
+            }
+          },
+          "expected_state_ref": "s6",
+          "expected_error": "POLICY_NOT_CONFIGURED",
+          "rule_refs": [
+            "R-UNDO-GATE"
+          ]
+        }
+      ],
+      "expected_audit": "Keep original event/receipt and record denied request; no deletion or accepted compensation without policy."
+    },
+    {
+      "case_id": "SC-B-WIN-SINGLE-GAME",
+      "initial_state_ref": "b10",
+      "steps": [
+        {
+          "action": {
+            "event_type": "RALLY_WON",
+            "payload": {
+              "winning_team_id": "00000000-0000-4000-8000-000000000002"
+            }
+          },
+          "expected_state_ref": "b11win",
+          "expected_error": null,
+          "rule_refs": [
+            "R-POINT",
+            "R-WIN"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "GAME_STARTED",
+            "payload": {
+              "setup": {
+                "game_number": 2,
+                "starting_server_a": "00000000-0000-4000-8000-000000000011",
+                "starting_server_b": "00000000-0000-4000-8000-000000000021",
+                "first_serving_team_id": "00000000-0000-4000-8000-000000000002",
+                "team_a_end": "END_A"
+              }
+            }
+          },
+          "expected_state_ref": "b11win",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-WIN"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-RECEIVING-TEAM-TIMEOUT",
+      "initial_state_ref": "s6",
+      "steps": [
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "event_id": "00000000-0000-4000-8000-000000000704",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000002",
+              "started_at": "2026-10-24T00:06:00Z"
+            }
+          },
+          "expected_state_ref": "btimeout1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_ENDED",
+            "payload": {
+              "start_event_id": "00000000-0000-4000-8000-000000000704",
+              "ended_at": "2026-10-24T00:07:00Z"
+            }
+          },
+          "expected_state_ref": "bused1",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "event_id": "00000000-0000-4000-8000-000000000705",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000002",
+              "started_at": "2026-10-24T00:08:00Z"
+            }
+          },
+          "expected_state_ref": "btimeout2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_ENDED",
+            "payload": {
+              "start_event_id": "00000000-0000-4000-8000-000000000705",
+              "ended_at": "2026-10-24T00:09:00Z"
+            }
+          },
+          "expected_state_ref": "bused2",
+          "expected_error": null,
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        },
+        {
+          "action": {
+            "event_type": "TIMEOUT_STARTED",
+            "payload": {
+              "team_id": "00000000-0000-4000-8000-000000000002",
+              "started_at": "2026-10-24T00:10:00Z"
+            }
+          },
+          "expected_state_ref": "bused2",
+          "expected_error": "INVALID_TRANSITION",
+          "rule_refs": [
+            "R-TIMEOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "SC-INVALID-SETUP",
+      "initial_state_ref": "ready",
+      "steps": [
+        {
+          "action": {
+            "event_type": "GAME_STARTED",
+            "payload": {
+              "setup": {
+                "game_number": 1,
+                "starting_server_a": "00000000-0000-4000-8000-000000000011",
+                "first_serving_team_id": "00000000-0000-4000-8000-000000000001",
+                "team_a_end": "END_A"
+              }
+            }
+          },
+          "expected_state_ref": "ready",
+          "expected_error": "VALIDATION_FAILED",
+          "rule_refs": [
+            "R-POSITION"
+          ]
+        }
+      ],
+      "note": "Missing starting server B is rejected before scoring transition."
+    }
+  ]
+}

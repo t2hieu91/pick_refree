@@ -1,0 +1,56 @@
+{
+  "task_id": "T-09",
+  "definition_revision": 3,
+  "objective": "Revise T-09 golden data/spec to single-game Side-out first-to selected cap11/15/21, win_by1; preserve superseded win-by2 oracle as history",
+  "authority": "Direct human correction and clarification: each match chooses11/15/21, first to that score wins, e.g.11-10; not an implementation-driven expected-value change",
+  "depends_on": [
+    "T-07",
+    "T-08"
+  ],
+  "requirement_refs": [
+    "requirement9/SCR/CONS/SYNC/AC-12..20",
+    "plan4/5.5/9 T-09/11.5/11.14",
+    "docs/glossary.md",
+    "docs/state-transitions.md"
+  ],
+  "allowed_files": [
+    "contracts/scoring/spec.md",
+    "contracts/scoring/state.schema.json",
+    "contracts/scoring/fixtures/**",
+    "contracts/fixtures/sync/**",
+    "contracts/task-manifests/T-09.json",
+    "docs/decisions/DEC-T09-FORMAT-20261024.md",
+    "docs/decisions/ledger.json",
+    "docs/verification/T-09.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    "contracts/scoring/state-v1.schema.json",
+    "docs/decisions/DEC-T09-FIRST-TO-CAP-20261024.md"
+  ],
+  "protected": [
+    "plan.md",
+    "requirement.md",
+    "backend/**",
+    "mobile/**",
+    "web-admin/**",
+    "contracts/api/**",
+    "contracts/events/**",
+    "contracts/codegen/**",
+    ".vscode/**",
+    "database/system/runtime caches",
+    "historical win-by2 scoring fixture and archived sync oracle, applied migrations"
+  ],
+  "open_gates": [],
+  "decision_handling": "OPEN-02/03 superseded by explicit first-to-cap11/15/21 rule; one game only, win_by1, cap=target. OPEN-04/15/16 unchanged. Existing official win-by2 default is not represented as user-selected behavior.",
+  "risk": "Đặc tả/golden dữ liệu cho scoring/sync: đối chiếu sâu từng trường và failure invariants, nguồn luật chính thức; không code engine hoặc tác động dữ liệu thật",
+  "checks": [
+    "Check new target/cap boundary11-10/15-14/21-20 and post-cap rejection, first-to behavior for both teams, unchanged Side-out position/receiver rules, quota2/2/3 and end-change6/8/11 per existing requirements",
+    "Expected full state từ đặc tả; kiểm JSON/schema và step/rule references bằng công cụ có sẵn, không viết checker/engine để sinh oracle",
+    "Sync cases đủ initial/commands/expected receipts/head/accepted/evidence/result/branch/freshness theo plan11.14; policy chưa duyệt giữ gate rõ",
+    "Không tuyên bố parity/crash/race runtime khi chưa có implementation; không download/upgrade/reviewer mới"
+  ],
+  "done": "Three active capped profiles and sync references match the human correction; old oracle bytes retained and excluded from active catalog; validate changed data/schema and clearly report absent engine tests",
+  "resume": "Stop before a required unapproved policy, download or failed issue handling; do not commit/push or start another task"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "T-08",
+  "definition_revision": 1,
+  "objective": "Typed DTO/event/error schemas, reproducible OpenAPI/event schema export and TS/Dart client generation proof for nullable/union/enum/version/error",
+  "authority": "Người dùng yêu cầu commit/push rồi bắt đầu task tiếp theo; T-08 đủ dependency T-05/T-07",
+  "depends_on": ["T-05", "T-07"],
+  "requirement_refs": ["API-05", "CONS-01/03", "AC-47", "plan5/11.4/11.12/9 T-08", "docs/glossary.md", "docs/state-transitions.md", "docs/ownership-locking.md"],
+  "allowed_files": ["backend/src/pickle_referee/shared/contracts/**", "backend/src/pickle_referee/bootstrap/__init__.py", "backend/README.md", "contracts/api/**", "contracts/events/**", "contracts/codegen/**", "web-admin/src/api/generated/**", "web-admin/src/api/adapters/**", "mobile/lib/data/remote/generated/**", "mobile/lib/data/remote/adapters/**", "contracts/task-manifests/T-08.json", "docs/verification/T-08.md", "docs/task-status.json", "docs/task-history.jsonl", "docs/handoff.md", "docs/task-list-pending.md", ".tools/t08/**"],
+  "protected": ["plan.md", "requirement.md", "docs/decisions/**", "contracts/scoring/**", "contracts/fixtures/**", "applied migrations", "database/service/system settings", ".vscode/**", "existing package manifests/lockfiles and runtime caches outside .tools/t08"],
+  "open_gates": [],
+  "policy_handling": "Schema shape không cấp authority hoặc bật policy OPEN-02..07/13..16. Không thêm business endpoints giả, chưa chốt workflow confirmation/correction/expiry.",
+  "dependency_preflight": "Người dùng đã tải JAR7.26.0 và dependency Dart. Chọn typescript-fetch (dateLibrary=string, importFileExtension=.js) và dart-dio/built_value sau proof compile/serialization/typed backend round-trip; không dùng dart native gộp sai oneOf. Direct Dart/build deps pin ở template, transitive lock trong library sinh riêng; không đổi app manifests/lockfiles. Không cần tải thêm.",
+  "risk": "Contract ảnh hưởng TS/Dart/sync: cần compatibility và focused round-trip thực tế bằng công cụ sẵn có; chưa mutation DB/scoring/quyền",
+  "checks": ["Backend schema validation/export deterministic, valid/invalid contract input and immutable identity semantics", "Generator proof nullable/union/enum/version/typed errors; TypeScript typecheck and Dart analyze plus focused serialization/HTTP scenarios as available", "Generated diff/reproducibility and scope inspection; no unit tests/checker/new test framework/independent reviewer"],
+  "done": "Backend typed source, exported contract and generated client compatibility proven; no false runtime/business readiness claim",
+  "resume": "Stop before downloads or dependent edits when dependency missing; manual generator acquisition then preflight/proof; no automatic upgrades or task beyond T-08"
+}

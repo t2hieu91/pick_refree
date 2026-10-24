@@ -1,0 +1,9 @@
+{
+  "pubName": "pickle_referee_api",
+  "pubVersion": "0.1.0",
+  "pubPublishTo": "none",
+  "hideGenerationTimestamp": true,
+  "legacyDiscriminatorBehavior": false,
+  "serializationLibrary": "built_value",
+  "disallowAdditionalPropertiesIfNotPresent": false
+}

@@ -1,0 +1,2381 @@
+{
+  "components": {
+    "schemas": {
+      "AcceptedReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_at": {
+            "format": "date-time",
+            "title": "Accepted At",
+            "type": "string"
+          },
+          "accepted_match_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Accepted Match Revision",
+            "type": "integer"
+          },
+          "accepted_recovery_generation": {
+            "format": "uuid4",
+            "title": "Accepted Recovery Generation",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "writer_epoch_at_acceptance": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch At Acceptance",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "accepted_recovery_generation",
+          "match_id",
+          "event_seq",
+          "writer_epoch_at_acceptance",
+          "accepted_match_revision",
+          "accepted_at",
+          "fingerprint"
+        ],
+        "title": "AcceptedReceipt",
+        "type": "object"
+      },
+      "ApiError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "contract_version": {
+            "const": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "correlation_id": {
+            "format": "uuid4",
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "POLICY": "#/components/schemas/PolicyDetails",
+                    "RECOVERY": "#/components/schemas/RecoveryDetails",
+                    "REVISION": "#/components/schemas/RevisionDetails",
+                    "SEQUENCE": "#/components/schemas/SequenceDetails",
+                    "TRANSITION": "#/components/schemas/TransitionDetails",
+                    "VALIDATION": "#/components/schemas/ValidationDetails"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/RevisionDetails"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SequenceDetails"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PolicyDetails"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ValidationDetails"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecoveryDetails"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TransitionDetails"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "message_key": {
+            "pattern": "^[a-z][a-z0-9_.]*$",
+            "title": "Message Key",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Params",
+            "type": "object"
+          }
+        },
+        "required": [
+          "contract_version",
+          "code",
+          "message_key",
+          "params",
+          "correlation_id",
+          "details"
+        ],
+        "title": "ApiError",
+        "type": "object"
+      },
+      "CorrectionCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "STATE_CORRECTION_APPLIED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/CorrectionPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "CorrectionCandidate",
+        "type": "object"
+      },
+      "CorrectionPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_refs": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/MatchState"
+          }
+        },
+        "required": [
+          "state",
+          "reason",
+          "evidence_refs"
+        ],
+        "title": "CorrectionPayload",
+        "type": "object"
+      },
+      "EndChangeCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "END_CHANGE_CONFIRMED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/EndChangePayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "EndChangeCandidate",
+        "type": "object"
+      },
+      "EndChangePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "game_number": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Game Number",
+            "type": "integer"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "team_a_end_after": {
+            "enum": [
+              "END_A",
+              "END_B"
+            ],
+            "title": "Team A End After",
+            "type": "string"
+          },
+          "team_a_end_before": {
+            "enum": [
+              "END_A",
+              "END_B"
+            ],
+            "title": "Team A End Before",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_number",
+          "team_a_end_before",
+          "team_a_end_after",
+          "reason"
+        ],
+        "title": "EndChangePayload",
+        "type": "object"
+      },
+      "ErrorCode": {
+        "enum": [
+          "AUTH_REQUIRED",
+          "FORBIDDEN",
+          "VALIDATION_FAILED",
+          "REVISION_CONFLICT",
+          "POLICY_NOT_CONFIGURED",
+          "MATCH_NOT_OFFLINE_READY",
+          "OWNERSHIP_REVOKED",
+          "MISSING_SEQUENCE",
+          "EVENT_ID_PAYLOAD_MISMATCH",
+          "INVALID_TRANSITION",
+          "UNSUPPORTED_VERSION",
+          "DEPENDENCY_LOCKED",
+          "RECOVERY_RECONCILIATION_REQUIRED",
+          "REANCHOR_REQUIRED",
+          "LOG_SEALED",
+          "IDEMPOTENCY_KEY_REUSED",
+          "IMPACT_PREVIEW_STALE",
+          "RESET_REQUIRED"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      },
+      "ExecutionHead": {
+        "additionalProperties": false,
+        "properties": {
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "match_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Match Revision",
+            "type": "integer"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recovery_generation",
+          "match_id",
+          "writer_epoch",
+          "event_seq",
+          "match_revision"
+        ],
+        "title": "ExecutionHead",
+        "type": "object"
+      },
+      "GameScore": {
+        "additionalProperties": false,
+        "properties": {
+          "game_number": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Game Number",
+            "type": "integer"
+          },
+          "team_a_score": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Team A Score",
+            "type": "integer"
+          },
+          "team_b_score": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Team B Score",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "game_number",
+          "team_a_score",
+          "team_b_score"
+        ],
+        "title": "GameScore",
+        "type": "object"
+      },
+      "GameSetup": {
+        "additionalProperties": false,
+        "properties": {
+          "first_serving_team_id": {
+            "format": "uuid4",
+            "title": "First Serving Team Id",
+            "type": "string"
+          },
+          "game_number": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Game Number",
+            "type": "integer"
+          },
+          "starting_server_a": {
+            "format": "uuid4",
+            "title": "Starting Server A",
+            "type": "string"
+          },
+          "starting_server_b": {
+            "format": "uuid4",
+            "title": "Starting Server B",
+            "type": "string"
+          },
+          "team_a_end": {
+            "enum": [
+              "END_A",
+              "END_B"
+            ],
+            "title": "Team A End",
+            "type": "string"
+          }
+        },
+        "required": [
+          "game_number",
+          "starting_server_a",
+          "starting_server_b",
+          "first_serving_team_id",
+          "team_a_end"
+        ],
+        "title": "GameSetup",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "service": {
+            "const": "backend",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "MatchState": {
+        "additionalProperties": false,
+        "description": "Coherent transport state, not a substitute for engine validation.",
+        "properties": {
+          "game_phase": {
+            "enum": [
+              "SETUP",
+              "READY",
+              "PLAYING",
+              "FINISHED"
+            ],
+            "title": "Game Phase",
+            "type": "string"
+          },
+          "game_scores": {
+            "items": {
+              "$ref": "#/components/schemas/GameScore"
+            },
+            "title": "Game Scores",
+            "type": "array"
+          },
+          "game_setup": {
+            "$ref": "#/components/schemas/GameSetup"
+          },
+          "interruption": {
+            "enum": [
+              "NONE",
+              "PAUSED",
+              "TIMEOUT",
+              "CHANGE_ENDS_PENDING",
+              "BETWEEN_GAMES"
+            ],
+            "title": "Interruption",
+            "type": "string"
+          },
+          "lifecycle": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "FINISHED"
+            ],
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "receiver_player_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Player Id"
+          },
+          "server_number": {
+            "anyOf": [
+              {
+                "maximum": 2,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server Number"
+          },
+          "server_player_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server Player Id"
+          },
+          "serving_team_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Team Id"
+          },
+          "team_a_end": {
+            "enum": [
+              "END_A",
+              "END_B"
+            ],
+            "title": "Team A End",
+            "type": "string"
+          },
+          "team_a_right_player_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team A Right Player Id"
+          },
+          "team_b_right_player_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team B Right Player Id"
+          },
+          "timeouts_used_a": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Timeouts Used A",
+            "type": "integer"
+          },
+          "timeouts_used_b": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Timeouts Used B",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lifecycle",
+          "game_phase",
+          "interruption",
+          "game_setup",
+          "game_scores",
+          "serving_team_id",
+          "server_player_id",
+          "receiver_player_id",
+          "server_number",
+          "team_a_right_player_id",
+          "team_b_right_player_id",
+          "team_a_end",
+          "timeouts_used_a",
+          "timeouts_used_b"
+        ],
+        "title": "MatchState",
+        "type": "object"
+      },
+      "PauseEndCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "PAUSE_ENDED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/TimerEndPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "PauseEndCandidate",
+        "type": "object"
+      },
+      "PauseStartCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "PAUSE_STARTED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ReasonPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "PauseStartCandidate",
+        "type": "object"
+      },
+      "PolicyDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "decision_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Decision Ids",
+            "type": "array"
+          },
+          "kind": {
+            "const": "POLICY",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "decision_ids"
+        ],
+        "title": "PolicyDetails",
+        "type": "object"
+      },
+      "ProcessingStatus": {
+        "enum": [
+          "ACCEPTED",
+          "DUPLICATE",
+          "REANCHOR_REQUIRED",
+          "REJECTED",
+          "REVIEW_REQUIRED"
+        ],
+        "title": "ProcessingStatus",
+        "type": "string"
+      },
+      "RallyCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "RALLY_WON",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/RallyPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "RallyCandidate",
+        "type": "object"
+      },
+      "RallyPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "winning_team_id": {
+            "format": "uuid4",
+            "title": "Winning Team Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "winning_team_id"
+        ],
+        "title": "RallyPayload",
+        "type": "object"
+      },
+      "ReasonPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "ReasonPayload",
+        "type": "object"
+      },
+      "RecoveryDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "current_generation": {
+            "format": "uuid4",
+            "title": "Current Generation",
+            "type": "string"
+          },
+          "kind": {
+            "const": "RECOVERY",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "current_generation"
+        ],
+        "title": "RecoveryDetails",
+        "type": "object"
+      },
+      "ReplayCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "REPLAY_RECORDED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ReasonPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "ReplayCandidate",
+        "type": "object"
+      },
+      "RevisionDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "current_head": {
+            "$ref": "#/components/schemas/ExecutionHead"
+          },
+          "kind": {
+            "const": "REVISION",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "current_head"
+        ],
+        "title": "RevisionDetails",
+        "type": "object"
+      },
+      "SequenceDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Expected Event Seq",
+            "type": "integer"
+          },
+          "kind": {
+            "const": "SEQUENCE",
+            "title": "Kind",
+            "type": "string"
+          },
+          "received_event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Received Event Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "expected_event_seq",
+          "received_event_seq"
+        ],
+        "title": "SequenceDetails",
+        "type": "object"
+      },
+      "SetupCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "GAME_SETUP_RECORDED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/SetupPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "SetupCandidate",
+        "type": "object"
+      },
+      "SetupPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "setup": {
+            "$ref": "#/components/schemas/GameSetup"
+          }
+        },
+        "required": [
+          "setup"
+        ],
+        "title": "SetupPayload",
+        "type": "object"
+      },
+      "StartCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "GAME_STARTED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/SetupPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "StartCandidate",
+        "type": "object"
+      },
+      "SubmitCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "SUBMIT_RESULT",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/SubmitPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "SubmitCandidate",
+        "type": "object"
+      },
+      "SubmitPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Confirmed Event Seq",
+            "type": "integer"
+          },
+          "game_scores": {
+            "items": {
+              "$ref": "#/components/schemas/GameScore"
+            },
+            "title": "Game Scores",
+            "type": "array"
+          },
+          "winning_team_id": {
+            "format": "uuid4",
+            "title": "Winning Team Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "confirmed_event_seq",
+          "game_scores",
+          "winning_team_id"
+        ],
+        "title": "SubmitPayload",
+        "type": "object"
+      },
+      "TimeoutEndCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "TIMEOUT_ENDED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/TimerEndPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "TimeoutEndCandidate",
+        "type": "object"
+      },
+      "TimeoutStartCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "TIMEOUT_STARTED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/TimeoutStartPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "TimeoutStartCandidate",
+        "type": "object"
+      },
+      "TimeoutStartPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "team_id": {
+            "format": "uuid4",
+            "title": "Team Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "team_id",
+          "started_at"
+        ],
+        "title": "TimeoutStartPayload",
+        "type": "object"
+      },
+      "TimerEndPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "ended_at": {
+            "format": "date-time",
+            "title": "Ended At",
+            "type": "string"
+          },
+          "start_event_id": {
+            "format": "uuid4",
+            "title": "Start Event Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_event_id",
+          "ended_at"
+        ],
+        "title": "TimerEndPayload",
+        "type": "object"
+      },
+      "TransitionDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "event_type": {
+            "minLength": 1,
+            "title": "Event Type",
+            "type": "string"
+          },
+          "kind": {
+            "const": "TRANSITION",
+            "title": "Kind",
+            "type": "string"
+          },
+          "reason_code": {
+            "minLength": 1,
+            "title": "Reason Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "event_type",
+          "reason_code"
+        ],
+        "title": "TransitionDetails",
+        "type": "object"
+      },
+      "UndoCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "anchor_event_seq_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq At Creation",
+            "type": "integer"
+          },
+          "base_match_revision_at_creation": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision At Creation",
+            "type": "integer"
+          },
+          "client_created_at": {
+            "format": "date-time",
+            "title": "Client Created At",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid4",
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Event Seq",
+            "type": "integer"
+          },
+          "event_type": {
+            "const": "UNDO_APPLIED",
+            "title": "Event Type",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/UndoPayload"
+          },
+          "payload_version": {
+            "const": "1",
+            "title": "Payload Version",
+            "type": "string"
+          },
+          "recovery_generation_at_creation": {
+            "format": "uuid4",
+            "title": "Recovery Generation At Creation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "recovery_generation_at_creation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "event_seq",
+          "writer_epoch",
+          "device_id",
+          "actor_id",
+          "payload_version",
+          "base_match_revision_at_creation",
+          "anchor_event_seq_at_creation",
+          "client_created_at",
+          "event_type",
+          "payload"
+        ],
+        "title": "UndoCandidate",
+        "type": "object"
+      },
+      "UndoPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "target_event_id": {
+            "format": "uuid4",
+            "title": "Target Event Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_event_id",
+          "reason"
+        ],
+        "title": "UndoPayload",
+        "type": "object"
+      },
+      "UploadCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor_event_seq": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Anchor Event Seq",
+            "type": "integer"
+          },
+          "anchor_receipt_or_snapshot_id": {
+            "format": "uuid4",
+            "title": "Anchor Receipt Or Snapshot Id",
+            "type": "string"
+          },
+          "base_match_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "title": "Base Match Revision",
+            "type": "integer"
+          },
+          "candidates": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "END_CHANGE_CONFIRMED": "#/components/schemas/EndChangeCandidate",
+                  "GAME_SETUP_RECORDED": "#/components/schemas/SetupCandidate",
+                  "GAME_STARTED": "#/components/schemas/StartCandidate",
+                  "PAUSE_ENDED": "#/components/schemas/PauseEndCandidate",
+                  "PAUSE_STARTED": "#/components/schemas/PauseStartCandidate",
+                  "RALLY_WON": "#/components/schemas/RallyCandidate",
+                  "REPLAY_RECORDED": "#/components/schemas/ReplayCandidate",
+                  "STATE_CORRECTION_APPLIED": "#/components/schemas/CorrectionCandidate",
+                  "SUBMIT_RESULT": "#/components/schemas/SubmitCandidate",
+                  "TIMEOUT_ENDED": "#/components/schemas/TimeoutEndCandidate",
+                  "TIMEOUT_STARTED": "#/components/schemas/TimeoutStartCandidate",
+                  "UNDO_APPLIED": "#/components/schemas/UndoCandidate"
+                },
+                "propertyName": "event_type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SetupCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/StartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/RallyCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/ReplayCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/TimeoutStartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/TimeoutEndCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/PauseStartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/PauseEndCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/EndChangeCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/UndoCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/CorrectionCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmitCandidate"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "contract_version": {
+            "const": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "device_id": {
+            "format": "uuid4",
+            "title": "Device Id",
+            "type": "string"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "contract_version",
+          "recovery_generation",
+          "match_id",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "writer_epoch",
+          "device_id",
+          "base_match_revision",
+          "anchor_event_seq",
+          "anchor_receipt_or_snapshot_id",
+          "candidates"
+        ],
+        "title": "UploadCommand",
+        "type": "object"
+      },
+      "UploadResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_receipts": {
+            "items": {
+              "$ref": "#/components/schemas/AcceptedReceipt"
+            },
+            "title": "Accepted Receipts",
+            "type": "array"
+          },
+          "contract_version": {
+            "const": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "current_head": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionHead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApiError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "processing_status": {
+            "$ref": "#/components/schemas/ProcessingStatus"
+          }
+        },
+        "required": [
+          "contract_version",
+          "accepted_receipts",
+          "processing_status",
+          "current_head",
+          "error"
+        ],
+        "title": "UploadResponse",
+        "type": "object"
+      },
+      "ValidationDetails": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "kind": {
+            "const": "VALIDATION",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "issues"
+        ],
+        "title": "ValidationDetails",
+        "type": "object"
+      },
+      "ValidationIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "path": {
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code"
+        ],
+        "title": "ValidationIssue",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Pickle Referee API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Process liveness only; does not claim database/schema readiness.",
+        "operationId": "get_health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  },
+  "x-wire-contract-version": "1"
+}

@@ -6,7 +6,7 @@
     "sha256": "e808886df8c598a36dbb4be115ca6961fdc9db3a27efde1cf5038d32c655d08a"
   },
   "authority_ref": "docs/decisions/AUTH-20261022-P0-01.md",
-  "source_status_rules": "Source requirements retain original context; current decision status follows explicit recorded user confirmation. Only OPEN-10 has new approval, supported by DEC-OPEN10-20261022; all other OPEN remain unresolved.",
+  "source_status_rules": "Current decisions: OPEN-10 stack; OPEN-02/03 latest human first-to selected cap11/15/21, win_by1, superseding prior win-by2/no-cap. Other OPEN unresolved; original source text and prior decision remain historical.",
   "clarifications": [
     "OPEN-15 includes physical end change, timeout, game/match end and official result Undo boundaries",
     "OPEN-04/15 stay open despite manual correction requirement",
@@ -28,27 +28,111 @@
     },
     {
       "decision_id": "OPEN-02",
-      "status": "OPEN",
+      "status": "APPROVED",
       "question": "Thể thức ván P0: 1 game/Best of 3/Best of 5; game 11/15/21 cho từng nội dung",
       "impact": "Config/engine/test",
       "source_ref": "requirement.md section 18",
       "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
-      "approved_value": null,
-      "approved_by": null,
+      "approved_value": {
+        "scope": "Single-game Side-out doubles; each match chooses one target/cap",
+        "format": "SINGLE_GAME",
+        "games_to_win": 1,
+        "allowed_target_scores": [
+          11,
+          15,
+          21
+        ],
+        "win_by": 1,
+        "score_cap_equals_target": true,
+        "first_to_target_wins": true,
+        "best_of_or_rally_approved": false
+      },
+      "approved_by": "human user",
       "approved_at_utc": null,
-      "confirmation_source": null
+      "confirmation_source": "docs/decisions/DEC-T09-FIRST-TO-CAP-20261024.md",
+      "confirmation_date": "2026-10-24",
+      "confirmation_timestamp_precision": "DATE_ONLY",
+      "recorded_at_utc": "2026-10-24T15:53:41.035368Z",
+      "decision_history": [
+        {
+          "decision_id": "OPEN-02",
+          "status": "APPROVED",
+          "question": "Thể thức ván P0: 1 game/Best of 3/Best of 5; game 11/15/21 cho từng nội dung",
+          "impact": "Config/engine/test",
+          "source_ref": "requirement.md section 18",
+          "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+          "approved_value": {
+            "scope": "SINGLE_GAME_11_SIDEOUT_WIN_BY_2_NO_CAP only",
+            "format": "SINGLE_GAME",
+            "games_to_win": 1,
+            "target_score": 11,
+            "scoring": "SIDE_OUT_DOUBLES",
+            "win_by": 2,
+            "score_cap": null,
+            "other_formats_approved": false
+          },
+          "approved_by": "human user",
+          "approved_at_utc": null,
+          "confirmation_source": "docs/decisions/DEC-T09-FORMAT-20261024.md",
+          "confirmation_date": "2026-10-24",
+          "confirmation_timestamp_precision": "DATE_ONLY",
+          "recorded_at_utc": "2026-10-24T15:22:25.984975Z"
+        }
+      ]
     },
     {
       "decision_id": "OPEN-03",
-      "status": "OPEN",
+      "status": "APPROVED",
       "question": "Có cho thắng cách biệt 1 theo điều lệ địa phương, ngưỡng trần điểm không?",
       "impact": "Khác luật USA Pickleball mặc định",
       "source_ref": "requirement.md section 18",
       "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
-      "approved_value": null,
-      "approved_by": null,
+      "approved_value": {
+        "scope": "Single-game Side-out doubles; each match chooses one target/cap",
+        "format": "SINGLE_GAME",
+        "games_to_win": 1,
+        "allowed_target_scores": [
+          11,
+          15,
+          21
+        ],
+        "win_by": 1,
+        "score_cap_equals_target": true,
+        "first_to_target_wins": true,
+        "best_of_or_rally_approved": false
+      },
+      "approved_by": "human user",
       "approved_at_utc": null,
-      "confirmation_source": null
+      "confirmation_source": "docs/decisions/DEC-T09-FIRST-TO-CAP-20261024.md",
+      "confirmation_date": "2026-10-24",
+      "confirmation_timestamp_precision": "DATE_ONLY",
+      "recorded_at_utc": "2026-10-24T15:53:41.035368Z",
+      "decision_history": [
+        {
+          "decision_id": "OPEN-03",
+          "status": "APPROVED",
+          "question": "Có cho thắng cách biệt 1 theo điều lệ địa phương, ngưỡng trần điểm không?",
+          "impact": "Khác luật USA Pickleball mặc định",
+          "source_ref": "requirement.md section 18",
+          "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
+          "approved_value": {
+            "scope": "SINGLE_GAME_11_SIDEOUT_WIN_BY_2_NO_CAP only",
+            "format": "SINGLE_GAME",
+            "games_to_win": 1,
+            "target_score": 11,
+            "scoring": "SIDE_OUT_DOUBLES",
+            "win_by": 2,
+            "score_cap": null,
+            "other_formats_approved": false
+          },
+          "approved_by": "human user",
+          "approved_at_utc": null,
+          "confirmation_source": "docs/decisions/DEC-T09-FORMAT-20261024.md",
+          "confirmation_date": "2026-10-24",
+          "confirmation_timestamp_precision": "DATE_ONLY",
+          "recorded_at_utc": "2026-10-24T15:22:25.984975Z"
+        }
+      ]
     },
     {
       "decision_id": "OPEN-04",

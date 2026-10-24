@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pick-referee.invalid/contracts/scoring/state-v2.schema.json",
+  "title": "Full golden scoring snapshot v2: first-to selected cap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "state_version",
+    "execution",
+    "timer",
+    "end_change",
+    "winner_team_id",
+    "score_call",
+    "positions",
+    "profile_id"
+  ],
+  "properties": {
+    "state_version": {
+      "const": "2"
+    },
+    "execution": {
+      "$ref": "../api/openapi.json#/components/schemas/MatchState",
+      "properties": {
+        "game_setup": {
+          "properties": {
+            "game_number": {
+              "const": 1
+            }
+          }
+        },
+        "game_scores": {
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "properties": {
+              "game_number": {
+                "const": 1
+              }
+            }
+          }
+        },
+        "timeouts_used_a": {
+          "maximum": 3
+        },
+        "timeouts_used_b": {
+          "maximum": 3
+        }
+      }
+    },
+    "timer": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "team_id",
+            "start_event_id",
+            "started_at",
+            "duration_seconds"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "STANDARD",
+                "END_CHANGE",
+                "PAUSE"
+              ]
+            },
+            "team_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid4"
+            },
+            "start_event_id": {
+              "type": "string",
+              "format": "uuid4"
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "duration_seconds": {
+              "enum": [
+                60,
+                null
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "end_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "pending",
+        "completed"
+      ],
+      "properties": {
+        "threshold": {
+          "enum": [
+            6,
+            8,
+            11
+          ]
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "not": {
+        "properties": {
+          "pending": {
+            "const": true
+          },
+          "completed": {
+            "const": true
+          }
+        }
+      }
+    },
+    "winner_team_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid4"
+    },
+    "score_call": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+-[0-9]+-[12]$"
+    },
+    "positions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "team_a_right",
+        "team_a_left",
+        "team_b_right",
+        "team_b_left"
+      ],
+      "properties": {
+        "team_a_right": {
+          "type": "string",
+          "format": "uuid4"
+        },
+        "team_a_left": {
+          "type": "string",
+          "format": "uuid4"
+        },
+        "team_b_right": {
+          "type": "string",
+          "format": "uuid4"
+        },
+        "team_b_left": {
+          "type": "string",
+          "format": "uuid4"
+        }
+      }
+    },
+    "profile_id": {
+      "enum": [
+        "SINGLE_GAME_11_SIDEOUT_FIRST_TO_CAP",
+        "SINGLE_GAME_15_SIDEOUT_FIRST_TO_CAP",
+        "SINGLE_GAME_21_SIDEOUT_FIRST_TO_CAP"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "lifecycle": {
+                "const": "FINISHED"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "winner_team_id": {
+            "type": "string"
+          },
+          "score_call": {
+            "type": "null"
+          },
+          "timer": {
+            "type": "null"
+          },
+          "execution": {
+            "properties": {
+              "game_phase": {
+                "const": "FINISHED"
+              },
+              "serving_team_id": {
+                "type": "null"
+              },
+              "server_player_id": {
+                "type": "null"
+              },
+              "receiver_player_id": {
+                "type": "null"
+              },
+              "server_number": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "winner_team_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "SINGLE_GAME_11_SIDEOUT_FIRST_TO_CAP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "timeouts_used_a": {
+                "maximum": 2
+              },
+              "timeouts_used_b": {
+                "maximum": 2
+              },
+              "game_scores": {
+                "items": {
+                  "properties": {
+                    "team_a_score": {
+                      "maximum": 11
+                    },
+                    "team_b_score": {
+                      "maximum": 11
+                    }
+                  },
+                  "not": {
+                    "properties": {
+                      "team_a_score": {
+                        "const": 11
+                      },
+                      "team_b_score": {
+                        "const": 11
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "end_change": {
+            "properties": {
+              "threshold": {
+                "const": 6
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "lifecycle": {
+                      "const": "FINISHED"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "team_a_score": {
+                                "const": 11
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "team_b_score": {
+                                "const": 11
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "properties": {
+                          "team_a_score": {
+                            "maximum": 10
+                          },
+                          "team_b_score": {
+                            "maximum": 10
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "SINGLE_GAME_15_SIDEOUT_FIRST_TO_CAP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "timeouts_used_a": {
+                "maximum": 2
+              },
+              "timeouts_used_b": {
+                "maximum": 2
+              },
+              "game_scores": {
+                "items": {
+                  "properties": {
+                    "team_a_score": {
+                      "maximum": 15
+                    },
+                    "team_b_score": {
+                      "maximum": 15
+                    }
+                  },
+                  "not": {
+                    "properties": {
+                      "team_a_score": {
+                        "const": 15
+                      },
+                      "team_b_score": {
+                        "const": 15
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "end_change": {
+            "properties": {
+              "threshold": {
+                "const": 8
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "lifecycle": {
+                      "const": "FINISHED"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "team_a_score": {
+                                "const": 15
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "team_b_score": {
+                                "const": 15
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "properties": {
+                          "team_a_score": {
+                            "maximum": 14
+                          },
+                          "team_b_score": {
+                            "maximum": 14
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "SINGLE_GAME_21_SIDEOUT_FIRST_TO_CAP"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "timeouts_used_a": {
+                "maximum": 3
+              },
+              "timeouts_used_b": {
+                "maximum": 3
+              },
+              "game_scores": {
+                "items": {
+                  "properties": {
+                    "team_a_score": {
+                      "maximum": 21
+                    },
+                    "team_b_score": {
+                      "maximum": 21
+                    }
+                  },
+                  "not": {
+                    "properties": {
+                      "team_a_score": {
+                        "const": 21
+                      },
+                      "team_b_score": {
+                        "const": 21
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "end_change": {
+            "properties": {
+              "threshold": {
+                "const": 11
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "lifecycle": {
+                      "const": "FINISHED"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "team_a_score": {
+                                "const": 21
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "team_b_score": {
+                                "const": 21
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "execution": {
+                  "properties": {
+                    "game_scores": {
+                      "items": {
+                        "properties": {
+                          "team_a_score": {
+                            "maximum": 20
+                          },
+                          "team_b_score": {
+                            "maximum": 20
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
