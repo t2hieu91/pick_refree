@@ -1,0 +1,61 @@
+{
+  "task_id": "T-04.18",
+  "status": "PASSED",
+  "observed_at_utc": "2026-10-24T04:16:13.608931+00:00",
+  "facts": {
+    "offline_backend_restored": true,
+    "offline_web_restored": true,
+    "focused_smokes_passed": true,
+    "outside_destination_rejected": true,
+    "manual_inputs_unchanged": true,
+    "task_id": "T-04.18",
+    "network_downloads": false,
+    "android_verification": "SKIPPED_BY_USER",
+    "custom_checker_run": false
+  },
+  "native_commands": [
+    {
+      "pid": 10032,
+      "returncode": 1,
+      "expected_returncode": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "430d7039126732e407135f1897b59f819bab85d2725665e03b9e0505fb2f9ad5",
+      "finished_at_utc": "2026-10-24T04:15:00.632464+00:00"
+    },
+    {
+      "pid": 15388,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "f244d83c7226125617b6ed5e9254a4d60d9e98db7b3f4630e93fe494a25f41e5",
+      "stderr_sha256": "14a115d815fe885c53e4b699f24f77b6b65a80bd78315446c1680323ae2767bf",
+      "finished_at_utc": "2026-10-24T04:15:09.422698+00:00"
+    },
+    {
+      "pid": 1472,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "7ed44789ab6cc99ac9d3189f3d62ae0afac6158e18b0d9c69eec356e0c4622fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:15:16.199507+00:00"
+    },
+    {
+      "pid": 8332,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "3586fec0cccb273e193d3225e4dec8b140386cf19bcf7b92efece1eda162121e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:16:12.085025+00:00"
+    },
+    {
+      "pid": 12368,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "e4b11e4d228446fa0c4c9d73f08975ed94ec70d65494c874504259313ae42130",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:16:12.797581+00:00"
+    }
+  ],
+  "output_refs": [
+    "infra/scripts/bootstrap.ps1"
+  ]
+}

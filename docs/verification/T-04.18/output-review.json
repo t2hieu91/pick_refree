@@ -1,0 +1,123 @@
+{
+  "result": "APPROVED_T04_COMPLETION_OUTPUT",
+  "task_id": "T-04.18",
+  "reviewer": "/root/t04_reviewer",
+  "manifest_sha256": "18ccd6ea3a52510b48288f59ead2a540d02a5f82fbc7d3faac89a0162960252a",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.18/result.json",
+      "sha256": "21851a26d5d487d458b712432c4779bfe85b6847facfd76089b2baeeb44fe5bf"
+    },
+    {
+      "path": "infra/scripts/bootstrap.ps1",
+      "sha256": "8208b81f32f6afa3e15359c3006c5b17ddfbd5c132b97df855716ccceec861b8"
+    },
+    {
+      "path": "infra/toolchain/backend.requirements.lock",
+      "sha256": "2e972de706166c5147688e860aaef543831b0a69f1fe988ad4bbfe53b1da978d"
+    },
+    {
+      "path": "infra/toolchain/web/package-lock.json",
+      "sha256": "c73086390db0af33b011edec91b359bbb794927a13c30a3d11e1ae8cc892264a"
+    },
+    {
+      "path": ".tools/t04-completion/bootstrap-web/package-lock.json",
+      "sha256": "c73086390db0af33b011edec91b359bbb794927a13c30a3d11e1ae8cc892264a"
+    },
+    {
+      "path": ".tools/t04-completion/bootstrap-web/package.json",
+      "sha256": "354e2c1f723f548ca4de7ed7f81f84ffd6584d33393c3851002e45f962dcdb29"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-exit-001.json",
+      "sha256": "05d652bd3c9be9115a58527b42df8bc1d15a91c98381dd5d8c78a397c02b9b98"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-exit-002.json",
+      "sha256": "62d490c85254291dadc587b08ec901f07a9d36aee9f9ba8c34025f515ee61a04"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-exit-003.json",
+      "sha256": "1eaf495610ea36c5e50b56f9f6752ff3713e9c8f6a6438f8098a9346718ffff0"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-exit-004.json",
+      "sha256": "61a8e25ffeb1f1242d6d193686981bc8c1e267cdf60c89376ade6d7dcd899498"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-exit-005.json",
+      "sha256": "cc577a1546796c397c406fa90399650862beb473a5a093605d5309b478e13fe6"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-start-001.json",
+      "sha256": "1e4815a6852282d297e0878f04a69c37f439f360d8e8ac5671717b75cd637f6a"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-start-002.json",
+      "sha256": "c61112851675d54a3bb955c76e554ff15919550532abec3b12ccd97883d1194b"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-start-003.json",
+      "sha256": "dfcd25731001f7bec4ca5f9b7458a6c038b2a3fec91833d126a52dce98a49192"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-start-004.json",
+      "sha256": "c5ea37641311f0dd5366bcda52e08f4a688b15a553ea7035c9f3c023a838eb89"
+    },
+    {
+      "path": "docs/verification/T-04.18/native-start-005.json",
+      "sha256": "06c1540ca60269be49378dd04e3dc1b863ef67ac8dafb7b512cbee6dfbb99007"
+    },
+    {
+      "path": "docs/verification/T-04.18/stderr-001.txt",
+      "sha256": "430d7039126732e407135f1897b59f819bab85d2725665e03b9e0505fb2f9ad5"
+    },
+    {
+      "path": "docs/verification/T-04.18/stderr-002.txt",
+      "sha256": "14a115d815fe885c53e4b699f24f77b6b65a80bd78315446c1680323ae2767bf"
+    },
+    {
+      "path": "docs/verification/T-04.18/stderr-003.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.18/stderr-004.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.18/stderr-005.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.18/stdout-001.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.18/stdout-002.txt",
+      "sha256": "f244d83c7226125617b6ed5e9254a4d60d9e98db7b3f4630e93fe494a25f41e5"
+    },
+    {
+      "path": "docs/verification/T-04.18/stdout-003.txt",
+      "sha256": "7ed44789ab6cc99ac9d3189f3d62ae0afac6158e18b0d9c69eec356e0c4622fa"
+    },
+    {
+      "path": "docs/verification/T-04.18/stdout-004.txt",
+      "sha256": "3586fec0cccb273e193d3225e4dec8b140386cf19bcf7b92efece1eda162121e"
+    },
+    {
+      "path": "docs/verification/T-04.18/stdout-005.txt",
+      "sha256": "e4b11e4d228446fa0c4c9d73f08975ed94ec70d65494c874504259313ae42130"
+    }
+  ],
+  "checks": [
+    "Actual5native PID/exits/rawhashes reviewed; expectednegative001 rejectsout-of-bound destination with exit1 and backendroot remainsabsent;002..005actual0.",
+    "Fresh backend restored30installedversions exactly equal hashlock; focusedbackendHTTP200/422/binarydriver/SQLcompile smokeactualPASS.",
+    "FreshWeb package/lock byteequalreference, actual13installeddirectversions match exactpackage; SSR/vi-en/Query smokeactualPASS.",
+    "All pinnedoriginal/manual/tool/sourceinputs unchanged; uv no-index/offline/require-hashes and npmci offline/ignore-scripts receipts reviewed."
+  ],
+  "limits": [
+    "Reference-environment offline restore proof, no actualT05applicationrestores/databaseconnection/LAN/device/browserworkflow proof.",
+    "Negative001 intentionallyexpected1, not unhandledfailure; no repair/retry/download.",
+    "Android/customcheckeruserexceptions retained; parent stillawaitsdoctor/doc/rootreview."
+  ]
+}

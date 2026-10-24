@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\node-24.19.0\\node-v24.19.0-win-x64\\node.exe",
+    "D:\\Projects\\pick_refree\\.tools\\t04-completion\\bootstrap-web\\smoke.mjs"
+  ],
+  "cwd": "D:\\Projects\\pick_refree\\.tools\\t04-completion\\bootstrap-web",
+  "pid": 12368,
+  "started_at_utc": "2026-10-24T04:16:12.088997+00:00"
+}

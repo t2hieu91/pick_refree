@@ -1,0 +1,42 @@
+{
+  "task_id": "T-04.10",
+  "attempt_id": "T-04.10-A03",
+  "definition_revision": 2,
+  "saved_at_utc": "2026-10-24T02:52:02.418372Z",
+  "status": "VERIFIED",
+  "acceptance_kind": "METADATA_ACCEPTANCE_ONLY_NO_INSTALLER_EXECUTION",
+  "historical_A01_A02_status": "FAILED",
+  "historical_A02_initdb_exit": 0,
+  "historical_A02_ACL_helper_exit": 1,
+  "archive_refs": {
+    "state": "docs/checkpoints/T-04.10/accept-state-before-r170.json",
+    "task": "docs/checkpoints/T-04.10/accept-prior-task.json",
+    "manifest": "docs/checkpoints/T-04.10/accept-prior-manifest.json"
+  },
+  "last_completed_step": "Independent review accepts current manual installed outcome; historical A01/A02 FAILED and initdb0/ACLhelper1 retained",
+  "next_safe_action": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.10/manifest-review-001.json",
+    "docs/verification/T-04.10/failure.json",
+    "docs/verification/T-04.10/failure-review-001.json",
+    "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
+    "docs/verification/T-04.10/attempt-002/failure.json",
+    "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json",
+    "docs/verification/T-04.12/result.json",
+    "docs/verification/T-04.12/output-review-001.json",
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/output-review-001.json",
+    "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+    "docs/verification/T-04.10/accept-current-001/acceptance-review-001.json",
+    "docs/checkpoints/T-04.10/accept-state-before-r170.json",
+    "docs/checkpoints/T-04.10/accept-prior-task.json",
+    "docs/checkpoints/T-04.10/accept-prior-manifest.json"
+  ]
+}

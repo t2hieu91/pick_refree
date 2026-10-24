@@ -1,0 +1,7 @@
+{
+  "task_id": "T-04.15",
+  "result": "FAILED_STOP_ASK_USER",
+  "error_type": "AssertionError",
+  "message": "",
+  "no_automatic_retry": true
+}

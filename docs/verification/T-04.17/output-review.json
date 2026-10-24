@@ -1,0 +1,128 @@
+{
+  "result": "APPROVED_T04_COMPLETION_OUTPUT",
+  "task_id": "T-04.17",
+  "attempt_id": "T-04.17-A02",
+  "reviewer": "/root/t04_reviewer",
+  "manifest_sha256": "e9b415389c7bfc76a6dad3997cfb0b3c479b3d0c85e90fce19ea12ec2e6cb444",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.17/result.json",
+      "sha256": "51bae533c5dca71ae6c1412fde24c7fc90d431950d8f37e4b9e2ea2dbcebf63d"
+    },
+    {
+      "path": "infra/toolchain/web/package.json",
+      "sha256": "354e2c1f723f548ca4de7ed7f81f84ffd6584d33393c3851002e45f962dcdb29"
+    },
+    {
+      "path": "infra/toolchain/web/package-lock.json",
+      "sha256": "c73086390db0af33b011edec91b359bbb794927a13c30a3d11e1ae8cc892264a"
+    },
+    {
+      "path": "docs/verification/T-04.17/failure.json",
+      "sha256": "50466ad8201fdb2d8f056d72213bb083a43d0b87ac755293836214ce00d3da72"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-start-001.json",
+      "sha256": "c4638661a30dde57333277b531f681626abbb05c2b72539df662b1f354151480"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-exit-001.json",
+      "sha256": "2800479dd206e10e92991f356743f7e8f1fe7bdd9c8d496a64a7befb543efc51"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-start-002.json",
+      "sha256": "49307871259d85618056cea0bb242b93486f1e097159b165aef383c2e3aee059"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-exit-002.json",
+      "sha256": "74e046682ce09fc04752befcc6de0968ca0937ee68833796209ee472e7455049"
+    },
+    {
+      "path": "docs/verification/T-04.17/stdout-002.txt",
+      "sha256": "c7dbf66bdbd743d58ac303b4746b42f7aedce69bd6c30623e6267c948ac40475"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/recovery-review.json",
+      "sha256": "9febf8cd61493ddf554d1cc85dd9ac41c1d7de37867d946958a782452aa9948b"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/tsconfig-before.json",
+      "sha256": "0bfeb471c22a04eb74d1b57877ee21917c8c4bb1743cadde5576bf14ed6f3ea5"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/tsconfig.json",
+      "sha256": "2f873cfddd452dde3bdb8f3468fffabc4937c46c94dd4bd74026ff28454b469f"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-exit-001.json",
+      "sha256": "bb52b110dfbd39a0dea26860f8d2545277250c3ef647e35d8418a1aa137c4caf"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-exit-002.json",
+      "sha256": "15635838713b31c5e13623d3d549a6648f55312e16a6dc6b6f2e540e0a4d7cf7"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-exit-003.json",
+      "sha256": "e4c8811a15124c8cd96c0d91bd4442a674eec016fc62c70e4323d28db26c1d9f"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-start-001.json",
+      "sha256": "086d46bc0ad350fce07b369961f9f7d275d57dd541ffaed9d8855a393cf10ad6"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-start-002.json",
+      "sha256": "e9b205b79e94a424f49c50725ff959c1085fbc83cc9cc6c03b4bd75d64179819"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/native-start-003.json",
+      "sha256": "4e911983441bebe87d70ffeff97a06c04a3a87ac7c56163a2a24f1c5d42567d6"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stderr-001.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stderr-002.txt",
+      "sha256": "86bfe57b3557c9fa8aa0809b2db42014be3f0a9f94220b6d193151d55aebaf64"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stderr-003.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stdout-001.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stdout-002.txt",
+      "sha256": "e8f3b9f4d46dbd182ba2c1e30d574e5600c993476b5f30b087d3bccebb803a8c"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/stdout-003.txt",
+      "sha256": "e4b11e4d228446fa0c4c9d73f08975ed94ec70d65494c874504259313ae42130"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/dist/assets/index-1ri-ugAB.js",
+      "sha256": "3156599882dc174f37fdef626ad9562dbe8113e5114e9b5c76f7ded88671a80d"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/dist/assets/index-Bnie7LAh.css",
+      "sha256": "508ad6f35d87dac4e9e93e7d0b8caae84c40104a530283fbe4603ab556c474a0"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/dist/index.html",
+      "sha256": "e1be7ec3962dcea5ba6d39ef63e7ac3a53eee7be176336dd655afb977e068ace"
+    }
+  ],
+  "checks": [
+    "Current177/attemptA02 exact;3actualPID/exit0/stdoutstderrhashes checked: TypeScript,Vite8.3.5productionbuild,ReactSSR/vi-en/Queryfocusedsmoke.",
+    "Exacttsconfigbefore/after semanticdelta is only compilerOptions.types=['vite/client']; originalbeforehash matchesreviewpin and immutablebackup.",
+    "Actual distindex/JS/CSS exist and pinned; Vite60modules successful, stderr contains performance timingnotice only.",
+    "Original A01npmrestore0/TS1 TS2882/failure and allimmutable recoverypins retained; no npmrestore replay; referencepackage/lock remains manualinputbyteequal."
+  ],
+  "limits": [
+    "Synthetic Webtypecheck/build/SSR/translation compatibility; browserinteraction/device/LAN/appfeatures not exercised.",
+    "A01TSfailure remains historical, A02distinctapprovedfixture correction; no package/downloadcorruption inferred.",
+    "Android skippedbyuser/customcheckerretired; no download/upgrade/T05 or parentcompletion claim."
+  ]
+}

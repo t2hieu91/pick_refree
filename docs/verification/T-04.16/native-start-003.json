@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\manual-envs\\backend-001\\Scripts\\python.exe",
+    "-B",
+    "D:\\Projects\\pick_refree\\docs\\verification\\T-04-completion\\backend-smoke.py"
+  ],
+  "cwd": "D:\\Projects\\pick_refree",
+  "pid": 3624,
+  "started_at_utc": "2026-10-24T04:03:31.635795+00:00"
+}

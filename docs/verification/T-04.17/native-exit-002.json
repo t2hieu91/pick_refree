@@ -1,0 +1,8 @@
+{
+  "pid": 13596,
+  "returncode": 1,
+  "expected_returncode": 0,
+  "stdout_sha256": "c7dbf66bdbd743d58ac303b4746b42f7aedce69bd6c30623e6267c948ac40475",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finished_at_utc": "2026-10-24T04:05:51.863735+00:00"
+}

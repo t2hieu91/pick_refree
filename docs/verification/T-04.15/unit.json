@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.15",
+  "attempt_id": "T-04.15-A01",
+  "manifest_ref": "contracts/task-manifests/T-04.15.json",
+  "manifest_review_ref": "docs/verification/T-04.15/manifest-review-001.json",
+  "manifest_approval_result": "APPROVED_OFFLINE_BACKEND_WHEEL_AUDIT_ONLY",
+  "claim_from_revision": 171,
+  "claim_state_sha256": "5e7b62d1a048e4d85c07943f7884bf1a33a9831e1077a3757776db78c38a2442",
+  "parent_before_sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045",
+  "parent_after_sha256": "b3fda9ee9ff2ca1c97586dbb2b8b75658b546b76fcc34cfe8b6d19916bae2c0d",
+  "output_refs": [
+    "docs/verification/T-04.15/result.json"
+  ],
+  "execute_next_action": "Run exact reviewed offline candidate wheel audit only; no dependency imports/install/network; stop and ask on any error",
+  "finish_next_action": "T-04.15 complete; wait for explicit next instruction before backend lock/install/smoke or another child; ask before any download"
+}

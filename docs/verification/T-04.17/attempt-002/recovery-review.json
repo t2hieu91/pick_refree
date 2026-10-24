@@ -1,0 +1,133 @@
+{
+  "result": "APPROVED_T0417_VITE_TYPES_RECOVERY",
+  "task_id": "T-04.17",
+  "attempt_id": "T-04.17-A02",
+  "reviewer": "/root/t04_reviewer",
+  "state_revision": 176,
+  "state_sha256": "c624279733cbc55c9751002090f826b2f0aa82679a547c16f87dbadb573bb5bc",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.17-recovery-001.json",
+      "sha256": "e9b415389c7bfc76a6dad3997cfb0b3c479b3d0c85e90fce19ea12ec2e6cb444"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/coordinate.py",
+      "sha256": "3c8cf7fa70b29c0410dbbf070324ef77eefe2eb958d90f495f70b110ab64a284"
+    },
+    {
+      "path": "docs/verification/T-04.17/attempt-002/recovery.py",
+      "sha256": "d855f56a3f9292e8d741ecd40df78bf331d547b0313148dc1edea1782cc0fb4b"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+      "sha256": "556c27b8e70a609c8b0975f84b372f6875e7fa2a2d38eb94f6766bccba90f0d8"
+    },
+    {
+      "path": "docs/decisions/AUTH-T0417-VITE-TYPES-20261024.md",
+      "sha256": "32aa456b26c83cad76a784e9ed199fd9073b398bba0f604a0ec79273beb90193"
+    },
+    {
+      "path": "docs/changes/CHG-T0417-VITE-TYPES-20261024-01.md",
+      "sha256": "e0c8a6dbe200bbb88a0dff4328955bee8beedf33b133f521c88eb35e1f90b1ea"
+    },
+    {
+      "path": "docs/verification/T-04-completion/coordinate.py",
+      "sha256": "00e06a45a94482a314c56c6cfaa8571771564010b43c5920922b284bf37fdc1c"
+    },
+    {
+      "path": "docs/verification/T-04-completion/run.py",
+      "sha256": "b00a83295def76ddf7109a554429f780f860b0221ef88a28fc215401e7284123"
+    },
+    {
+      "path": "docs/verification/T-04-completion/preparation-review.json",
+      "sha256": "6ad5137a8ee5ea0074c02670efa93937a7106efd900d7d9bf0b9653439e94046"
+    },
+    {
+      "path": "docs/verification/T-04-completion/coordination-review.json",
+      "sha256": "30d644e2ece456615fb68287eb8559d2f0c7d2c2e8d663f9bb782bd36615efb9"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-unit.py",
+      "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/tsconfig.json",
+      "sha256": "0bfeb471c22a04eb74d1b57877ee21917c8c4bb1743cadde5576bf14ed6f3ea5"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/node_modules/vite/client.d.ts",
+      "sha256": "74b98be6ab7723114273526706070ff9885fdf990d5c4e722801addca4d264e1"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/node_modules/typescript/bin/tsc",
+      "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/node_modules/vite/bin/vite.js",
+      "sha256": "de5833362e640673962f16e255bf8738d4380a68601b9af26217eee4e1bac36d"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/vite.config.mjs",
+      "sha256": "d6f71e525ad7a959b10c28b1473923e57e8b547ea82ff3c0b801c1c3ae8ade87"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/src/main.tsx",
+      "sha256": "8fa796af9b512d2941a346128a15888d57301d4ab7f3acaf39e2a823bfb3f344"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/src/style.css",
+      "sha256": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8"
+    },
+    {
+      "path": ".tools/t04-completion/web-smoke/smoke.mjs",
+      "sha256": "41dce81638a4f0f37af5ba6f937667f0891898aa43f0090d83ac7e83cf453103"
+    },
+    {
+      "path": "docs/verification/T-04.17/failure.json",
+      "sha256": "50466ad8201fdb2d8f056d72213bb083a43d0b87ac755293836214ce00d3da72"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-start-001.json",
+      "sha256": "c4638661a30dde57333277b531f681626abbb05c2b72539df662b1f354151480"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-exit-001.json",
+      "sha256": "2800479dd206e10e92991f356743f7e8f1fe7bdd9c8d496a64a7befb543efc51"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-start-002.json",
+      "sha256": "49307871259d85618056cea0bb242b93486f1e097159b165aef383c2e3aee059"
+    },
+    {
+      "path": "docs/verification/T-04.17/native-exit-002.json",
+      "sha256": "74e046682ce09fc04752befcc6de0968ca0937ee68833796209ee472e7455049"
+    },
+    {
+      "path": "docs/verification/T-04.17/stdout-002.txt",
+      "sha256": "c7dbf66bdbd743d58ac303b4746b42f7aedce69bd6c30623e6267c948ac40475"
+    },
+    {
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe",
+      "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.17.json",
+      "sha256": "6ffbf0dbf21527adce5a76f19c90becc37cf8db9f49a5b645dc10830632d0fc2"
+    }
+  ],
+  "checks": [
+    "Reviewed exact recoverymanifest/source/authority/impact; bothPythonASTvalid; latestcoordinator approved_scope mirrors narrownewmanifest.",
+    "Current176 exactCAS/sourcepins valid; actual A01npmrestore0/TSexit1 TS2882 preserved; Viteclient.d.ts exists and originalsynthetictsconfig lacks types.",
+    "Only compilerOptions.types=['vite/client'] added; fullpriorconfig/state/task immutablebackups; no otherconfigfields/productsources or originalreceipts modified.",
+    "Reviewed 176->177 metadataA02claim/currentmanifestfingerprint/laststateprojection; oldcoordinator thenusescurrentmanifesthash tofinish178 with separateindependentoutputreview; laterroot185exacttmpauthorized.",
+    "Exactexisting TS/Vite/SSR commands, no npmrestore/reinstallation/download; originalA01failed preserved in finalresult, trueA02PID/exits/stdouthashes required.",
+    "Oldcompletionbundle/source/reviews/commonhelper remain pinned unchanged; mutabletsconfig pin checkedbeforepatch and intentionally excluded only from postpatchimmutabilityloop."
+  ],
+  "constraints": [
+    "Parent holds existingexclusivecoordinatorlock for metadata; execute exact pinned source once after177claim.",
+    "No runtime/network/sourcefix performed byreviewer; any actualnewfailureSTOP/askuser, no automaticretry.",
+    "Independentoutputreviewmust verify exactbefore/afterconfig delta, native3exit0/buildassets/focusedSSRfacts and originalfailurelineage beforefinish.",
+    "Currenttsconfig is intentionally mutableonlywithinexactauthorizedtypesaddition; no general parent/state/laststate fingerprint loop.",
+    "No downloads/upgrades/Android/customchecker/T05/PGmutation."
+  ]
+}

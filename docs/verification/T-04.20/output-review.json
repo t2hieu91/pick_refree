@@ -1,0 +1,26 @@
+{
+  "result": "APPROVED_T04_COMPLETION_OUTPUT",
+  "task_id": "T-04.20",
+  "reviewer": "/root/t04_reviewer",
+  "manifest_sha256": "110f30e33e1fb9618e491c7b1f135136de1132d623608e5b1cdbe6b37014fc2f",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.20/result.json",
+      "sha256": "fa99db1338f7653bc386765903404c0549bb0e335c4f0ee9b221b71ca58793da"
+    },
+    {
+      "path": "docs/toolchain.lock.md",
+      "sha256": "18df66374c1be1d126114b325fa5f9d3120d67ddfa8cb0ec641cb28191271a5c"
+    }
+  ],
+  "checks": [
+    "Read entire actualtoolchain document/current183result; exactbackend/Web/toolversions and selectedi18n match reviewedfacts/reference locks, Gitactual2.55.0.windows.3.",
+    "Document records .16-.19 actualchecks, no fabricatednative/testcommand for .20 nativecount0.",
+    "Offlinecommands/freshdestinationlimits and WindowsPS5sourceexecutionnote match reviewed scripts/actualreceipts; no persistentpolicychange.",
+    "Explicit Androidskip/customcheckerretirement/history/SQLscope/appconfig/T05deferred boundaries preserved; preparation source/manual/toolpinsvalid."
+  ],
+  "limits": [
+    "Document handoff only; .20 did not run new tests or runtimechecks.",
+    "No deployedapp/Androiddevice/browserUI/LAN/approles-schema proof; rootdefinition2 acceptance must retain explicituserexceptions."
+  ]
+}

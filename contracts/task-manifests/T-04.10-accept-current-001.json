@@ -1,0 +1,79 @@
+{
+  "task_id": "T-04.10",
+  "parent_task_id": "T-04",
+  "revision": 2,
+  "definition_revision": 2,
+  "title": "Accept current manual PostgreSQL installation outcome with reviewed SQL config effective ACL and secret cleanup",
+  "objective": "User-approved current manual installed PostgreSQL outcome acceptance only; original A01/A02 preparation FAILED retained, A02 initdb0/ACLhelper1 unchanged",
+  "depends_on": [
+    "T-04.6",
+    "T-04.8",
+    "T-04.9",
+    "T-04.11",
+    "T-04.12",
+    "T-04.13"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-05",
+    "ENV-06",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/DEC-T0410-CURRENT-ACCEPTANCE-20261024.md",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T0410-CURRENT-ACCEPTANCE-20261024-01.md",
+  "input_files": [
+    "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+    "docs/verification/T-04.11/attempt-002/observation.json",
+    "docs/verification/T-04.11/attempt-002/output-review-001.json",
+    "docs/verification/T-04.12/result.json",
+    "docs/verification/T-04.12/output-review-001.json",
+    "docs/verification/T-04.13/result.json",
+    "docs/verification/T-04.13/output-review-001.json",
+    "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "open_gates": [],
+  "allowed_files": [],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.10-accept-current-001.json",
+    "docs/verification/T-04.10/accept-current-001/*",
+    "docs/verification/T-04/coordinate-t0410-accept.py",
+    "docs/checkpoints/T-04.10/current-acceptance-007.json",
+    "docs/checkpoints/T-04.10/accept-state-before-r170.json",
+    "docs/checkpoints/T-04.10/accept-prior-task.json",
+    "docs/checkpoints/T-04.10/accept-prior-manifest.json",
+    "docs/.task-status-t04-r171.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Original manifests/scripts/attempts/evidence",
+    "plan.md",
+    "requirement.md",
+    "All external runtime/files/ACL/config/services/secrets",
+    "All other tasks, OPEN and parent manifest"
+  ],
+  "behavior": "Metadata170->171 only after independent review; immutable prior archives; definition2 current outcome VERIFIED, historical failures retained; repair only exact stale .7 parent summary; no further task",
+  "checks": [
+    "Independent current acceptance/evidence/consumer graph/coordinator review",
+    "CAS/history/checkpoint/handoff/source SHA/JSON/DAG and other-task invariants",
+    "Atomic readback then audit/handoff and independent final review"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Current .10 definition2 independently reviewed and VERIFIED, old failures preserved, parent incomplete, no runtime or next task",
+  "resume": "Stop after acceptance; explicit new user instruction required; ask before download or on issue handling failure"
+}

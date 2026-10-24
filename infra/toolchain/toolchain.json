@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "T04_REFERENCE_ENVIRONMENTS_PRE_T05",
+  "python": {
+    "version": "3.14.9",
+    "path": ".tools/python-3.14.9/python.exe"
+  },
+  "node": {
+    "version": "24.19.0",
+    "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe"
+  },
+  "npm": {
+    "version": "11.17.0"
+  },
+  "uv": {
+    "version": "0.13.5",
+    "path": ".tools/uv-0.13.5/uv.exe"
+  },
+  "postgresql": {
+    "version": "18.6",
+    "client_path": "C:\\Program Files\\PostgreSQL\\18\\bin\\psql.exe",
+    "service_name": "postgresql-x64-18",
+    "host": "127.0.0.1",
+    "port": 5432
+  },
+  "android_verification": "SKIPPED_BY_USER",
+  "api_health": "NOT_CONFIGURED_PRE_T05",
+  "backend_lock": "infra/toolchain/backend.requirements.lock",
+  "web_lock": "infra/toolchain/web/package-lock.json"
+}

@@ -1,0 +1,43 @@
+{
+  "task_id": "T-04.19",
+  "status": "PASSED",
+  "observed_at_utc": "2026-10-24T04:17:35.980368+00:00",
+  "facts": {
+    "status": "READY_PRE_T05",
+    "python": "Python 3.14.9",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "npm_evidence": "LOCKED_PACKAGE_METADATA; no npm updater invoked",
+    "uv": "uv 0.13.5 (46776a95d 2026-10-21 x86_64-pc-windows-msvc)",
+    "git": "git version 2.55.0.windows.3",
+    "postgresql_client": "psql (PostgreSQL) 18.6",
+    "postgresql_service": "Running",
+    "postgresql_listeners": [
+      "127.0.0.1:5432",
+      "[::1]:5432"
+    ],
+    "database_scope": "SERVICE_RUNNING_ONLY; current SQL evidence recorded separately; no schema/app health claim",
+    "api": "NOT_CONFIGURED_PRE_T05",
+    "android": "SKIPPED_BY_USER",
+    "production_app_restores": "DEFERRED_UNTIL_T05_MANIFESTS",
+    "mutations": "NONE",
+    "task_id": "T-04.19",
+    "network_downloads": false,
+    "android_verification": "SKIPPED_BY_USER",
+    "custom_checker_run": false
+  },
+  "native_commands": [
+    {
+      "pid": 2496,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "30f653c1deefae53a2d8e53e34facd7d13f04bae3f1de7803d8b73ddc1a63f3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:17:35.420157+00:00"
+    }
+  ],
+  "output_refs": [
+    "infra/scripts/doctor.ps1",
+    "infra/toolchain/toolchain.json"
+  ]
+}

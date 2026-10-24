@@ -1,0 +1,44 @@
+{
+  "task_id": "T-04.15",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_T04_UNIT_COORDINATION_ONLY",
+  "unit_sha256": "0184ccb99b9a17d8b9e393bcaaa789e6e96e458d63bdeba26c0998651365fa4d",
+  "fingerprints": [
+    {
+      "path": "docs/verification/T-04/coordinate-t0415.py",
+      "sha256": "4bdd7f3dc5791a4232b7f7cb3b1b9ac5536ebf42921bfdb77fb1d9025889229f"
+    },
+    {
+      "path": "docs/verification/T-04.15/unit.json",
+      "sha256": "0184ccb99b9a17d8b9e393bcaaa789e6e96e458d63bdeba26c0998651365fa4d"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.15.json",
+      "sha256": "be0039267470970b96baf3467e73c63bda967c5982dc9af1d818fea4f68f185b"
+    },
+    {
+      "path": "docs/decisions/AUTH-T0415-OFFLINE-AUDIT-20261024.md",
+      "sha256": "d59121ab2f2fa87ba0b085ef4d92edf0d537ff334ef71af86ef1a80e63af71b4"
+    },
+    {
+      "path": "docs/changes/CHG-T0415-OFFLINE-AUDIT-20261024-01.md",
+      "sha256": "496b5516cc991ae6e53abb50f7051242f58e6589806dd079b855bfda57084404"
+    },
+    {
+      "path": "docs/verification/T-04.15/manifest-review-001.json",
+      "sha256": "45f7fa97f9ddf35724f96b09af168cd7d53c97921a6aa1c184eb3c94641c5af4"
+    }
+  ],
+  "checks": [
+    "Independently reviewed exact specialized coordinator diff from immutable previously reviewed JSON helper; task_id restricted to .15, actual .7/.10currentdefinition2VERIFIED guards replace obsolete oldFAILED conditions.",
+    "Descriptor171->172claim/173finish exactcurrent171 CAS and parentbefore/after transformation independently computed and matched.",
+    "Mutable parent/status/history/handoff/checkpoint files intentionally absent from reusable fingerprint loop; CAS/unit parentbefore/after checks pin their correct transition lifecycle.",
+    "Only parent registration and .15 newtask metadata; othertask/source/OPEN/default invariants, historypreviouschain, activecheckpoint/handoff/source pins, DAG and atomicreadback-before-audit preserved.",
+    "Finish requires independent exactresult outputreview, keeps rootIN_PROGRESS and disables autorun; no nextchild or download."
+  ],
+  "constraints": [
+    "Existing exclusive coordinator lock externally held for claim/finish; pinned Python -I -B.",
+    "If any issue occurs preserve evidence and stop/ask user, no automatic repair/retry.",
+    "Source review only; no test/audit/native/download executed by reviewer at this gate."
+  ]
+}

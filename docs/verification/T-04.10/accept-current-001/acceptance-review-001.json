@@ -1,0 +1,125 @@
+{
+  "result": "APPROVED_T0410_CURRENT_ACCEPTANCE_ONLY",
+  "task_id": "T-04.10",
+  "definition_revision": 2,
+  "state_revision": 170,
+  "state_sha256": "b1101ffdcda47cda4a3eb03122d06d20eda38be9e0091ace8ab3e533e10ee00a",
+  "reviewer": "/root/t04_reviewer",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.10-accept-current-001.json",
+      "sha256": "a0da9d217938af1b13adcb4a2bdc2a429e50917d33ecda86163b5f1b9976a4fb"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-t0410-accept.py",
+      "sha256": "ab116886b6768e92e0533dd77978785030a6e9204a865e4aedbe9d6711057aba"
+    },
+    {
+      "path": "docs/verification/T-04/coordinate-unit.py",
+      "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
+    },
+    {
+      "path": "docs/changes/CHG-T0410-CURRENT-ACCEPTANCE-20261024-01.md",
+      "sha256": "4dd0818fcbf1bde66e8cbef3b9673dc426a479cf1cc030e4d153e9a1d8c40a4b"
+    },
+    {
+      "path": "docs/decisions/DEC-T0410-CURRENT-ACCEPTANCE-20261024.md",
+      "sha256": "d6bd4d587a085a8be3be68d8ab001a0f70b44e7b8f470569be592f9397f46ddc"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+      "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+      "sha256": "53cee63b1987c56a7a77f8c4542eee6a324166fd95e6b3150ddeba8fc6e35c83"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+      "sha256": "9ddbbd20415a1849e5f11f81ae2d4bd5e38c4b405c5f48d5ca6e31ed9d52e3ba"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+      "sha256": "a66ea2f6bcecd3c83099744fc974c4c21913be92b7b197014cc666c844ad1d05"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/observation.json",
+      "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
+    },
+    {
+      "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
+      "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
+    },
+    {
+      "path": "docs/verification/T-04.12/result.json",
+      "sha256": "19585079a66b87e53f63c0b616ea5b93184ec454521bf087ab29690267ded092"
+    },
+    {
+      "path": "docs/verification/T-04.12/output-review-001.json",
+      "sha256": "34886e01e048ec42cea6604ee0095956516bfda69a6e2fafaaaa20c49f4fd1b3"
+    },
+    {
+      "path": "docs/verification/T-04.13/result.json",
+      "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
+    },
+    {
+      "path": "docs/verification/T-04.13/output-review-001.json",
+      "sha256": "5f67fa926d06d56613ee7d9c4e8f3c96799be53d388b40f1157db0f99f68a8fe"
+    },
+    {
+      "path": "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+      "sha256": "8dd78c55ae424216b422f9a87cf7e15cfaef4ed7846460919328056e1fc297dd"
+    },
+    {
+      "path": "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+      "sha256": "6fbc2e787472fb351d667e1de96d4c0f162f1ee5b8e8fd3271de1d8e6be43c5c"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.10-attempt-002.json",
+      "sha256": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.json",
+      "sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.10.json",
+      "sha256": "72f1a51b81d4af3fe2c7e3fc5cde0661287fc335e4803b360e9871072ddfa409"
+    },
+    {
+      "path": "docs/verification/T-04.10/attempt-002/failure.json",
+      "sha256": "234399bb57e1ddc3c4782b46bf359fdf6eb986e656a6d208b28737ab606d5074"
+    },
+    {
+      "path": "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
+      "sha256": "18e9f5886ad0af1a54d393e22534425554d58d7f5710cfeefb2ca48990718ee1"
+    }
+  ],
+  "checks": [
+    "Exact corrected authority contains actual UTF8 human selection; user explicitly accepts current manual installed outcome and permits correction/rereview/completion.",
+    "Read exact def2 manifest/impact and coordinator; Python AST valid, no installer/native/SQL/network invocation path; pinned common JSON helper definitions only.",
+    "Current170 CAS exact; .10 remains prior def1FAILED/A02 before transition; .6/.8/.9/.11/.12/.13 all VERIFIED and no direct depends_on consumer references .10.",
+    "Independent original native005 returncode0 and native006 returncode1 confirmed; failure kept and exact original manifests/receipt pins retained.",
+    "Independent .11 observation/outputreview hash and .12/.13 exact output pins valid: reviewed running loopback/SCRAM/authenticated SQL/effective NetworkService ACL and protected secret cleanup support newly accepted current outcome.",
+    "Plan16.4 meaning-changing definition_revision2/required2/verified2 necessary; reviewed immutable fullstate/prior task/prior manifest archives and metadata-only A03 lineage preserve original failures.",
+    "Only exact stale parent .7 FAILED_CHILD summary removal allowed: old blocker exactly matches, .7 currentdef2VERIFIED; .7 task/history remain unchanged, parentIN_PROGRESS.",
+    "Reviewed lock/CAS/history/checkpoint/handoff/source/JSON/DAG/other-task/OPEN guards and atomic snapshot readback before audit; all further execution disabled."
+  ],
+  "accepted_scope": "T-04.10 definition2 current manual installed outcome acceptance only; metadata-only A03, not successful rerun or completion of original preparation attempt.",
+  "limitations": [
+    "A01/A02 preparation remain FAILED. A02 initdb0/ACLhelper1 unchanged; original ACL helper failure cause unproven because raw stderr not retained.",
+    "Original prepared-but-not-started/no-listener/strict protected-per-node ACL DoD was not completed. Current inherited ACL plus CREATOROWNER is accepted effective access under new definition, not old strict ACL compliance.",
+    "No current runtime checks rerun for this metadata acceptance; existing observations remain dated and bounded.",
+    "Historical first socket attestation remains unproven; forensic current-timezone conversion discrepancy retained, no security requirement/loopback/OPEN waiver.",
+    "No runtime/network/download/install/update/upgrade/config/ACL/service/secret action or next task authorized; exclusive external coordinator lock and final independent readback required.",
+    "Root T-04 remains incomplete; stop after acceptance and ask on further issue handling failure or before download."
+  ]
+}

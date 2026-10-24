@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\infra\\scripts\\bootstrap.ps1'))) -Target 'Web' -Destination 'D:\\Projects\\pick_refree\\.tools\\t04-completion\\bootstrap-web' -CacheRoot 'D:\\Projects\\pick_refree\\.tools\\t04-completion\\bootstrap-cache' -WorkspaceRoot 'D:\\Projects\\pick_refree'"
+  ],
+  "cwd": "D:\\Projects\\pick_refree",
+  "pid": 8332,
+  "started_at_utc": "2026-10-24T04:15:16.200718+00:00"
+}

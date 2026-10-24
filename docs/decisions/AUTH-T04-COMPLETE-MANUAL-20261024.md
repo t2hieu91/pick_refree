@@ -1,0 +1,7 @@
+# T-04 completion authority
+
+Direct user instructions in this conversation: skip the custom installation checker; Android does not require verification; complete T-04; proceed with the remaining work and finish quickly. User manually installed backend packages and supplied a successful manual Web acquisition. Existing no update/upgrade rule persists. STOP before any download and on actual issue-handling failure; preserve evidence and ask, never silently retry/repair. No T-05 or other root task is authorized.
+
+Explicitly retire optional custom wheel audit .15 as CANCELLED (failed original receipt preserved), replaced by actual native package and Web compatibility evidence .16/.17. Do not run or repair its audit.py. Root definition2 records only these explicit exceptions: no custom archive checker and no Androidverification. Existing installed Android/Dart/Flutter metadata remains candidate evidence, not build/device success. Web/backend compatibility, reproducible offline reference restores, scripts, exact locks and independent review remain required.
+
+Only reviewed child manifests .16-.20 may execute; final root acceptance requires each required child VERIFIED and independent review of current outputs. Product app scaffolding and real app dependency restores remain T-05; no product roots are created here. No system/PG configuration/data/ACL/secret mutation. No global packages, registry/PATH/firewall/license/policy changes. No network use except optional explicit loopback doctor health checks; no package download.

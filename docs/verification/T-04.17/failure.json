@@ -1,0 +1,8 @@
+{
+  "task_id": "T-04.17",
+  "status": "STOP_ASK_USER",
+  "error_type": "AssertionError",
+  "message": "T-04.17: command 2 returned 1, expected 0; see stdout/stderr receipts",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Projects\\pick_refree\\docs\\verification\\T-04-completion\\run.py\", line 198, in <module>\n    main(key)\n    ~~~~^^^^^\n  File \"D:\\Projects\\pick_refree\\docs\\verification\\T-04-completion\\run.py\", line 113, in main\n    native([NODE,target/'node_modules/typescript/bin/tsc','--project',target/'tsconfig.json'],target)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Projects\\pick_refree\\docs\\verification\\T-04-completion\\run.py\", line 92, in native\n    assert process.returncode==expected, f'{k}: command {index} returned {process.returncode}, expected {expected}; see stdout/stderr receipts'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: T-04.17: command 2 returned 1, expected 0; see stdout/stderr receipts\n",
+  "retry_allowed": false
+}

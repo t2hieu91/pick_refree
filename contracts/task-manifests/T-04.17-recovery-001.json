@@ -1,0 +1,81 @@
+{
+  "parent_task_id": "T-04",
+  "revision": 2,
+  "definition_revision": 1,
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+    "docs/decisions/AUTH-T0417-VITE-TYPES-20261024.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T0417-VITE-TYPES-20261024-01.md",
+  "open_gates": [],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "All OPEN and unrelated tasks",
+    "Product roots backend/web-admin/mobile",
+    "All installed/manual tools, original failures and acquisition artifacts",
+    "OS/PG data/config/services/ACL/secrets"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "stop_conditions": [
+    "Any download needed or actual command/check failure: preserve receipts and ask user; no repair/retry",
+    "No custom checker or Android verification"
+  ],
+  "coordinator_only": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock",
+    "docs/checkpoints/T-04-completion/*.json",
+    "docs/checkpoints/T-04.16/*.json",
+    "docs/checkpoints/T-04.17/*.json",
+    "docs/checkpoints/T-04.18/*.json",
+    "docs/checkpoints/T-04.19/*.json",
+    "docs/checkpoints/T-04.20/*.json",
+    "docs/.task-status-t04-r*.tmp"
+  ],
+  "task_id": "T-04.17",
+  "title": "Web exact dependency lock and offline TypeScript Vite React i18n compatibility",
+  "objective": "Web exact dependency lock and offline TypeScript Vite React i18n compatibility; T04 only/no download or upgrade",
+  "depends_on": [
+    "T-04.3"
+  ],
+  "allowed_files": [
+    ".tools/t04-completion/web-smoke/tsconfig.json",
+    ".tools/t04-completion/web-smoke/dist/**",
+    "docs/verification/T-04.17/attempt-002/*",
+    "docs/verification/T-04.17/result.json",
+    ".tools/t04-completion/web-smoke/node_modules/.vite-temp/**",
+    ".tools/t04-completion/web-smoke/node_modules/.vite/**"
+  ],
+  "input_files": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+    "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+  ],
+  "checks": [
+    "Exact reviewed source/input fingerprints",
+    "Actual native exits and focused outputs; no fake/mocked success",
+    "Independent output review before VERIFIED"
+  ],
+  "definition_of_done": "Web exact dependency lock and offline TypeScript Vite React i18n compatibility with actual focused checks and independent output review; no other task",
+  "attempt_id": "T-04.17-A02",
+  "command": "PinnedPython attempt-002/recovery.py after reviewed coordinate.py CAS176->177; no npmrestore replay",
+  "behavior": "Add existing Vite ambient CSS types to synthetic tsconfig; exact TS/Vite/SSR continuation only; original A01 failure remains",
+  "preconditions": [
+    "Exact newsource/scope/176CASreview",
+    "Current unchanged176, npmrestore already0, originalTSfailure preserved, Viteclient.d.ts existing",
+    "No newdownload/restore/productmodification"
+  ],
+  "recovery_source": "docs/verification/T-04.17/attempt-002/recovery.py"
+}

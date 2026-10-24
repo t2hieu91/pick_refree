@@ -1,0 +1,8 @@
+{
+  "pid": 6052,
+  "returncode": 0,
+  "expected_returncode": 0,
+  "stdout_sha256": "2e972de706166c5147688e860aaef543831b0a69f1fe988ad4bbfe53b1da978d",
+  "stderr_sha256": "3dbcbb3461cd478152f23866b5877c4e92dac83a716ba4ea245da01c8c5d583b",
+  "finished_at_utc": "2026-10-24T04:03:30.891835+00:00"
+}

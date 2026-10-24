@@ -1,0 +1,8 @@
+{
+  "action": "claim",
+  "state_revision": 172,
+  "task_id": "T-04.15",
+  "task_status": "IN_PROGRESS",
+  "parent_verified": false,
+  "state_sha256": "d1269604c8c0e1bb18d9e3d06eae0f47169fee808e608a58efec14f3108d3e5c"
+}

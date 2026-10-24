@@ -1,0 +1,79 @@
+{
+  "result": "APPROVED_T04_COMPLETION_OUTPUT",
+  "task_id": "T-04.16",
+  "reviewer": "/root/t04_reviewer",
+  "manifest_sha256": "b9c74ed5ad94ad3fc1e341fef608294f81bf429d4a354772b6ade6e7aab15d0f",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.16/result.json",
+      "sha256": "50aed8a22ca9070001eef38e4dd3e1595f111f72096bad8e69bf0226745257b3"
+    },
+    {
+      "path": "infra/toolchain/backend.requirements.in",
+      "sha256": "e95b8f9330de4cd9f652e9c7ec0ad6b9e49da7090896bc980ef656e03bd13377"
+    },
+    {
+      "path": "infra/toolchain/backend.requirements.lock",
+      "sha256": "2e972de706166c5147688e860aaef543831b0a69f1fe988ad4bbfe53b1da978d"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-exit-001.json",
+      "sha256": "945638f3c8a96620a1e2f1a0a461102c766c99d5be06e3f3d38a203d74284d8e"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-exit-002.json",
+      "sha256": "41b3a8bb4e1d9f16ca7dac44cd240c0ffbab32fbefe67630f686e1206bbe4333"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-exit-003.json",
+      "sha256": "11247546ad934e2ed1a269b0be00cc14993f13793ee2f8da1ecb127ba518642b"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-start-001.json",
+      "sha256": "cc7d9d5141662e9755b760562121e57d1d7b32a088a461a1d754d1faeb55f7aa"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-start-002.json",
+      "sha256": "f7e322221741cf6d8c5547134f50ccc8e05ed7ce6b7a91b0cb851a29116c35a9"
+    },
+    {
+      "path": "docs/verification/T-04.16/native-start-003.json",
+      "sha256": "2153a0ecce000cd7882a7c068ae1f88d1ef0d3460a3ed58e01a6b90a0f57b334"
+    },
+    {
+      "path": "docs/verification/T-04.16/stderr-001.txt",
+      "sha256": "3dbcbb3461cd478152f23866b5877c4e92dac83a716ba4ea245da01c8c5d583b"
+    },
+    {
+      "path": "docs/verification/T-04.16/stderr-002.txt",
+      "sha256": "e5651ac23deb1639a99c740c5955c1bb96927a6a59621b3d14a6f21a5abde4ee"
+    },
+    {
+      "path": "docs/verification/T-04.16/stderr-003.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.16/stdout-001.txt",
+      "sha256": "2e972de706166c5147688e860aaef543831b0a69f1fe988ad4bbfe53b1da978d"
+    },
+    {
+      "path": "docs/verification/T-04.16/stdout-002.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/T-04.16/stdout-003.txt",
+      "sha256": "7ed44789ab6cc99ac9d3189f3d62ae0afac6158e18b0d9c69eec356e0c4622fa"
+    }
+  ],
+  "checks": [
+    "Actual3native PID/exit0 records and every rawstdout/stderr SHA match result; current174 snapshot exact.",
+    "Offline uv hashlock30package versions/hashes exactly match acquisitioninventory; independent installed.dist-info metadata read confirms all30versions equal generatedlock, rootrequirements and smokeversions.",
+    "Built-in uvpipcheck reports30compatible installedpackages; focused ASGIHTTP200/422, psycopgbinary, PostgreSQLdialect and AlembicSQL compile facts reviewed.",
+    "All preparation source/manualinput/tool fingerprints remain valid; no customchecker/Android/network/DBconnection invoked."
+  ],
+  "limits": [
+    "Focused package compatibility only; no database transaction/migration/applicationendpoint/serverLAN proof.",
+    "Fresh exactlock offline replay remains .18; parent incomplete until all children/root review.",
+    "Historical retiredchecker failure unchanged; no download/upgrade or T05 work."
+  ]
+}

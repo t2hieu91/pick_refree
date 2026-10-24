@@ -1,0 +1,14 @@
+{
+  "task_id": "T-04.17",
+  "attempt_id": "T-04.17-A02",
+  "definition_revision": 1,
+  "state_revision": 177,
+  "status": "IN_PROGRESS",
+  "saved_at_utc": "2026-10-24T04:13:39.549285Z",
+  "command_in_flight": null,
+  "next_safe_action": "Apply reviewed existing Vite ambienttypes fix and resume TypeScript/Vite/SSR only; no restore/download",
+  "evidence_refs": [
+    "docs/verification/T-04.17/failure.json",
+    "docs/verification/T-04.17/attempt-002/recovery-review.json"
+  ]
+}

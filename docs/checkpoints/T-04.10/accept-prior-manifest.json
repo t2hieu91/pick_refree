@@ -1,0 +1,126 @@
+{
+  "task_id": "T-04.10",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Prepare a durable SCRAM cluster with loopback config before official GUI installation",
+  "objective": "Initialize one fresh durable cluster with protected local secret and NetworkService data ACLs, without starting a listening server",
+  "depends_on": [
+    "T-04.6",
+    "T-04.8",
+    "T-04.9"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-05",
+    "ENV-06",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "EXEC-07",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-20261023-ONLY.md",
+    "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md",
+  "input_files": [
+    "docs/postgres-installer.json",
+    "docs/verification/T-04.7/reconcile-001/observation.json",
+    "docs/verification/T-04.8/assessment.json",
+    "docs/verification/T-04.9/version-report.json",
+    "docs/verification/T-04.9/output-review-001.json",
+    "docs/verification/T-04.10/installer.xml.in",
+    "docs/verification/T-04.10/pgserver.xml.in",
+    "docs/verification/T-04.10/pre-start-procedure-002.md",
+    "docs/verification/T-04.10/failure-review-001.json",
+    "docs/verification/T-04.10/acl.ps1",
+    "D:/PickRefereeData/PostgreSQL18/secrets/superuser.dpapi",
+    "D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw"
+  ],
+  "allowed_directories": [
+    "D:/PickRefereeData/PostgreSQL18/preparation/attempt-002"
+  ],
+  "allowed_files": [
+    "D:/PickRefereeData/PostgreSQL18/data/**",
+    "D:/PickRefereeData/PostgreSQL18/preparation/attempt-002/**",
+    "docs/verification/T-04.10/attempt-002/*"
+  ],
+  "allowed_acl_changes": [
+    "Only selected fresh initialized data subtree; existing namespace/secrets/preparation ACLs read-only"
+  ],
+  "allowed_delete": [
+    "Only exact temporary D:/PickRefereeData/PostgreSQL18/secrets/initdb.pw after confirmed native completion; never recursive or data cleanup"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.10-attempt-002.json",
+    "docs/verification/T-04.10/attempt-002/*",
+    "docs/verification/T-04/coordinate-precluster-recovery.py",
+    "docs/checkpoints/T-04.10/*.json",
+    "docs/.task-status-t04-r158.tmp",
+    "docs/.task-status-t04-r159.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "All pre-existing external paths/ACLs including D:/ except exact A02 authorized data content/ACL mutation, new private attempt-002 logs, and exact pwfile deletion after successful checks",
+    "Signed installer and temporary staging",
+    "OS accounts/services/registry/PATH/firewall/policy",
+    "All original evidence and OPEN",
+    "plan.md",
+    "requirement.md",
+    "All root tasks outside T-04",
+    "Original A01 manifest/scripts/evidence/private logs and existing cipher; never overwrite",
+    "Existing namespace/secrets/preparation directories and ACLs; read-only except one new private attempt-002 subdirectory"
+  ],
+  "open_gates": [],
+  "command": "Pinned Python -I -B docs/verification/T-04.10/attempt-002/runner.py once after exact A02 claim/review",
+  "preconditions": [
+    "Exact independent source/procedure/manifest/implementation and coordination approval",
+    "Verified .6/.8/.9 with current output pins",
+    "Full stage inventory and fresh signed installer trust",
+    "No PG process/service/installation or port5432 conflict; no skipped mandatory probe",
+    "Current limited-user token, all configured execution policy scopes Undefined",
+    "Exact existing empty data, owner/ACLs, namespace/private/log file sets and unchanged ciphertext/log hashes; no reset/recreate",
+    "DPAPI decrypt and private pwfile compare only in memory; no plaintext hash/output"
+  ],
+  "native_commands": [
+    "initdb --help",
+    "pg_controldata --version",
+    "initdb --username=postgres --auth=scram-sha-256 --encoding=UTF8 --locale-provider=builtin --locale=C --builtin-locale=C.UTF-8 --no-clean --no-instructions --pgdata=D:/PickRefereeData/PostgreSQL18/data --pwfile=<restricted local file> -c listen_addresses=127.0.0.1,::1 -c port=5432 -c timezone=UTC -c password_encryption=scram-sha-256",
+    "postgres -D <data> -C listen_addresses/port/timezone/password_encryption",
+    "pg_controldata <data>"
+  ],
+  "behavior": "Validate exact existing empty selected data/private artifacts. Compare DPAPI secret only in memory; initdb explicit libc C + builtin C.UTF-8; new logs/actual native receipt before assertions. Data ACL/config/HBA/control checks then remove exact pwfile; no other reset/delete/server/service/installer.",
+  "error_cases": [
+    "Any pre-existing target/source/trust/hash/ACL/host/process drift",
+    "Unconfigured-policy condition not met",
+    "Native timeout/nonzero/null exit or pending helper",
+    "Unexpected effective config/HBA/include/ACL/control state",
+    "Unexpected port listener or secret cleanup failure"
+  ],
+  "checks": [
+    "Fresh input/trust/full stage inventory",
+    "Help options and exact18.6 binary versions",
+    "Protected root/data/secrets ACL before secret and after initdb",
+    "CurrentUser DPAPI protect/unprotect roundtrip in memory",
+    "Actual native PID/exit0, no timeout",
+    "PG_VERSION18, effective loopback/5432/UTC, strict SCRAM HBA and shut-down control state",
+    "Plaintext removed; protected cipher retained; no listener5432",
+    "Independent output review"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "definition_of_done": "Reviewed prepared cluster, not deployed or started; full official GUI installer remains separate gated unit; no parent VERIFIED",
+  "resume": "Preserve partial data, protected private artifacts, every owned native PID/actual exit and original A01. No blind retry/reset/delete/server. Independent output review required.",
+  "attempt_id": "T-04.10-A02",
+  "supersedes_attempt_scope_only": "T-04.10-A01 failed immutable; new exact EMPTY existing cluster preparation only"
+}

@@ -1,0 +1,79 @@
+{
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 2,
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md",
+  "open_gates": [],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "All OPEN and unrelated tasks",
+    "Product roots backend/web-admin/mobile",
+    "All installed/manual tools, original failures and acquisition artifacts",
+    "OS/PG data/config/services/ACL/secrets"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "stop_conditions": [
+    "Any download needed or actual command/check failure: preserve receipts and ask user; no repair/retry",
+    "No custom checker or Android verification"
+  ],
+  "coordinator_only": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock",
+    "docs/checkpoints/T-04-completion/*.json",
+    "docs/checkpoints/T-04.16/*.json",
+    "docs/checkpoints/T-04.17/*.json",
+    "docs/checkpoints/T-04.18/*.json",
+    "docs/checkpoints/T-04.19/*.json",
+    "docs/checkpoints/T-04.20/*.json",
+    "docs/.task-status-t04-r*.tmp",
+    "contracts/task-manifests/T-04.json"
+  ],
+  "task_id": "T-04",
+  "title": "Complete manually supplied exact toolchain with native backend/Web compatibility and offline bootstrap/doctor",
+  "required_children": [
+    "T-04.16",
+    "T-04.17",
+    "T-04.18",
+    "T-04.19",
+    "T-04.20"
+  ],
+  "retired_child": "T-04.15",
+  "retirement_reason": "User explicitly skipped the custom installation checker; original failed result retained; replaced by .16/.17 actual package compatibility",
+  "waivers": [
+    "Custom archive checker skipped by user; never relabel failed attempt PASS",
+    "Androidverification skipped by user; no build/device compatibility claim"
+  ],
+  "allowed_files": [
+    "infra/scripts/bootstrap.ps1",
+    "infra/scripts/doctor.ps1",
+    "infra/toolchain/**",
+    "docs/toolchain.lock.md",
+    "docs/verification/T-04-completion/**",
+    ".tools/t04-completion/**"
+  ],
+  "required_root_checks": [
+    "All nonretired required children VERIFIED for current definitions",
+    "Backend exact lock/native focused compatibility; Web exact lock/typecheck/build/render/i18n",
+    "Actual offline bootstrap and readonly doctor with source/output review",
+    "Toolchain document accurately records skipped/deferred limits",
+    "No T05, download, upgrade, system/PG mutation, source/OPEN drift",
+    "Independent current root acceptance review"
+  ]
+}

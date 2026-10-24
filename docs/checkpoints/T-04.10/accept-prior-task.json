@@ -1,0 +1,66 @@
+{
+  "definition_revision": 1,
+  "definition_sha256": "059a6976736b0c639c4c121f72352eb9d18266e389619c48d8a07bf5099ce674",
+  "definition_text": "T-04.10 | T-04.6,T-04.8,T-04.9 | Fresh durable SCRAM loopback cluster with protected secret and service ACLs | No listening server/service/full installation | ENV-01/02/03/04/05/06/12",
+  "depends_on": [
+    "T-04.6",
+    "T-04.8",
+    "T-04.9"
+  ],
+  "parent_task_id": "T-04",
+  "required_verification_revision": 1,
+  "manifest_ref": "contracts/task-manifests/T-04.10-attempt-002.json",
+  "manifest_fingerprint": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37",
+  "approval_ref": "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
+  "approved_scope": [
+    "D:/PickRefereeData/PostgreSQL18/data/**",
+    "D:/PickRefereeData/PostgreSQL18/preparation/attempt-002/**",
+    "docs/verification/T-04.10/attempt-002/*"
+  ],
+  "decision_refs": [
+    "docs/decisions/AUTH-T04-20261023-ONLY.md",
+    "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+    "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+  ],
+  "dependency_evidence_refs": [
+    "docs/verification/T-04.6/output-review-001.json",
+    "docs/verification/T-04.9/output-review-001.json",
+    "docs/verification/T-04.8/output-review-001.json",
+    "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+  ],
+  "attempts": 2,
+  "attempt_id": "T-04.10-A02",
+  "started_at_utc": "2026-10-23T12:10:26.217408Z",
+  "status": "FAILED",
+  "implementation_state": "FAILED",
+  "verification_state": "FAILED",
+  "owner_run_id": null,
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.10/manifest-review-001.json",
+    "docs/verification/T-04.10/failure.json",
+    "docs/verification/T-04.10/failure-review-001.json",
+    "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
+    "docs/verification/T-04.10/attempt-002/failure.json",
+    "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+    "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+    "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+  ],
+  "blockers": [
+    {
+      "blocker_id": "A02-DATA-ACL-HELPER-FAILURE",
+      "type": "IMPLEMENTATION_FAILURE",
+      "evidence_ref": "docs/verification/T-04.10/attempt-002/failure-review-002.json"
+    }
+  ],
+  "impact_change_refs": [
+    "docs/changes/CHG-T04-PRECLUSTER-20261023-01.md",
+    "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md"
+  ],
+  "updated_at_utc": "2026-10-23T16:28:08.404453Z",
+  "checkpoint_ref": "docs/checkpoints/T-04.10/failure-a02-006.json",
+  "checkpoint_sha256": "54ffae23a61e30ff62c7d7eb23281625f6029e7652ce04aef55ddb285290cf10",
+  "last_completed_step": "A02 initdb exit0 then DATA_ACL helper exit1; user subsequently installed manually; preserve both historical failure and current external installation",
+  "next_safe_action": "Prepare/review read-only postmanual assessment; no old runner/initdb/installer/ACL retry; no update/upgrade; T04 only"
+}

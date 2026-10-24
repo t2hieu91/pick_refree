@@ -1,0 +1,7 @@
+Destination must be a fresh directory below workspace .tools/t04-completion.
+At line:22 char:5
++     throw 'Destination must be a fresh directory below workspace .too ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Destination mus...t04-completion.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Destination must be a fresh directory below workspace .tools/t04-completion.
+ 

@@ -1,0 +1,71 @@
+{
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-04",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md",
+  "open_gates": [],
+  "protected_paths": [
+    "plan.md",
+    "requirement.md",
+    "All OPEN and unrelated tasks",
+    "Product roots backend/web-admin/mobile",
+    "All installed/manual tools, original failures and acquisition artifacts",
+    "OS/PG data/config/services/ACL/secrets"
+  ],
+  "reviewer": "/root/t04_reviewer",
+  "stop_conditions": [
+    "Any download needed or actual command/check failure: preserve receipts and ask user; no repair/retry",
+    "No custom checker or Android verification"
+  ],
+  "coordinator_only": [
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock",
+    "docs/checkpoints/T-04-completion/*.json",
+    "docs/checkpoints/T-04.16/*.json",
+    "docs/checkpoints/T-04.17/*.json",
+    "docs/checkpoints/T-04.18/*.json",
+    "docs/checkpoints/T-04.19/*.json",
+    "docs/checkpoints/T-04.20/*.json",
+    "docs/.task-status-t04-r*.tmp"
+  ],
+  "task_id": "T-04.16",
+  "title": "Backend installed package compatibility and exact offline uv lock",
+  "objective": "Backend installed package compatibility and exact offline uv lock; T04 only/no download or upgrade",
+  "depends_on": [
+    "T-04.2",
+    "T-04.4",
+    "T-04.10"
+  ],
+  "allowed_files": [
+    "infra/toolchain/backend.requirements.in",
+    "infra/toolchain/backend.requirements.lock",
+    "docs/verification/T-04.16/*",
+    ".tools/t04-completion/backend-compile-cache/**"
+  ],
+  "input_files": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+    "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+  ],
+  "checks": [
+    "Exact reviewed source/input fingerprints",
+    "Actual native exits and focused outputs; no fake/mocked success",
+    "Independent output review before VERIFIED"
+  ],
+  "definition_of_done": "Backend installed package compatibility and exact offline uv lock with actual focused checks and independent output review; no other task"
+}

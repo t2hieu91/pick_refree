@@ -1,0 +1,227 @@
+{
+  "task_id": "T-04.15",
+  "attempt_id": "T-04.15-A01",
+  "reviewer": "/root/t04_reviewer",
+  "result": "APPROVED_OFFLINE_BACKEND_WHEEL_AUDIT_ONLY",
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04.15.json",
+      "sha256": "be0039267470970b96baf3467e73c63bda967c5982dc9af1d818fea4f68f185b"
+    },
+    {
+      "path": "docs/verification/T-04.15/audit.py",
+      "sha256": "779ee17044569111f064dbb7f47b62753a9c1ce0c0d9040612ff5ff4786d9bb0"
+    },
+    {
+      "path": ".tools/python-3.14.9/Lib/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl",
+      "sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+    },
+    {
+      "path": "docs/backend-lock-tool.json",
+      "sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8"
+    },
+    {
+      "path": "docs/verification/T-04.10/accept-current-001/state-review-001.json",
+      "sha256": "632e6ddebc321249c10b129c625454994c4c0dabe9caa4e04b61e8fa5ae5e17b"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/download-result.json",
+      "sha256": "ca08149752e25e1227b6b7a34a6f079a5183795be074ce67cef1b1cac3f52a90"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheel-inventory.json",
+      "sha256": "8f56f527ec06f0cde9a8a532214d135cc8c30f01da49daf725b386def77d5772"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/fastapi.json",
+      "sha256": "076ed6a0708e7f3f703b0845285d7352f25b757005851916bfdfed5bb77be6ec"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/sqlalchemy.json",
+      "sha256": "6f9d2416656a8b7942bf6f127e1a5c5ec40ae45d3d6e9c78eb991c7c2fba03b0"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/alembic.json",
+      "sha256": "2d018cad92f2693b09ac1314ad982c028b9066f42fa858ac804fecabd4063d51"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/psycopg.json",
+      "sha256": "a4806149d2b8bcfcd0ba7b96f202a79d7e02818dd8e3525105e53417fa120cfd"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/psycopg-binary.json",
+      "sha256": "450a8611045aaed67cfa4529f760c97cbecbd3949a7bd1ffe2e20eede0f63120"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/uvicorn.json",
+      "sha256": "f42e1a8b18d6a39d33ba83271d8de49cdb9ecab9d6f3276dbddf20a12e4b9eb4"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/httpx.json",
+      "sha256": "bb69a37ba295d008ec1ae05b324c4f5e64fba48b7276189ebf2a2920dd2f1fc8"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-metadata/pytest.json",
+      "sha256": "203f15ce63523ec5dbbf3462328c7e26d9903240a5f7b1782d36b8f9f388bfac"
+    },
+    {
+      "path": "docs/decisions/AUTH-T0415-OFFLINE-AUDIT-20261024.md",
+      "sha256": "d59121ab2f2fa87ba0b085ef4d92edf0d537ff334ef71af86ef1a80e63af71b4"
+    },
+    {
+      "path": "docs/changes/CHG-T0415-OFFLINE-AUDIT-20261024-01.md",
+      "sha256": "496b5516cc991ae6e53abb50f7051242f58e6589806dd079b855bfda57084404"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/alembic-1.20.1-py3-none-any.whl",
+      "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/annotated_doc-0.0.5-py3-none-any.whl",
+      "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/anyio-4.15.1-py3-none-any.whl",
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/certifi-2026.10.23-py3-none-any.whl",
+      "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/click-8.5.0-py3-none-any.whl",
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/fastapi-0.162.0-py3-none-any.whl",
+      "sha256": "3785963de305dd09912426cb81f2d230fce98ab3521cdfe97265c8d14983128c"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/h11-0.16.0-py3-none-any.whl",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/httpcore-1.0.9-py3-none-any.whl",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/httpx-0.28.1-py3-none-any.whl",
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/iniconfig-2.3.1-py3-none-any.whl",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/mako-1.4.3-py3-none-any.whl",
+      "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/markupsafe-3.0.4-cp314-cp314-win_amd64.whl",
+      "sha256": "c1bc67752d5f21013cfe430df4062441714eab79f65a6a05e01505957e9c35fe"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/opentelemetry_api-1.45.1-py3-none-any.whl",
+      "sha256": "b31553efa588ae44bc306f863c785c5333a9ecc091248c6ee68b4b6c87fdedfb"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/pluggy-1.7.0-py3-none-any.whl",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/psycopg-3.3.6-py3-none-any.whl",
+      "sha256": "a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/psycopg_binary-3.3.6-cp314-cp314-win_amd64.whl",
+      "sha256": "1fbd30e537dab22cafdf080608f10148fe2a5f3a61294ddb5113caac8a623840"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/pydantic-2.14.1-py3-none-any.whl",
+      "sha256": "9195d967ec791692a04438115466764fb8b9a27b31f14a760437694f40d6b454"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/pydantic_core-2.50.1-cp314-cp314-win_amd64.whl",
+      "sha256": "d32f3acc081cc3923386d88f422cde8892335e95f034e0104bb4cf9310d9915f"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/pytest-9.1.1-py3-none-any.whl",
+      "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/sqlalchemy-2.1.6-cp314-cp314-win_amd64.whl",
+      "sha256": "fd1154c6394892e727ff234273f5eb2b4319e5714917b016602435d77add8dcb"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/starlette-1.9.0-py3-none-any.whl",
+      "sha256": "fd3f159936e882d06c1108f84688f7cda2cf85fc6a592a50edbd175e882c2ddc"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/typing_inspection-0.4.4-py3-none-any.whl",
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/tzdata-2026.5-py2.py3-none-any.whl",
+      "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheels/uvicorn-0.54.0-py3-none-any.whl",
+      "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf"
+    }
+  ],
+  "checks": [
+    "Read exact manifest/audit/authority/impact/inertdescriptor; AST syntax valid; user scope limited to nextsingle offlinecandidate audit.",
+    "Independently hash verified exactly30 local wheels/inventory sizes, pinned Python3.14.9 and trusted existing pip26.2.2 wheel; all51 immutable inputs pinned.",
+    "Auditor imports only stdlib and existing pinned pip-vendored packaging; never imports/extracts candidatewheel code or invokes subprocess/network.",
+    "Bounded ZIP compressed archive64MiB/unpacked128MiB each, total512MiB and20000entries; duplicate casefold paths/traversal/absolute/backslash/drive/encrypted/special members rejected; exactdist-info and full RECORD file/hash/size checks.",
+    "Reviewed name/version/RequiresPython/hosttag congruence and fixedpoint dependency closure with explicit requested extra contexts incl psycopg[binary]; rejects absent/unreachable/duplicate/version-mismatched candidates and directURLs.",
+    "Eight root wheel hashes corroborated against pinned suppliedPyPIJSON; transitive independent source corroboration explicitly not claimed.",
+    "Current171 CAS/dependencies/accepted .7/.10definition2 independently checked; no runtime attempt executed during source review."
+  ],
+  "constraints": [
+    "Run exact pinned Python -I -B under default sandbox only after exclusive-lock claim172; allowed writes only result/failure JSON.",
+    "No install/lock/venv/build/download/network/PostgreSQL action, candidatepackage import or installedtool changes.",
+    "On any audit failure preserve receipt and stop/ask user; no automatic retry or source/baseline edits.",
+    "Candidate declared archive/closure verification only; no runtimecompatibility or parent completion claim; independentoutputreview required."
+  ]
+}

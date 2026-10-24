@@ -1,0 +1,8 @@
+{
+  "pid": 8332,
+  "returncode": 0,
+  "expected_returncode": 0,
+  "stdout_sha256": "3586fec0cccb273e193d3225e4dec8b140386cf19bcf7b92efece1eda162121e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finished_at_utc": "2026-10-24T04:16:12.085025+00:00"
+}

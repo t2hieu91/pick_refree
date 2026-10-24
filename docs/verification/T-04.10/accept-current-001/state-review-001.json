@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/t04_reviewer",
+  "task_id": "T-04.10",
+  "result": "APPROVED_T0410_CURRENT_ACCEPTANCE_STATE_ONLY",
+  "state_revision": 171,
+  "state_sha256": "5e7b62d1a048e4d85c07943f7884bf1a33a9831e1077a3757776db78c38a2442",
+  "output_sha256": "0aac0cbf1311c7fd65449bb21ed5bf42376245842fa27f1039a4066c1ff63e99",
+  "checkpoint_sha256": "da828fbdcaf944e36a14a71f5071d7e4dcf3d13641c93f8e41d7dbe8d757f4c2",
+  "findings": [
+    "Independent final171 snapshot/output SHA256 exact; .10 currentdefinition2 required2/verified2 VERIFIED/A03 metadata-only kind.",
+    "Immutable170 snapshot SHA matches approval; full prior task equality and prior A02 manifest byte equality passed; original A01 manifest also still pinned unchanged.",
+    "All acceptance fingerprints remain valid, including exact corrected UTF8 authority, original failure/native receipts, old manifests and independently reviewed outcomes.",
+    "Historical A01/A02FAILED, A02initdb0/ACLhelper1 and unproven helper cause retained in prior lineage/checkpoint.",
+    "Every other task including .7 unchanged; parent only exact stale .7blocker/updatedtime/nextaction changed; parentIN_PROGRESS with no verification claim.",
+    "Other top-level/source/OPEN/default data unchanged; autorun_authorized false.",
+    "171complete sequential audit/previousrevision chain, last event=snapshot, exact handoff revision/event, checkpoint SHA/definition/history lineage passed."
+  ],
+  "limits": [
+    "Current manual installed outcome acceptance only; no historical preparation success or strict original ACL compliance inferred.",
+    "Existing observations remain dated and bounded; historical firstsocket/timezone limits preserved.",
+    "No runtime/network/download/check rerun or next task; stop after acceptance."
+  ]
+}

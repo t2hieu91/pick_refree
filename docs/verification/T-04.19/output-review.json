@@ -1,0 +1,46 @@
+{
+  "result": "APPROVED_T04_COMPLETION_OUTPUT",
+  "task_id": "T-04.19",
+  "reviewer": "/root/t04_reviewer",
+  "manifest_sha256": "6ff53821bd84d41b5a399eff8fe5bbf2147031e37f8caf5eb6af9db2a37397eb",
+  "output_fingerprints": [
+    {
+      "path": "docs/verification/T-04.19/result.json",
+      "sha256": "3d7269736afb4ca85799e881271d7c42d627f887085349f4b5ceea9c1e0096b4"
+    },
+    {
+      "path": "docs/verification/T-04.19/native-start-001.json",
+      "sha256": "2aad24f103aefeb9cfdc784a920eccb6ef8638e717c2958baad3568efbbb7b09"
+    },
+    {
+      "path": "docs/verification/T-04.19/native-exit-001.json",
+      "sha256": "29b96a7072634365032f38518d15d2ff8b3e90f46e27daa4861fde030765c582"
+    },
+    {
+      "path": "docs/verification/T-04.19/stdout-001.txt",
+      "sha256": "30f653c1deefae53a2d8e53e34facd7d13f04bae3f1de7803d8b73ddc1a63f3c"
+    },
+    {
+      "path": "docs/verification/T-04.19/stderr-001.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "infra/scripts/doctor.ps1",
+      "sha256": "03435c803cfc2447a50e050e92b1d491a7ef237eebb985c66962e5ff864a6327"
+    },
+    {
+      "path": "infra/toolchain/toolchain.json",
+      "sha256": "7d34840a37be5f56580d467cd23c09e1e7e6acc364f6a7fc75524b88120397ac"
+    }
+  ],
+  "checks": [
+    "ActualdoctorPID2496exit0/rawstdoutstderrhashes and current181 exactchecked; structuredresultfacts equal actualstdout.",
+    "Python3.14.9/Node24.19.0/uv0.13.5/Git2.55.0.windows.3/psql18.6 observed; npm11.17.0 explicitlylockedmetadata only.",
+    "SelectedPGserviceRunning, actualport5432 endpoints exactly127.0.0.1/::1; no broadlistener reported.",
+    "API NOT_CONFIGURED_PRE_T05, Android SKIPPED_BY_USER and futureapprestores accurately distinguished; allpreparationsource/tool/manualpinsvalid."
+  ],
+  "limits": [
+    "Version/service/listenerreadiness only; no SQLtransaction/schema/apphealth/Android/browser/LANverification.",
+    "Readonlydoctor no repair/restart/download/configchange; rootawaitsdoc/finalreview."
+  ]
+}

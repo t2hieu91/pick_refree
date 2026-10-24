@@ -1,0 +1,13 @@
+{
+  "task_id": "T-04.15",
+  "attempt_id": "T-04.15-A01",
+  "definition_revision": 1,
+  "saved_at_utc": "2026-10-24T03:13:18.622111Z",
+  "status": "IN_PROGRESS",
+  "last_completed_step": "Claim exact independently reviewed Offline integrity and dependency-closure audit of manually downloaded backend candidate wheels",
+  "next_safe_action": "Run exact reviewed offline candidate wheel audit only; no dependency imports/install/network; stop and ask on any error",
+  "command_in_flight": null,
+  "evidence_refs": [
+    "docs/verification/T-04.15/manifest-review-001.json"
+  ]
+}

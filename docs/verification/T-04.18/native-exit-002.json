@@ -1,0 +1,8 @@
+{
+  "pid": 15388,
+  "returncode": 0,
+  "expected_returncode": 0,
+  "stdout_sha256": "f244d83c7226125617b6ed5e9254a4d60d9e98db7b3f4630e93fe494a25f41e5",
+  "stderr_sha256": "14a115d815fe885c53e4b699f24f77b6b65a80bd78315446c1680323ae2767bf",
+  "finished_at_utc": "2026-10-24T04:15:09.422698+00:00"
+}

@@ -1,8 +1,8 @@
 {
   "task_id": "T-04",
-  "revision": 16,
-  "definition_revision": 1,
-  "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
+  "revision": 18,
+  "definition_revision": 2,
+  "definition_sha256": "f53f1a14ea72aea97af02c90854a9e912c959ab766543d5b6f8c1f61d4102578",
   "type": "PARENT_PLANNING_ONLY",
   "objective": "Deliver reviewed compatible exact toolchain and bootstrap/doctor; do not execute whole package as one task",
   "depends_on": [
@@ -23,13 +23,15 @@
     "T-04.11",
     "T-04.12",
     "T-04.13",
-    "T-04.14"
+    "T-04.14",
+    "T-04.15",
+    "T-04.16",
+    "T-04.17",
+    "T-04.18",
+    "T-04.19",
+    "T-04.20"
   ],
-  "unmanifested_remaining_work": [
-    "Toolchain installation/path selection if required after discovery",
-    "Compatibility smoke and exact version/toolchain lock/backend lock tool",
-    "Real doctor/bootstrap scripts and tests; app dependency restore only after real manifests exist after T-05 scaffold"
-  ],
+  "unmanifested_remaining_work": [],
   "completion_gate": "Discovery child alone cannot verify parent; define/review additional narrow children before each remaining work unit",
   "allowed_files": [],
   "coordinator_only": [
@@ -94,12 +96,44 @@
     "docs/checkpoints/T-04.13/*.json",
     "contracts/task-manifests/T-04.14.json",
     "docs/verification/T-04.14/*",
-    "docs/checkpoints/T-04.14/*.json"
+    "docs/checkpoints/T-04.14/*.json",
+    "contracts/task-manifests/T-04.15.json",
+    "docs/verification/T-04.15/*",
+    "docs/checkpoints/T-04.15/*.json"
   ],
   "protected_paths": [
     "All product/OS mutation until a child explicitly scopes it"
   ],
   "impact_ref": "docs/changes/CHG-T04-20261022-01.md",
   "reviewer": "Independent technical reviewer",
-  "checkpoint_directory": "docs/checkpoints/T-04"
+  "checkpoint_directory": "docs/checkpoints/T-04",
+  "retired_subtask_ids": [
+    "T-04.15"
+  ],
+  "required_subtask_ids": [
+    "T-04.1",
+    "T-04.2",
+    "T-04.3",
+    "T-04.4",
+    "T-04.5",
+    "T-04.6",
+    "T-04.7",
+    "T-04.8",
+    "T-04.9",
+    "T-04.10",
+    "T-04.11",
+    "T-04.12",
+    "T-04.13",
+    "T-04.14",
+    "T-04.16",
+    "T-04.17",
+    "T-04.18",
+    "T-04.19",
+    "T-04.20"
+  ],
+  "waivers": [
+    "Custom archive checker skipped by user; never relabel failed attempt PASS",
+    "Androidverification skipped by user; no build/device compatibility claim"
+  ],
+  "completion_manifest_ref": "contracts/task-manifests/T-04-completion-20261024.json"
 }

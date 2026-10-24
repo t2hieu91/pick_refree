@@ -1,0 +1,16 @@
+{
+  "task_id": "T-04.15",
+  "attempt_id": "T-04.15-A01",
+  "definition_revision": 1,
+  "status": "CANCELLED",
+  "saved_at_utc": "2026-10-24T04:03:09.969015Z",
+  "reason": "User skipped custom installation checker; failure retained; native compatibility replaced by .16/.17",
+  "historical_verification_state": "FAILED",
+  "evidence_refs": [
+    "docs/verification/T-04.15/manifest-review-001.json",
+    "docs/verification/T-04.15/failure.json",
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+  ],
+  "command_in_flight": null,
+  "next_safe_action": "Never rerun or repair the retired checker"
+}

@@ -1,0 +1,83 @@
+{
+  "task_id": "T-04.15",
+  "parent_task_id": "T-04",
+  "revision": 1,
+  "definition_revision": 1,
+  "title": "Offline integrity and dependency-closure audit of manually downloaded backend candidate wheels",
+  "objective": "Audit exactly30 user-downloaded wheels for Windows CPython3.14.9 using archive metadata only; no installation or runtime compatibility claim",
+  "depends_on": [
+    "T-04.2",
+    "T-04.4",
+    "T-04.10"
+  ],
+  "requirement_ids": [
+    "ENV-01",
+    "ENV-02",
+    "ENV-03",
+    "ENV-12",
+    "EXEC-02",
+    "EXEC-06",
+    "AC-42",
+    "AC-46"
+  ],
+  "authority_refs": [
+    "docs/decisions/AUTH-T0415-OFFLINE-AUDIT-20261024.md"
+  ],
+  "impact_ref": "docs/changes/CHG-T0415-OFFLINE-AUDIT-20261024-01.md",
+  "input_files": [
+    "docs/python-runtime.json",
+    "docs/backend-lock-tool.json",
+    "docs/verification/T-04.10/accept-current-001/state-review-001.json",
+    ".tools/downloads/t04-backend-download-001/download-result.json",
+    ".tools/downloads/t04-backend-download-001/wheel-inventory.json",
+    ".tools/downloads/t04-backend-metadata/fastapi.json",
+    ".tools/downloads/t04-backend-metadata/sqlalchemy.json",
+    ".tools/downloads/t04-backend-metadata/alembic.json",
+    ".tools/downloads/t04-backend-metadata/psycopg.json",
+    ".tools/downloads/t04-backend-metadata/psycopg-binary.json",
+    ".tools/downloads/t04-backend-metadata/uvicorn.json",
+    ".tools/downloads/t04-backend-metadata/httpx.json",
+    ".tools/downloads/t04-backend-metadata/pytest.json"
+  ],
+  "open_gates": [],
+  "allowed_files": [
+    "docs/verification/T-04.15/result.json",
+    "docs/verification/T-04.15/failure.json"
+  ],
+  "coordinator_only": [
+    "contracts/task-manifests/T-04.json",
+    "contracts/task-manifests/T-04.15.json",
+    "docs/verification/T-04.15/*",
+    "docs/verification/T-04/coordinate-t0415.py",
+    "docs/checkpoints/T-04.15/*.json",
+    "docs/.task-status-t04-r172.tmp",
+    "docs/.task-status-t04-r173.tmp",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/.coordinator.lock"
+  ],
+  "protected_paths": [
+    "Downloaded metadata/wheels/inventory/receipt",
+    "All existing tool binaries, system/user settings/cache",
+    "All old task evidence/plan.md/requirement.md/OPEN",
+    "Product roots and all PostgreSQL data/config/services/secrets"
+  ],
+  "preconditions": [
+    "Exact independent manifest/source/coordination approval and claim172",
+    "Selected dependencies VERIFIED, current source/receipt/archive pins, hostWindowsAMD64 Python3.14.9",
+    "No network, dependency execution, package imports from downloads, extraction/install/build/lock/smoke"
+  ],
+  "command": "Pinned existing Python -I -B docs/verification/T-04.15/audit.py once after claim/review",
+  "checks": [
+    "Pinned exact30 archive set and all hashes/sizes",
+    "Bounded safe ZIP membership and complete RECORD integrity",
+    "Matching dist-info name/version/tags/RequiresPython",
+    "Explicit Windows3.14 marker/extras dependency closure and exactroots",
+    "Root8 metadata hashes, candidate-only provenance limits",
+    "Independent output and final state review"
+  ],
+  "definition_of_done": "Reviewed offline candidate artifact audit only; backend lock/install/compatibility still separate, rootT04 incomplete",
+  "reviewer": "/root/t04_reviewer",
+  "resume": "Stop after this unit; ask user before any download or on issue handling failure; no automatic repair/retry"
+}

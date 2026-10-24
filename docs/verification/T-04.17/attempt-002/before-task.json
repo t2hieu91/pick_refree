@@ -1,0 +1,41 @@
+{
+  "definition_revision": 1,
+  "required_verification_revision": 1,
+  "definition_text": "Web exact dependency lock and offline TypeScript Vite React i18n compatibility; T04 only/no download or upgrade",
+  "definition_sha256": "e7cf7e1fb288130a995370b5e9196b084fbf030feb61f50fb1ee2442307ea646",
+  "parent_task_id": "T-04",
+  "depends_on": [
+    "T-04.3"
+  ],
+  "manifest_ref": "contracts/task-manifests/T-04.17.json",
+  "manifest_fingerprint": "6ffbf0dbf21527adce5a76f19c90becc37cf8db9f49a5b645dc10830632d0fc2",
+  "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+  "approved_scope": [
+    "infra/toolchain/web/package.json",
+    "infra/toolchain/web/package-lock.json",
+    "docs/verification/T-04.17/*",
+    ".tools/t04-completion/web-smoke/**",
+    ".tools/t04-completion/web-cache/**"
+  ],
+  "decision_refs": [
+    "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+  ],
+  "impact_change_refs": [
+    "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+  ],
+  "attempts": 1,
+  "status": "IN_PROGRESS",
+  "implementation_state": "NOT_STARTED",
+  "verification_state": "NOT_RUN",
+  "owner_run_id": "RUN-T04-COMPLETE-20261024",
+  "command_in_flight": null,
+  "evidence_refs": [],
+  "blockers": [],
+  "attempt_id": "T-04.17-A01",
+  "started_at_utc": "2026-10-24T04:04:40.699455Z",
+  "updated_at_utc": "2026-10-24T04:04:40.699455Z",
+  "last_completed_step": "Claim exact reviewed completion child T-04.17",
+  "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+  "checkpoint_ref": "docs/checkpoints/T-04-completion/r176-claim.json",
+  "checkpoint_sha256": "2f58fafac50a45279d803887de2d42948607ea7ed371f78005af325820461203"
+}

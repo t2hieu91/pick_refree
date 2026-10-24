@@ -1,0 +1,59 @@
+{
+  "task_id": "T-04.16",
+  "status": "PASSED",
+  "observed_at_utc": "2026-10-24T04:03:40.598165+00:00",
+  "facts": {
+    "result": "BACKEND_FOCUSED_SMOKE_PASSED",
+    "versions": {
+      "fastapi": "0.162.0",
+      "sqlalchemy": "2.1.6",
+      "alembic": "1.20.1",
+      "psycopg": "3.3.6",
+      "psycopg-binary": "3.3.6",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "pytest": "9.1.1"
+    },
+    "http_valid": 200,
+    "http_invalid": 422,
+    "psycopg_implementation": "binary",
+    "postgresql_dialect_compiled": true,
+    "alembic_sql_compiled": true,
+    "database_connected": false,
+    "network_used": false,
+    "task_id": "T-04.16",
+    "network_downloads": false,
+    "android_verification": "SKIPPED_BY_USER",
+    "custom_checker_run": false
+  },
+  "native_commands": [
+    {
+      "pid": 6052,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "2e972de706166c5147688e860aaef543831b0a69f1fe988ad4bbfe53b1da978d",
+      "stderr_sha256": "3dbcbb3461cd478152f23866b5877c4e92dac83a716ba4ea245da01c8c5d583b",
+      "finished_at_utc": "2026-10-24T04:03:30.891835+00:00"
+    },
+    {
+      "pid": 4280,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e5651ac23deb1639a99c740c5955c1bb96927a6a59621b3d14a6f21a5abde4ee",
+      "finished_at_utc": "2026-10-24T04:03:31.634555+00:00"
+    },
+    {
+      "pid": 3624,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "stdout_sha256": "7ed44789ab6cc99ac9d3189f3d62ae0afac6158e18b0d9c69eec356e0c4622fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:03:40.053303+00:00"
+    }
+  ],
+  "output_refs": [
+    "infra/toolchain/backend.requirements.in",
+    "infra/toolchain/backend.requirements.lock"
+  ]
+}

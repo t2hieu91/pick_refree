@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\infra\\scripts\\doctor.ps1'))) -WorkspaceRoot 'D:\\Projects\\pick_refree'"
+  ],
+  "cwd": "D:\\Projects\\pick_refree",
+  "pid": 2496,
+  "started_at_utc": "2026-10-24T04:17:33.675382+00:00"
+}

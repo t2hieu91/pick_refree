@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "D:\\Projects\\pick_refree\\.tools\\uv-0.13.5\\uv.exe",
+    "--no-config",
+    "--offline",
+    "--cache-dir",
+    "D:\\Projects\\pick_refree\\.tools\\t04-completion\\backend-compile-cache",
+    "pip",
+    "check",
+    "--python",
+    "D:\\Projects\\pick_refree\\.tools\\manual-envs\\backend-001\\Scripts\\python.exe"
+  ],
+  "cwd": "D:\\Projects\\pick_refree",
+  "pid": 4280,
+  "started_at_utc": "2026-10-24T04:03:30.907845+00:00"
+}

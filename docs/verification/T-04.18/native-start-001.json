@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "& ([scriptblock]::Create([IO.File]::ReadAllText('D:\\Projects\\pick_refree\\infra\\scripts\\bootstrap.ps1'))) -Target 'Backend' -Destination 'D:\\Projects\\pick_refree\\backend' -WorkspaceRoot 'D:\\Projects\\pick_refree'"
+  ],
+  "cwd": "D:\\Projects\\pick_refree",
+  "pid": 10032,
+  "started_at_utc": "2026-10-24T04:14:59.803138+00:00"
+}

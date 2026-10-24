@@ -1,0 +1,22 @@
+{
+  "task_id": "T-04.20",
+  "status": "PASSED",
+  "observed_at_utc": "2026-10-24T04:18:36.468838+00:00",
+  "facts": {
+    "platform": "Windows x64",
+    "backend_lock": "infra/toolchain/backend.requirements.lock",
+    "web_lock": "infra/toolchain/web/package-lock.json",
+    "android": "SKIPPED_BY_USER",
+    "backend_web_native_checks": "PASSED: .16/.17/.18/.19 independently reviewed",
+    "product_scaffolding": "NOT_STARTED_T05",
+    "app_database_roles_schema_and_LAN": "DEFERRED_TO_ASSIGNED_PRODUCT_TASKS",
+    "task_id": "T-04.20",
+    "network_downloads": false,
+    "android_verification": "SKIPPED_BY_USER",
+    "custom_checker_run": false
+  },
+  "native_commands": [],
+  "output_refs": [
+    "docs/toolchain.lock.md"
+  ]
+}

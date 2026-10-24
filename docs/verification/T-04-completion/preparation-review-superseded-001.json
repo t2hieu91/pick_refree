@@ -1,0 +1,189 @@
+{
+  "result": "APPROVED_T04_OFFLINE_COMPLETION_SOURCES",
+  "reviewer": "/root/t04_reviewer",
+  "parent_task_id": "T-04",
+  "definition_revision": 2,
+  "fingerprints": [
+    {
+      "path": "contracts/task-manifests/T-04-completion-20261024.json",
+      "sha256": "3fcb15e15f6cb1f3dda35b3487a6a05d0b8da3ba052c2e82411a105fce5dfdd9"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.16.json",
+      "sha256": "b9c74ed5ad94ad3fc1e341fef608294f81bf429d4a354772b6ade6e7aab15d0f"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.17.json",
+      "sha256": "6ffbf0dbf21527adce5a76f19c90becc37cf8db9f49a5b645dc10830632d0fc2"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.18.json",
+      "sha256": "18ccd6ea3a52510b48288f59ead2a540d02a5f82fbc7d3faac89a0162960252a"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.19.json",
+      "sha256": "6ff53821bd84d41b5a399eff8fe5bbf2147031e37f8caf5eb6af9db2a37397eb"
+    },
+    {
+      "path": "contracts/task-manifests/T-04.20.json",
+      "sha256": "110f30e33e1fb9618e491c7b1f135136de1132d623608e5b1cdbe6b37014fc2f"
+    },
+    {
+      "path": "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+      "sha256": "556c27b8e70a609c8b0975f84b372f6875e7fa2a2d38eb94f6766bccba90f0d8"
+    },
+    {
+      "path": "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md",
+      "sha256": "710ca4281554ade7cf761c3b4c59d354f8c32ca441e9bb473d40e6e552e219f5"
+    },
+    {
+      "path": "docs/verification/T-04-completion/run.py",
+      "sha256": "b00a83295def76ddf7109a554429f780f860b0221ef88a28fc215401e7284123"
+    },
+    {
+      "path": "docs/verification/T-04-completion/coordinate.py",
+      "sha256": "a7481e124e771a490e8059fb1bcea10f12a45d47412b05bdb2b1d95f06275ff4"
+    },
+    {
+      "path": "docs/verification/T-04-completion/backend-smoke.py",
+      "sha256": "0d9ee6fc53cbeb3cf5134a201b2830da6ae0dda78f8a511e814787f251dc7e55"
+    },
+    {
+      "path": "docs/verification/T-04-completion/web-smoke.mjs",
+      "sha256": "41dce81638a4f0f37af5ba6f937667f0891898aa43f0090d83ac7e83cf453103"
+    },
+    {
+      "path": "docs/verification/T-04-completion/web-main.tsx",
+      "sha256": "8fa796af9b512d2941a346128a15888d57301d4ab7f3acaf39e2a823bfb3f344"
+    },
+    {
+      "path": "docs/verification/T-04-completion/web-vite.config.mjs",
+      "sha256": "d6f71e525ad7a959b10c28b1473923e57e8b547ea82ff3c0b801c1c3ae8ade87"
+    },
+    {
+      "path": "infra/scripts/bootstrap.ps1",
+      "sha256": "8208b81f32f6afa3e15359c3006c5b17ddfbd5c132b97df855716ccceec861b8"
+    },
+    {
+      "path": "infra/scripts/doctor.ps1",
+      "sha256": "03435c803cfc2447a50e050e92b1d491a7ef237eebb985c66962e5ff864a6327"
+    },
+    {
+      "path": "infra/toolchain/toolchain.json",
+      "sha256": "7d34840a37be5f56580d467cd23c09e1e7e6acc364f6a7fc75524b88120397ac"
+    },
+    {
+      "path": "infra/toolchain/backend.requirements.in",
+      "sha256": "e95b8f9330de4cd9f652e9c7ec0ad6b9e49da7090896bc980ef656e03bd13377"
+    },
+    {
+      "path": "infra/toolchain/web/package.json",
+      "sha256": "354e2c1f723f548ca4de7ed7f81f84ffd6584d33393c3851002e45f962dcdb29"
+    },
+    {
+      "path": "infra/toolchain/web/package-lock.json",
+      "sha256": "c73086390db0af33b011edec91b359bbb794927a13c30a3d11e1ae8cc892264a"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+    },
+    {
+      "path": "requirement.md",
+      "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    },
+    {
+      "path": ".tools/python-3.14.9/python.exe",
+      "sha256": "e67f33a86fc64a07798a136af126f38a8e0d3c0a25787c635fb1678c2b66b12a"
+    },
+    {
+      "path": ".tools/manual-envs/backend-001/Scripts/python.exe",
+      "sha256": "39b4356886ae73a32a1048851100d2bc39f72ecebd2b760208af2aa8389e7c9a"
+    },
+    {
+      "path": ".tools/uv-0.13.5/uv.exe",
+      "sha256": "f45d1cb9d9140ca6d3f4005fdfc0ebeccf849fd04d1dc85804155cb923f1597b"
+    },
+    {
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe",
+      "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+    },
+    {
+      "path": ".tools/node-24.19.0/node-v24.19.0-win-x64/node_modules/npm/bin/npm-cli.js",
+      "sha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/download-result.json",
+      "sha256": "ca08149752e25e1227b6b7a34a6f079a5183795be074ce67cef1b1cac3f52a90"
+    },
+    {
+      "path": ".tools/downloads/t04-backend-download-001/wheel-inventory.json",
+      "sha256": "8f56f527ec06f0cde9a8a532214d135cc8c30f01da49daf725b386def77d5772"
+    },
+    {
+      "path": ".tools/manual-envs/web-001/download-result.json",
+      "sha256": "ad473d4cc6d4655821e31c54bef14c8ad7832b1cc90780c62a541764574a588a"
+    },
+    {
+      "path": ".tools/manual-envs/web-001/package.json",
+      "sha256": "354e2c1f723f548ca4de7ed7f81f84ffd6584d33393c3851002e45f962dcdb29"
+    },
+    {
+      "path": ".tools/manual-envs/web-001/package-lock.json",
+      "sha256": "c73086390db0af33b011edec91b359bbb794927a13c30a3d11e1ae8cc892264a"
+    },
+    {
+      "path": "docs/verification/T-04.15/failure.json",
+      "sha256": "73b749dfc231afed7583fbe3bb6fe56b955cacc45796aff2f9a982ba77739a98"
+    },
+    {
+      "path": "docs/verification/T-04.10/accept-current-001/state-review-001.json",
+      "sha256": "632e6ddebc321249c10b129c625454994c4c0dabe9caa4e04b61e8fa5ae5e17b"
+    },
+    {
+      "path": "docs/verification/T-04.14/result.json",
+      "sha256": "0f73015645d317dce0ef191a1ed68f508e00f8a1876b65188b6d340be8996bb5"
+    },
+    {
+      "path": "docs/python-runtime.json",
+      "sha256": "daea33bb2df6016d5cb3e2b262f5fec5c9fe16639fcb7bdfd0f47e08208628fb"
+    },
+    {
+      "path": "docs/node-runtime.json",
+      "sha256": "2c8000dd63271ae75927d25c1b413e482b0cb744164bf3783ef3eba6f238ad60"
+    },
+    {
+      "path": "docs/backend-lock-tool.json",
+      "sha256": "02c84ea90a9c092fff415e0de489dc18b7e0f892728fa5ae31b2120f35b510c8"
+    },
+    {
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f"
+    },
+    {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "7b7971dd13f0c3a284e538601f2f9770b3a87dfaccb5fb52d68141c67ed22364"
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\18\\bin\\psql.exe",
+      "sha256": "fde952534f520909c02db04675588ecb1da8d618b6e5c93e106f42a752daf720"
+    }
+  ],
+  "checks": [
+    "Read exact completionparent and five child manifests, authority/impact, runner/coordinator, focusedbackend/Web source, bootstrap/doctor and toolchain/referencepackage configurations.",
+    "Verified current172 and exact source/reference hashes; referenceWebpackage/lock byteequal to suppliedmanualinputs; retiredchecker failure retained; no .15 consumer.",
+    "Backend: uv offline/no-config/no-python-downloads/no-index localwheel hashlock; explicit workspacecache including built-in pipcheck; focused existingpackage API validation/dialect/AlembicSQL/driver imports without database connection.",
+    "Web: fresh workspace-only npmci --offline/ignore-scripts/engine-strict, isolatedconfig/cache; explicit native TypeScript/Vite/React/Tailwind/SSR/Query/i18n checks, no generator/productsource.",
+    "Bootstrap uses guarded fresh .tools/t04-completion destinations, rejects reparseancestors/outside paths; actual offline backend/Web restores and scoped expectednegative destination test.",
+    "Doctor readonly versions/service/loopbacklistener inspection; appAPItruthfully unconfigured, Android explicitly SKIPPED_BY_USER, no config/service changes.",
+    "Reviewed immutable retirementtask/manifest/state/cancelledcheckpoint preservation, rootdef2 explicitskip scope, perchild output gates and finalrootreview; no requirement/plan/OPEN edits."
+  ],
+  "constraints": [
+    "Execute only exact reviewed .16-.20 in order after metadataregistration and eligible claim; external exclusive coordinatorlock required.",
+    "Default sandbox/offline only; no download/upgrades/Androidverification/oldcustomchecker or T05/product/PG mutations.",
+    "Any actual failure preserves outputs and STOP_ASK_USER; no automatic repair/retry.",
+    "Before .16 outputapproval independently compare actual installedversions against selecteddirectrequirements/generatedhashlock; .18 separately proves fresh exactlock replay.",
+    "Perchild reviewed source/result/nativeexit/outputfingerprints required before VERIFIED; finalrootreview remains mandatory.",
+    "Androidbuild/device/browser/LAN/application roles/schema/apprestore are not proven; document explicituserwaiver and assignedfutureproduct gates."
+  ]
+}

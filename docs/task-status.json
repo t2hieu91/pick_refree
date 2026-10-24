@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 170,
-  "updated_at_utc": "2026-10-23T17:31:44.349740Z",
+  "state_revision": 185,
+  "updated_at_utc": "2026-10-24T04:21:08.813813Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-04.7 current acceptance metadata only; no other task/runtime; T-04.10 unchanged; no update/upgrade"
+      "T04 completion .16-.20 ONLY; no download/update/upgrade/T05; skip custom checker and Android; stop/ask on issue failure"
     ],
-    "authorization_ref": "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
+    "authorization_ref": "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-02",
@@ -38,15 +38,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-04.7",
+    "active_task_id": "T-04",
     "next_candidate_task_id": null,
-    "run_id": "RUN-T047-ACCEPT-20261024",
+    "run_id": "RUN-T04-COMPLETE-20261024",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
     "stop_reason": null,
-    "run_state": "CHECKPOINTED",
-    "resume_condition": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action"
+    "run_state": "COMPLETED",
+    "resume_condition": "T-04 complete under explicit user exceptions; do not start T-05 without user instruction"
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -377,15 +377,15 @@
       "checkpoint_ref": "docs/checkpoints/T-03/resume-011-final-reconciled.json"
     },
     "T-04": {
-      "definition_revision": 1,
-      "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
+      "definition_revision": 2,
+      "definition_sha256": "f53f1a14ea72aea97af02c90854a9e912c959ab766543d5b6f8c1f61d4102578",
       "depends_on": [
         "T-02",
         "T-03"
       ],
-      "verification_state": "NOT_RUN",
+      "verification_state": "PASSED",
       "manifest_ref": "contracts/task-manifests/T-04.json",
-      "implementation_state": "PARTIAL",
+      "implementation_state": "IMPLEMENTED",
       "attempt_id": "T-04-A01",
       "started_at_utc": "2026-10-22T13:56:05.4443845Z",
       "attempts": 1,
@@ -393,18 +393,20 @@
       "impact_change_refs": [
         "docs/changes/CHG-T04-UAC-20261023-01.md",
         "docs/changes/CHG-T04-PG-LOOPBACK-20261023-01.md",
-        "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md"
+        "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md",
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
       ],
       "decision_refs": [
         "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
-        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
       ],
-      "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
-      "checkpoint_sha256": "9e19fc06342f9f83c84ab9756a664e4e7ccb624122aa7f8e2724fdfaa9c1789d",
-      "checkpoint_ref": "docs/checkpoints/T-04/preparation-034-first-start-research.json",
-      "updated_at_utc": "2026-10-23T17:31:44.349740Z",
-      "next_safe_action": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action",
-      "manifest_fingerprint": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045",
+      "last_completed_step": "Independent T04 definition2 root acceptance; Android verification skipped and checker retired by explicit user instruction",
+      "checkpoint_sha256": "7ef457dc11dd9142bb1eaaabe6aba8fb0d30e3f3c55ae0a918120ede29993a83",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json",
+      "updated_at_utc": "2026-10-24T04:21:08.813813Z",
+      "next_safe_action": "T-04 complete under explicit user exceptions; do not start T-05 without user instruction",
+      "manifest_fingerprint": "089d356e6b1002abacb694f92205797ad1ff47b94355f2c3e64f75ad7602a08c",
       "subtask_ids": [
         "T-04.1",
         "T-04.2",
@@ -419,19 +421,50 @@
         "T-04.11",
         "T-04.12",
         "T-04.13",
-        "T-04.14"
+        "T-04.14",
+        "T-04.15",
+        "T-04.16",
+        "T-04.17",
+        "T-04.18",
+        "T-04.19",
+        "T-04.20"
       ],
-      "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
-      "owner_run_id": "RUN-20261023-P0-05",
-      "blockers": [
-        {
-          "blocker_id": "T04-A03-NATIVE-EXIT-UNKNOWN",
-          "type": "FAILED_CHILD",
-          "task_id": "T-04.7",
-          "evidence_ref": "docs/verification/T-04.7/reconcile-001/observation.json"
-        }
+      "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+      "owner_run_id": null,
+      "blockers": [],
+      "status": "VERIFIED",
+      "required_verification_revision": 2,
+      "definition_text": "Complete manually supplied exact toolchain with native backend/Web compatibility and offline bootstrap/doctor",
+      "required_subtask_ids": [
+        "T-04.1",
+        "T-04.2",
+        "T-04.3",
+        "T-04.4",
+        "T-04.5",
+        "T-04.6",
+        "T-04.7",
+        "T-04.8",
+        "T-04.9",
+        "T-04.10",
+        "T-04.11",
+        "T-04.12",
+        "T-04.13",
+        "T-04.14",
+        "T-04.16",
+        "T-04.17",
+        "T-04.18",
+        "T-04.19",
+        "T-04.20"
       ],
-      "status": "IN_PROGRESS"
+      "retired_subtask_ids": [
+        "T-04.15"
+      ],
+      "waivers": [
+        "Custom archive checker skipped by user; never relabel failed attempt PASS",
+        "Androidverification skipped by user; no build/device compatibility claim"
+      ],
+      "verified_revision": 2,
+      "reviewer_ref": "docs/verification/T-04-completion/root-review.json"
     },
     "T-05": {
       "status": "NOT_STARTED",
@@ -2137,41 +2170,49 @@
       "reviewer_ref": "docs/verification/T-04.9/output-review-001.json"
     },
     "T-04.10": {
-      "definition_revision": 1,
-      "definition_sha256": "059a6976736b0c639c4c121f72352eb9d18266e389619c48d8a07bf5099ce674",
-      "definition_text": "T-04.10 | T-04.6,T-04.8,T-04.9 | Fresh durable SCRAM loopback cluster with protected secret and service ACLs | No listening server/service/full installation | ENV-01/02/03/04/05/06/12",
+      "definition_revision": 2,
+      "definition_sha256": "59993d32af6520a1a3fe36bc023e23d39f1949d6a5414ecbe1b144a278e57503",
+      "definition_text": "User-approved current manual installed PostgreSQL outcome acceptance only; original A01/A02 preparation FAILED retained, A02 initdb0/ACLhelper1 unchanged",
       "depends_on": [
         "T-04.6",
         "T-04.8",
-        "T-04.9"
+        "T-04.9",
+        "T-04.11",
+        "T-04.12",
+        "T-04.13"
       ],
       "parent_task_id": "T-04",
-      "required_verification_revision": 1,
-      "manifest_ref": "contracts/task-manifests/T-04.10-attempt-002.json",
-      "manifest_fingerprint": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37",
-      "approval_ref": "docs/verification/T-04.10/attempt-002/manifest-review-001.json",
-      "approved_scope": [
-        "D:/PickRefereeData/PostgreSQL18/data/**",
-        "D:/PickRefereeData/PostgreSQL18/preparation/attempt-002/**",
-        "docs/verification/T-04.10/attempt-002/*"
-      ],
+      "required_verification_revision": 2,
+      "manifest_ref": "contracts/task-manifests/T-04.10-accept-current-001.json",
+      "manifest_fingerprint": "a0da9d217938af1b13adcb4a2bdc2a429e50917d33ecda86163b5f1b9976a4fb",
+      "approval_ref": "docs/verification/T-04.10/accept-current-001/acceptance-review-001.json",
+      "approved_scope": [],
       "decision_refs": [
         "docs/decisions/AUTH-T04-20261023-ONLY.md",
         "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
-        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+        "docs/decisions/DEC-T0410-CURRENT-ACCEPTANCE-20261024.md",
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
       ],
       "dependency_evidence_refs": [
-        "docs/verification/T-04.6/output-review-001.json",
-        "docs/verification/T-04.9/output-review-001.json",
-        "docs/verification/T-04.8/output-review-001.json",
-        "docs/verification/T-04.7/reconcile-001/output-review-001.json"
+        "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+        "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+        "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/output-review-001.json",
+        "docs/verification/T-04.12/result.json",
+        "docs/verification/T-04.12/output-review-001.json",
+        "docs/verification/T-04.13/result.json",
+        "docs/verification/T-04.13/output-review-001.json",
+        "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
       ],
-      "attempts": 2,
-      "attempt_id": "T-04.10-A02",
+      "attempts": 3,
+      "attempt_id": "T-04.10-A03",
       "started_at_utc": "2026-10-23T12:10:26.217408Z",
-      "status": "FAILED",
-      "implementation_state": "FAILED",
-      "verification_state": "FAILED",
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
       "owner_run_id": null,
       "command_in_flight": null,
       "evidence_refs": [
@@ -2183,24 +2224,155 @@
         "docs/verification/T-04.10/attempt-002/failure-review-002.json",
         "docs/verification/T-04.10/attempt-002/native-exit-005.json",
         "docs/verification/T-04.10/attempt-002/native-exit-006.json",
-        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
+        "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+        "docs/verification/T-04.11/attempt-002/observation.json",
+        "docs/verification/T-04.11/attempt-002/output-review-001.json",
+        "docs/verification/T-04.12/result.json",
+        "docs/verification/T-04.12/output-review-001.json",
+        "docs/verification/T-04.13/result.json",
+        "docs/verification/T-04.13/output-review-001.json",
+        "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+        "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+        "docs/verification/T-04.10/accept-current-001/acceptance-review-001.json",
+        "docs/checkpoints/T-04.10/accept-state-before-r170.json",
+        "docs/checkpoints/T-04.10/accept-prior-task.json",
+        "docs/checkpoints/T-04.10/accept-prior-manifest.json"
       ],
-      "blockers": [
-        {
-          "blocker_id": "A02-DATA-ACL-HELPER-FAILURE",
-          "type": "IMPLEMENTATION_FAILURE",
-          "evidence_ref": "docs/verification/T-04.10/attempt-002/failure-review-002.json"
-        }
-      ],
+      "blockers": [],
       "impact_change_refs": [
         "docs/changes/CHG-T04-PRECLUSTER-20261023-01.md",
-        "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md"
+        "docs/changes/CHG-T04-LOCALE-RECOVERY-20261023-01.md",
+        "docs/changes/CHG-T0410-CURRENT-ACCEPTANCE-20261024-01.md"
       ],
-      "updated_at_utc": "2026-10-23T16:28:08.404453Z",
-      "checkpoint_ref": "docs/checkpoints/T-04.10/failure-a02-006.json",
-      "checkpoint_sha256": "54ffae23a61e30ff62c7d7eb23281625f6029e7652ce04aef55ddb285290cf10",
-      "last_completed_step": "A02 initdb exit0 then DATA_ACL helper exit1; user subsequently installed manually; preserve both historical failure and current external installation",
-      "next_safe_action": "Prepare/review read-only postmanual assessment; no old runner/initdb/installer/ACL retry; no update/upgrade; T04 only"
+      "updated_at_utc": "2026-10-24T02:52:02.418372Z",
+      "checkpoint_ref": "docs/checkpoints/T-04.10/current-acceptance-007.json",
+      "checkpoint_sha256": "da828fbdcaf944e36a14a71f5071d7e4dcf3d13641c93f8e41d7dbe8d757f4c2",
+      "last_completed_step": "Independent review accepts current manual installed outcome; historical A01/A02 FAILED and initdb0/ACLhelper1 retained",
+      "next_safe_action": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action",
+      "historical_input_fingerprints": [],
+      "verified_revision": 2,
+      "reviewer_ref": "docs/verification/T-04.10/accept-current-001/acceptance-review-001.json",
+      "attempt_kind": "METADATA_ACCEPTANCE_ONLY_NO_INSTALLER_EXECUTION",
+      "prior_execution": {
+        "definition_revision": 1,
+        "attempt_ids": [
+          "T-04.10-A01",
+          "T-04.10-A02"
+        ],
+        "status": "FAILED",
+        "A02_initdb_exit": 0,
+        "A02_ACL_helper_exit": 1,
+        "ACL_failure_cause": "UNPROVEN_STDERR_NOT_PRESERVED",
+        "archive_refs": {
+          "state": "docs/checkpoints/T-04.10/accept-state-before-r170.json",
+          "task": "docs/checkpoints/T-04.10/accept-prior-task.json",
+          "manifest": "docs/checkpoints/T-04.10/accept-prior-manifest.json"
+        }
+      },
+      "side_effects": [
+        "Metadata acceptance only; no runtime effects; historical A01/A02 FAILED and initdb0/ACLhelper1 retained"
+      ],
+      "changed_files": [
+        "Current acceptance metadata only; prior execution details retained in immutable task archive"
+      ],
+      "input_fingerprints": [
+        {
+          "path": "contracts/task-manifests/T-04.10-accept-current-001.json",
+          "sha256": "a0da9d217938af1b13adcb4a2bdc2a429e50917d33ecda86163b5f1b9976a4fb"
+        },
+        {
+          "path": "docs/verification/T-04/coordinate-t0410-accept.py",
+          "sha256": "ab116886b6768e92e0533dd77978785030a6e9204a865e4aedbe9d6711057aba"
+        },
+        {
+          "path": "docs/verification/T-04/coordinate-unit.py",
+          "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
+        },
+        {
+          "path": "docs/changes/CHG-T0410-CURRENT-ACCEPTANCE-20261024-01.md",
+          "sha256": "4dd0818fcbf1bde66e8cbef3b9673dc426a479cf1cc030e4d153e9a1d8c40a4b"
+        },
+        {
+          "path": "docs/decisions/DEC-T0410-CURRENT-ACCEPTANCE-20261024.md",
+          "sha256": "d6bd4d587a085a8be3be68d8ab001a0f70b44e7b8f470569be592f9397f46ddc"
+        },
+        {
+          "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
+          "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
+        },
+        {
+          "path": "docs/verification/T-04.10/attempt-002/failure-review-002.json",
+          "sha256": "53cee63b1987c56a7a77f8c4542eee6a324166fd95e6b3150ddeba8fc6e35c83"
+        },
+        {
+          "path": "docs/verification/T-04.10/attempt-002/native-exit-005.json",
+          "sha256": "9ddbbd20415a1849e5f11f81ae2d4bd5e38c4b405c5f48d5ca6e31ed9d52e3ba"
+        },
+        {
+          "path": "docs/verification/T-04.10/attempt-002/native-exit-006.json",
+          "sha256": "a66ea2f6bcecd3c83099744fc974c4c21913be92b7b197014cc666c844ad1d05"
+        },
+        {
+          "path": "docs/verification/T-04.11/attempt-002/observation.json",
+          "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
+        },
+        {
+          "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
+          "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
+        },
+        {
+          "path": "docs/verification/T-04.12/result.json",
+          "sha256": "19585079a66b87e53f63c0b616ea5b93184ec454521bf087ab29690267ded092"
+        },
+        {
+          "path": "docs/verification/T-04.12/output-review-001.json",
+          "sha256": "34886e01e048ec42cea6604ee0095956516bfda69a6e2fafaaaa20c49f4fd1b3"
+        },
+        {
+          "path": "docs/verification/T-04.13/result.json",
+          "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
+        },
+        {
+          "path": "docs/verification/T-04.13/output-review-001.json",
+          "sha256": "5f67fa926d06d56613ee7d9c4e8f3c96799be53d388b40f1157db0f99f68a8fe"
+        },
+        {
+          "path": "docs/verification/T-04.7/accept-current-001/state-review-001.json",
+          "sha256": "8dd78c55ae424216b422f9a87cf7e15cfaef4ed7846460919328056e1fc297dd"
+        },
+        {
+          "path": "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+          "sha256": "6fbc2e787472fb351d667e1de96d4c0f162f1ee5b8e8fd3271de1d8e6be43c5c"
+        },
+        {
+          "path": "plan.md",
+          "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+        },
+        {
+          "path": "contracts/task-manifests/T-04.10-attempt-002.json",
+          "sha256": "9a49457a959ab0bf5b6352a009fe64f3d0746fb5823cdd0972ba3ad224a4cd37"
+        },
+        {
+          "path": "contracts/task-manifests/T-04.json",
+          "sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045"
+        },
+        {
+          "path": "contracts/task-manifests/T-04.10.json",
+          "sha256": "72f1a51b81d4af3fe2c7e3fc5cde0661287fc335e4803b360e9871072ddfa409"
+        },
+        {
+          "path": "docs/verification/T-04.10/attempt-002/failure.json",
+          "sha256": "234399bb57e1ddc3c4782b46bf359fdf6eb986e656a6d208b28737ab606d5074"
+        },
+        {
+          "path": "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
+          "sha256": "18e9f5886ad0af1a54d393e22534425554d58d7f5710cfeefb2ca48990718ee1"
+        }
+      ]
     },
     "T-04.11": {
       "definition_revision": 1,
@@ -2444,30 +2616,424 @@
       "next_safe_action": "Prepare/review isolated exact backend/web/mobile compatibility and actual bootstrap/doctor deliverables; no update/upgrade of installed tools or T05",
       "verified_revision": 1,
       "reviewer_ref": "docs/verification/T-04.14/output-review-001.json"
+    },
+    "T-04.15": {
+      "definition_revision": 1,
+      "definition_sha256": "5c92b6a4463ddd3884ee0ceb0f02eb4825d06d88a15df70375572fb1f8172e7a",
+      "definition_text": "T-04.15 | T-04.2,T-04.4,T-04.10 | Offline integrity and dependency-closure audit of manually downloaded backend candidate wheels | T04 only/no update or upgrade",
+      "depends_on": [
+        "T-04.2",
+        "T-04.4",
+        "T-04.10"
+      ],
+      "parent_task_id": "T-04",
+      "required_verification_revision": 1,
+      "manifest_ref": "contracts/task-manifests/T-04.15.json",
+      "manifest_fingerprint": "be0039267470970b96baf3467e73c63bda967c5982dc9af1d818fea4f68f185b",
+      "approval_ref": "docs/verification/T-04.15/manifest-review-001.json",
+      "approved_scope": [
+        "docs/verification/T-04.15/result.json",
+        "docs/verification/T-04.15/failure.json"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T0415-OFFLINE-AUDIT-20261024.md"
+      ],
+      "dependency_evidence_refs": [
+        "docs/python-runtime.json",
+        "docs/backend-lock-tool.json",
+        "docs/verification/T-04.10/accept-current-001/state-review-001.json",
+        ".tools/downloads/t04-backend-download-001/download-result.json",
+        ".tools/downloads/t04-backend-download-001/wheel-inventory.json",
+        ".tools/downloads/t04-backend-metadata/fastapi.json",
+        ".tools/downloads/t04-backend-metadata/sqlalchemy.json",
+        ".tools/downloads/t04-backend-metadata/alembic.json",
+        ".tools/downloads/t04-backend-metadata/psycopg.json",
+        ".tools/downloads/t04-backend-metadata/psycopg-binary.json",
+        ".tools/downloads/t04-backend-metadata/uvicorn.json",
+        ".tools/downloads/t04-backend-metadata/httpx.json",
+        ".tools/downloads/t04-backend-metadata/pytest.json"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-04.15-A01",
+      "started_at_utc": "2026-10-24T03:13:18.622111Z",
+      "status": "CANCELLED",
+      "implementation_state": "FAILED",
+      "verification_state": "FAILED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.15/manifest-review-001.json",
+        "docs/verification/T-04.15/failure.json",
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+      ],
+      "blockers": [],
+      "impact_change_refs": [
+        "docs/changes/CHG-T0415-OFFLINE-AUDIT-20261024-01.md"
+      ],
+      "updated_at_utc": "2026-10-24T04:03:09.969015Z",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/retired-cancelled.json",
+      "checkpoint_sha256": "4988d33dcdc589736fd1666bda01969df9a1c07e529e5d54a4c6895a16206234",
+      "last_completed_step": "Claim exact independently reviewed Offline integrity and dependency-closure audit of manually downloaded backend candidate wheels",
+      "next_safe_action": "Do not run or repair the retired checker",
+      "cancelled_reason": "User skipped custom installation checker; failure retained; native compatibility replaced by .16/.17",
+      "replacement_task_ids": [
+        "T-04.16",
+        "T-04.17"
+      ]
+    },
+    "T-04.16": {
+      "definition_revision": 1,
+      "required_verification_revision": 1,
+      "definition_text": "Backend installed package compatibility and exact offline uv lock; T04 only/no download or upgrade",
+      "definition_sha256": "ac872d8f11f8e832d88cc8e23653d80da0b918cd33661ed3f1ead1868bfd08e2",
+      "parent_task_id": "T-04",
+      "depends_on": [
+        "T-04.2",
+        "T-04.4",
+        "T-04.10"
+      ],
+      "manifest_ref": "contracts/task-manifests/T-04.16.json",
+      "manifest_fingerprint": "b9c74ed5ad94ad3fc1e341fef608294f81bf429d4a354772b6ade6e7aab15d0f",
+      "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+      "approved_scope": [
+        "infra/toolchain/backend.requirements.in",
+        "infra/toolchain/backend.requirements.lock",
+        "docs/verification/T-04.16/*",
+        ".tools/t04-completion/backend-compile-cache/**"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+      ],
+      "attempts": 1,
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.16/result.json",
+        "docs/verification/T-04.16/output-review.json"
+      ],
+      "blockers": [],
+      "attempt_id": "T-04.16-A01",
+      "started_at_utc": "2026-10-24T04:03:17.372628Z",
+      "updated_at_utc": "2026-10-24T04:04:32.404178Z",
+      "last_completed_step": "Independent focused output review accepted T-04.16",
+      "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r175-finish.json",
+      "checkpoint_sha256": "063a6d6e46cf8e1307e44aece48cd566f149651b9a6f0593e0dc06d5ca1d3750",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.16/output-review.json"
+    },
+    "T-04.17": {
+      "definition_revision": 1,
+      "required_verification_revision": 1,
+      "definition_text": "Web exact dependency lock and offline TypeScript Vite React i18n compatibility; T04 only/no download or upgrade",
+      "definition_sha256": "e7cf7e1fb288130a995370b5e9196b084fbf030feb61f50fb1ee2442307ea646",
+      "parent_task_id": "T-04",
+      "depends_on": [
+        "T-04.3"
+      ],
+      "manifest_ref": "contracts/task-manifests/T-04.17-recovery-001.json",
+      "manifest_fingerprint": "e9b415389c7bfc76a6dad3997cfb0b3c479b3d0c85e90fce19ea12ec2e6cb444",
+      "approval_ref": "docs/verification/T-04.17/attempt-002/recovery-review.json",
+      "approved_scope": [
+        ".tools/t04-completion/web-smoke/tsconfig.json",
+        ".tools/t04-completion/web-smoke/dist/**",
+        "docs/verification/T-04.17/attempt-002/*",
+        "docs/verification/T-04.17/result.json",
+        ".tools/t04-completion/web-smoke/node_modules/.vite-temp/**",
+        ".tools/t04-completion/web-smoke/node_modules/.vite/**"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+        "docs/decisions/AUTH-T0417-VITE-TYPES-20261024.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md",
+        "docs/changes/CHG-T0417-VITE-TYPES-20261024-01.md"
+      ],
+      "attempts": 2,
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.17/result.json",
+        "docs/verification/T-04.17/output-review.json"
+      ],
+      "blockers": [],
+      "attempt_id": "T-04.17-A02",
+      "started_at_utc": "2026-10-24T04:04:40.699455Z",
+      "updated_at_utc": "2026-10-24T04:14:46.682242Z",
+      "last_completed_step": "Independent focused output review accepted T-04.17",
+      "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r178-finish.json",
+      "checkpoint_sha256": "9b374d76f5c39e8d36a78872f3d0718d56352f808a446f66546938fa1ff3fb19",
+      "historical_attempts": [
+        {
+          "attempt_id": "T-04.17-A01",
+          "npm_restore_exit": 0,
+          "typescript_exit": 1,
+          "error": "TS2882",
+          "failure_ref": "docs/verification/T-04.17/failure.json"
+        }
+      ],
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.17/output-review.json"
+    },
+    "T-04.18": {
+      "definition_revision": 1,
+      "required_verification_revision": 1,
+      "definition_text": "Guarded actual offline bootstrap from reviewed reference locks; T04 only/no download or upgrade",
+      "definition_sha256": "2d379786efc0b0055e266ba0a756103dae4b07e8c793731e1ba5450637cad11e",
+      "parent_task_id": "T-04",
+      "depends_on": [
+        "T-04.16",
+        "T-04.17"
+      ],
+      "manifest_ref": "contracts/task-manifests/T-04.18.json",
+      "manifest_fingerprint": "18ccd6ea3a52510b48288f59ead2a540d02a5f82fbc7d3faac89a0162960252a",
+      "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+      "approved_scope": [
+        "infra/scripts/bootstrap.ps1",
+        "docs/verification/T-04.18/*",
+        ".tools/t04-completion/bootstrap-backend/**",
+        ".tools/t04-completion/bootstrap-web/**",
+        ".tools/t04-completion/bootstrap-cache/**"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+      ],
+      "attempts": 1,
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.18/result.json",
+        "docs/verification/T-04.18/output-review.json"
+      ],
+      "blockers": [],
+      "attempt_id": "T-04.18-A01",
+      "started_at_utc": "2026-10-24T04:14:53.881664Z",
+      "updated_at_utc": "2026-10-24T04:17:19.445238Z",
+      "last_completed_step": "Independent focused output review accepted T-04.18",
+      "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r180-finish.json",
+      "checkpoint_sha256": "f22f9455fa60c42cf0add160c40dde82997a32e47fd1f7c8a4032026be7de17e",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.18/output-review.json"
+    },
+    "T-04.19": {
+      "definition_revision": 1,
+      "required_verification_revision": 1,
+      "definition_text": "Readonly installed toolchain doctor with explicit skipped Android and future app states; T04 only/no download or upgrade",
+      "definition_sha256": "ec611c66dc7871a1d7ec12bc0b212c25a7c2a596b9d95e5a1f697a3a49148d29",
+      "parent_task_id": "T-04",
+      "depends_on": [
+        "T-04.18"
+      ],
+      "manifest_ref": "contracts/task-manifests/T-04.19.json",
+      "manifest_fingerprint": "6ff53821bd84d41b5a399eff8fe5bbf2147031e37f8caf5eb6af9db2a37397eb",
+      "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+      "approved_scope": [
+        "infra/scripts/doctor.ps1",
+        "infra/toolchain/toolchain.json",
+        "docs/verification/T-04.19/*"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+      ],
+      "attempts": 1,
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.19/result.json",
+        "docs/verification/T-04.19/output-review.json"
+      ],
+      "blockers": [],
+      "attempt_id": "T-04.19-A01",
+      "started_at_utc": "2026-10-24T04:17:27.289746Z",
+      "updated_at_utc": "2026-10-24T04:18:21.515652Z",
+      "last_completed_step": "Independent focused output review accepted T-04.19",
+      "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r182-finish.json",
+      "checkpoint_sha256": "1fd17ef5611059fb432307efe928da53217b5c3180dfdfda809fba2222384af2",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.19/output-review.json"
+    },
+    "T-04.20": {
+      "definition_revision": 1,
+      "required_verification_revision": 1,
+      "definition_text": "Exact toolchain lock document and readiness handoff; T04 only/no download or upgrade",
+      "definition_sha256": "7e9a12f4870f3fbcfa3573600ab39c34a3e3481109c83766ef09ed8796eb53fb",
+      "parent_task_id": "T-04",
+      "depends_on": [
+        "T-04.19"
+      ],
+      "manifest_ref": "contracts/task-manifests/T-04.20.json",
+      "manifest_fingerprint": "110f30e33e1fb9618e491c7b1f135136de1132d623608e5b1cdbe6b37014fc2f",
+      "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+      "approved_scope": [
+        "docs/toolchain.lock.md",
+        "docs/verification/T-04.20/*"
+      ],
+      "decision_refs": [
+        "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+      ],
+      "impact_change_refs": [
+        "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+      ],
+      "attempts": 1,
+      "status": "VERIFIED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "owner_run_id": null,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-04.20/result.json",
+        "docs/verification/T-04.20/output-review.json"
+      ],
+      "blockers": [],
+      "attempt_id": "T-04.20-A01",
+      "started_at_utc": "2026-10-24T04:18:29.007356Z",
+      "updated_at_utc": "2026-10-24T04:19:38.762517Z",
+      "last_completed_step": "Independent focused output review accepted T-04.20",
+      "next_safe_action": "Continue only current reviewed T04 completion scope; stop/ask on failure or download need",
+      "checkpoint_ref": "docs/checkpoints/T-04-completion/r184-finish.json",
+      "checkpoint_sha256": "2b5fbd21839427cc4afaea50f887f939780b98c09380cba978db045140a765b8",
+      "verified_revision": 1,
+      "reviewer_ref": "docs/verification/T-04.20/output-review.json"
     }
   },
   "checkpoint_index": {
-    "active_checkpoint_ref": "docs/checkpoints/T-04.7/current-acceptance-006.json",
-    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/current-acceptance-006.json"
+    "active_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json",
+    "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "event_id": "EVT-T04-ONLY-20261024-170",
-    "event_type": "T-04.7_CURRENT_ACCEPTANCE",
-    "previous_state_revision": 169,
-    "state_revision": 170,
-    "occurred_at_utc": "2026-10-23T17:31:44.349740Z",
+    "event_id": "EVT-T04-COMPLETE-20261024-185",
+    "event_type": "T04_COMPLETION_ROOT",
+    "previous_state_revision": 184,
+    "state_revision": 185,
+    "occurred_at_utc": "2026-10-24T04:21:08.813813Z",
     "actor": "coordinator",
-    "run_id": "RUN-T047-ACCEPT-20261024",
-    "task_id": "T-04.7",
-    "attempt_id": "T-04.7-A04",
-    "reason": "Independent review accepts current artifact outcome; historical A03 FAILED/native UNKNOWN retained",
+    "run_id": "RUN-T04-COMPLETE-20261024",
+    "task_id": "T-04",
+    "reason": "Independent T04 definition2 root acceptance; Android verification skipped and checker retired by explicit user instruction",
     "changes": {
+      "tasks": {
+        "T-04": {
+          "definition_revision": 2,
+          "definition_sha256": "f53f1a14ea72aea97af02c90854a9e912c959ab766543d5b6f8c1f61d4102578",
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ],
+          "verification_state": "PASSED",
+          "manifest_ref": "contracts/task-manifests/T-04.json",
+          "implementation_state": "IMPLEMENTED",
+          "attempt_id": "T-04-A01",
+          "started_at_utc": "2026-10-22T13:56:05.4443845Z",
+          "attempts": 1,
+          "command_in_flight": null,
+          "impact_change_refs": [
+            "docs/changes/CHG-T04-UAC-20261023-01.md",
+            "docs/changes/CHG-T04-PG-LOOPBACK-20261023-01.md",
+            "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md",
+            "docs/changes/CHG-T04-COMPLETE-MANUAL-20261024-01.md"
+          ],
+          "decision_refs": [
+            "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
+            "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
+            "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md"
+          ],
+          "last_completed_step": "Independent T04 definition2 root acceptance; Android verification skipped and checker retired by explicit user instruction",
+          "checkpoint_sha256": "7ef457dc11dd9142bb1eaaabe6aba8fb0d30e3f3c55ae0a918120ede29993a83",
+          "checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json",
+          "updated_at_utc": "2026-10-24T04:21:08.813813Z",
+          "next_safe_action": "T-04 complete under explicit user exceptions; do not start T-05 without user instruction",
+          "manifest_fingerprint": "089d356e6b1002abacb694f92205797ad1ff47b94355f2c3e64f75ad7602a08c",
+          "subtask_ids": [
+            "T-04.1",
+            "T-04.2",
+            "T-04.3",
+            "T-04.4",
+            "T-04.5",
+            "T-04.6",
+            "T-04.7",
+            "T-04.8",
+            "T-04.9",
+            "T-04.10",
+            "T-04.11",
+            "T-04.12",
+            "T-04.13",
+            "T-04.14",
+            "T-04.15",
+            "T-04.16",
+            "T-04.17",
+            "T-04.18",
+            "T-04.19",
+            "T-04.20"
+          ],
+          "approval_ref": "docs/verification/T-04-completion/preparation-review.json",
+          "owner_run_id": null,
+          "blockers": [],
+          "status": "VERIFIED",
+          "required_verification_revision": 2,
+          "definition_text": "Complete manually supplied exact toolchain with native backend/Web compatibility and offline bootstrap/doctor",
+          "required_subtask_ids": [
+            "T-04.1",
+            "T-04.2",
+            "T-04.3",
+            "T-04.4",
+            "T-04.5",
+            "T-04.6",
+            "T-04.7",
+            "T-04.8",
+            "T-04.9",
+            "T-04.10",
+            "T-04.11",
+            "T-04.12",
+            "T-04.13",
+            "T-04.14",
+            "T-04.16",
+            "T-04.17",
+            "T-04.18",
+            "T-04.19",
+            "T-04.20"
+          ],
+          "retired_subtask_ids": [
+            "T-04.15"
+          ],
+          "waivers": [
+            "Custom archive checker skipped by user; never relabel failed attempt PASS",
+            "Androidverification skipped by user; no build/device compatibility claim"
+          ],
+          "verified_revision": 2,
+          "reviewer_ref": "docs/verification/T-04-completion/root-review.json"
+        }
+      },
       "run_control": {
         "autorun_authorized": false,
         "authorized_scope": [
-          "T-04.7 current acceptance metadata only; no other task/runtime; T-04.10 unchanged; no update/upgrade"
+          "T04 completion .16-.20 ONLY; no download/update/upgrade/T05; skip custom checker and Android; stop/ask on issue failure"
         ],
-        "authorization_ref": "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
+        "authorization_ref": "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-02",
@@ -2485,351 +3051,27 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "active_task_id": "T-04.7",
+        "active_task_id": "T-04",
         "next_candidate_task_id": null,
-        "run_id": "RUN-T047-ACCEPT-20261024",
+        "run_id": "RUN-T04-COMPLETE-20261024",
         "stop_latch": false,
         "owner_run_id": null,
         "pending_questions": [],
         "stop_reason": null,
-        "run_state": "CHECKPOINTED",
-        "resume_condition": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action"
-      },
-      "tasks": {
-        "T-04": {
-          "definition_revision": 1,
-          "definition_sha256": "cc71ae1e1b9bad91a23bd9c216179f88c3f90e1fdffa5cc29c3c63ca8765eb1b",
-          "depends_on": [
-            "T-02",
-            "T-03"
-          ],
-          "verification_state": "NOT_RUN",
-          "manifest_ref": "contracts/task-manifests/T-04.json",
-          "implementation_state": "PARTIAL",
-          "attempt_id": "T-04-A01",
-          "started_at_utc": "2026-10-22T13:56:05.4443845Z",
-          "attempts": 1,
-          "command_in_flight": null,
-          "impact_change_refs": [
-            "docs/changes/CHG-T04-UAC-20261023-01.md",
-            "docs/changes/CHG-T04-PG-LOOPBACK-20261023-01.md",
-            "docs/changes/CHG-T04-FIRSTSTART-RESEARCH-20261023-01.md"
-          ],
-          "decision_refs": [
-            "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
-            "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md"
-          ],
-          "last_completed_step": "User specifically preserves loopback from first start; state133/source/checkpoint/installer pins reconciled; official sources reviewed and native UI capability list succeeded",
-          "checkpoint_sha256": "9e19fc06342f9f83c84ab9756a664e4e7ccb624122aa7f8e2724fdfaa9c1789d",
-          "checkpoint_ref": "docs/checkpoints/T-04/preparation-034-first-start-research.json",
-          "updated_at_utc": "2026-10-23T17:31:44.349740Z",
-          "next_safe_action": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action",
-          "manifest_fingerprint": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045",
-          "subtask_ids": [
-            "T-04.1",
-            "T-04.2",
-            "T-04.3",
-            "T-04.4",
-            "T-04.5",
-            "T-04.6",
-            "T-04.7",
-            "T-04.8",
-            "T-04.9",
-            "T-04.10",
-            "T-04.11",
-            "T-04.12",
-            "T-04.13",
-            "T-04.14"
-          ],
-          "approval_ref": "docs/verification/T-04.7/manifest-review-003.json",
-          "owner_run_id": "RUN-20261023-P0-05",
-          "blockers": [
-            {
-              "blocker_id": "T04-A03-NATIVE-EXIT-UNKNOWN",
-              "type": "FAILED_CHILD",
-              "task_id": "T-04.7",
-              "evidence_ref": "docs/verification/T-04.7/reconcile-001/observation.json"
-            }
-          ],
-          "status": "IN_PROGRESS"
-        },
-        "T-04.7": {
-          "definition_revision": 2,
-          "definition_sha256": "a061580fddacf6f6404a5156ef14be639982e6fec672a3f44e56d9ddc1d45da8",
-          "depends_on": [
-            "T-04.6",
-            "T-04.8",
-            "T-04.9",
-            "T-04.11",
-            "T-04.13"
-          ],
-          "parent_task_id": "T-04",
-          "required_verification_revision": 2,
-          "manifest_ref": "contracts/task-manifests/T-04.7-accept-current-001.json",
-          "decision_refs": [
-            "docs/decisions/DEC-OPEN10-20261022.md",
-            "docs/decisions/DEC-PG-INSTALLER-UAC-20261023.md",
-            "docs/decisions/DEC-PG-LOOPBACK-FIRST-20261023.md",
-            "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
-            "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md"
-          ],
-          "dependency_evidence_refs": [
-            "docs/verification/T-04.6/output-review-001.json",
-            "docs/verification/T-04.7/reconcile-001/observation.json",
-            "docs/verification/T-04.7/reconcile-001/output-review-001.json",
-            "docs/verification/T-04.8/assessment.json",
-            "docs/verification/T-04.8/output-review-001.json",
-            "docs/verification/T-04.9/version-report.json",
-            "docs/verification/T-04.9/output-review-001.json",
-            "docs/verification/T-04.11/attempt-002/observation.json",
-            "docs/verification/T-04.11/attempt-002/output-review-001.json",
-            "docs/verification/T-04.13/result.json",
-            "docs/verification/T-04.13/output-review-001.json"
-          ],
-          "impact_change_refs": [
-            "docs/changes/CHG-T047-20261023-01.md",
-            "docs/changes/CHG-T047-A02-20261023-01.md",
-            "docs/changes/CHG-T047-A03-20261023-01.md",
-            "docs/changes/CHG-T047-CURRENT-ACCEPTANCE-20261024-01.md"
-          ],
-          "attempt_id": "T-04.7-A04",
-          "attempts": 4,
-          "blockers": [],
-          "verification_state": "PASSED",
-          "manifest_fingerprint": "8114fa8c56f7e55bc61284b1f2d742c8be082d7b480945fa902e06c9ff35e88f",
-          "approval_ref": "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
-          "owner_run_id": null,
-          "started_at_utc": "2026-10-23T06:17:14.9872186Z",
-          "approved_scope": [],
-          "status": "VERIFIED",
-          "changed_files": [
-            "Current acceptance metadata only; prior execution details retained in immutable task archive"
-          ],
-          "evidence_refs": [
-            "docs/verification/T-04.7/manifest-review-003.json",
-            "docs/verification/T-04.7/launch-error.json",
-            "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
-            "docs/verification/T-04.7/failure-review-001.json",
-            "docs/verification/T-04.7/attempt-002/launch-start.json",
-            "docs/verification/T-04.7/attempt-002/launch-return.json",
-            "docs/verification/T-04.7/attempt-002/launch-completed.json",
-            "docs/verification/T-04.7/attempt-002/launch-error.json",
-            "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
-            "docs/verification/T-04.7/attempt-002/failure-review-001.json",
-            "docs/verification/T-04.7/attempt-003/preparation-001.json",
-            "docs/verification/T-04.7/attempt-003/preparation-002.json",
-            "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
-            "docs/verification/T-04.7/attempt-003/launch-start.json",
-            "docs/verification/T-04.7/attempt-003/launch-return.json",
-            "docs/verification/T-04.7/attempt-003/child-start.json",
-            "docs/verification/T-04.7/attempt-003/host-before.json",
-            "docs/verification/T-04.7/attempt-003/extract-start.json",
-            "docs/verification/T-04.7/attempt-003/native-process.json",
-            "docs/verification/T-04.7/reconcile-001/manifest-review-002.json",
-            "docs/verification/T-04.7/reconcile-001/metadata-repair-review-001.json",
-            "docs/checkpoints/T-04.7/reconcile-state-before-r148.json",
-            "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
-            "docs/verification/T-04.7/reconcile-001/observation.json",
-            "docs/verification/T-04.7/reconcile-001/output-review-001.json",
-            "docs/verification/T-04.6/output-review-001.json",
-            "docs/verification/T-04.8/assessment.json",
-            "docs/verification/T-04.8/output-review-001.json",
-            "docs/verification/T-04.9/version-report.json",
-            "docs/verification/T-04.9/output-review-001.json",
-            "docs/verification/T-04.11/attempt-002/observation.json",
-            "docs/verification/T-04.11/attempt-002/output-review-001.json",
-            "docs/verification/T-04.13/result.json",
-            "docs/verification/T-04.13/output-review-001.json",
-            "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
-            "docs/checkpoints/T-04.7/accept-state-before-r169.json",
-            "docs/checkpoints/T-04.7/accept-prior-task.json",
-            "docs/checkpoints/T-04.7/accept-prior-manifest.json"
-          ],
-          "side_effects": [
-            "Metadata acceptance only; no runtime effects; historical A03 FAILED/native UNKNOWN retained"
-          ],
-          "command_in_flight": null,
-          "implementation_state": "IMPLEMENTED",
-          "next_safe_action": "Status-only acceptance complete; require explicit new user instruction before any other task or runtime action",
-          "updated_at_utc": "2026-10-23T17:31:44.349740Z",
-          "checkpoint_ref": "docs/checkpoints/T-04.7/current-acceptance-006.json",
-          "last_completed_step": "Independent review accepts current artifact outcome; historical A03 FAILED/native UNKNOWN retained",
-          "checkpoint_sha256": "5c7166e59fe77d50c9cbbd6a9d2fdc80dc1e83cf8559312f9b5272077f093cf8",
-          "reconciliation_manifest_ref": "contracts/task-manifests/T-04.7-reconcile-002.json",
-          "reconciliation_approval_ref": "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
-          "historical_input_fingerprints": [
-            {
-              "path": "plan.md",
-              "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
-            },
-            {
-              "path": "requirement.md",
-              "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
-            },
-            {
-              "path": "docs/postgres-installer.json",
-              "sha256": "456164bfa904f6b2fae7bafa0d463f1d3223157fde0d127bfc796bbb9b877590"
-            },
-            {
-              "path": "docs/verification/T-04.7/attempt-003/stage.ps1",
-              "sha256": "204807f7bb4ae0083648468ef05df033021c01fffe4c2e803247ff21dd25649f"
-            },
-            {
-              "path": "docs/verification/T-04.7/attempt-003/stage-child.ps1",
-              "sha256": "162e9008ff6b446290d16b86ea86e7b077a0b2288f512d7365da2755dc7546bb"
-            },
-            {
-              "path": "docs/verification/T-04.5/discovery.ps1",
-              "sha256": "bc6c816762875489180957adb2c668a34a05cd98d081a6a11a88027bb3140a0f"
-            }
-          ],
-          "verified_revision": 2,
-          "definition_text": "User-approved current outcome acceptance only; original A03 extraction execution remains FAILED/nativeUNKNOWN",
-          "reviewer_ref": "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
-          "attempt_kind": "METADATA_ACCEPTANCE_ONLY_NO_INSTALLER_EXECUTION",
-          "prior_execution": {
-            "definition_revision": 1,
-            "attempt_id": "T-04.7-A03",
-            "status": "FAILED",
-            "native_exit": "UNKNOWN",
-            "archive_refs": {
-              "state": "docs/checkpoints/T-04.7/accept-state-before-r169.json",
-              "task": "docs/checkpoints/T-04.7/accept-prior-task.json",
-              "manifest": "docs/checkpoints/T-04.7/accept-prior-manifest.json"
-            }
-          },
-          "input_fingerprints": [
-            {
-              "path": "contracts/task-manifests/T-04.7-accept-current-001.json",
-              "sha256": "8114fa8c56f7e55bc61284b1f2d742c8be082d7b480945fa902e06c9ff35e88f"
-            },
-            {
-              "path": "docs/verification/T-04.6/output-review-001.json",
-              "sha256": "773a7a55d8bc30a10d870525ecd15f3163cd37e6b36b30a5485d7ba770573c5c"
-            },
-            {
-              "path": "docs/verification/T-04.7/reconcile-001/observation.json",
-              "sha256": "0b8398d94e1b097ed89943cc1af1c29e5d07623f919b00130d931aaccff37cdf"
-            },
-            {
-              "path": "docs/verification/T-04.7/reconcile-001/output-review-001.json",
-              "sha256": "a896e2533f90f330b7cb3a857dd89b87fe4222b85782ab83ce8ff3b6d87a9769"
-            },
-            {
-              "path": "docs/verification/T-04.8/assessment.json",
-              "sha256": "f9dfb120ac267cc0280ce4385d101c66e4b9b12232536635a664556bbd13f9a3"
-            },
-            {
-              "path": "docs/verification/T-04.8/output-review-001.json",
-              "sha256": "26555207f7382681c762ed3b0aed16be156cd170c08ca9e447ec5120e4836604"
-            },
-            {
-              "path": "docs/verification/T-04.9/version-report.json",
-              "sha256": "8b40d7de599a656695144444226a2862bcc24a971708b87fc51fffca60c575bb"
-            },
-            {
-              "path": "docs/verification/T-04.9/output-review-001.json",
-              "sha256": "86faa24a00b139d9709b0b0c4fd9b972e80c3c3b4558f3795832f67bb62d5508"
-            },
-            {
-              "path": "docs/verification/T-04.11/attempt-002/observation.json",
-              "sha256": "bca490e76d9db122aabb95c34013bf11a7c4fca8a5f69859134a3631a6cd6752"
-            },
-            {
-              "path": "docs/verification/T-04.11/attempt-002/output-review-001.json",
-              "sha256": "5f54e7f6d6ca892e64240b5bef1a149283d0da5fe6ec800ded3e41537372e3f0"
-            },
-            {
-              "path": "docs/verification/T-04.13/result.json",
-              "sha256": "a39711322ffa00c5fd45b601ede42b213384ed05957799fe51dbda30de53754f"
-            },
-            {
-              "path": "docs/verification/T-04.13/output-review-001.json",
-              "sha256": "5f67fa926d06d56613ee7d9c4e8f3c96799be53d388b40f1157db0f99f68a8fe"
-            },
-            {
-              "path": "docs/decisions/DEC-T047-CURRENT-ACCEPTANCE-20261024.md",
-              "sha256": "103b831560ba4d083d42a7695747239650d5411bc9d80dfc0b5a0ac67bbdc54e"
-            },
-            {
-              "path": "docs/decisions/AUTH-T04-RESUME-NO-UPGRADE-20261023.md",
-              "sha256": "0fd2edbe28fe8f435fef6c66e0ce8e6b346a0cbd341510f4f403fb996b714e07"
-            },
-            {
-              "path": "docs/changes/CHG-T047-CURRENT-ACCEPTANCE-20261024-01.md",
-              "sha256": "930153d267c5903dc157fc85a537c09477c1a198d433c068e1e26db73ab7444a"
-            },
-            {
-              "path": "docs/verification/T-04/coordinate-t047-accept.py",
-              "sha256": "97b4e1d30c0e09abc3bbe6deea6ed6ffa815a7be38bc8f0d7a4715a549cf7cc1"
-            },
-            {
-              "path": "docs/verification/T-04/coordinate-unit.py",
-              "sha256": "76cd1630a296274dd35c2209fc9259b867e45217a61b33d8952f43682e15826d"
-            },
-            {
-              "path": "plan.md",
-              "sha256": "37953d9235031963e8c43838f635a8bb298995ca9fc49965699109204a73584c"
-            },
-            {
-              "path": "requirement.md",
-              "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
-            },
-            {
-              "path": "contracts/task-manifests/T-04.7.json",
-              "sha256": "d8680a5a43af9d21b84a6df3941ac751ee50a2bd953c300d2875b92287e89a2c"
-            },
-            {
-              "path": "contracts/task-manifests/T-04.json",
-              "sha256": "ac3fcde4c15f06248ed5837c7d7fc8776e36c3fd7665fad5011ee4f96ff61045"
-            }
-          ]
-        }
+        "run_state": "COMPLETED",
+        "resume_condition": "T-04 complete under explicit user exceptions; do not start T-05 without user instruction"
       },
       "checkpoint_index": {
-        "active_checkpoint_ref": "docs/checkpoints/T-04.7/current-acceptance-006.json",
-        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04.7/current-acceptance-006.json"
+        "active_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json",
+        "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
       }
     },
     "evidence_refs": [
-      "docs/verification/T-04.7/manifest-review-003.json",
-      "docs/verification/T-04.7/launch-error.json",
-      "docs/verification/T-04.7/uac-cancel-reconciliation-001.json",
-      "docs/verification/T-04.7/failure-review-001.json",
-      "docs/verification/T-04.7/attempt-002/launch-start.json",
-      "docs/verification/T-04.7/attempt-002/launch-return.json",
-      "docs/verification/T-04.7/attempt-002/launch-completed.json",
-      "docs/verification/T-04.7/attempt-002/launch-error.json",
-      "docs/verification/T-04.7/attempt-002/execution-policy-reconciliation-001.json",
-      "docs/verification/T-04.7/attempt-002/failure-review-001.json",
-      "docs/verification/T-04.7/attempt-003/preparation-001.json",
-      "docs/verification/T-04.7/attempt-003/preparation-002.json",
-      "docs/verification/T-04.7/attempt-003/manifest-review-001.json",
-      "docs/verification/T-04.7/attempt-003/launch-start.json",
-      "docs/verification/T-04.7/attempt-003/launch-return.json",
-      "docs/verification/T-04.7/attempt-003/child-start.json",
-      "docs/verification/T-04.7/attempt-003/host-before.json",
-      "docs/verification/T-04.7/attempt-003/extract-start.json",
-      "docs/verification/T-04.7/attempt-003/native-process.json",
-      "docs/verification/T-04.7/reconcile-001/manifest-review-002.json",
-      "docs/verification/T-04.7/reconcile-001/metadata-repair-review-001.json",
-      "docs/checkpoints/T-04.7/reconcile-state-before-r148.json",
-      "docs/verification/T-04.7/reconcile-001/execution-review-003.json",
-      "docs/verification/T-04.7/reconcile-001/observation.json",
-      "docs/verification/T-04.7/reconcile-001/output-review-001.json",
-      "docs/verification/T-04.6/output-review-001.json",
-      "docs/verification/T-04.8/assessment.json",
-      "docs/verification/T-04.8/output-review-001.json",
-      "docs/verification/T-04.9/version-report.json",
-      "docs/verification/T-04.9/output-review-001.json",
-      "docs/verification/T-04.11/attempt-002/observation.json",
-      "docs/verification/T-04.11/attempt-002/output-review-001.json",
-      "docs/verification/T-04.13/result.json",
-      "docs/verification/T-04.13/output-review-001.json",
-      "docs/verification/T-04.7/accept-current-001/acceptance-review-001.json",
-      "docs/checkpoints/T-04.7/accept-state-before-r169.json",
-      "docs/checkpoints/T-04.7/accept-prior-task.json",
-      "docs/checkpoints/T-04.7/accept-prior-manifest.json"
+      "docs/verification/T-04-completion/preparation-review.json",
+      "docs/verification/T-04-completion/coordination-review.json",
+      "docs/decisions/AUTH-T04-COMPLETE-MANUAL-20261024.md",
+      "docs/verification/T-04-completion/root-review.json",
+      "docs/toolchain.lock.md"
     ]
   }
 }

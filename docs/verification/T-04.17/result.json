@@ -1,0 +1,54 @@
+{
+  "task_id": "T-04.17",
+  "attempt_id": "T-04.17-A02",
+  "status": "PASSED",
+  "observed_at_utc": "2026-10-24T04:13:53.475358+00:00",
+  "facts": {
+    "result": "WEB_RENDER_I18N_QUERY_PASSED",
+    "react_ssr": true,
+    "vi_en": true,
+    "query": true,
+    "typescript_passed": true,
+    "vite_build_passed": true,
+    "tailwind_css_emitted": true,
+    "browser_device_test": false,
+    "network_downloads": false,
+    "android_verification": "SKIPPED_BY_USER",
+    "custom_checker_run": false,
+    "npm_restore_replayed": false
+  },
+  "historical_A01": {
+    "npm_restore_exit": 0,
+    "typescript_exit": 1,
+    "failure_ref": "docs/verification/T-04.17/failure.json"
+  },
+  "native_commands": [
+    {
+      "pid": 11200,
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:13:46.632865+00:00"
+    },
+    {
+      "pid": 13124,
+      "returncode": 0,
+      "stdout_sha256": "e8f3b9f4d46dbd182ba2c1e30d574e5600c993476b5f30b087d3bccebb803a8c",
+      "stderr_sha256": "86bfe57b3557c9fa8aa0809b2db42014be3f0a9f94220b6d193151d55aebaf64",
+      "finished_at_utc": "2026-10-24T04:13:52.391942+00:00"
+    },
+    {
+      "pid": 12376,
+      "returncode": 0,
+      "stdout_sha256": "e4b11e4d228446fa0c4c9d73f08975ed94ec70d65494c874504259313ae42130",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_at_utc": "2026-10-24T04:13:52.835901+00:00"
+    }
+  ],
+  "tsconfig_before_sha256": "0bfeb471c22a04eb74d1b57877ee21917c8c4bb1743cadde5576bf14ed6f3ea5",
+  "tsconfig_after_sha256": "2f873cfddd452dde3bdb8f3468fffabc4937c46c94dd4bd74026ff28454b469f",
+  "output_refs": [
+    "infra/toolchain/web/package.json",
+    "infra/toolchain/web/package-lock.json"
+  ]
+}

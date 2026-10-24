@@ -1,0 +1,13 @@
+{
+  "state_revision": 171,
+  "task_id": "T-04.10",
+  "status": "VERIFIED",
+  "definition_revision": 2,
+  "historical_A01_A02_status": "FAILED",
+  "A02_initdb_exit": 0,
+  "A02_ACL_helper_exit": 1,
+  "other_tasks_unchanged": true,
+  "parent_verified": false,
+  "runtime_executed": false,
+  "state_sha256": "5e7b62d1a048e4d85c07943f7884bf1a33a9831e1077a3757776db78c38a2442"
+}
