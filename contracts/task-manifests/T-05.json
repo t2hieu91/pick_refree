@@ -1,0 +1,50 @@
+{
+  "task_id": "T-05",
+  "definition_revision": 1,
+  "objective": "Khung ba app backend/Web Admin/Flutter Android, cấu hình package và quy ước repo; không tính năng nghiệp vụ giả",
+  "depends_on": [
+    "T-04"
+  ],
+  "authority": "Người dùng yêu cầu commit/push tài liệu rồi dựa tài liệu làm task tiếp theo; policy plan v1.3",
+  "requirement_refs": [
+    "EXEC-03",
+    "API-07",
+    "LOC-01..05",
+    "plan3/6/7.1/9 T-05"
+  ],
+  "allowed_files": [
+    "backend/**",
+    "web-admin/**",
+    "mobile/**",
+    "AGENTS.md",
+    ".editorconfig",
+    ".gitignore",
+    ".gitattributes",
+    "README.md",
+    "contracts/task-manifests/T-05.json",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    "docs/verification/T-05.md",
+    ".tools/t05/**"
+  ],
+  "protected": [
+    ".vscode/**",
+    "plan.md",
+    "requirement.md",
+    "existing runtime/manual caches and T04 evidence",
+    "PostgreSQL data/config/service/secrets",
+    "business contracts/golden fixtures/applied migrations"
+  ],
+  "risk": "Chức năng thông thường: scaffold và cấu hình, không scoring/sync/RBAC/migration behavior",
+  "open_gates": [],
+  "checks": [
+    "Backend: khôi phục hash lock offline, compile/import và smoke liveness thật của app",
+    "Web: npm offline lock/restore, typecheck và production build",
+    "Mobile: khung Android từ template/cache sẵn; pub offline và Dart analyze, không build/kiểm chứng Android theo quyết định người dùng",
+    "Đúng ba root app, không unit test mới/checker/review độc lập; không download/upgrade, không .vscode hoặc PG mutation"
+  ],
+  "done": "Ba app có entrypoint/package config và build/smoke tối thiểu trong phạm vi đã nêu; AGENTS ngắn dẫn state-first và plan, Git/editor config đúng; phần bỏ qua báo rõ",
+  "resume": "Dừng trước download hoặc khi xử lý lỗi thất bại; không chuyển T-06/T-07 hoặc task khác"
+}

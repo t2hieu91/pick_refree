@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 187,
-  "updated_at_utc": "2026-10-24T11:30:41.075792Z",
+  "state_revision": 195,
+  "updated_at_utc": "2026-10-24T12:51:11.113855Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "Bổ sung tài liệu/metadata v1.3 ONLY; không unit test mới, code sản phẩm, checker, review độc lập, download/upgrade hoặc T-05"
+      "T-06 ONLY: documentation of existing checks; no commit/push/download/upgrade/new tests/checkers/reviewer"
     ],
-    "authorization_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md",
+    "authorization_ref": "contracts/task-manifests/T-06.json",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-02",
@@ -38,15 +38,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-04",
+    "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-DOC-LEAN-V13-20261024",
+    "run_id": "RUN-T06-20261024",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
     "stop_reason": null,
     "run_state": "COMPLETED",
-    "resume_condition": "Tài liệu v1.3 đã đồng bộ; chờ người dùng giao task. SDK/môi trường/thư viện nặng phải hướng dẫn tải/cài thủ công"
+    "resume_condition": null
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -467,15 +467,54 @@
       "reviewer_ref": "docs/verification/T-04-completion/root-review.json"
     },
     "T-05": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "016b381eacc9917d0a8c1456043abe2c9e2f096a2e5f17cfb03a2d46873f0c3c",
       "depends_on": [
         "T-04"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-05-A01",
+      "started_at_utc": "2026-10-24T11:45:43.033185Z",
+      "updated_at_utc": "2026-10-24T12:16:00.438649Z",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-05.json",
+      "manifest_fingerprint": "1d4fed9e66ab88aaf262f83bf2b47a395266ac4ba3bb29ce980315ae091d6ef3",
+      "approved_scope": [
+        "backend/**",
+        "web-admin/**",
+        "mobile/**",
+        "AGENTS.md",
+        ".editorconfig",
+        ".gitignore",
+        ".gitattributes",
+        "README.md",
+        "contracts/task-manifests/T-05.json",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        "docs/verification/T-05.md",
+        ".tools/t05/**"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "command_in_flight": null,
+      "last_completed_step": "Three app skeletons; backend ASGI smoke, offline Web restore/typecheck/build and Dart pub/analyze passed",
+      "next_safe_action": "T-05 complete; no further task started",
+      "evidence_refs": [
+        "docs/verification/T-05.md",
+        "contracts/task-manifests/T-05.json"
+      ],
+      "blockers": [],
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "waivers": [
+        "Android build/device/SDK verification skipped by explicit user instruction; no Android compatibility claim"
       ]
     },
     "T-06": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 3,
       "definition_sha256": "639fd2154cf639dd0afe7069107522d7c140914ad1c323baf03af8756413c57e",
       "depends_on": [
@@ -498,10 +537,37 @@
         }
       ],
       "definition_text": "| T-06 | T-05, T-07 | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có | Chỉ cấu hình/hướng dẫn tối thiểu; không viết code công cụ, unit test mới, checker/helper hoặc target coverage | EXEC-02…10, AC-46/47, mục 8/15…17 |",
-      "required_verification_revision": 3
+      "required_verification_revision": 3,
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-06-A01",
+      "started_at_utc": "2026-10-24T12:49:08.200813Z",
+      "updated_at_utc": "2026-10-24T12:51:11.113855Z",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-06.json",
+      "manifest_fingerprint": "0ce65f19add49aabaf30f1dddd682f101741691468f82f61a1c2159e2fd921c6",
+      "approved_scope": [
+        "README.md",
+        "contracts/task-manifests/T-06.json",
+        "docs/verification/T-06.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "command_in_flight": null,
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-06.md",
+        "README.md"
+      ],
+      "last_completed_step": "README risk checklist and existing commands documented; PowerShell syntax, links, paths and whitespace checked; prior T-05 runtime evidence reused",
+      "next_safe_action": "T-06 complete; wait for user instruction before another task or commit/push",
+      "verified_revision": 3
     },
     "T-07": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 2,
       "definition_sha256": "0c71a0f3a10ee7ac254044e38f39a8d1dbebb215f158053eebe30eb004dddfec",
       "depends_on": [
@@ -517,7 +583,38 @@
         }
       ],
       "definition_text": "| T-07 | T-01, T-02 | Glossary, state matrix, ownership boundaries, lock-order spec | Đối chiếu contract và quyết định đã chốt; mỗi mutation có owner; không review độc lập | DATA, CONS, OPS |",
-      "required_verification_revision": 2
+      "required_verification_revision": 2,
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-07-A01",
+      "started_at_utc": "2026-10-24T12:28:44.849858Z",
+      "updated_at_utc": "2026-10-24T12:35:51.540704Z",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-07.json",
+      "manifest_fingerprint": "c1496c8ec712ebef811f2a822c8a25b9ce45b7508eb1322ddfb80099549532a5",
+      "approved_scope": [
+        "docs/glossary.md",
+        "docs/state-transitions.md",
+        "docs/ownership-locking.md",
+        "contracts/task-manifests/T-07.json",
+        "docs/verification/T-07.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "command_in_flight": null,
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-07.md",
+        "docs/glossary.md",
+        "docs/state-transitions.md",
+        "docs/ownership-locking.md"
+      ],
+      "last_completed_step": "Glossary, state matrix and mutation ownership/lock-order documentation checked against plan/requirements/approved decisions; OPEN policies preserved",
+      "next_safe_action": "T-07 complete; wait for user instruction before another task or commit/push",
+      "verified_revision": 2
     },
     "T-08": {
       "status": "NOT_STARTED",
@@ -3006,153 +3103,82 @@
     }
   },
   "checkpoint_index": {
-    "active_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json",
+    "active_checkpoint_ref": null,
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "event_id": "EVT-DOC-LEAN-20261024-187",
-    "event_type": "EXECUTION_POLICY_AMENDMENT",
-    "previous_state_revision": 186,
-    "state_revision": 187,
-    "occurred_at_utc": "2026-10-24T11:30:41.075792Z",
-    "actor": "coordinator",
-    "run_id": "RUN-DOC-LEAN-V13-20261024",
-    "task_id": null,
-    "change_id": "CHG-EXECUTION-LEAN-20261024-01",
-    "reason": "Người dùng duyệt bổ sung: không viết unit test mới/coverage/framework test; SDK/môi trường/thư viện nặng tải thủ công một lượt, kiểm thử trực tiếp/tích hợp theo rủi ro",
+    "event_id": "EVT-T06-20261024-195",
+    "event_type": "TASK_FINISH",
+    "previous_state_revision": 194,
+    "state_revision": 195,
+    "occurred_at_utc": "2026-10-24T12:51:11.113855Z",
+    "actor": "implementer",
+    "task_id": "T-06",
+    "attempt_id": "T-06-A01",
+    "run_id": "RUN-T06-20261024",
+    "reason": "Documentation checks passed; no new tools/tests/downloads/reviewer, no runtime reruns or commit",
     "changes": {
-      "source_documents": {
-        "plan": {
-          "path": "plan.md",
-          "version": "1.3",
-          "sha256": "c064c4754239bb85622901e0179ae3964bc9401cb233f8760c20f72882ecb549"
-        },
-        "requirement": {
-          "path": "requirement.md",
-          "version": "1.3",
-          "sha256": "e808886df8c598a36dbb4be115ca6961fdc9db3a27efde1cf5038d32c655d08a"
-        }
-      },
-      "execution_policy": {
-        "version": "1.3",
-        "authority_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md",
-        "new_checkers_allowed": false,
-        "independent_review_required": false,
-        "verification": "Theo rủi ro: kiểm phần đổi / build-typecheck và smoke luồng chính / tích hợp sâu và kịch bản thực tế cho tính điểm-sync-quyền-migration",
-        "checkpoint": "Chỉ các mốc có ý nghĩa; không một checkpoint cho mỗi lệnh routine",
-        "evidence_reuse": "Giữ kết quả còn áp dụng; không reset task do hash toàn tài liệu đổi",
-        "new_unit_tests_allowed": false,
-        "coverage_target_required": false,
-        "new_test_framework_install_allowed": false,
-        "download_policy": {
-          "sdk_runtime_heavy_libraries": "USER_MANUAL_ONLY",
-          "other_downloads": "ASK_FIRST",
-          "use_existing_installations_and_cache_first": true,
-          "automatic_online_fallback": false
-        }
-      },
-      "task_definitions": {
+      "tasks": {
         "T-06": {
-          "before": {
-            "status": "NOT_STARTED",
-            "definition_revision": 2,
-            "definition_sha256": "47f9e1b7e923fad3525be1d80611aa2700d29566d3eee95a417d12e469c6f450",
-            "depends_on": [
-              "T-05",
-              "T-07"
-            ],
-            "definition_history": [
-              {
-                "definition_revision": 1,
-                "definition_sha256": "8fb48a9bfa074c6dd97f6b55f6475525c6b1c9f45251415b1359f2f00a3f40c1",
-                "definition_text": "| T-06 | T-05, T-07 | Manifest/check runner và state coordinator: schema/CAS/checkpoint/recovery/impact/evidence validity; import/contract/protected-path/i18n gates | Negative fixtures gồm tự approve, VERIFIED thiếu evidence, source/contract cũ, DAG lỗi, torn audit, stale handoff và vượt stop latch; chưa có script thì không báo đã tự động cưỡng chế | EXEC-02…10, AC-46/47, mục 15…17 |",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              }
-            ],
-            "definition_text": "| T-06 | T-05, T-07 | Cấu hình và hướng dẫn lệnh test/build/analyzer có sẵn theo mức rủi ro | Không tạo checker, framework điều phối hoặc helper state mới; không chạy kiểm tra chưa cần; kết quả thật và phạm vi rõ | EXEC-02…10, AC-46/47, mục 8/15…17 |",
-            "required_verification_revision": 2
-          },
-          "after": {
-            "status": "NOT_STARTED",
-            "definition_revision": 3,
-            "definition_sha256": "639fd2154cf639dd0afe7069107522d7c140914ad1c323baf03af8756413c57e",
-            "depends_on": [
-              "T-05",
-              "T-07"
-            ],
-            "definition_history": [
-              {
-                "definition_revision": 1,
-                "definition_sha256": "8fb48a9bfa074c6dd97f6b55f6475525c6b1c9f45251415b1359f2f00a3f40c1",
-                "definition_text": "| T-06 | T-05, T-07 | Manifest/check runner và state coordinator: schema/CAS/checkpoint/recovery/impact/evidence validity; import/contract/protected-path/i18n gates | Negative fixtures gồm tự approve, VERIFIED thiếu evidence, source/contract cũ, DAG lỗi, torn audit, stale handoff và vượt stop latch; chưa có script thì không báo đã tự động cưỡng chế | EXEC-02…10, AC-46/47, mục 15…17 |",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              },
-              {
-                "definition_revision": 2,
-                "definition_sha256": "47f9e1b7e923fad3525be1d80611aa2700d29566d3eee95a417d12e469c6f450",
-                "definition_text": "| T-06 | T-05, T-07 | Cấu hình và hướng dẫn lệnh test/build/analyzer có sẵn theo mức rủi ro | Không tạo checker, framework điều phối hoặc helper state mới; không chạy kiểm tra chưa cần; kết quả thật và phạm vi rõ | EXEC-02…10, AC-46/47, mục 8/15…17 |",
-                "policy_version": "1.2",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              }
-            ],
-            "definition_text": "| T-06 | T-05, T-07 | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có | Chỉ cấu hình/hướng dẫn tối thiểu; không viết code công cụ, unit test mới, checker/helper hoặc target coverage | EXEC-02…10, AC-46/47, mục 8/15…17 |",
-            "required_verification_revision": 3
-          }
-        },
-        "T-19": {
-          "before": {
-            "status": "NOT_STARTED",
-            "definition_revision": 2,
-            "definition_sha256": "237115e3c7a7a0ba9a42a5e9334316e78c4e10f624328a9367189a3d9f8a18cf",
-            "depends_on": [
-              "T-17",
-              "T-18"
-            ],
-            "definition_history": [
-              {
-                "definition_revision": 1,
-                "definition_sha256": "c7e20bd956fd6c4180acb68d3edca7e1d63fccbde60c908b69ff9f58febdc0c5",
-                "definition_text": "| T-19 | T-17, T-18 | Parity runner + invariant/property scenarios deterministic | State từng bước giống nhau; failing case reproducible; reviewer luật duyệt | CONS-09, NFR-09, AC-12…20 |",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              }
-            ],
-            "definition_text": "| T-19 | T-17, T-18 | Kiểm thử parity và invariant/property deterministic bằng framework hiện có | State từng bước giống nhau; failing case reproducible; không tạo checker/parity framework riêng | CONS-09, NFR-09, AC-12…20 |",
-            "required_verification_revision": 2
-          },
-          "after": {
-            "status": "NOT_STARTED",
-            "definition_revision": 3,
-            "definition_sha256": "1a09fe1b534e31017c8a007c8b57c63fbb33566f4d63ff92a140c422c111339a",
-            "depends_on": [
-              "T-17",
-              "T-18"
-            ],
-            "definition_history": [
-              {
-                "definition_revision": 1,
-                "definition_sha256": "c7e20bd956fd6c4180acb68d3edca7e1d63fccbde60c908b69ff9f58febdc0c5",
-                "definition_text": "| T-19 | T-17, T-18 | Parity runner + invariant/property scenarios deterministic | State từng bước giống nhau; failing case reproducible; reviewer luật duyệt | CONS-09, NFR-09, AC-12…20 |",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              },
-              {
-                "definition_revision": 2,
-                "definition_sha256": "237115e3c7a7a0ba9a42a5e9334316e78c4e10f624328a9367189a3d9f8a18cf",
-                "definition_text": "| T-19 | T-17, T-18 | Kiểm thử parity và invariant/property deterministic bằng framework hiện có | State từng bước giống nhau; failing case reproducible; không tạo checker/parity framework riêng | CONS-09, NFR-09, AC-12…20 |",
-                "policy_version": "1.2",
-                "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-              }
-            ],
-            "definition_text": "| T-19 | T-17, T-18 | Kiểm thử parity/invariant deterministic bằng ca tích hợp và kịch bản có expected từ đặc tả | State từng bước giống nhau; lỗi tái hiện được; dùng công cụ/test cũ phù hợp, không unit test mới hoặc checker/framework riêng | CONS-09, NFR-09, AC-12…20 |",
-            "required_verification_revision": 3
-          }
+          "status": "VERIFIED",
+          "definition_revision": 3,
+          "definition_sha256": "639fd2154cf639dd0afe7069107522d7c140914ad1c323baf03af8756413c57e",
+          "depends_on": [
+            "T-05",
+            "T-07"
+          ],
+          "definition_history": [
+            {
+              "definition_revision": 1,
+              "definition_sha256": "8fb48a9bfa074c6dd97f6b55f6475525c6b1c9f45251415b1359f2f00a3f40c1",
+              "definition_text": "| T-06 | T-05, T-07 | Manifest/check runner và state coordinator: schema/CAS/checkpoint/recovery/impact/evidence validity; import/contract/protected-path/i18n gates | Negative fixtures gồm tự approve, VERIFIED thiếu evidence, source/contract cũ, DAG lỗi, torn audit, stale handoff và vượt stop latch; chưa có script thì không báo đã tự động cưỡng chế | EXEC-02…10, AC-46/47, mục 15…17 |",
+              "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
+            },
+            {
+              "definition_revision": 2,
+              "definition_sha256": "47f9e1b7e923fad3525be1d80611aa2700d29566d3eee95a417d12e469c6f450",
+              "definition_text": "| T-06 | T-05, T-07 | Cấu hình và hướng dẫn lệnh test/build/analyzer có sẵn theo mức rủi ro | Không tạo checker, framework điều phối hoặc helper state mới; không chạy kiểm tra chưa cần; kết quả thật và phạm vi rõ | EXEC-02…10, AC-46/47, mục 8/15…17 |",
+              "policy_version": "1.2",
+              "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
+            }
+          ],
+          "definition_text": "| T-06 | T-05, T-07 | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có | Chỉ cấu hình/hướng dẫn tối thiểu; không viết code công cụ, unit test mới, checker/helper hoặc target coverage | EXEC-02…10, AC-46/47, mục 8/15…17 |",
+          "required_verification_revision": 3,
+          "implementation_state": "IMPLEMENTED",
+          "verification_state": "PASSED",
+          "attempts": 1,
+          "attempt_id": "T-06-A01",
+          "started_at_utc": "2026-10-24T12:49:08.200813Z",
+          "updated_at_utc": "2026-10-24T12:51:11.113855Z",
+          "owner_run_id": null,
+          "manifest_ref": "contracts/task-manifests/T-06.json",
+          "manifest_fingerprint": "0ce65f19add49aabaf30f1dddd682f101741691468f82f61a1c2159e2fd921c6",
+          "approved_scope": [
+            "README.md",
+            "contracts/task-manifests/T-06.json",
+            "docs/verification/T-06.md",
+            "docs/task-status.json",
+            "docs/task-history.jsonl",
+            "docs/handoff.md",
+            "docs/task-list-pending.md"
+          ],
+          "command_in_flight": null,
+          "blockers": [],
+          "evidence_refs": [
+            "docs/verification/T-06.md",
+            "README.md"
+          ],
+          "last_completed_step": "README risk checklist and existing commands documented; PowerShell syntax, links, paths and whitespace checked; prior T-05 runtime evidence reused",
+          "next_safe_action": "T-06 complete; wait for user instruction before another task or commit/push",
+          "verified_revision": 3
         }
       },
       "run_control": {
         "autorun_authorized": false,
         "authorized_scope": [
-          "Bổ sung tài liệu/metadata v1.3 ONLY; không unit test mới, code sản phẩm, checker, review độc lập, download/upgrade hoặc T-05"
+          "T-06 ONLY: documentation of existing checks; no commit/push/download/upgrade/new tests/checkers/reviewer"
         ],
-        "authorization_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md",
+        "authorization_ref": "contracts/task-manifests/T-06.json",
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-02",
@@ -3170,24 +3196,20 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "active_task_id": "T-04",
+        "active_task_id": null,
         "next_candidate_task_id": null,
-        "run_id": "RUN-DOC-LEAN-V13-20261024",
+        "run_id": "RUN-T06-20261024",
         "stop_latch": false,
         "owner_run_id": null,
         "pending_questions": [],
         "stop_reason": null,
         "run_state": "COMPLETED",
-        "resume_condition": "Tài liệu v1.3 đã đồng bộ; chờ người dùng giao task. SDK/môi trường/thư viện nặng phải hướng dẫn tải/cài thủ công"
+        "resume_condition": null
       }
     },
     "evidence_refs": [
-      "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md",
-      "plan.md",
-      "requirement.md",
-      "README.md",
-      "docs/requirement-index.md",
-      "docs/task-list-pending.md"
+      "docs/verification/T-06.md",
+      "README.md"
     ]
   },
   "execution_policy": {

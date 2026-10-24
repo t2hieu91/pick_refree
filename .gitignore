@@ -4,3 +4,22 @@
 # Live coordinator locks are machine-local, not project evidence.
 /docs/.coordinator.lock
 /docs/verification/relocation-20261023/relocation-writer.lock
+
+# Local application environments and generated output.
+**/.venv/
+**/__pycache__/
+*.py[cod]
+**/node_modules/
+**/dist/
+**/.dart_tool/
+**/.flutter-plugins-dependencies
+**/build/
+/mobile/android/.gradle/
+/mobile/android/local.properties
+/mobile/android/key.properties
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+!*.env.example

@@ -1,18 +1,15 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision187 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
+Nguồn: docs/task-status.json revision195 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
-T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ Android không kiểm chứng và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 chưa bắt đầu. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
+T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ Android không kiểm chứng và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 đã VERIFIED: khung ba ứng dụng, backend smoke/Web build/Dart analyze đạt; Android chưa kiểm chứng theo yêu cầu. T-07 đã VERIFIED phần tài liệu thuật ngữ/trạng thái/ownership/locking; T-06 đã VERIFIED phần hướng dẫn kiểm tra có sẵn trong README. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
 Quy trình mới: không unit test/checker mới/review độc lập; SDK/runtime/thư viện nặng tải thủ công; kiểm tra theo rủi ro, dùng bằng chứng còn hiệu lực và checkpoint ở mốc có ý nghĩa. Chi tiết ở plan mục 8/15–18; không lặp thêm quy trình tại đây.
 
-Tổng 59 task gốc chưa hoàn thành.
+Tổng 56 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-05 | Chưa bắt đầu | Skeleton ba app, package config, Git ignore/editor config, AGENTS.md ngắn dẫn state-first/common rules/stop latch của plan |
-| T-06 | Chưa bắt đầu | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có |
-| T-07 | Chưa bắt đầu | Glossary, state matrix, ownership boundaries, lock-order spec |
 | T-08 | Chưa bắt đầu | DTO/event/error schemas, OpenAPI export, client generation proof |
 | T-09 | Chưa bắt đầu | Golden scoring/sync fixture set; expected từng bước, rule mapping |
 | T-10 | Chưa bắt đầu | Schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard |

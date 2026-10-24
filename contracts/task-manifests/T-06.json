@@ -1,0 +1,15 @@
+{
+  "task_id": "T-06",
+  "definition_revision": 3,
+  "objective": "Bổ sung checklist và lệnh build/analyzer/smoke có sẵn vào README; nêu rõ kiểm thử tích hợp chưa tồn tại và cách chọn kiểm tra theo rủi ro",
+  "authority": "Người dùng yêu cầu bắt đầu task đủ điều kiện tiếp theo; chưa commit/push theo chỉ dẫn trước đó",
+  "depends_on": ["T-05", "T-07"],
+  "requirement_refs": ["EXEC-02..10", "AC-46/47", "plan8/9 T-06/15..17"],
+  "allowed_files": ["README.md", "contracts/task-manifests/T-06.json", "docs/verification/T-06.md", "docs/task-status.json", "docs/task-history.jsonl", "docs/handoff.md", "docs/task-list-pending.md"],
+  "protected": ["plan.md", "requirement.md", "docs/decisions/**", "backend/**", "web-admin/**", "mobile/**", "existing T-05/T-07 changes", ".vscode/**", "business contracts/golden/applied migrations", "runtime caches/database/system configuration"],
+  "open_gates": [],
+  "risk": "Tài liệu hướng dẫn cục bộ; chỉ kiểm nội dung, đường dẫn và cú pháp liên quan; không thay runtime",
+  "checks": ["Đối chiếu npm scripts, Python entrypoint, Dart analyzer và bằng chứng T-05 còn hiệu lực", "Đối chiếu checklist rủi ro với plan16.3; không giả có integration suite hoặc cưỡng chế tự động", "Kiểm tra file/tool tham chiếu, JSON manifest và diff whitespace; không lặp build/smoke vì chỉ sửa hướng dẫn"],
+  "done": "README có lệnh trực tiếp dùng tool sẵn có, phạm vi kết quả/skip/stop rõ; không checker/helper/unit test/coverage/review mới",
+  "resume": "Dừng trước download hoặc khi xử lý issue thất bại/thiếu quyết định; không commit/push hoặc tự chuyển task khác"
+}

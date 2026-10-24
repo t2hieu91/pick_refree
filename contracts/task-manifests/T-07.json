@@ -1,0 +1,26 @@
+{
+  "task_id": "T-07",
+  "definition_revision": 2,
+  "objective": "Thuật ngữ, ma trận trạng thái, ownership boundaries và lock-order spec từ baseline hiện hành; mỗi mutation có owner",
+  "authority": "Người dùng: Chưa commit vội, hãy làm task tiếp theo; T-07 là task tiếp theo đủ dependency, T-06 còn phụ thuộc T-07",
+  "depends_on": ["T-01", "T-02"],
+  "requirement_refs": ["DATA-01..04", "CONS-01..09", "OPS-01..10", "SYNC-01..18", "RES-01..07", "RBAC-01..04", "plan3..5/11/12/15..17"],
+  "allowed_files": [
+    "docs/glossary.md",
+    "docs/state-transitions.md",
+    "docs/ownership-locking.md",
+    "contracts/task-manifests/T-07.json",
+    "docs/verification/T-07.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md"
+  ],
+  "protected": ["plan.md", "requirement.md", "docs/decisions/**", "business contracts/golden fixtures/applied migrations", "backend/**", "web-admin/**", "mobile/**", "existing T-05 changes", ".vscode/**", "runtime caches, database and system configuration"],
+  "open_gates": [],
+  "open_policy_handling": "Không bật workflow phụ thuộc OPEN-02..07/13..16. Tài liệu phân biệt baseline kỹ thuật, enum đề xuất và policy chờ quyết định; không đóng OPEN hoặc tự chọn authority/expiry/correction A-B.",
+  "risk": "Chỉ tài liệu thiết kế về dữ liệu/sync/quyền: đối chiếu sâu bất biến, trạng thái, mutation owner và race với nguồn; không thay hành vi chạy",
+  "checks": ["Đối chiếu plan4/11/12 và decision ledger; revision/epoch/sequence tách biệt", "Mỗi nhóm mutation có owner, actor/gate, precondition, commit/effect và lỗi/queue behavior", "Lock order nhất quán; atomicity/checkout-correction race/ACK/recovery không mất bằng chứng", "Đọc phần thay đổi, kiểm liên kết cục bộ và git diff --check; không unit test/checker/reviewer/download"],
+  "done": "Ba tài liệu liên kết nhau, truy vết nguồn và giữ OPEN; mỗi mutation có owner; báo đúng giới hạn chưa có code/schema/fixture/runtime proof",
+  "resume": "Dừng nếu cần quyết định mới, source mâu thuẫn chưa giải quyết hoặc xử lý lỗi thất bại; không commit/push hoặc bắt đầu T-06/task khác"
+}

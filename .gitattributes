@@ -3,3 +3,11 @@
 /contracts/** -text
 /plan.md -text
 /requirement.md -text
+
+# Keep application source and dependency locks predictable across Windows tools.
+/backend/** text eol=lf
+/web-admin/** text eol=lf
+/mobile/** text eol=lf
+/mobile/android/gradlew.bat text eol=crlf
+*.jar binary
+*.png binary
