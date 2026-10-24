@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source": {
     "path": "requirement.md",
-    "version": "1.1",
-    "sha256": "bdddf56cf65e94d99ffb4a36bce54191b2ba8c7c24ef6d1b52e1fea99a03c058"
+    "version": "1.3",
+    "sha256": "e808886df8c598a36dbb4be115ca6961fdc9db3a27efde1cf5038d32c655d08a"
   },
   "authority_ref": "docs/decisions/AUTH-20261022-P0-01.md",
   "source_status_rules": "Source requirements retain original context; current decision status follows explicit recorded user confirmation. Only OPEN-10 has new approval, supported by DEC-OPEN10-20261022; all other OPEN remain unresolved.",
@@ -215,5 +215,6 @@
       "approved_at_utc": null,
       "confirmation_source": null
     }
-  ]
+  ],
+  "execution_policy_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
 }

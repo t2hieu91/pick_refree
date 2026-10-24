@@ -1,11 +1,10 @@
 # PLAN — HỆ THỐNG ĐIỀU HÀNH GIẢI PICKLEBALL
 
-> **Phiên bản:** 1.1 — 22/10/2026.  
-> **Nguồn yêu cầu:** [requirement.md v1.1](requirement.md).  
-> **Trạng thái:** Kế hoạch v1.1; đã khởi tạo metadata trạng thái/checkpoint theo mục 15. Chưa triển khai code, chưa cài môi trường, chưa chạy kiểm thử sản phẩm.  
-> **Phạm vi bản cập nhật này:** Cập nhật `plan.md`, khởi tạo `docs/task-status.json`, `docs/task-history.jsonl`, `docs/handoff.md` và change record tại `docs/changes/`. `requirement.md` v1.1 được giữ nguyên. Các source, script, API, test và tài liệu phát hành khác vẫn là artifact dự kiến.  
-> **Đối tượng:** Kiến trúc sư/người review, điều phối công việc và model triển khai năng lực thấp.  
-> **Quy tắc:** Không dùng plan để tự đóng OPEN nghiệp vụ hoặc tự cấp quyền cài đặt/triển khai/phát hành.
+> **Phiên bản:** 1.3 — 24/10/2026.
+> **Nguồn yêu cầu:** [requirement.md v1.3](requirement.md).
+> **Trạng thái:** Tiến độ thực tế ở `docs/task-status.json`; T-04 đã nghiệm thu, T-05 chưa bắt đầu. Không coi các artifact dự kiến bên dưới là đã triển khai.
+> **Phạm vi cập nhật:** Tinh gọn thực thi theo yêu cầu người dùng; không đổi stack, nghiệp vụ P0, ID task hoặc tự đóng OPEN. Bản ghi: `docs/changes/CHG-EXECUTION-LEAN-20261024-01.md`.
+> **Quy tắc:** Không tạo checker/framework điều phối mới, không tạo review độc lập. Người thực hiện dùng công cụ sẵn có, kiểm tra theo rủi ro và báo kết quả thật; quyền thực hiện vẫn do người dùng cấp.
 
 ## Mục lục
 
@@ -25,7 +24,7 @@
 14. [Phục hồi, kiểm tra hoàn tất và nguồn tham khảo](#14-phục-hồi-kiểm-tra-hoàn-tất-và-nguồn-tham-khảo)
 15. [Trạng thái task, checkpoint và tiếp tục công việc](#15-trạng-thái-task-checkpoint-và-tiếp-tục-công-việc)
 16. [Phạm vi ảnh hưởng và chống regression](#16-phạm-vi-ảnh-hưởng-và-chống-regression)
-17. [Chạy liên tục và điều kiện dừng bắt buộc](#17-chạy-liên-tục-và-điều-kiện-dừng-bắt-buộc)
+17. [Chạy liên tục và điều kiện dừng](#17-chạy-liên-tục-và-điều-kiện-dừng)
 18. [Prompt khởi chạy và tiếp tục](#18-prompt-khởi-chạy-và-tiếp-tục)
 
 ## 1. Cách sử dụng và thứ tự ưu tiên
@@ -34,8 +33,8 @@
 
 1. Hướng dẫn hệ thống/quyền công cụ và yêu cầu trực tiếp hiện tại của người dùng.
 2. Quyết định mới được người dùng xác nhận rõ, có ghi lại nguồn/ngày/phạm vi.
-3. Các yêu cầu đã chốt trong `requirement.md`, bao gồm bổ sung v1.1.
-4. Quyết định kiến trúc đã được review cho task tương ứng.
+3. Các yêu cầu đã chốt trong `requirement.md`, bao gồm quy trình thực hiện v1.3.
+4. Quyết định kiến trúc đã được xác định trong phạm vi task tương ứng; quyết định nghiệp vụ vẫn cần nguồn xác nhận của người dùng.
 5. Baseline kỹ thuật và convention trong plan này.
 6. Hướng dẫn thư viện, ví dụ và tài liệu tham khảo.
 
@@ -49,13 +48,15 @@ Nếu thấy mâu thuẫn: ghi ID, đoạn mâu thuẫn và task bị ảnh hư�
 - **Baseline kỹ thuật:** phương án thiết kế của plan, không được model tự thay. OPEN-10 vẫn cần được xác nhận trước bootstrap triển khai.
 - **Đề xuất chờ duyệt:** chưa được coi là người dùng đã chọn; phải đưa vào sổ quyết định trước khi dùng làm hành vi sản phẩm.
 
-Plan không thể tự cưỡng chế hành vi model chỉ bằng văn bản. Gói T-06 phải biến ràng buộc thành task manifest, kiểm tra file/import/schema/fixture, cùng review độc lập. Trước khi công cụ này tồn tại, người điều phối thực hiện kiểm tra tương ứng bằng tay; không báo có enforcement tự động.
+Không tạo checker mới, helper điều phối riêng theo task, agent reviewer hoặc cổng review độc lập. T-06 chỉ cấu hình/hướng dẫn các lệnh kiểm tra có sẵn. Không viết unit test mới, không đặt target coverage hoặc cài thêm framework test. Ưu tiên test cũ còn hữu ích, build/typecheck, smoke và các ca tích hợp/kịch bản thực tế; không tạo checker hoặc chương trình kiểm chứng riêng để thay unit test. Validator dữ liệu/nghiệp vụ trong sản phẩm vẫn được hiện thực. Không báo có tự động cưỡng chế nếu công cụ hiện có không chứng minh được điều đó.
+
+Chính sách v1.3 áp dụng cho các task tiếp theo. Review, approval và checkpoint cũ được giữ như lịch sử, không thành yêu cầu lặp lại cho task mới. “Review” trong trạng thái nghiệp vụ như NEEDS_REVIEW/HANDOVER_REVIEW vẫn là xử lý của Admin/trọng tài, không phải review độc lập quá trình phát triển.
 
 ### 1.3. Cách đọc tối thiểu cho executor
 
-Khi bắt đầu hoặc tiếp tục: đọc `docs/task-status.json` → `docs/handoff.md` đúng state revision → checkpoint đang dở → common rules áp dụng → task manifest, dòng task ở mục 9, requirement/spec/contract/fixture liên quan. Trong phiên/context mới, hoặc khi common rules thay đổi/không còn đủ trong context, phải đọc lại các quy tắc mục 1, ranh giới mục 3, convention mục 6, quy trình mục 8 và mục 15–17; không tin một cờ “đã đọc” của phiên cũ. Sau đó chỉ đọc source trong phạm vi task/consumer bị ảnh hưởng, mở rộng khi có căn cứ. Không mặc định đọc lại toàn repo hay hai tài liệu dài cho mỗi task. Chi tiết lazy resume và kiểm fingerprint ở mục 15. Không chạy lại migration/seed/install chỉ vì mất ngữ cảnh.
+Đọc state và handoff, checkpoint nếu có task dở, dòng task/thẻ ngắn cùng requirement/contract/fixture thực sự liên quan. Trong cùng phiên, dùng lại ngữ cảnh còn đúng; không đọc lại toàn plan hoặc toàn repo cho mỗi task. Khi đổi phiên hoặc tài liệu thay đổi, đọc lại các quy tắc thực sự áp dụng và source trong phạm vi sẽ sửa. Không chạy lại install/migration/seed hoặc toàn bộ test chỉ vì mất ngữ cảnh.
 
-**Làm rõ ưu tiên v1.1:** Yêu cầu trực tiếp mới của người dùng về dừng chờ quyết định được áp dụng cho autorun. Câu EXEC-05 trong requirement v1.1 về “chỉ dừng phần phụ thuộc” không cho phép vượt stop latch của lượt tự động. Các câu “phần vẫn làm được” trong bảng OPEN mô tả khả năng giao phần độc lập ở lượt được cho phép khác; không phải quyền tự chạy tiếp sau blocker. Các quy tắc OPS-06 về trận độc lập tiếp tục vận hành là hành vi sản phẩm, giữ nguyên.
+Yêu cầu trực tiếp của người dùng có ưu tiên: dừng trước download, không tự update/upgrade và dừng hỏi khi xử lý issue thất bại. Trong autorun, task đã chọn thiếu quyết định thì dừng lượt, không nhảy task để né blocker. Đây là quy trình phát triển; không thay hành vi sản phẩm cho các trận độc lập đang vận hành.
 
 ## 2. Baseline, phạm vi và quyết định còn mở
 
@@ -159,7 +160,6 @@ pick_refree/
         dashboard/
         audit/
       scoring/                      # pure domain engine, không IO
-    tests/unit/
     tests/integration/
     tests/contract/
     tests/architecture/
@@ -204,7 +204,7 @@ pick_refree/
     tests/
   contracts/
     api/openapi.json                # export; không sửa tay
-    scoring/spec.md                 # đặc tả hành vi chuẩn được review
+    scoring/spec.md                 # đặc tả hành vi chuẩn theo nguồn luật/contract
     scoring/state.schema.json
     scoring/fixtures/
     events/                         # export schema theo type/version
@@ -335,8 +335,8 @@ Không gộp revision toàn giải cho mọi rally. Không coi `event_seq == mat
 
 - API DTO và event payload dùng typed schema backend; export OpenAPI/JSON Schema vào `contracts/` bằng bước sinh có kiểm tra diff.
 - Client TS/Dart được sinh/kiểm chứng theo export này; công cụ sinh được thử với union/nullable/enum/error trước khi khóa.
-- `contracts/scoring/spec.md` là đặc tả hành vi chuẩn có reviewer; engine Python/Dart là hai bản hiện thực, không bản nào tự làm oracle.
-- Fixture expected được tạo/review độc lập từ đặc tả và nguồn luật, không copy output engine đang viết để làm chuẩn.
+- `contracts/scoring/spec.md` là đặc tả hành vi chuẩn đối chiếu nguồn luật và quyết định đã chốt; engine Python/Dart là hai bản hiện thực, không bản nào tự làm oracle.
+- Fixture expected được xác định từ đặc tả và nguồn luật; không copy output engine đang viết để làm chuẩn. Người thực hiện đối chiếu và kiểm thử sâu, không tạo vòng reviewer độc lập.
 - Không sửa generated files. Thay contract cần task chuyên biệt: schema → export → regenerate → compatibility tests → hai client.
 - Schema lưu bền vững có version riêng; API version không tự cho phép đọc mọi event cũ. Chưa hỗ trợ version phải trả lỗi rõ trước bắt đầu hoặc sync, giữ nguyên dữ liệu.
 
@@ -442,22 +442,24 @@ Một package manager cho mỗi source. npm là lựa chọn web của plan; bac
 - Chỉ backend tiếp cận PostgreSQL; binding database local. Chỉ cổng API cần thiết được cho LAN private profile; không mở router/Internet hoặc tắt Firewall.
 - Rời quyền hoặc đổi thiết bị không tự xóa dữ liệu chưa đối soát. Logout cần báo pending và giữ cơ chế phục hồi đúng tài khoản/quyền.
 
-### 6.4. Kiểm tra kiến trúc phải tạo ở T-06
+### 6.4. Kiểm tra kiến trúc bằng công cụ có sẵn
 
 1. Scoring pure không import IO/framework/clock ẩn; engine compile/test được không chạy server/UI.
 2. Component/widget không import database hoặc sửa official score/standing/bracket trực tiếp.
 3. Route không sửa nhiều module qua ORM; qua application interface.
 4. Không import vòng; `dashboard` là feature bên trong web-admin; chỉ ba root app.
-5. Schema export/generated clean; breaking diff buộc review compatibility.
+5. Schema export/generated clean; thay đổi breaking phải xác định consumer và kiểm thử tương thích liên quan.
 6. Event/fixture/policy/migration protected paths chỉ được sửa bởi manifest có quyền tương ứng.
-7. Bản dịch đủ key/placeholder; phát hiện raw UI strings trong phạm vi đã quy định, có allowlist reviewed cho user text/technical terms.
+7. Bản dịch đủ key/placeholder; phát hiện raw UI strings trong phạm vi đã quy định, có phạm vi ngoại lệ rõ cho user text/technical terms.
 8. Changed files thuộc allowlist task; trạng thái user có sẵn không được xóa/revert để làm diff sạch.
 9. Lockfiles/checks không có SaaS/CDN bắt buộc trong runtime P0; kiểm thư viện và assets phát sinh.
-10. Kiểm tra các quy tắc bằng validator và review; không dùng regex đơn giản để tuyên bố bảo đảm toàn bộ semantics.
+10. Dùng compiler/analyzer, build, test và đọc diff trong phạm vi liên quan. Không tạo checker kiến trúc riêng hoặc dùng regex để tuyên bố bảo đảm toàn bộ semantics.
 
 ## 7. Hợp đồng các script môi trường dự kiến
 
-Các file dưới đây **chưa tồn tại**. Lệnh chỉ được chạy sau khi task tạo script đã qua review và người dùng cho triển khai. Script phải là PowerShell đọc được, fail bằng exit code khác 0, chạy được đường dẫn có dấu cách, hỗ trợ cấu hình qua tham số; không ghép shell để xóa/move dữ liệu. Phải fail-fast với lỗi cmdlet/.NET, không chỉ kiểm LASTEXITCODE của native tool; không tiếp tục ghi audit hoặc in thành công sau một bước ghi bắt buộc thất bại. T-06 phải có negative check cho trường hợp này.
+`bootstrap.ps1` và `doctor.ps1` đã có; phạm vi thực tế và lệnh đã chạy được ghi trong `docs/toolchain.lock.md`. Các entrypoint vận hành khác là dự kiến cho task được giao, không phải prerequisite giả để chặn công việc trước đó. Không tạo các wrapper checker `check.ps1`, `task-state.ps1`, `verify-contracts.ps1`, `verify-boundaries.ps1`; dùng trực tiếp lệnh/framework sẵn có.
+
+Script vận hành phải có tham số rõ, kiểm exit code và lỗi ghi, không in thành công khi bước bắt buộc lỗi; không ghép shell xóa/move dữ liệu hoặc thay đổi hệ thống ngoài quyền đã cấp.
 
 | Entrypoint tương lai trong `infra/scripts/` | Input/đầu ra bắt buộc | Điều cấm |
 |---|---|---|
@@ -467,13 +469,9 @@ Các file dưới đây **chưa tồn tại**. Lệnh chỉ được chạy sau 
 | `create-admin.ps1` | Tài khoản Admin đầu tiên, secret nhập an toàn, DB đúng môi trường | Không mật khẩu mặc định/hard-code/log secret |
 | `start-local.ps1` | Mode dev/event, bind host/port/config; health, process ownership | Không nhiều backend worker với in-memory WS; không tự mở Internet |
 | `stop-local.ps1` | Chỉ process được start bởi dự án và được nhận diện đúng | Không kill toàn bộ Python/Node/PostgreSQL trên máy |
-| `check.ps1` | Task ID + manifest, test selection cố định; báo pass/fail/skipped | Không pass khi command chưa tồn tại/test chưa chạy |
-| `task-state.ps1` | T-06 tạo helper đọc/claim/checkpoint/transition/reconcile/release; CAS và snapshot commit | Không tự approve, không sửa lịch sử, không coi thiếu helper trước T-06 là lỗi bootstrap nếu có manual review hợp lệ |
-| `verify-contracts.ps1` | Export/regen/schema/parity contract | Không sửa tay output để giấu diff |
-| `verify-boundaries.ps1` | Manifest, base diff, file/import boundary | Không bỏ qua file mới/generated/migration không khai báo |
 | `package-android.ps1` | Local flavor/config đã duyệt; APK và build metadata | Không nhúng secret hoặc bật cleartext toàn production |
 | `backup.ps1` | DB đích + output directory tường minh; backup + manifest/checksum | Không tự xóa backup theo retention chưa duyệt |
-| `restore-check.ps1` | Backup + DB kiểm tra mới; xác minh schema/data/auth/events/results | Không ghi đè DB đang chạy, không xóa DB tùy tham số chưa kiểm |
+| Quy trình restore bằng `pg_restore` và test có sẵn | Backup + DB kiểm tra mới; xác minh schema/data/auth/events/results | Không tạo checker restore riêng, không ghi đè DB đang chạy |
 
 Nếu dùng tên/param khác, T-04 cập nhật hợp đồng và tài liệu trước khi task client phụ thuộc. Hướng dẫn sử dụng không được trình bày một script chưa có như lệnh đã chạy thành công.
 
@@ -498,59 +496,42 @@ Múi giờ là cấu hình của từng Tournament với định danh IANA hợp
 
 ## 8. Quy trình bắt buộc khi giao task
 
-### 8.1. Task manifest
+### 8.1. Thẻ công việc ngắn
 
-Mỗi task ở mục 9 có manifest trong `contracts/task-manifests/` do người điều phối tạo/review trước giao executor. Dòng task kế thừa các quy tắc chung này, không miễn trừ vì dòng bảng ngắn. Những dòng có nhiều đầu ra (đặc biệt T-04/08/10/28/32/49/50) là gói phụ thuộc: bắt buộc tách manifest con một hành vi trước khi giao model thấp; không giao nguyên gói để model tự tổ chức. Gói cha chỉ VERIFIED khi tất cả manifest con có evidence và review liên quan.
+Một task cho một mục tiêu có thể nghiệm thu. Chỉ tách khi khác mục tiêu, dependency, mức rủi ro hoặc phạm vi quyền; không tạo thẻ chỉ để ghi trạng thái, hash hoặc xác nhận lại một lệnh routine. Có thể gom các chỉnh sửa phục vụ cùng mục tiêu vào một task.
 
-Manifest bắt buộc có: task ID/title/revision; mục tiêu duy nhất; requirement và AC; dependencies/evidence còn hiệu lực; OPEN gate và bằng chứng đóng; input files/contract versions/fingerprints; exact allowed files hoặc glob đủ hẹp; protected paths; behavior/preconditions/output; error cases; tests/commands đã tồn tại; output artifacts; reviewer; Definition of Done; change/impact record; checkpoint path và tiêu chí resume. Metadata điều phối chỉ coordinator ghi theo mục 15, không biến allowlist source của executor thành cả thư mục docs.
+Thẻ mới gồm: ID/mục tiêu; dependency/quyết định cần; phạm vi file; mức rủi ro và ảnh hưởng trực tiếp; kiểm tra cần chạy; điều kiện hoàn thành; kết quả thực tế/phần còn thiếu. Thẻ có thể ở manifest hoặc bản ghi task hiện có, không nhân đôi nội dung. Tham chiếu requirement/contract cần thiết, không sao chép toàn bộ common rules. Không bắt buộc reviewer, chữ ký hoặc fingerprint mọi file. Quyền vẫn đến từ yêu cầu người dùng, không do agent tự ghi approved=true.
 
-Không dùng allowlist `**/*` hoặc cả repo. Một task cần đổi nhiều module phải chia task hoặc có adapter contract đã chỉ định. Thư mục `application/` không phải giấy phép sửa mọi application service.
+Không cấp allowlist toàn repo; không reset/revert/clean thay đổi có sẵn của người dùng. Dữ liệu thật, fixture chuẩn, contract/policy và migration đã áp dụng vẫn được bảo vệ.
 
-### 8.2. Trình tự executor
+### 8.2. Trình tự thực hiện
 
-1. Đọc state/handoff/checkpoint và rules liên quan; kiểm quyền thực hiện, task revision, dependency evidence và decision ledger.
-2. Kiểm tra working tree/fingerprints, ghi file user đã thay sẵn; không reset/revert/clean. Claim task qua coordinator trước khi ghi.
-3. Chạy precheck read-only và impact analysis mục 16. Thiếu manifest/contract/quyết định hoặc task không rõ thì checkpoint và dừng toàn autorun, báo ID thiếu.
-4. Hiện thực một đơn vị nhỏ trong allowlist; không đổi golden expected, policy, contract hoặc dependency để né lỗi. Lưu checkpoint sau mỗi đơn vị có ý nghĩa và trước thao tác rủi ro/chạy lâu.
-5. Chạy focused checks cho task, compatibility và regression checks của consumer trong impact record. Test high-impact dùng DB/thiết bị thật theo manifest, không thay bằng screenshot.
-6. Nếu actual diff/impact vượt dự kiến hoặc lỗi cần thay ngoài scope: giữ diff, ghi bằng chứng và dừng chờ quyết định; không tự mở rộng hoặc nhảy sang task khác.
-7. Review độc lập khi thuộc luật/sync/RBAC/migration/correction và common artifact. Không tự ký duyệt phần của mình. Chưa đủ review/evidence thì không VERIFIED.
-8. Coordinator cập nhật status/history/handoff đúng protocol và báo thật. Chỉ chọn task tiếp khi mục 17 cho phép; không coi lời báo cáo hoặc file tồn tại là đủ chứng minh đã làm.
+1. Đọc phần liên quan, xác nhận phạm vi được giao và dependency/quyết định thực sự cần.
+2. Xem diff hiện có, ghi ngắn ảnh hưởng và mức rủi ro theo mục 16.3; ghi bắt đầu task.
+3. Hiện thực trong phạm vi; dùng công cụ ổn định sẵn có. Không viết unit test mới, checker hoặc framework điều phối; không cài thêm framework test.
+4. Kiểm tra phần thay đổi và consumer trực tiếp; chỉ mở rộng khi rủi ro hoặc kết quả cho thấy cần. Tái sử dụng bằng chứng còn áp dụng.
+5. Người thực hiện tự đối chiếu điều kiện hoàn thành và báo thật. Không có cổng review độc lập; thay đổi điều lệ/quyền nghiệp vụ vẫn cần người dùng quyết định.
+6. Cập nhật trạng thái và báo: đã làm gì, file chính đổi, kiểm tra thực sự chạy/kết quả, phần chưa kiểm tra/lý do. Checkpoint theo các mốc ở mục 15.5.
 
-Task kết thúc chỉ khi DoD đạt. `IMPLEMENTED` khác `VERIFIED`, `BLOCKED_DECISION` khác `DONE`. Mock success/placeholder/fixture tự tạo từ output implementation không là nghiệm thu.
+Không ghi VERIFIED khi kiểm tra bắt buộc thất bại/chưa chạy hoặc còn thiếu quyết định. Không sửa contract/golden/policy để làm test xanh. Dừng theo mục 17 khi cần tải thêm, vượt phạm vi, chưa hiểu side effect hoặc xử lý lỗi thất bại.
 
 ### 8.3. Phân công và song song
 
-- Kiến trúc sư/reviewer sở hữu spec, invariant, decision, golden fixture; model thấp hiện thực task rõ. Autorun mặc định tuần tự một executor ghi source và một coordinator ghi state; song song dưới đây chỉ dùng khi được cho phép rõ và đã xác nhận không xung đột.
-- T-17 Python và T-18 Dart có thể song song sau T-09; T-19 do reviewer kiểm tương đương.
-- T-12/T-13 i18n có thể song song theo glossary/keys đã chốt.
-- T-37…T-44 có thể tiến hành song song các phần không chung file/transaction contract với UI sau nền tảng.
-- Không hai executor sửa cùng migration stream, contract, lockfile hoặc application transaction trong cùng thời điểm.
-- Không giao một task “làm tất cả sync/nhánh/mobile”; nếu implementation vượt phạm vi, người điều phối tách subtask có ID trước khi viết thêm.
+Mặc định một người thực hiện vừa sửa vừa kiểm tra/cập nhật trạng thái; không tạo vai reviewer độc lập. Chỉ dùng song song khi người dùng cho phép và phạm vi ghi không xung đột. Không hai writer cùng sửa migration stream, contract, lockfile hoặc state. T-17/T-18 có thể độc lập theo spec đã chốt; T-19 dùng công cụ/test cũ phù hợp và kịch bản tích hợp để đối chiếu hai engine, không viết unit test mới.
 
-### 8.4. Mẫu task cụ thể: T-24 upload không nhân đôi
+### 8.4. Ví dụ rủi ro cao: T-24 upload không nhân đôi
 
-| Trường | Nội dung |
-|---|---|
-| Goal | Batch đúng thứ tự được server kiểm chứng và ACK; retry không thêm hiệu lực |
-| Dependencies | T-08/10/11/19/23 VERIFIED |
-| Input | Event schema, sync fixtures, ownership protocol, error contract |
-| Allowed | `backend/src/pickle_referee/modules/sync/**`, sync adapter được chỉ rõ tại matches application, `backend/tests/integration/sync/**` |
-| Protected | Golden fixtures/spec, luật engine, auth policy, migration đã áp dụng, mobile/web |
-| Cases | Mất ACK; duplicate prefix; ID trùng payload khác; thiếu seq; epoch cũ; base anchor cũ; server chết trước/sau commit |
-| Output | Endpoint + typed receipts + transaction/replay integration đúng đặc tả |
-| Checks | PostgreSQL thật; focused sync suite; contract/boundary; không chỉ unit mock |
-| DoD | Mọi case đúng state/receipt/evidence; không một rally được áp hai lần; reviewer sync ký |
+Phạm vi: sync upload và các adapter đã chỉ định, không sửa module ngoài ảnh hưởng. Dùng PostgreSQL test riêng, contract và fixture từ đặc tả. Kiểm thử sâu duplicate/gap/ID mismatch, epoch/anchor, transaction rollback và commit trước ACK; một rally chỉ được áp một lần. Không mock thành công thay transaction thật, không yêu cầu chữ ký reviewer.
 
-### 8.5. Mẫu task cụ thể: T-13 i18n Mobile
+### 8.5. Ví dụ UI/i18n: T-13
 
-Inputs: glossary, locale policy, resource schema. Allowed: `mobile/lib/l10n/**`, locale wiring cụ thể trong `mobile/lib/app/**`, test locale/widget. Không sửa scoring/local queue/sync. Output: default vi, chọn en lưu trên thiết bị, bundle offline. Tests: đổi locale khi đang có state/queue/timer không đổi; placeholder và key đủ; user text nguyên Unicode. Layout cuối kiểm lại T-29 khi OPEN-09 đóng.
+Kiểm tra resource, placeholder, default vi/en và trạng thái khi đổi locale trong phần đã sửa. Nếu thay đổi chỉ ở nội dung/hiển thị thì không chạy suite sync/database. Nếu locale wiring chạm engine/queue/timer thì bổ sung test trực tiếp cho tác động đó. Layout/thiết bị được kiểm tại mốc chức năng tương ứng khi OPEN-09 đã chốt.
 
 ## 9. Danh mục task và dependency graph
 
 ### 9.1. Cách đọc bảng
 
-`T-*` là task, không phải requirement. Mỗi dòng có dependencies tối thiểu; nếu manifest phát hiện thêm dependency thì phải ghi trước chạy. Các package nghiệp vụ cuối chỉ được bật khi OPEN tương ứng có quyết định. Mỗi task nhỏ ở đây có thể tách thành subtask reviewed trước khi giao model thấp; không gộp nhiều dòng cho một executor tự xử lý toàn bộ.
+`T-*` là task, không phải requirement. Mỗi dòng có dependencies tối thiểu; nếu manifest phát hiện thêm dependency thì phải ghi trước chạy. Các package nghiệp vụ cuối chỉ được bật khi OPEN tương ứng có quyết định. Chỉ tách task khi khác mục tiêu/dependency/rủi ro/quyền; không bắt buộc mỗi thao tác một thẻ. Không tự thực hiện task ngoài phạm vi được giao.
 
 Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/phạm vi format. Ưu tiên kiểm chứng một trận xuyên suốt ở T-36 trước khi đầu tư toàn bộ màn quản lý giải.
 
@@ -558,21 +539,21 @@ Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/ph�
 
 | Task | Dependency | Đầu ra/phạm vi chính | Kiểm tra/điều kiện kết thúc | Requirement/AC |
 |---|---|---|---|---|
-| T-01 | Không | Kiểm tra/hoàn thiện requirement index, decision ledger và bộ state/checkpoint/history/handoff đã khởi tạo; chuẩn bị manifest bootstrap bằng review thủ công | 63 ID/dependencies và schema đúng; không coi metadata khởi tạo là DoD T-01; phân biệt user-approved/proposal | EXEC-01/02/05, AC-46, mục 15…17 |
+| T-01 | Không | Kiểm tra/hoàn thiện requirement index, decision ledger và bộ state/checkpoint/history/handoff đã khởi tạo; chuẩn bị thẻ công việc ngắn và cập nhật tiến độ | 63 ID/dependencies và schema đúng; không coi metadata khởi tạo là DoD T-01; phân biệt user-approved/proposal | EXEC-01/02/05, AC-46, mục 15…17 |
 | T-02 | T-01 | Ledger xác nhận stack và chính sách đã được user duyệt | OPEN-10 có nguồn xác nhận; OPEN khác không tự đóng | OPEN-01…16, EXEC-01 |
 | T-03 | T-01 | Inventory Windows read-only; tool/path/permissions/ports/Android sẵn có | Không install/sửa PATH/firewall; báo công cụ thiếu thật | ENV-01/03/12 |
 | T-04 | T-02, T-03 | Cài theo phạm vi được giao; compatibility smoke; `docs/toolchain.lock.md`, công cụ lock và script bootstrap/doctor | Exact versions+nguồn; restore deps tái lập; env secret không lộ | ENV-01…07, AC-40/42 |
 | T-05 | T-04 | Skeleton ba app, package config, Git ignore/editor config, AGENTS.md ngắn dẫn state-first/common rules/stop latch của plan | Không thêm app thứ tư; AGENTS không chứa bản sao toàn plan hay cấp quyền; builds tối thiểu không giả tính năng | EXEC-03, API-07, LOC, mục 15…17 |
-| T-06 | T-05, T-07 | Manifest/check runner và state coordinator: schema/CAS/checkpoint/recovery/impact/evidence validity; import/contract/protected-path/i18n gates | Negative fixtures gồm tự approve, VERIFIED thiếu evidence, source/contract cũ, DAG lỗi, torn audit, stale handoff và vượt stop latch; chưa có script thì không báo đã tự động cưỡng chế | EXEC-02…10, AC-46/47, mục 15…17 |
-| T-07 | T-01, T-02 | Glossary, state matrix, ownership boundaries, lock-order spec | Reviewer domain/sync duyệt; mỗi mutation có owner | DATA, CONS, OPS |
+| T-06 | T-05, T-07 | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có | Chỉ cấu hình/hướng dẫn tối thiểu; không viết code công cụ, unit test mới, checker/helper hoặc target coverage | EXEC-02…10, AC-46/47, mục 8/15…17 |
+| T-07 | T-01, T-02 | Glossary, state matrix, ownership boundaries, lock-order spec | Đối chiếu contract và quyết định đã chốt; mỗi mutation có owner; không review độc lập | DATA, CONS, OPS |
 | T-08 | T-05, T-07 | DTO/event/error schemas, OpenAPI export, client generation proof | Nullable/union/enum/version/error dùng được cả TS/Dart | API-05, CONS-01/03, AC-47 |
-| T-09 | T-07, T-08 | Golden scoring/sync fixture set; expected từng bước, rule mapping | Review độc lập; không output-generated oracle | SCR, NFR-09, AC-12…20 |
+| T-09 | T-07, T-08 | Golden scoring/sync fixture set; expected từng bước, rule mapping | Expected từ đặc tả/nguồn luật, không copy output engine; kiểm thử sâu, không review độc lập | SCR, NFR-09, AC-12…20 |
 
 ### 9.3. Dữ liệu, quyền, i18n và quản lý nền
 
 | Task | Dependency | Đầu ra/phạm vi chính | Kiểm tra/điều kiện kết thúc | Requirement/AC |
 |---|---|---|---|---|
-| T-10 | T-06, T-08 | Các manifest con: schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard | DB thật, migrate clean+upgrade, cursor A/B commit-order và rollback; unique tài nguyên hiện tại; primitive sẵn trước T-14/24, không chờ T-33 | DATA-01…04, CONS-01/04/08, ADM-05 |
+| T-10 | T-06, T-08 | Schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard | DB thật, migrate clean+upgrade, cursor A/B commit-order và rollback; unique tài nguyên hiện tại; primitive sẵn trước T-14/24, không chờ T-33 | DATA-01…04, CONS-01/04/08, ADM-05 |
 | T-11 | T-10 | Local auth/session/device binding/scoped RBAC/admin bootstrap | Cross-tournament/match forbidden; cookie CSRF/mobile storage contract | RBAC-01…03, NFR-06, API-06 |
 | T-12 | T-06, T-08 | Web i18n vi/en, locale preference, errors/formatting adapters | Default vi, en persisted; key/placeholder/type gates | I18N-01…08, AC-30/32 |
 | T-13 | T-06, T-08 | Flutter l10n vi/en, local preference | Bundle offline; locale không reset state/queue | I18N-01…08, AC-30…32 |
@@ -586,7 +567,7 @@ Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/ph�
 |---|---|---|---|---|
 | T-17 | T-09 | Pure Python scoring engine | Cùng golden expected; invalid transition; không IO | SCR-01…16, AC-12…20 |
 | T-18 | T-09 | Pure Dart scoring engine | Cùng golden expected; build/test không UI | SCR-01…16, AC-12…20 |
-| T-19 | T-17, T-18 | Parity runner + invariant/property scenarios deterministic | State từng bước giống nhau; failing case reproducible; reviewer luật duyệt | CONS-09, NFR-09, AC-12…20 |
+| T-19 | T-17, T-18 | Kiểm thử parity/invariant deterministic bằng ca tích hợp và kịch bản có expected từ đặc tả | State từng bước giống nhau; lỗi tái hiện được; dùng công cụ/test cũ phù hợp, không unit test mới hoặc checker/framework riêng | CONS-09, NFR-09, AC-12…20 |
 | T-20 | T-08, T-13 | Drift schema/cache/candidate log/snapshot/outbox/receipt metadata + migration | DB migration/restart không mất record; không mock persistence | SYNC-01/06/15, NFR-02 |
 | T-21 | T-19, T-20 | One local command transaction, command serialization/tap handling | Crash trước/sau commit; double dispatch cùng action ID chỉ một effect; disk full báo chưa lưu | SYNC-01, UX-08/18, AC-09/21/24 |
 | T-22 | T-21 | Rehydrate snapshot+suffix, timers/restart/clock anomaly | Full state và pending chính xác; timer không tự resume trận | MOB-12…16, UX-18, AC-20/24 |
@@ -632,7 +613,7 @@ Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/ph�
 
 | Task | Dependency | Đầu ra/phạm vi chính | Kiểm tra/điều kiện kết thúc | Requirement/AC |
 |---|---|---|---|---|
-| T-50 | T-12, T-14, T-15 | Web giải/nội dung/VĐV/đội/sân forms; chia manifest theo từng feature trước giao | Scope, Unicode, vi/en, validation server, no silent snapshot mutate | ADM, TEAM, AC-01/30/32 |
+| T-50 | T-12, T-14, T-15 | Web giải/nội dung/VĐV/đội/sân forms; phạm vi từng tính năng rõ, gom chỉnh sửa cùng mục tiêu | Scope, Unicode, vi/en, validation server, no silent snapshot mutate | ADM, TEAM, AC-01/30/32 |
 | T-51 | T-12, T-37, T-38, T-39 | Web groups/pairing/standing/policy decisions | Preview generation; không tự publish tie unresolved; audit manual | GROUP, AC-02…04/37 |
 | T-52 | T-12, T-40, T-41, T-42 | Web bracket sources/resolution/manual swaps/locks | Chưa đủ nguồn không gán đội giả; warning/preview/revision | BRK, AC-04/05/37 |
 | T-53 | T-12, T-16, T-43, T-44 | Web schedule/court/referee assignment/live operational edits | Không khóa toàn giải RUNNING, conflict known/unknown, actual transfer | SCH, REF, OPS-01/06/07, AC-06/35 |
@@ -645,7 +626,7 @@ Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/ph�
 | T-60 | T-27, T-35, T-55, T-56 | operations/troubleshooting: LAN/clock/token/queue/restore/lost device | Diễn tập lỗi; không xóa pending hoặc restore mù để chữa | DOC-05/06, ENV-10/11, AC-43 |
 | T-61 | T-36, T-37, T-38, T-39, T-40, T-41, T-42, T-43, T-44, T-45, T-46, T-47, T-48, T-49, T-50, T-51, T-52, T-53, T-54, T-55, T-56, T-57, T-58, T-59, T-60 | Full acceptance run nhiều nội dung/bảng/nhánh/manual/offline | AC-01…47 có evidence/blocked lý do; không đánh DONE phần còn OPEN | Toàn bộ P0/AC |
 | T-62 | T-35, T-47, T-55, OPEN-08/09 | Đo capacity/latency/UI theo mục tiêu được chốt | Synthetic envelope rõ, không giả SLA; bảo đảm correctness dưới tải | NFR-01/04/12, OPEN-08/09 |
-| T-63 | T-61, T-62 | Review kiến trúc/quyền/sync/migration/docs/state/history/checkpoints/impact, release checklist local | Evidence đúng revision/fingerprints, không VERIFIED stale, không bỏ OPEN bằng default; không yêu cầu chính T-63 VERIFIED trước khi chạy nó; reviewer ký bằng chứng | EXEC-01…10, ENV/DOC/CONS/OPS, mục 15…17 |
+| T-63 | T-61, T-62 | Tổng hợp bằng chứng nghiệm thu và checklist phát hành local | Kết quả còn áp dụng, nêu rõ thiếu/skip/OPEN; không review độc lập hoặc lặp lại suite còn hợp lệ | EXEC-01…10, ENV/DOC/CONS/OPS, mục 8/15…17 |
 
 ### 9.8. Các OPEN không được che bằng test config
 
@@ -658,14 +639,14 @@ Fixture có thể dùng profile mẫu ghi rõ `TEST_ONLY`, nhưng profile đó k
 | Gate | Điều kiện qua | Task tối thiểu |
 |---|---|---|
 | G-AUTHORIZE | Được giao thực hiện; baseline/OPEN cần thiết có quyết định; inventory và manifest đủ | T-01…04 |
-| G-STRUCTURE | Skeleton/import/file boundaries/contract export/l10n gate hoạt động, có negative checks | T-05…08/12/13 |
-| G-RULES | Spec/fixture reviewed, Python/Dart parity toàn state, invalid transitions | T-09/17…19 |
+| G-STRUCTURE | Skeleton và boundaries đúng; contract export/l10n kiểm bằng công cụ/test có sẵn trong phạm vi liên quan | T-05…08/12/13 |
+| G-RULES | Spec/fixture từ nguồn luật, Python/Dart parity toàn state và invalid transitions được kiểm thử sâu | T-09/17…19 |
 | G-OFFLINE | Commit crash/restart/queue/timer, receipt retry, epoch/handover/conflict đúng | T-20…27 |
 | G-VERTICAL | Một trận Android thật→offline→reconnect→Dashboard có evidence | T-28…36 |
 | G-COMPETITION | Pairing/order, policy ranking, bracket/DAG/override, schedule unknown rõ | T-37…44/50…53 |
 | G-RESULTS | End boundary/confirm/correction/source versions/start races đúng, OPEN đóng theo phạm vi | T-45…49/54 |
 | G-OPERATE | Stable Windows/LAN runtime, backup/restore/recovery, hướng dẫn đi được | T-55…60 |
-| G-ACCEPT | AC-01…47, capacity/target device và review độc lập đạt | T-61…63 |
+| G-ACCEPT | AC-01…47 và capacity/target device có bằng chứng phù hợp; không có cổng review độc lập | T-61…63 |
 
 Gate không được ghi PASS nếu test bị bỏ qua hoặc quyết định liên quan còn mở. Một gate fail không cho tự sửa golden test/policy. Không chạy lại mọi suite sau mỗi sửa UI nhỏ; focused checks trước, full gates tại mốc tích hợp tương ứng và khi thay rủi ro liên quan.
 
@@ -710,7 +691,7 @@ Trong bảng trên, `BRK-11` là ID yêu cầu còn mở trong nhóm BRK, không
 
 ### 10.3. Bằng chứng kiểm chứng
 
-Mỗi bản evidence có environment/toolchain version, commit/diff, task/AC, đầu vào synthetic, command đã chạy, exit code, observed/expected và pass/fail/blocked. Không ghi secret hoặc dữ liệu VĐV thật. Test transaction/locking dùng PostgreSQL thật; persistence dùng SQLite file thật; Android lifecycle/offline cần thiết bị thật ở gate tương ứng. Unit mock không thay thế chúng.
+Ghi gọn task/phạm vi, commit/diff, command đã chạy, exit code và kết quả; thêm environment/đầu vào/observed-expected khi cần để tái hiện. Gộp kết quả routine trong báo cáo task; chỉ lưu log chi tiết khi chẩn đoán hoặc chứng minh hành vi rủi ro cao. Không tạo biên bản riêng cho từng lệnh. Không ghi secret hoặc dữ liệu VĐV thật. Test transaction/locking dùng PostgreSQL thật; persistence dùng SQLite file thật; Android lifecycle/offline cần thiết bị thật ở gate tương ứng. Unit mock không thay thế chúng.
 
 Các failure cases bắt buộc: app chết trước/sau SQLite commit; server chết trước/sau PostgreSQL commit; mất ACK; duplicate/gap/ID mismatch; concurrent upload; epoch cũ; admin correction khi offline; confirm đồng thời start; snapshot corruption; disk full; hết session; clock đổi; WS reconnect race; restore backup thiếu event từng ACK.
 
@@ -722,7 +703,7 @@ Các failure cases bắt buộc: app chết trước/sau SQLite commit; server c
 - Không secret, không hard-code IP, không dịch vụ trả phí bắt buộc; runtime LAN offline đủ tài nguyên.
 - Có audit/version/permission/failure handling đúng loại thay đổi.
 - Tài liệu hướng dẫn liên quan được cập nhật bằng lệnh/UI thực tế.
-- Review bắt buộc hoàn tất và có evidence; không tự ký PASS cho phạm vi chưa chạy được.
+- Kiểm tra theo mức rủi ro và điều kiện hoàn thành đạt; người thực hiện báo kết quả thật. Không yêu cầu review độc lập và không ghi PASS cho phần chưa chạy.
 
 ---
 
@@ -1293,6 +1274,8 @@ Scope/invariants/persistence: T-07/08/10/14/15; manifest guard: T-23; pairing/or
 
 ## 13. Cài đặt môi trường và hướng dẫn sử dụng Windows/LAN
 
+**Tải và cài thủ công:** các hướng dẫn tải/cài trong mục này dành cho người dùng tự thao tác, không cấp quyền agent tự download. Với SDK, runtime/môi trường và thư viện nặng, ưu tiên bản đã cài/cache; nếu thiếu thì gom một lượt theo môi trường: tên/phiên bản/kiến trúc, nguồn chính thức, dung lượng nếu có thông tin đáng tin, vị trí lưu và bộ lệnh thủ công. Dừng chờ người dùng tải/cài xong rồi tiếp tục. Không tự nâng cấp, đổi phiên bản để chữa lỗi, dùng online fallback hoặc để bootstrap/postinstall/build âm thầm tải thêm. Gói nhỏ thiếu cũng vẫn phải hỏi trước theo quyền download hiện hành.
+
 > Bản hướng dẫn chuẩn bị cho hệ thống Pickleball; ngày đối chiếu nguồn: 22/10/2026. Chưa cài phần mềm, chưa chạy ứng dụng, chưa có source sản phẩm. Các màn hình và script repo mô tả dưới đây là hành vi cần triển khai theo `requirement.md` và `plan.md`, không phải tính năng đã tồn tại.
 >
 > Phạm vi: laptop Windows hiện có, Web Admin gồm Dashboard, Backend Python, PostgreSQL local, Mobile trọng tài Flutter native Android trước. Giao diện hỗ trợ `vi` và `en`, mặc định `vi`. Không yêu cầu cloud, VPS, domain, Docker, tài khoản dịch vụ trả phí hoặc thẻ thanh toán.
@@ -1417,10 +1400,9 @@ Windows dùng để phát triển Android và giữ source Flutter cho iOS. Buil
 |---|---|---|
 | `infra/scripts/doctor.ps1` | Toolchain lock, manifest, cấu hình local | Kiểm tra tool/version/port/config; không cài package, không in secret, không migrate; exit 0 khi đạt, khác 0 khi lỗi |
 | `infra/scripts/start-local.ps1 -Mode dev -BindAddress <loopback>` hoặc chọn BindAddress IP-LAN đã duyệt | Dependency đã cài từ lock, DB dev có sẵn | Khởi động tiến trình dev của repo, in URL và log đã lọc secret; không tự seed/reset/migrate DB; binding LAN phải chủ động chọn |
-| `infra/scripts/check.ps1 -TaskId <T-ID>` | Môi trường test và DB test riêng | Chạy các gate có liên quan, gồm fixture Dart/Python; thất bại nếu gate bắt buộc lỗi; không trỏ vào database vận hành |
 | `infra/scripts/start-local.ps1 -Mode event` hoặc `infra/scripts/stop-local.ps1` | Bản build đã kiểm chứng, cấu hình LAN riêng | Start bản chạy giải không hot reload; Stop chỉ tiến trình do script sở hữu, không kill toàn bộ Python/Node/PostgreSQL trên máy |
 | `infra/scripts/backup.ps1 -DatabaseName ... -OutputDirectory ...` | DB nguồn được chỉ định, quyền backup, thư mục đích ngoài Git | Tạo archive mới + manifest/hash, không ghi đè; báo rõ dữ liệu server tại thời điểm dump, không hứa có event còn trên điện thoại |
-| `infra/scripts/restore-check.ps1 -BackupFile ... -TargetDatabaseName ...` | Archive đáng tin, DB đích mới có tên riêng | Tạo/khôi phục DB kiểm thử, kiểm tra schema/dữ liệu/replay, không dùng `--clean`, không đổi kết nối ứng dụng, không đụng DB đang chạy |
+| Quy trình restore bằng `pg_restore` và test có sẵn | Archive đáng tin, DB đích mới có tên riêng | Tạo/khôi phục DB kiểm thử, kiểm tra schema/dữ liệu/replay, không dùng `--clean`, không đổi kết nối ứng dụng, không đụng DB đang chạy |
 
 Tất cả script cần `--help` hoặc trợ giúp PowerShell tương đương, chạy từ vị trí đã ghi rõ, báo lỗi dễ hiểu, trả exit code, không nhúng mật khẩu, không tự mở Firewall hay cổng Internet. Chuỗi khởi động và dọn tiến trình phải xử lý được một thành phần lỗi giữa chừng. Migration, seed demo và reset dữ liệu là thao tác riêng có target rõ ràng, không là tác dụng phụ của Start.
 
@@ -1552,7 +1534,7 @@ Tài liệu phát hành phải dùng nhãn và vị trí nút thật của UI; b
 - Chuyển ngôn ngữ giữa trận không reset state, thay quyền giao, làm mất queue hoặc sinh scoring event. Các nhãn English dài hơn vẫn không làm tràn màn hình/ngăn nút chấm chính.
 - Mobile dùng localization resources/generator phù hợp Flutter; theo [Flutter internationalization](https://docs.flutter.dev/ui/internationalization). Web dùng resource keys và cơ chế i18n được plan chọn, không chèn text trực tiếp rải trong component.
 
-Nghiệm thu thao tác: mở app mới thấy tiếng Việt → chọn English → đóng/mở vẫn English → mất mạng vẫn đổi được sang tiếng Việt → điểm/receiver/pending không thay đổi. Tên menu cụ thể và vị trí bộ chọn ngôn ngữ phải được review khi có UI.
+Nghiệm thu thao tác: mở app mới thấy tiếng Việt → chọn English → đóng/mở vẫn English → mất mạng vẫn đổi được sang tiếng Việt → điểm/receiver/pending không thay đổi. Tên menu và vị trí bộ chọn được kiểm trực tiếp khi UI tồn tại.
 
 ### 13.8. Backup và thử khôi phục an toàn
 
@@ -1656,7 +1638,7 @@ Quy trình bắt buộc của T-56/60:
 4. Khi quyết định dùng database đã restore để vận hành, tạo `recovery_generation` mới và `stream_id` mới cho các scope realtime. Hai giá trị không được lấy nguyên từ backup làm thế hệ hiện hành. Restart bình thường không đổi chúng.
 5. Thu hồi session/grant cũ theo workflow recovery; không chỉ tăng epoch từ giá trị thấp đã bị rollback trong dump. Mọi grant/snapshot/upload/receipt mang generation để chặn phiên cũ dù số epoch/revision vô tình trùng lại.
 6. Client phát hiện generation khác giữ nguyên log, receipt và pending, vào RECONCILING. Không tự reset sequence/ACK, không sửa generation-at-creation của event cũ và không phát lại mù vào accepted stream mới.
-7. Đưa log/receipt từ thiết bị vào recovery intake riêng, kiểm nguồn có quyền, fingerprint, luật và bằng chứng. Receipt lưu trên thiết bị là bằng chứng cần kiểm tra, không tự cấp quyền nhập bất kỳ lịch sử nào vào server. Nếu thiết kế dùng chữ ký receipt, schema/key lifecycle phải được review và kiểm thử trước; không tự phát minh thuật toán mật mã.
+7. Đưa log/receipt từ thiết bị vào recovery intake riêng, kiểm nguồn có quyền, fingerprint, luật và bằng chứng. Receipt lưu trên thiết bị là bằng chứng cần kiểm tra, không tự cấp quyền nhập bất kỳ lịch sử nào vào server. Nếu thiết kế dùng chữ ký receipt, schema/key lifecycle phải được đối chiếu thiết kế bảo mật và kiểm thử sâu trước; không tự phát minh thuật toán mật mã.
 8. Người có thẩm quyền quyết định phần lịch sử khôi phục/correction; replay bằng engine đúng phiên bản, đối chiếu kết quả/standing/nhánh và các trận đã thi đấu. Mọi quyết định giữ provenance generation cũ/mới. Không renumber event cũ để ép khớp một lịch sử khác.
 9. Chỉ mở cấp quyền chấm mới cho các trận đã đối soát đủ hoặc có quyết định can thiệp được ghi rõ. Các thiết bị chưa liên lạc được giữ cờ rủi ro ở phạm vi liên quan; không tuyên bố toàn giải đã đồng bộ chỉ vì server vừa lên.
 10. Kiểm tra toàn bộ nguồn kết quả, audit, actual occupancy, writer và Dashboard freshness; cấp snapshot/grant thế hệ mới, reconnect và backup lại trạng thái đã phục hồi.
@@ -1686,12 +1668,12 @@ Mỗi AC-01…47 có evidence hoặc BLOCKED với quyết định còn thiếu.
 
 ### 14.4. Kiểm tra tài liệu trước bàn giao
 
-- Hai file có phiên bản/ngày, liên kết tham chiếu nhau và giữ nguyên ID yêu cầu gốc; bổ sung v1.1 có ID riêng.
+- Hai file có phiên bản/ngày và liên kết đúng; giữ nguyên ID yêu cầu, chỉ thay quy trình thực hiện theo thay đổi đã được người dùng cho phép.
 - Một task graph duy nhất T-01…63; mọi thẻ chi tiết kế thừa manifest/allowlist/gates. Không có namespace task từ bản nháp cạnh tranh với graph chính.
 - Thuật ngữ DTO dùng snake_case; `match_revision` là revision server của nền trận, `row_revision` là CRUD. `base_match_revision_at_creation` là nguồn gốc candidate; `base_match_revision` là anchor của upload thật đã nhận.
 - Tài liệu dùng `requirements` theo nghĩa nội dung yêu cầu không tạo file `requirements.md` thứ hai; file chính xác là `requirement.md`.
-- Script, API, app và test đều ghi là dự kiến khi chưa triển khai. Không có tuyên bố đã cài môi trường, đã build hoặc đã chạy AC trong giai đoạn này.
-- Cấu trúc/convention thực thi có gate dự kiến và review; không tuyên bố chỉ văn bản đủ bảo đảm model không bao giờ sai.
+- Chỉ gọi script/API/app/test là đã có khi thực tế tồn tại; tiến độ ở state và bằng chứng hiện hành. Môi trường T-04 đã nghiệm thu không có nghĩa đã triển khai ứng dụng hay chạy các AC nghiệp vụ.
+- Kiểm tra theo rủi ro bằng công cụ hiện có; không thêm checker/review độc lập hoặc tuyên bố văn bản bảo đảm không có lỗi.
 
 ### 14.5. Nguồn chính thức và phạm vi sử dụng
 
@@ -1699,238 +1681,114 @@ Nguồn tham khảo dưới đây để kiểm tra luật/công cụ. Khi triể
 
 | Nội dung | Nguồn |
 |---|---|
-| Yêu cầu dự án | [requirement.md v1.1](requirement.md) |
+| Yêu cầu dự án | [requirement.md v1.3](requirement.md) |
 | Luật mặc định | [USA Pickleball Rules](https://usapickleball.org/rules/), [Official Rulebook 2026](https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf) |
 | Giao dịch/constraint/khóa PostgreSQL | [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html), [Transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html) |
 | Drift transactions | [Transactions](https://drift.simonbinder.eu/dart_api/transactions/) |
 | FastAPI WebSocket và giới hạn in-memory | [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/) |
 | Cài Windows/Android và compatibility | Các liên kết chính thức tại mục 13, ghi ngày kiểm tra 22/10/2026 |
 
-Nguồn cạnh tranh trong requirement chỉ là tham khảo UX, không là đặc tả luật hoặc phụ thuộc runtime. Thiết kế journal cursor, anchor, manifest và recovery ở plan là quyết định kiến trúc đề xuất để review; không gắn nhãn “quy định USA Pickleball” cho các cơ chế phần mềm đó.
+Nguồn cạnh tranh trong requirement chỉ là tham khảo UX, không là đặc tả luật hoặc phụ thuộc runtime. Thiết kế journal cursor, anchor, manifest và recovery ở plan phải được đối chiếu contract và kiểm thử nghiệp vụ; không gắn nhãn “quy định USA Pickleball” cho các cơ chế phần mềm đó.
 
 ## 15. Trạng thái task, checkpoint và tiếp tục công việc
 
-### 15.1. Nơi lưu và nguồn có thẩm quyền
+### 15.1. Nguồn tiến độ
 
-Đọc nhanh: [trạng thái hiện hành](docs/task-status.json), [bản bàn giao](docs/handoff.md), [lịch sử](docs/task-history.jsonl). Đây là metadata dự án thật đã có, khác các script/source dự kiến.
+`docs/task-status.json` là snapshot hiện hành; `docs/handoff.md` là tóm tắt để tiếp tục; `docs/task-history.jsonl` là lịch sử append-only. `docs/checkpoints/` chỉ chứa mốc cần phục hồi; `docs/verification/` lưu bằng chứng cần thiết; `docs/changes/` và `docs/decisions/` ghi thay đổi/quyết định có nguồn.
 
-| Artifact | Vai trò | Quy tắc |
-|---|---|---|
-| `docs/task-status.json` | Snapshot hiện hành duy nhất để điều phối/resume | Commit point trạng thái; schema/revision hợp lệ; không chứng minh quyền hoặc kết quả chỉ bằng cờ |
-| `docs/task-history.jsonl` | Audit append-only các transition | Mỗi dòng một event; không sửa fail thành pass; không tự replay để nâng status khi snapshot bất thường |
-| `docs/handoff.md` | Bản đọc nhanh của checkpoint gần nhất | Có generated_from_state_revision; là projection, không override state/requirement/plan |
-| `docs/checkpoints/` | Chi tiết bước dở/checks/side effects của từng attempt | Chỉ tạo khi thật sự làm task; ref lưu trong snapshot, không ghi chat transcript dài |
-| `docs/verification/` | Bằng chứng kiểm chứng/review bất biến theo lần chạy | Gắn task/revision/input/output/checks/environment/reviewer thực tế |
-| `docs/changes/` | Change record và impact analysis | Áp dụng cho thay task/tài liệu/contract/code; trước và sau thay đổi |
-| `docs/decisions/` | Quyết định có nguồn xác nhận | Agent tự viết approved=true không thành quyết định người dùng |
+Giữ nguyên lịch sử đã có, kể cả review/approval và các lần lỗi. Không tạo lại manifest/checkpoint cũ để đổi định dạng. Trạng thái T-01…T-04 được giữ khi thay đổi quy trình không ảnh hưởng hành vi/bằng chứng đã nghiệm thu.
 
-Đã khởi tạo ba file đầu và change record CHG-DOC-20261022-01. Tất cả 63 task sản phẩm là NOT_STARTED, attempts=0, chưa có manifest/approval/evidence. Việc tạo metadata hôm nay không làm T-01/T-06 hoặc bất kỳ task sản phẩm nào VERIFIED. Không có source/script kiểm tra trạng thái đang chạy trong lần cập nhật tài liệu này.
+### 15.2. Dữ liệu tối thiểu và tương thích
 
-### 15.2. Schema snapshot bắt buộc
+Giữ schema snapshot hiện có để không phải viết migration/helper mới: revision, nguồn, run control, task/defaults, checkpoint index, last transition. Với task mới chỉ cần identity/revision/dependencies, phạm vi quyền, status, kết quả kiểm tra và bước tiếp theo. Các trường reviewer/approval/fingerprint lịch sử được giữ nhưng không bắt buộc điền hoặc tạo biên bản tương ứng cho task mới.
 
-Top-level: schema_version, project_id, state_revision, updated_at_utc, source_documents, run_control, task_field_defaults, tasks, checkpoint_index, last_transition. ID task là key; các trường chưa ghi riêng kế thừa task_field_defaults với giá trị null/rỗng/NOT_STARTED, không có mặc định approved hoặc VERIFIED.
+Ghi commit và working-tree diff để biết source thực tế; chỉ hash artifact cần giữ nguyên như dependency lock, contract, fixture chuẩn hoặc migration. Hash toàn tài liệu đổi không tự làm mọi task STALE; đánh giá tác động ngữ nghĩa trước. Không dùng state/handoff thay cho bằng chứng đã chạy.
 
-| Vùng | Trường và ý nghĩa |
-|---|---|
-| Source documents | Path, version, SHA-256 để phát hiện thay đổi; full file hash là tín hiệu cần xem impact, không tự invalidate mọi task |
-| Run control | run_state, run_id/owner, active_task_id, authorized_scope, authorization_ref, stop_latch, stop_reason, pending_questions, resume_condition |
-| Task identity | Task ID, definition_revision, definition_sha256, depends_on, parent/subtask IDs nếu có; task đã dùng ID không được tái sử dụng |
-| Manifest/authority | manifest_ref/fingerprint, approval_ref/approved_scope, decision_refs; nguồn xác nhận phải tồn tại và đúng phạm vi |
-| Progress | status, implementation_state, attempts/attempt_id, owner_run_id, started_at, updated_at; không giả thời điểm chưa chạy |
-| Checkpoint | checkpoint_ref/checkpoint_sha256/task/attempt/definition_revision, last_completed_step, next_safe_action, changed_files, command_in_flight/side_effects, resume_preconditions |
-| Verification | required_verification_revision, verified_revision, verification_state, evidence_refs, reviewer_ref, relevant input/output/test/environment fingerprints |
-| Blockers | blocker IDs/type/question, impact_change_refs, quyết định cần có và hành động an toàn trước khi tiếp tục |
-| Last transition | event_id, previous_state_revision, state_revision, time, actor/run/task/attempt, before/after hoặc patch đủ khôi phục audit, reason, evidence refs |
+### 15.3. Trạng thái
 
-`definition_sha256` khởi tạo từ nguyên dòng định nghĩa T-* đã chuẩn hóa line ending LF; không dùng nó làm bằng chứng đã code. Runtime evidence còn phải hash input/contract/fixture/test definition/config liên quan. Hash actual working-tree content, không chỉ Git commit: code chưa commit vẫn có thể đổi. Không đưa status/history/handoff/checkpoint hoặc chính evidence vào fingerprint input của nó để tạo vòng tự làm stale.
+Dùng NOT_STARTED, IN_PROGRESS, VERIFIED, FAILED, BLOCKED_DECISION/BLOCKED_DEPENDENCY và CANCELLED theo tình trạng thật. VERIFIED nghĩa là điều kiện hoàn thành và kiểm tra phù hợp với rủi ro đã đạt; không cần chữ ký hay review độc lập. IMPLEMENTED/INTERRUPTED/NEEDS_REVALIDATION vẫn dùng khi cần phân biệt code đã có, việc dở hoặc bằng chứng không còn áp dụng. IN_REVIEW/BLOCKED_REVIEW cũ chỉ là lịch sử, không là cổng cho task mới.
 
-### 15.3. Status task và điều kiện chuyển
+Task cha chỉ hoàn tất khi các phần bắt buộc đã đạt. Không chạy lại VERIFIED còn hiệu lực hoặc CANCELLED. Không ghi PASS cho phần chưa chạy/đang lỗi; nếu có ngoại lệ người dùng chấp thuận phải ghi rõ phạm vi, không biến kiểm tra bị bỏ thành đã đạt.
 
-| Status | Ý nghĩa/điều kiện |
-|---|---|
-| NOT_STARTED | Chưa bắt đầu; không suy blocked chỉ vì mọi dependency tương lai chưa có |
-| READY | Coordinator đã xác nhận authorization, approved manifest, deps hiện hành, OPEN/impact/environment đủ |
-| IN_PROGRESS | Đã claim attempt, có owner và checkpoint trước mutation |
-| IMPLEMENTED | Đã có thay đổi theo task, chưa đủ review/kiểm chứng để sử dụng làm dependency VERIFIED |
-| IN_REVIEW | Đang kiểm chứng/review đúng đầu vào hiện hành |
-| VERIFIED | DoD/gates/review/checks bắt buộc đạt, evidence còn áp dụng cho required revision và source hiện hành |
-| NEEDS_REVALIDATION | Có implementation/bằng chứng cũ, nhưng thay đổi liên quan làm verification hiện tại STALE; giữ evidence cũ |
-| INTERRUPTED | Attempt dở sau mất phiên/worker đã dừng được xác nhận; giữ checkpoint và diff |
-| BLOCKED_DEPENDENCY | Không đủ dependency; không tự gọi task này để sửa dependency ngoài scope |
-| BLOCKED_DECISION | Task được chọn chưa rõ/cần quyết định user; latch toàn lượt WAITING_FOR_USER |
-| BLOCKED_REVIEW | Cần reviewer chưa có; không tự ký, lưu checkpoint và WAITING_FOR_REVIEW |
-| FAILED | Check bắt buộc thất bại chưa được khắc phục; giữ bằng chứng, không giả PASS |
-| CANCELLED | Có quyết định hủy/retire rõ; giữ ID, reason, consumers và audit; không xóa row để quên dependency |
+### 15.4. Cập nhật an toàn, ít thao tác
 
-implementation_state và verification_state tách nhau: implementation đã làm không bị xóa khi evidence STALE. VERIFIED chỉ có hiệu lực khi verified_revision phủ required_verification_revision và fingerprint còn đúng. Parent chỉ VERIFIED khi mọi subtask bắt buộc đã VERIFIED hiện hành. Không có trạng thái DONE mơ hồ được dùng thay VERIFIED.
+Chỉ một writer cập nhật state. Ở các mốc có ý nghĩa: đọc lại revision/diff để tránh ghi đè; chuẩn bị snapshot hợp lệ, ghi file tạm cùng thư mục rồi thay thế an toàn; đọc lại trước khi append event và cập nhật handoff cùng revision. Dùng công cụ có sẵn/cách chỉnh file thông thường, không tạo coordinator/checker/helper riêng theo task. Không bắt buộc snapshot backup đầy đủ và một bộ receipt cho mỗi lệnh routine; Git và history giữ lịch sử đã commit.
 
-Readiness là kiểm tra tại thời điểm chọn, không phải suy từ task đứng đầu danh sách. Không đánh cả 63 task BLOCKED khi mới khởi tạo. Không chọn CANCELLED hoặc VERIFIED để chạy lại; NEEDS_REVALIDATION chỉ chạy checks cần thiết trước khi quyết định có cần sửa implementation.
+Giữ history append-only, không sửa fail thành pass hoặc dựng snapshot trắng khi dữ liệu hỏng. Nếu snapshot/audit không khớp, giữ nguyên và đối soát đúng phần liên quan; không tiếp tục mutation sản phẩm khi chưa biết trạng thái. Không tuyên bố các file khác nhau có một transaction.
 
-### 15.4. Quy trình cập nhật và gián đoạn giữa ba file
+### 15.5. Mốc checkpoint
 
-Chỉ một coordinator ghi metadata; executor gửi báo cáo. Autorun mặc định không chạy hai writer source hoặc hai writer state. T-06 phải tạo helper `infra/scripts/task-state.ps1` với actions đọc/claim/checkpoint/transition/reconcile/release và schema tests; file này hiện chưa tồn tại. Bootstrap trước T-06 dùng cùng quy tắc bằng review thủ công, không giả đã có file-lock validator.
+Chỉ ghi khi bắt đầu/kết thúc task, hoàn thành phần lớn có thể tiếp tục độc lập, trước thao tác dài/rủi ro và khi bị chặn/dừng/chuyển phiên. Task nhỏ có thể gộp thông tin vào state/handoff hoặc bản ghi task, không cần checkpoint riêng. Không checkpoint sau từng lệnh nhỏ hoặc tạo thẻ mới chỉ để cập nhật trạng thái.
 
-Protocol:
+Nội dung ngắn: đã làm gì; file chính đổi; kiểm tra/kết quả; phần còn lại; process/side effect nếu có; bước tiếp theo/blocker. Khi command còn chạy phải giữ PID/session và xác minh trước retry; không chạy lại migration/seed/install/submit một cách mù quáng.
 
-1. Có exclusive writer lock và kiểm CAS state_revision cùng hash snapshot đã đọc. Khóa stale không tự hết hạn rồi cho hai writer; xác minh owner cũ đã dừng, không rõ thì hỏi user.
-2. Đối soát history tới revision snapshot hiện tại trước mutation tiếp theo. Mỗi task transition có event_id duy nhất, cùng event_id không được mang patch khác.
-3. Nếu có checkpoint chi tiết, ghi file phiên bản mới bất biến theo task/attempt/checkpoint sequence, validate/flush rồi lấy hash trước. Không overwrite checkpoint đang được snapshot tham chiếu. Chuẩn bị snapshot mới tham chiếu checkpoint_ref + checkpoint_sha256 + task/attempt/definition revision và last_transition đủ nội dung; validate schema/DAG/approval/evidence constraints. Ghi snapshot temp cùng thư mục/volume, flush và atomic replace target. **Chỉ snapshot này là commit point**, không tuyên bố nhiều file có một transaction. Checkpoint orphan chưa được snapshot commit không tự thành điểm resume; giữ để đối soát, không suy task đã làm thêm từ nó.
-4. Đọc lại snapshot từ đĩa, kiểm revision/transition ID/hash đúng bản vừa commit; chỉ sau đó append chính last_transition vào history, idempotent theo event_id. Sau cùng sinh handoff, kèm generated_from_state_revision và transition ID. Lỗi replace/read-back phải chặn mọi append và không được báo thành công; helper Windows phải được kiểm thực tế với overload/backup path được dùng, không giả tham số null luôn được shell truyền đúng.
-5. Chưa hoàn tất audit/handoff thì không bắt đầu đơn vị mutation tiếp theo. Không ghi secret hay nội dung nguồn dài vào các file này.
+### 15.6. Tiếp tục
 
-Crash sau replace trước append: history thiếu đúng transition cuối có trong snapshot và kết thúc bằng dòng/newline hoàn chỉnh thì coordinator có thể append lại nguyên event sau kiểm revision/ID; handoff cũ sinh lại. Đây là sửa projection/audit theo commit đã có, không cấp approval mới. Dòng cuối JSONL bị ghi dở hoặc thiếu newline phải được phát hiện trước append: giữ nguyên bytes/hash/offset làm bằng chứng và dừng đối soát, không nối event mới vào tail dở, không tự truncate/xóa để tiếp tục. History vượt snapshot, thiếu nhiều revision, event giữa file hỏng, state JSON sai, CAS fail hoặc source đổi không có record cũng phải dừng. Không tự replay history để đẩy task thành VERIFIED.
-
-Nếu snapshot hỏng hoặc không thể ghi metadata, không tạo lại snapshot trắng chỉ để đặt stop latch. Dừng mutation thực tế, giữ file hỏng và ghi recovery incident/checkpoint riêng nếu còn ghi được, báo rõ trạng thái chưa persist. Lượt sau phải đối soát incident trước khi thực thi; không báo checkpoint thành công khi lỗi ghi chưa được giải quyết.
-
-### 15.5. Nội dung và tần suất checkpoint
-
-Checkpoint phải trả lời: đang làm task/attempt/revision nào; phần gì đã ghi bền vững; file nào đã đổi; check nào thật sự đã chạy/kết quả/evidence; điều gì chưa xong; command nào có thể còn chạy; side effect nào cần kiểm trước retry; bước tiếp theo an toàn; blocker/câu hỏi; input/output fingerprints và điểm cần đọc tiếp.
-
-Lưu checkpoint **trước mutation đầu**, sau mỗi đơn vị thay đổi có ý nghĩa, sau command/test có kết quả, trước thao tác chạy lâu/rủi ro, trước chuyển task và trước dừng/chuyển phiên/compaction khi có thể. Không chờ sát hết token mới lưu. Không bảo đảm biết trước thời điểm hết ngữ cảnh; phần phát sinh sau checkpoint phải đối chiếu diff/output thực tế khi resume. Không sao chép toàn bộ hội thoại vào checkpoint.
-
-Nếu command vẫn chạy, ghi session/process và thao tác kiểm trạng thái; không chạy lại một command có thể đã migrate/seed/install/submit chỉ vì chưa có output trong checkpoint. Fingerprint output, exit code và artifact mới là căn cứ. Không rõ side effect đã xảy ra hay chưa thì hỏi user khi không thể xác minh an toàn trong scope.
-
-### 15.6. Lazy resume và giới hạn đọc source
-
-1. Đọc snapshot, kiểm project/schema/state revision/stop latch và quyền của lượt hiện tại; đọc handoff nếu đúng revision. Handoff stale không được dùng làm chỉ dẫn thực thi.
-2. Kiểm coordinator/command cũ có còn chạy. IN_PROGRESS không tự chứng minh còn hoạt động hay hoàn tất; nếu đã dừng thì ghi INTERRUPTED, giữ attempt/checkpoint, xác minh lại trước claim.
-3. Đọc checkpoint hiện hành, common rules cần thiết theo mục 1.3, manifest được duyệt, decision/contract/fixture liên quan và evidence dependency.
-4. Kiểm checkpoint hash/task/attempt/revision, so fingerprint scoped input/output và working-tree diff. Phân biệt input baseline trước sửa với output cuối đã lưu; diff dở đúng đơn vị đã khai báo, trong allowlist/impact đã duyệt có thể được đối chiếu bằng source/checks để resume, không suy đã hoàn tất. Diff ngoài phạm vi hoặc không giải thích được thì dừng. Không đọc toàn bộ source để “làm quen” mỗi lần; tìm file/consumer có căn cứ rồi chỉ đọc vùng liên quan. Bỏ đọc hoàn toàn source cũng không hợp lệ khi cần sửa nó.
-5. Nếu khác input có impact record hợp lệ, dùng trạng thái/revalidation đã được review. Nếu khác chưa được giải thích thì UNKNOWN_IMPACT và dừng lượt, không giả checkpoint vẫn đúng.
-6. Giữ các task VERIFIED còn hiệu lực. Tiếp tục đúng next_safe_action sau precheck, không install/seed/migrate/chạy lại mọi test hoặc sinh lại project từ đầu vì chat mới.
-
-Nếu state thiếu/hỏng, bootstrap là tác vụ đối soát có thẩm quyền, không tự gán mọi task DONE/TODO hoặc bịa tiến độ từ tên file. Metadata không thay thế bằng chứng thực tế; “đã đọc ở phiên trước” không bảo đảm model đang nhớ đủ luật.
+Đọc state/handoff và mốc task dở nếu có, xác nhận quyền và process cũ, xem diff/source liên quan rồi tiếp tục bước an toàn. Tái sử dụng kiến thức và bằng chứng còn áp dụng. Chỉ kiểm lại dependency hoặc môi trường khi phần liên quan đổi, có lỗi mới hay chưa đủ bằng chứng; không dựng lại dự án hoặc đọc toàn repo vì đổi phiên.
 
 ## 16. Phạm vi ảnh hưởng và chống regression
 
-### 16.1. Điều kiện trước mọi thay đổi
+### 16.1. Một bản ghi vừa đủ
 
-Mọi sửa/thêm/retire task, requirement/plan, contract, shared helper, code hoặc tài liệu hướng dẫn có change_id và đánh giá ảnh hưởng **trước mutation nội dung tương ứng**. Change record được chuẩn bị/review trong phạm vi đã được cho phép, không tự coi PROPOSED là người dùng đã duyệt. Khởi tạo/cập nhật thông tin hành chính của chính change record và ghi status/history/handoff/checkpoint thuần cơ học theo task/change đã có không tạo CHG lồng nhau; thay phạm vi/ngữ nghĩa phải đánh giá và được cho phép lại. Đổi schema hoặc ý nghĩa metadata vẫn cần change record.
+Mỗi task ghi ngắn phạm vi, mức rủi ro và thành phần trực tiếp bị ảnh hưởng trong chính thẻ. Chỉ tạo change record riêng cho thay đổi có ý nghĩa của plan/requirement/contract/policy, kiến trúc hoặc phạm vi đã giao; một bản ghi chung cho một thay đổi, không tạo CHG lồng nhau cho thao tác hành chính. Người dùng vẫn phải xác nhận quyết định nghiệp vụ và quyền vượt scope.
 
-Change record tối thiểu: nguồn yêu cầu/quyền; mục tiêu; baseline version/hash; allowed/protected files; đoạn/ID trước-sau; direct affected tasks/artifacts; reverse dependencies; shared consumers; compatibility/migration/permission risk; OPEN cần quyết định; checks trước/sau; evidence có thể stale; reviewer; stop conditions; actual diff/impact và kết quả sau sửa.
+### 16.2. Xác định phần cần kiểm tra
 
-Phân loại: KNOWN_IMPACT khi xác định đủ phạm vi và kiểm chứng; UNKNOWN_IMPACT khi chưa tìm đủ consumers hoặc chưa hiểu semantics. UNKNOWN_IMPACT không được đổi tên thành “không ảnh hưởng” để tiếp tục. Nếu không có test/source tương ứng, ghi NOT_APPLICABLE kèm lý do thật; không dựng một lệnh giả hoặc báo PASS.
+Xem file thay đổi và callers/contract/data thực sự bị tác động. Chỉ mở rộng tới consumer gián tiếp khi có căn cứ; không liệt kê mọi task/module cho mỗi sửa nhỏ. Đổi DAG thì so trước/sau để không làm mất dependency. Tái sử dụng baseline còn hợp lệ; không tiện tay sửa lỗi ngoài phạm vi.
 
-### 16.2. Tính phạm vi qua hai đồ thị
+### 16.3. Kiểm tra theo rủi ro
 
-1. Task graph: direct/reverse dependencies và parent/subtasks. Khi sửa DAG dùng **hợp graph trước và sau** để tìm ảnh hưởng, tránh xóa dependency rồi quên consumer cũ.
-2. Module/contract graph: imports, callers, DTO/generated client, serialization/error, persisted payloads, engine spec/fixtures, DB/migration, RBAC/grants, shared transaction/lock helper, UI/i18n và docs vận hành.
-3. Liệt kê consumer trực tiếp và gián tiếp; mỗi consumer ghi cần test/review hay không ảnh hưởng với lý do có thể kiểm chứng. Task graph đơn lẻ không tìm đủ shared helper callers.
-4. Chọn check plan trước sửa; dùng evidence baseline còn hợp lệ hoặc chạy focused baseline; ghi lỗi đã có. Không sửa lỗi có sẵn ngoài phạm vi bằng tiện tay refactor.
-5. Sau sửa, so actual diff với allowlist/impact. Consumer mới hoặc tác động rộng hơn dự kiến phải bổ sung impact và dừng xin quyết định nếu vượt phạm vi hoặc chưa rõ.
-
-### 16.3. Phạm vi kiểm chứng tối thiểu
-
-| Thay đổi | Kiểm chứng bắt buộc khi liên quan |
+| Loại thay đổi | Kiểm tra cần thực hiện |
 |---|---|
-| Typo/format docs không đổi nghĩa | Semantic diff, links/anchors/table; không reset backend hoặc ép chạy toàn suite |
-| Task/DAG hoặc requirement/plan có nghĩa mới | ID/dependencies/cycle/OPEN, manifests/AC/consumers, evidence invalidation và hướng dẫn |
-| API/schema/error/serializer/shared adapter | Unit, schema/export/generated TS/Dart, compatibility và integration consumers |
-| Scoring/spec/fixture | Review luật, golden expected hợp lệ, Python/Dart parity, replay/Undo/sync/result consumers |
-| PostgreSQL/Drift/migration | Constraint/transaction thật, clean + upgrade, durability và restore nếu liên quan |
-| Auth/RBAC/ownership/reservation | Allow/deny scopes, replay/epoch/grant upgrade, offline/conflict và gọi từ Web/Mobile |
-| Result/standing/bracket/schedule | Source revisions, checkout/start/correction race, override và actual occupancy |
-| i18n/shared UI | Đủ key/placeholder, cả vi/en, consumers/layout/state giữ nguyên |
-| Toolchain/config/scripts | Reproducibility, môi trường đúng đích, secret/port, build/run/backup consumers |
-| State/checkpoint/autorun | Schema/CAS, interrupted write, stale handoff/evidence, stop latch, không tự approve |
+| Tài liệu, giao diện hoặc cấu hình cục bộ | Kiểm tra phần thay đổi: nội dung/liên kết/cú pháp/hiển thị/build liên quan; không chạy toàn hệ thống |
+| Chức năng thông thường | Build/typecheck khi liên quan, chạy thử luồng chính và lỗi đầu vào cơ bản; tái dùng test cũ hữu ích cho phần bị ảnh hưởng |
+| Tính điểm, đồng bộ, phân quyền, migration | Kiểm thử tích hợp sâu và kịch bản thực tế: đúng/sai, bất biến/parity, duplicate, race, mất mạng, rollback, restart/khôi phục và chống mất dữ liệu khi liên quan |
 
-Không có prompt hoặc bộ test hữu hạn nào tự chứng minh tuyệt đối không có lỗi. Ràng buộc ở đây là không cho tích hợp khi impact chưa rõ, chưa đủ checks/review hoặc còn regression chưa xử lý. Không nới constraint, bỏ test hoặc sửa golden để làm xanh.
+Phân loại theo tác động thực tế: UI chạm quyền/engine/queue vẫn thuộc mức cao; correction/cascade/ownership có nguy cơ sai điểm hoặc mất dữ liệu cũng áp dụng mức cao. Dùng compiler/analyzer, build, smoke và kiểm thử tích hợp/kịch bản thực tế bằng công cụ sẵn có. Không viết unit test mới, không đặt coverage target, không cài framework test hoặc tạo chương trình checker để thay unit test. Test cũ còn hữu ích có thể chạy lại; không xóa test cũ hay sửa kỳ vọng để làm xanh. Không có cổng review độc lập.
+
+DB/transaction/migration dùng database test đúng loại, không mock/SQLite thay PostgreSQL; durability/offline cần persistence/thiết bị thật tại mốc tương ứng. Expected từ contract/nguồn luật, không lấy output implementation làm chuẩn. Không sửa golden, migration đã áp dụng, policy hoặc constraint để làm xanh.
+
+Full suite chỉ chạy ở mốc tích hợp/nghiệm thu hoặc khi ảnh hưởng/rủi ro đòi hỏi. Khi kiểm tra phù hợp đã đạt và không có thay đổi hay lỗi mới, không lặp lại để tạo thêm bằng chứng. Không bộ test hữu hạn nào chứng minh tuyệt đối không có lỗi; phải báo đúng phạm vi đã kiểm.
 
 ### 16.4. Đổi task và hiệu lực bằng chứng
 
-- Task mới có ID chưa dùng, mục tiêu, dependencies, allowlist, OPEN, AC và reviewer; không đánh READY chỉ vì vừa thêm row.
-- Task sửa có definition_revision mới nếu thay ý nghĩa; lịch sử định nghĩa/evidence cũ được giữ. Đổi format không có nghĩa mới không tự tăng revision nghiệp vụ.
-- Task retire giữ CANCELLED/reason/replacement, không xóa ID hoặc renumber các task còn lại; mọi consumer phải được review trước đổi dependency.
-- Tăng required_verification_revision cho phần bị ảnh hưởng; giữ implementation/evidence từng pass nhưng đặt verification_state=STALE và status=NEEDS_REVALIDATION khi cần.
-- Reverse dependency là tập **cần đánh giá**, không tự động reimplement toàn bộ. Chỉ invalidation consumer có input/contract/hành vi/test đổi thật hoặc chưa chứng minh tương thích. Ghi lý do consumer không bị ảnh hưởng.
-- Evidence mới phải phủ required revision và fingerprint của source, contract/policy/fixture, test definition/commands và môi trường liên quan. Đổi kiểm tra cũng có thể làm evidence cũ không còn đủ.
-- Không dùng hash toàn plan để reset mọi task; không dùng một chữ VERIFIED lịch sử để cho consumer đi qua gate hiện hành.
-- Source thay đổi ngoài ledger hoặc artifacts không khớp phải giữ diff và dừng đối soát; không reset/revert dữ liệu user.
+Giữ ID/dependencies; chỉ tăng definition revision khi ý nghĩa/điều kiện hoàn thành đổi. Task retire giữ CANCELLED/reason/replacement và lịch sử. Đánh giá consumer bị ảnh hưởng, không reset toàn graph vì hash plan đổi. Bằng chứng cũ được dùng tiếp nếu source/contract/hành vi nó chứng minh không đổi; chỉ revalidate phần thực sự stale. Những thay đổi nghiệp vụ hoặc migration không nằm trong quyền hiện tại phải dừng hỏi, không suy từ việc được phép sửa tài liệu.
 
-## 17. Chạy liên tục và điều kiện dừng bắt buộc
+## 17. Chạy liên tục và điều kiện dừng
 
 ### 17.1. Quyền và chọn task
 
-Prompt autorun cho phép làm liên tục **trong phạm vi đã được người dùng giao**, không tự duyệt toàn bộ plan hoặc OPEN. Snapshot ghi authorization_ref và authorized_scope từ yêu cầu người dùng thực sự; flag do agent tự ghi không tạo thêm quyền. Mặc định chạy tuần tự; metadata chỉ coordinator ghi.
+Chỉ làm trong phạm vi người dùng giao, theo dependency và quyết định liên quan. Nếu scope chỉ là tài liệu thì không code sản phẩm hay bắt đầu T-05. Thiếu thẻ cho task đã rõ có thể chuẩn bị thẻ ngắn trong quyền đã có; không cần reviewer hoặc approval receipt. Không tự chọn điều lệ hoặc đóng OPEN bằng cờ metadata. Không tạo task chỉ để quản lý hash/checkpoint.
 
-Đọc state trước. Nếu có task dở được phép resume, kiểm checkpoint và tiếp tục nó trước khi chọn mới. Nếu không, chọn task chưa hoàn tất theo dependency và thứ tự ưu tiên đã được duyệt. Kiểm eligibility đầy đủ trước mutation: authorization, approved manifest, dependency evidence hiện hành, OPEN gates liên quan, impact known, môi trường và reviewer cần có. VERIFIED current thì bỏ qua, không làm lại; task cancelled không chọn.
+### 17.2. Vòng thực hiện
 
-Task chưa đủ dependency không được bắt đầu. Có thể tính các ứng viên ready trong scope trước khi claim. Nhưng **sau khi task đã được chọn gặp mơ hồ/thiếu quyết định**, không được bỏ task ấy rồi chọn ứng viên khác để né điểm dừng. OPEN của task tương lai ngoài scope chưa phải lý do chặn phần hiện tại đã rõ.
+Đọc phần liên quan → xác định phạm vi/rủi ro → thực hiện → kiểm tra phù hợp → cập nhật kết quả.
 
-Nếu thiếu manifest nhưng task và scope đã rõ, người điều phối được chuẩn bị thẻ trong phạm vi user đã cho phép và đưa reviewer độc lập có thẩm quyền kiểm tra; executor không tự tạo rồi tự approve. Chỉ tiếp tục sau review đủ điều kiện và có approval_ref thực tế. Thiếu quyết định của user, task mơ hồ, chưa được quyền chuẩn bị hoặc không có reviewer cần thiết thì dừng đúng blocker; không dùng quy trình này để tự chọn điều lệ/scope. Bootstrap T-01…05 dùng review thủ công trước T-06. T-04 kiểm/cài toolchain theo scope; restore dependency app chỉ khi manifests/lockfiles thật đã có sau scaffold, không giả chạy script trước tồn tại.
+Không hỏi lại bước routine đã được phép, không tạo review độc lập hoặc báo cáo kiểm tra chồng nhau. Dùng công cụ ổn định hiện có và giữ bằng chứng còn áp dụng. Ghi rõ lỗi, không retry mù; yêu cầu dừng hiện tại của người dùng được giữ ở mục 17.3.
 
-### 17.2. Vòng lặp cho mỗi đơn vị
+### 17.3. Khi nào phải dừng
 
-State/resume → preflight + impact → claim/checkpoint → hiện thực nhỏ → focused/consumer regression checks → checkpoint → review/gates → cập nhật state/history/handoff → chọn task tiếp nếu đủ điều kiện.
+Không tự tải SDK/runtime/môi trường hoặc thư viện nặng: dùng bản đã có/cache, gom hướng dẫn thủ công một lượt và chờ người dùng xác nhận hoàn tất. Không dùng online fallback hoặc tự update/upgrade; download khác cũng phải hỏi trước. Dừng hỏi khi xử lý issue thất bại, cần vượt scope, thiếu quyết định nghiệp vụ/quyền/môi trường thực sự cần hoặc không xác minh được side effect cũ. Không tạo blocker chỉ vì chưa có checker/helper/reviewer mà chính sách này đã bỏ.
 
-Không cần hỏi lại cho mỗi bước routine rõ và đã được giao. Review độc lập có thể do reviewer đủ thẩm quyền theo task; không mặc nhiên mọi review đều phải user. Nếu task đòi user quyết định thì technical reviewer không được thay người dùng chọn điều lệ/quyền/scope.
+Giữ diff và bằng chứng, lưu mốc có ý nghĩa/blocker và câu hỏi cụ thể trước khi kết thúc lượt nếu còn ghi được. Không xóa dữ liệu để chữa lỗi, nhảy task né blocker hoặc coi timeout là đồng ý. Chỉ tiếp tục sau trả lời/ủy quyền đủ rõ. Không đặt WAITING_FOR_REVIEW cho task mới.
 
-Nếu check fail do lỗi implementation đã xác định và cách sửa nằm trong allowlist/approved impact, có thể sửa và kiểm lại. Không retry mù; nếu lỗi cần thay contract/golden/policy, thiếu thông tin, phát sinh tác động ngoài scope hoặc không xác định nguyên nhân thì dừng. Không giới hạn thất bại bằng cách tự đổi kỳ vọng test.
+### 17.4. Ranh giới tự động
 
-### 17.3. Stop latch toàn lượt
-
-Các trường hợp phải dừng trước mutation tiếp theo: task chưa rõ; thiếu quyết định OPEN liên quan; mâu thuẫn tài liệu; thiếu approved manifest/contract; UNKNOWN_IMPACT; cần vượt phạm vi hoặc sửa shared contract chưa được review; state/source/approval không khớp; không xác minh được side effect cũ; cần quyền/công cụ/môi trường chưa có.
-
-1. Dừng cấp task mới, đưa executor về ranh giới an toàn; không tiếp tục task độc lập trong cùng lượt.
-2. Giữ diff/evidence, kết thúc transaction đang có theo thiết kế; không reset/revert source để làm sạch. Chỉ làm cleanup/checkpoint cần thiết an toàn, không triển khai tiếp.
-3. Ghi task BLOCKED_DECISION và run_state=WAITING_FOR_USER, stop_latch=true; ghi blocker_id, câu hỏi cụ thể, những lựa chọn nếu có, ảnh hưởng, phần đã làm và next_safe_action.
-4. Persist snapshot/history/handoff trước khi trả lời hỏi user. Không chỉ hỏi trong chat rồi mất blocker trên đĩa.
-5. Không polling/time-out rồi coi là đồng ý. Restart/chat mới/context compaction không xóa latch. Khi đã hỏi, không tiếp tục mutation chờ đợi giả; kết thúc lượt.
-6. Chỉ mở latch sau câu trả lời/ủy quyền mới trực tiếp và đủ rõ của user, được ghi decision/source/scope. Kiểm lại fingerprint/impact/manifest rồi mới resume. Nếu trả lời chưa giải quyết blocker thì hỏi lại phần còn thiếu, không tự đoán.
-
-Thiếu reviewer thì WAITING_FOR_REVIEW/BLOCKED_REVIEW, không tự duyệt. Lỗi chưa được phép khắc phục thì STOPPED_FAILURE với evidence. Chủ động nhường phiên/context thì CHECKPOINTED, task INTERRUPTED hoặc giữ trạng thái dở được giải thích; đây không phải VERIFIED. Khi scope đã được giao hoàn tất với evidence hợp lệ thì COMPLETED, không mở rộng sang việc mới.
-
-### 17.4. Ranh giới tự động và ngữ cảnh
-
-File checkpoint giữ tiến độ **đã lưu**, không giữ mọi suy nghĩ hoặc phần chưa kịp ghi. Chạy liên tục trong một phiên không tự bảo đảm agent sẽ được khởi chạy lại sau khi app đóng, quota/context kết thúc hoặc máy ngủ. Khi công cụ có chế độ Goal, người dùng có thể dùng nó để duy trì mục tiêu qua nhiều lượt; Goal vẫn giữ cùng quyền và phải dừng khi cần quyết định, không được dùng để vượt stop latch. Không tạo lịch chạy/automation hoặc goal thật chỉ từ việc tài liệu này có prompt.
-
-Nguồn chính thức tham khảo: [Long-running work](https://learn.chatgpt.com/docs/long-running-work), [Codex long-horizon loop](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex). Giao thức state/impact cụ thể là quy ước của dự án, không phải tính năng có sẵn chỉ vì đã viết plan.
+Checkpoint lưu tiến độ đã ghi, không giữ toàn bộ suy nghĩ. Không tự tạo goal/lịch chạy/automation hoặc tiếp tục ngoài scope. Khi công việc được giao hoàn tất với bằng chứng phù hợp thì kết thúc; quyền tiếp tục task khác vẫn theo yêu cầu người dùng.
 
 ## 18. Prompt khởi chạy và tiếp tục
 
-### 18.1. Prompt chạy liên tục có kiểm soát
+### 18.1. Thực hiện trong scope đã giao
 
-Prompt dưới đây chỉ có hiệu lực khi người dùng thật gửi nó. Phạm vi là các task đã được giao và có manifest hợp lệ; không tự biến mọi baseline/OPEN thành đã duyệt.
+> Thực hiện đúng task/phạm vi tôi giao. Đọc state/handoff và phần requirement/contract/source liên quan, xác định rủi ro rồi làm. Không viết unit test mới, đặt coverage target, tạo checker/review độc lập hoặc cài framework test. Dùng công cụ có sẵn; tài liệu/UI/config cục bộ kiểm phần đổi; chức năng thường build/typecheck và chạy thử luồng chính/lỗi đầu vào; tính điểm/sync/quyền/migration kiểm thử sâu. Tái dùng bằng chứng còn hiệu lực, chỉ checkpoint ở mốc có ý nghĩa. Gom SDK/runtime/thư viện nặng thành hướng dẫn tải thủ công, không tự download hay nâng cấp; dừng hỏi khi xử lý lỗi thất bại hoặc cần vượt phạm vi/quyết định. Báo kết quả thật, không tự chuyển task ngoài scope.
 
-```text
-Hãy thực hiện liên tục các task trong phạm vi P0 đã được giao và có thẻ công việc được duyệt, theo plan.md hiện hành.
+### 18.2. Tiếp tục sau đổi phiên
 
-Đọc docs/task-status.json trước, rồi docs/handoff.md và checkpoint đang dở. Kiểm stop latch, quyền thực hiện, state revision và thực tế trên đĩa. Đọc common rules trong context mới và đúng requirement/task/spec/contract/source liên quan; không đọc lại toàn bộ source hoặc làm lại task VERIFIED còn hiệu lực.
+> Tiếp tục từ state/handoff và mốc task dở, xem diff/process liên quan. Không đọc toàn repo, dựng lại môi trường, chạy lại install/migrate/seed hoặc mọi test. Giữ kết quả VERIFIED còn áp dụng và các ngoại lệ người dùng đã ghi; chỉ tiếp tục đúng scope còn hiệu lực.
 
-Chạy tuần tự theo dependencies, một task con rõ ràng mỗi lần. Mỗi task phải đủ approved manifest, decision, impact analysis, input và kiểm chứng. Chỉ sửa allowlist, kiểm shared consumers và regression theo mục 16. Không tự thêm tính năng, chốt OPEN, sửa golden/contract hoặc mở rộng scope.
+### 18.3. Sửa task hoặc tài liệu
 
-Tôi cho phép người điều phối chuẩn bị manifest/impact record cho task kỹ thuật đã rõ trong scope này và đưa reviewer độc lập kiểm tra trước executor. Không tự approve công việc của mình. Nếu không có reviewer cần thiết, hoặc thẻ đòi quyết định của tôi, hãy checkpoint và dừng; không tự chọn phương án.
-
-Lưu checkpoint trước mutation, sau từng đơn vị có ý nghĩa, sau test/command và trước chuyển task hoặc kết thúc phiên. Coordinator cập nhật task-status/history/handoff đúng mục 15. Không tự ghi VERIFIED nếu chưa đủ evidence/review; không chạy lại install/migration/seed khi chưa biết side effect cũ.
-
-Khi task đang được chọn chưa rõ, thiếu quyết định/manifest/contract bắt buộc, impact không rõ hoặc cần vượt phạm vi: lưu BLOCKED_DECISION và WAITING_FOR_USER với stop_latch=true, ghi câu hỏi và next_safe_action, dừng toàn lượt và hỏi tôi. Không chuyển sang task khác, không tự chọn thay và không coi im lặng là đồng ý.
-
-Nếu thiếu reviewer hoặc môi trường, ghi đúng blocker và dừng; không giả PASS. Khi mọi điều kiện đủ thì hoàn tất task, cập nhật bằng chứng và tiếp tục task đủ điều kiện tiếp theo trong scope. Khi scope đã xong, checkpoint tổng kết và dừng.
-
-Thiếu manifest cho task đã rõ thì chỉ chuẩn bị và lấy review độc lập theo quyền vừa giao; chưa review xong thì chưa triển khai. Nếu thiếu quyết định của tôi hoặc task không rõ thì dừng toàn lượt hỏi tôi. Trước T-06, thiếu helper/script dự kiến chưa được tạo không tự gây blocker nếu task có manual checks được review theo plan. Công cụ thật sự là prerequisite của task mà chưa có thì vẫn phải báo thiếu và dừng đúng scope.
-```
-
-### 18.2. Prompt tiếp tục sau đổi phiên hoặc hết ngữ cảnh
-
-```text
-Tiếp tục công việc từ docs/task-status.json, docs/handoff.md và checkpoint hiện hành theo plan.md, không khởi tạo lại dự án và không đọc toàn bộ source từ đầu.
-
-Kiểm state/history/handoff revision, stop latch, quyền, worker cũ, fingerprints và bằng chứng. Đọc lại common rules cần thiết trong context mới và source đúng task đang dở. Không tin cờ đã đọc, lời báo cáo cũ hoặc file tồn tại như bằng chứng hoàn tất.
-
-Nếu WAITING_FOR_USER hoặc có blocker chưa được tôi giải quyết, giữ nguyên latch, nêu câu hỏi còn thiếu và dừng; prompt tiếp tục này không tự đóng OPEN/approval. Nếu tôi đã trả lời quyết định liên quan, ghi nguồn và phạm vi, kiểm lại impact/manifest rồi mới tiếp tục.
-
-Nếu được phép và đủ điều kiện, resume đúng next_safe_action; giữ task VERIFIED còn hiệu lực. Lưu trạng thái sau mỗi đơn vị và tiếp tục tuần tự trong scope theo mục 17. Gặp điều chưa rõ thì checkpoint và dừng toàn lượt hỏi tôi.
-```
-
-### 18.3. Prompt cho thêm hoặc sửa task/tài liệu
-
-```text
-Hãy xử lý thay đổi tôi vừa yêu cầu theo mục 16 của plan.md. Đọc state trước và lập change record: mục tiêu, quyền, đoạn/ID cần đổi, direct/reverse dependencies trên graph trước và sau, shared consumers, phạm vi file, bằng chứng có thể stale và kiểm tra trước/sau.
-
-Chỉ hiện thực khi yêu cầu rõ, impact xác định và nằm trong phạm vi được giao. Không thay phần ngoài ảnh hưởng, tự sửa golden hoặc làm mất lịch sử task/evidence. Sau sửa so actual diff, cập nhật task revisions/status/checkpoints và revalidation cho đúng consumer bị ảnh hưởng; không reset mọi task do hash toàn plan đổi.
-
-Nếu chưa xác định được impact hoặc cần quyết định của tôi: lưu blocker và checkpoint, dừng toàn lượt hỏi tôi trước khi sửa phần phụ thuộc. Không tự chọn phương án.
-```
+> Chỉ sửa phần được yêu cầu và các tham chiếu trực tiếp bị ảnh hưởng. Với thay đổi quy trình, một change record chung là đủ; đồng bộ mô tả task/nguồn/trạng thái, không reset bằng chứng cũ không liên quan. Không chạm code, stack, OPEN hoặc dữ liệu nếu chưa được giao. Kiểm tra diff và tính nhất quán của tài liệu, không chạy build sản phẩm cho sửa tài liệu thuần túy.
 
 ### 18.4. Nhật ký cập nhật v1.1
 
@@ -1940,4 +1798,14 @@ Nếu chưa xác định được impact hoặc cần quyết định của tôi
 - Bổ sung trách nhiệm T-01/T-05/T-06/T-63, giữ 63 task ID và dependency graph hiện tại. Các task khác kế thừa quy tắc điều phối, không đổi nghiệp vụ.
 - Record thay đổi: `docs/changes/CHG-DOC-20261022-01.md`. Các script kiểm tra trạng thái và source sản phẩm vẫn chưa tồn tại.
 
-**Kết thúc plan v1.1. Đã khởi tạo metadata tiến độ; chưa triển khai code hoặc cài đặt môi trường.**
+### 18.5. Nhật ký cập nhật v1.2
+
+- Áp dụng quy trình tinh gọn do người dùng duyệt: không checker mới/review độc lập; kiểm tra theo rủi ro, checkpoint ở mốc có ý nghĩa và tái sử dụng bằng chứng.
+- Đồng bộ EXEC/AC và T-06/T-19/T-63; giữ nghiệp vụ, stack, ID/dependencies, OPEN và lịch sử T-04.
+- Bản ghi: `docs/changes/CHG-EXECUTION-LEAN-20261024-01.md`. Không bắt đầu T-05 hoặc triển khai code trong lần cập nhật tài liệu này.
+
+### 18.6. Bổ sung v1.3
+
+- Không viết unit test mới/target coverage/cài framework test; ưu tiên build/typecheck, smoke, tích hợp và kịch bản thực tế theo rủi ro. Không tạo checker thay unit test.
+- SDK/runtime/môi trường và thư viện nặng do người dùng tải/cài thủ công theo một lượt hướng dẫn; dùng cache trước, không online fallback hoặc tự upgrade.
+- T-06 chỉ ghi checklist/lệnh trong tài liệu hiện có. Giữ các test/bằng chứng lịch sử và trạng thái T-04; không bắt đầu T-05.

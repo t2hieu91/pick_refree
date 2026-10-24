@@ -1,20 +1,21 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision124 và plan.md. Tổng60task gốc: T-04 BLOCKED_DECISION, T-05–T-63 NOT_STARTED.
+Nguồn: docs/task-status.json revision187 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
-T-04 chờ lựa chọn quyền Administrator/UAC cho PostgreSQL installer hoặc phương án portable được duyệt. Stop latch vẫn bật; danh sách này không cấp quyền hoặc tự đóng OPEN.
+T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ Android không kiểm chứng và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 chưa bắt đầu. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
-Các task con T-04.1–T-04.5 đã VERIFIED; Python/Node có verification revision2 tại D, uv đã recovery. Task cha T-04 còn PostgreSQL, các phần toolchain/compatibility/toolchain lock và bootstrap/doctor.
+Quy trình mới: không unit test/checker mới/review độc lập; SDK/runtime/thư viện nặng tải thủ công; kiểm tra theo rủi ro, dùng bằng chứng còn hiệu lực và checkpoint ở mốc có ý nghĩa. Chi tiết ở plan mục 8/15–18; không lặp thêm quy trình tại đây.
+
+Tổng 59 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-04 | Chờ quyết định | Cài theo phạm vi được giao; compatibility smoke; `docs/toolchain.lock.md`, công cụ lock và script bootstrap/doctor |
 | T-05 | Chưa bắt đầu | Skeleton ba app, package config, Git ignore/editor config, AGENTS.md ngắn dẫn state-first/common rules/stop latch của plan |
-| T-06 | Chưa bắt đầu | Manifest/check runner và state coordinator: schema/CAS/checkpoint/recovery/impact/evidence validity; import/contract/protected-path/i18n gates |
+| T-06 | Chưa bắt đầu | Ghi checklist lệnh build/analyzer/smoke/tích hợp có sẵn trong README hoặc tài liệu hiện có |
 | T-07 | Chưa bắt đầu | Glossary, state matrix, ownership boundaries, lock-order spec |
 | T-08 | Chưa bắt đầu | DTO/event/error schemas, OpenAPI export, client generation proof |
 | T-09 | Chưa bắt đầu | Golden scoring/sync fixture set; expected từng bước, rule mapping |
-| T-10 | Chưa bắt đầu | Các manifest con: schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard |
+| T-10 | Chưa bắt đầu | Schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard |
 | T-11 | Chưa bắt đầu | Local auth/session/device binding/scoped RBAC/admin bootstrap |
 | T-12 | Chưa bắt đầu | Web i18n vi/en, locale preference, errors/formatting adapters |
 | T-13 | Chưa bắt đầu | Flutter l10n vi/en, local preference |
@@ -23,7 +24,7 @@ Các task con T-04.1–T-04.5 đã VERIFIED; Python/Node có verification revisi
 | T-16 | Chưa bắt đầu | Referee accounts/assignment lifecycle/audit |
 | T-17 | Chưa bắt đầu | Pure Python scoring engine |
 | T-18 | Chưa bắt đầu | Pure Dart scoring engine |
-| T-19 | Chưa bắt đầu | Parity runner + invariant/property scenarios deterministic |
+| T-19 | Chưa bắt đầu | Kiểm thử parity/invariant deterministic bằng ca tích hợp và kịch bản có expected từ đặc tả |
 | T-20 | Chưa bắt đầu | Drift schema/cache/candidate log/snapshot/outbox/receipt metadata + migration |
 | T-21 | Chưa bắt đầu | One local command transaction, command serialization/tap handling |
 | T-22 | Chưa bắt đầu | Rehydrate snapshot+suffix, timers/restart/clock anomaly |
@@ -54,7 +55,7 @@ Các task con T-04.1–T-04.5 đã VERIFIED; Python/Node có verification revisi
 | T-47 | Chưa bắt đầu | Atomic confirmed result→standing→slots→dependent match revisions |
 | T-48 | Chưa bắt đầu | Correction impact preview/DAG affected set/token revisions |
 | T-49 | Chưa bắt đầu | Correction apply, result version/invalidation/conflict + audit |
-| T-50 | Chưa bắt đầu | Web giải/nội dung/VĐV/đội/sân forms; chia manifest theo từng feature trước giao |
+| T-50 | Chưa bắt đầu | Web giải/nội dung/VĐV/đội/sân forms; phạm vi từng tính năng rõ, gom chỉnh sửa cùng mục tiêu |
 | T-51 | Chưa bắt đầu | Web groups/pairing/standing/policy decisions |
 | T-52 | Chưa bắt đầu | Web bracket sources/resolution/manual swaps/locks |
 | T-53 | Chưa bắt đầu | Web schedule/court/referee assignment/live operational edits |
@@ -67,4 +68,4 @@ Các task con T-04.1–T-04.5 đã VERIFIED; Python/Node có verification revisi
 | T-60 | Chưa bắt đầu | operations/troubleshooting: LAN/clock/token/queue/restore/lost device |
 | T-61 | Chưa bắt đầu | Full acceptance run nhiều nội dung/bảng/nhánh/manual/offline |
 | T-62 | Chưa bắt đầu | Đo capacity/latency/UI theo mục tiêu được chốt |
-| T-63 | Chưa bắt đầu | Review kiến trúc/quyền/sync/migration/docs/state/history/checkpoints/impact, release checklist local |
+| T-63 | Chưa bắt đầu | Tổng hợp bằng chứng nghiệm thu và checklist phát hành local |

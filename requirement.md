@@ -2,11 +2,15 @@
 
 > **Loại tài liệu:** Product Requirements / Software Requirements (yêu cầu nghiệp vụ, chức năng và ràng buộc).  
 > **Ngôn ngữ:** Tiếng Việt.  
-> **Phiên bản:** 1.1 — 22/10/2026.  
-> **Tình trạng:** Đặc tả yêu cầu cập nhật; có tài liệu thiết kế/kế hoạch đi kèm tại [plan.md](plan.md). Chưa triển khai hoặc cài đặt phần mềm.  
+> **Phiên bản:** 1.3 — 24/10/2026.  
+> **Tình trạng:** Đặc tả nghiệp vụ; kế hoạch tại [plan.md](plan.md). Tiến độ triển khai thực tế theo `docs/task-status.json`, không suy từ header tài liệu.  
 > **Mục đích:** Là nguồn yêu cầu nghiệp vụ cho người triển khai và AI/model; giữ nguyên quyết định đã chốt, đánh dấu điểm còn mở, không tự mở rộng phạm vi.  
 > **Nguồn gốc:** Kế thừa requirement v1.0 do người dùng cung cấp, bổ sung yêu cầu trực tiếp trong cuộc trao đổi ngày 22/10/2026. Bản nguồn trong Downloads không bị sửa.  
 > **Bổ sung v1.1:** Việt/Anh mặc định Việt; làm rõ nhất quán dữ liệu và điều chỉnh thủ công khi giải đang chạy; cài đặt môi trường; hướng dẫn sử dụng; ràng buộc thực thi cho model năng lực thấp.
+
+> **Bổ sung v1.2:** Chỉ tinh gọn thực thi theo quyết định người dùng ngày 24/10/2026: không checker mới/review độc lập, kiểm tra theo rủi ro, dùng lại bằng chứng và checkpoint ở mốc có ý nghĩa. Nghiệp vụ/stack/OPEN giữ nguyên.
+
+> **Bổ sung v1.3:** Không viết unit test mới, không target coverage/cài framework test; dùng kiểm tra trực tiếp/tích hợp theo rủi ro. SDK, môi trường và thư viện nặng do người dùng tải/cài thủ công theo hướng dẫn một lượt; không tự tải hoặc nâng cấp.
 
 ---
 
@@ -841,20 +845,23 @@ Chi tiết người duyệt, giới hạn Undo và biện pháp giải quyết t
 
 ---
 
-## 26. RÀNG BUỘC THỰC THI CHO MODEL NĂNG LỰC THẤP [P0]
+## 26. QUY TRÌNH THỰC THI TINH GỌN [P0]
 
 | ID | Yêu cầu |
 |---|---|
-| EXEC-01 | Trước mỗi task phải đọc requirement, plan, phần contract/fixture được chỉ định và trạng thái quyết định; không xem việc có tài liệu là đã được phép triển khai. |
-| EXEC-02 | Task có ID, dependencies, requirement/AC, OPEN gate, input/output, phạm vi file, lỗi cần xử lý và cổng nghiệm thu kiểm chứng được. |
+| EXEC-01 | Đọc state và phần requirement/plan/contract/fixture/source thực sự liên quan; dùng lại ngữ cảnh còn đúng, không đọc lại toàn repo/tài liệu cho mỗi task. Có tài liệu không tự cấp quyền triển khai. |
+| EXEC-02 | Task có ID/mục tiêu, dependency/quyết định cần, phạm vi file, mức rủi ro/ảnh hưởng trực tiếp, kiểm tra, điều kiện hoàn thành và kết quả thật. Chỉ tách khi khác mục tiêu/dependency/rủi ro/quyền; không cần reviewer/chữ ký/fingerprint mọi file. |
 | EXEC-03 | Cấu trúc thư mục, chiều phụ thuộc và quyền sở hữu module được khóa theo baseline. Không tự thêm app/dashboard public, stack, scoring hoặc dịch vụ ngoài phạm vi. |
-| EXEC-04 | Không tự sửa contract, fixture chuẩn, migration đã áp dụng, baseline hoặc policy để làm test xanh. Thay đổi các phần đó cần task chuyên biệt và review tương ứng. |
+| EXEC-04 | Không sửa contract, fixture chuẩn, migration đã áp dụng, baseline hoặc policy để làm test xanh. Thay đổi các phần đó phải được giao rõ và kiểm thử theo ảnh hưởng; không tạo cổng review độc lập. |
 | EXEC-05 | Điểm chưa rõ phải ghi bằng ID quyết định; chỉ dừng phần phụ thuộc, không tự phát minh điều lệ hoặc mặc định che lỗi. |
-| EXEC-06 | Mỗi task chạy kiểm tra phù hợp và báo kết quả thật; không coi screenshot/build/mock là đủ cho sync, luật, quyền hoặc transaction. |
+| EXEC-06 | Tài liệu/UI/config cục bộ kiểm phần đổi; chức năng thường build/typecheck và chạy thử luồng chính/lỗi đầu vào. Tính điểm/sync/quyền/migration kiểm thử tích hợp sâu và kịch bản thực tế. Không viết unit test mới hoặc target coverage; báo đúng phần đạt/chưa kiểm tra, build không chứng minh mọi hành vi đúng. |
 | EXEC-07 | Không ghi secret/dữ liệu giải thật vào fixture, log hoặc Git; không chạy thao tác phá dữ liệu để sửa lỗi. |
 | EXEC-08 | Thực thi theo dependency graph; chỉ song song task có contract ổn định và phạm vi ghi không xung đột. |
-| EXEC-09 | Có kiểm tra tự động cho schema, generated contract, kiến trúc/import, bản dịch, parity Python/Dart và task boundary; sai thì không được hoàn tất task hoặc tích hợp. |
-| EXEC-10 | Có review độc lập cho luật, ownership/sync, RBAC, migration, xác nhận/correction/cascade. Model hiện thực không tự ký duyệt những quyết định này. |
+| EXEC-09 | Dùng công cụ build/compiler/analyzer/smoke và kiểm thử tích hợp hiện có cho phần liên quan. Không tạo checker/chương trình kiểm chứng riêng thay unit test, không viết unit test mới hoặc cài framework test. Test cũ hữu ích có thể tái dùng; validator nghiệp vụ vẫn cần hiện thực; không báo PASS khi chưa kiểm tra hoặc còn lỗi bắt buộc. |
+| EXEC-10 | Không tạo review độc lập, agent reviewer, chữ ký hoặc vòng duyệt riêng. Người thực hiện tự đối chiếu contract/nguồn luật và báo bằng chứng; tính điểm/ownership/sync/RBAC/migration/correction/cascade kiểm thử sâu. Quyết định nghiệp vụ còn mở vẫn do người dùng chốt. |
+
+
+Dùng công cụ ổn định đã có; tái sử dụng bằng chứng còn áp dụng; chỉ checkpoint ở đầu/cuối task, mốc lớn có thể tiếp tục độc lập, trước thao tác dài/rủi ro và khi dừng/chuyển phiên. Gộp báo cáo routine. Giữ yêu cầu dừng trước download, không tự update/upgrade và dừng hỏi khi xử lý issue thất bại. SDK/runtime/môi trường và thư viện nặng phải do người dùng tải/cài thủ công; gom tên/phiên bản/nguồn/vị trí lưu và lệnh một lượt, chờ xác nhận hoàn tất rồi tiếp tục. Dùng cache trước; không bootstrap/postinstall/build âm thầm tải thêm hoặc đổi phiên bản để chữa lỗi. Quy trình chi tiết ở plan mục 8/13/15–18.
 
 ---
 
@@ -878,8 +885,8 @@ Chi tiết người duyệt, giới hạn Undo và biện pháp giải quyết t
 | AC-43 | Tạo backup và restore vào database riêng, kiểm tra dữ liệu/lịch sử/quyền; có đối soát mobile sau restore. | ENV-10, DOC-06 |
 | AC-44 | Người điều hành theo hướng dẫn hoàn tất hành trình tạo giải tới chốt kết quả và sửa tay có kiểm soát. | DOC-01/02/04/07/08 |
 | AC-45 | Trọng tài theo hướng dẫn hoàn tất setup/chấm offline/phục hồi/sync/gửi kết quả/bàn giao. | DOC-03/05/07/08 |
-| AC-46 | Task thiếu dependency/decision, sửa ngoài allowlist hoặc sửa fixture trái phép không qua cổng tích hợp. | EXEC-01..10 |
-| AC-47 | Generated contract/schema/import boundary/translation/parity gates phát hiện thay đổi sai và trả thất bại rõ ràng. | API-05, EXEC-03/04/09 |
+| AC-46 | Task đủ dependency/quyết định, trong phạm vi quyền và đạt kiểm tra theo rủi ro; không sửa fixture trái phép, không yêu cầu checker hoặc review độc lập mới. | EXEC-01..10 |
+| AC-47 | Schema/generated contract, boundaries, translation và parity liên quan được kiểm bằng công cụ/framework hiện có, có kết quả rõ; không tạo checker riêng hoặc chạy mọi gate sau sửa nhỏ. | API-05, EXEC-03/04/09 |
 
 ---
 
