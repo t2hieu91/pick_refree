@@ -8,8 +8,10 @@ from pickle_referee.shared.contracts.export import contract_schemas
 from pickle_referee.shared.contracts.models import HealthResponse
 
 
-def create_app() -> FastAPI:
+def create_app(*, auth_service=None, auth_transport=None) -> FastAPI:
     app = FastAPI(title="Pickle Referee API", version=__version__)
+    from pickle_referee.modules.auth.api import install
+    install(app, auth_service, auth_transport)
 
     @app.get("/health", tags=["system"], response_model=HealthResponse,
              operation_id="get_health")

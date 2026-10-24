@@ -3,6 +3,7 @@ README.md
 analysis_options.yaml
 lib/pickle_referee_api.dart
 lib/src/api.dart
+lib/src/api/auth_api.dart
 lib/src/api/system_api.dart
 lib/src/api_util.dart
 lib/src/auth/api_key_auth.dart
@@ -25,6 +26,9 @@ lib/src/model/execution_head.dart
 lib/src/model/game_score.dart
 lib/src/model/game_setup.dart
 lib/src/model/health_response.dart
+lib/src/model/login_command.dart
+lib/src/model/login_response.dart
+lib/src/model/logout_response.dart
 lib/src/model/match_state.dart
 lib/src/model/pause_end_candidate.dart
 lib/src/model/pause_start_candidate.dart
@@ -34,9 +38,12 @@ lib/src/model/rally_candidate.dart
 lib/src/model/rally_payload.dart
 lib/src/model/reason_payload.dart
 lib/src/model/recovery_details.dart
+lib/src/model/refresh_command.dart
 lib/src/model/replay_candidate.dart
 lib/src/model/revision_details.dart
+lib/src/model/scope_grant.dart
 lib/src/model/sequence_details.dart
+lib/src/model/session_view.dart
 lib/src/model/setup_candidate.dart
 lib/src/model/setup_payload.dart
 lib/src/model/start_candidate.dart

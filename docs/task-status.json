@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 209,
-  "updated_at_utc": "2026-10-24T16:50:20.246044Z",
+  "state_revision": 211,
+  "updated_at_utc": "2026-10-24T18:00:13.258755Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-10 ONLY: schema/migrations/primitives and isolated PostgreSQL test cluster; no live DB/system mutation/download/upgrade/unit tests/checker/reviewer/commit"
+      "T-11 only; commit/push then shutdown after completion"
     ],
-    "authorization_ref": "contracts/task-manifests/T-10.json",
+    "authorization_ref": "contracts/task-manifests/T-11.json",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -36,15 +36,17 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": null,
+    "active_task_id": "T-11",
     "next_candidate_task_id": null,
-    "run_id": "RUN-T10-20261024",
-    "stop_latch": false,
+    "run_id": "RUN-T11-20261025",
+    "stop_latch": true,
     "owner_run_id": null,
-    "pending_questions": [],
-    "stop_reason": null,
-    "run_state": "COMPLETED",
-    "resume_condition": null
+    "pending_questions": [
+      "Allow corrected verification and replacement of process-only synthetic test password?"
+    ],
+    "stop_reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
+    "run_state": "STOPPED",
+    "resume_condition": "Explicit human approval; T-11 only; do not shutdown before completion/push"
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -803,12 +805,54 @@
       ]
     },
     "T-11": {
-      "status": "NOT_STARTED",
+      "status": "BLOCKED_DECISION",
       "definition_revision": 1,
       "definition_sha256": "d52c903f45d19248a34422c20e653e82b851190b57cd65fc131d0e8a08dcd7e2",
       "depends_on": [
         "T-10"
-      ]
+      ],
+      "implementation_state": "IN_PROGRESS",
+      "verification_state": "FAILED",
+      "attempts": 1,
+      "attempt_id": "T-11-A01",
+      "started_at_utc": "2026-10-24T17:52:00.423714Z",
+      "updated_at_utc": "2026-10-24T18:00:13.258755Z",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-11.json",
+      "approved_scope": [
+        "backend/src/pickle_referee/modules/auth/**",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/migrations/versions/0004_auth.py",
+        "backend/README.md",
+        "contracts/api/openapi.json",
+        "contracts/api/auth.md",
+        "contracts/task-manifests/T-11.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/decisions/DEC-T11-SESSIONS-20261025.md",
+        "docs/decisions/ledger.json",
+        "docs/verification/T-11.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        ".tools/t11/**"
+      ],
+      "decision_refs": [
+        "docs/decisions/DEC-T11-SESSIONS-20261025.md"
+      ],
+      "blockers": [
+        "Approval required to correct failed verification SQL and resume, including replacing only lost synthetic test credential"
+      ],
+      "last_completed_step": "Clean/upgrade migration and client source generation completed; first integration SQL failed; retry rejected; owned test server stopped",
+      "next_safe_action": "Wait for explicit user approval; inspect existing synthetic DB state before resume; do not rerun migrations/bootstrap blindly",
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-11.md"
+      ],
+      "checkpoint_ref": "docs/verification/T-11.md",
+      "owned_process_ref": ".tools/t11/runtime.json",
+      "owned_process_status": "STOPPED"
     },
     "T-12": {
       "status": "NOT_STARTED",
@@ -3246,89 +3290,75 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "event_id": "EVT-T10-20261024-209",
-    "event_type": "TASK_FINISH",
-    "previous_state_revision": 208,
-    "state_revision": 209,
-    "occurred_at_utc": "2026-10-24T16:50:20.246044Z",
+    "event_id": "EVT-T11-20261025-211",
+    "event_type": "TASK_BLOCKED",
+    "previous_state_revision": 210,
+    "state_revision": 211,
+    "occurred_at_utc": "2026-10-24T18:00:13.258755Z",
     "actor": "implementer",
-    "task_id": "T-10",
-    "attempt_id": "T-10-A01",
-    "run_id": "RUN-T10-20261024",
-    "reason": "Required real-PostgreSQL schema/upgrade/rollback/commit-order/resource guard evidence passed, immutable migrations preserved, owned server stopped and live service unchanged",
+    "task_id": "T-11",
+    "attempt_id": "T-11-A01",
+    "run_id": "RUN-T11-20261025",
+    "reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
     "changes": {
       "tasks": {
-        "T-10": {
-          "status": "VERIFIED",
-          "definition_revision": 2,
-          "definition_sha256": "459058457806924e94995a3b82a3c3de4b5668b4eedad76db43813a6cc23eccd",
+        "T-11": {
+          "status": "BLOCKED_DECISION",
+          "definition_revision": 1,
+          "definition_sha256": "d52c903f45d19248a34422c20e653e82b851190b57cd65fc131d0e8a08dcd7e2",
           "depends_on": [
-            "T-06",
-            "T-08"
+            "T-10"
           ],
-          "definition_history": [
-            {
-              "definition_revision": 1,
-              "definition_sha256": "55a7b31a7bc542a1f1d07b696af16476acdf6f1efb356b69183b0329d69389e1",
-              "definition_text": "| T-10 | T-06, T-08 | Các manifest con: schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard | DB thật, migrate clean+upgrade, cursor A/B commit-order và rollback; unique tài nguyên hiện tại; primitive sẵn trước T-14/24, không chờ T-33 | DATA-01…04, CONS-01/04/08, ADM-05 |",
-              "change_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
-            }
-          ],
-          "definition_text": "| T-10 | T-06, T-08 | Schema/constraints; primitive transaction journal/cursor theo commit + outbox append; active resource reservation guard | DB thật, migrate clean+upgrade, cursor A/B commit-order và rollback; unique tài nguyên hiện tại; primitive sẵn trước T-14/24, không chờ T-33 | DATA-01…04, CONS-01/04/08, ADM-05 |",
-          "required_verification_revision": 2,
-          "implementation_state": "IMPLEMENTED",
-          "verification_state": "PASSED",
+          "implementation_state": "IN_PROGRESS",
+          "verification_state": "FAILED",
           "attempts": 1,
-          "attempt_id": "T-10-A01",
-          "started_at_utc": "2026-10-24T16:15:56.324080Z",
-          "updated_at_utc": "2026-10-24T16:50:20.246044Z",
+          "attempt_id": "T-11-A01",
+          "started_at_utc": "2026-10-24T17:52:00.423714Z",
+          "updated_at_utc": "2026-10-24T18:00:13.258755Z",
           "owner_run_id": null,
-          "manifest_ref": "contracts/task-manifests/T-10.json",
-          "manifest_fingerprint": "e215cc7b43d6493c816862f2fffe700bccc27aec97344e150a6ab20bba705a63",
+          "manifest_ref": "contracts/task-manifests/T-11.json",
           "approved_scope": [
-            "backend/alembic.ini",
-            "backend/migrations/**",
-            "backend/src/pickle_referee/shared/persistence/**",
+            "backend/src/pickle_referee/modules/auth/**",
+            "backend/src/pickle_referee/bootstrap/__init__.py",
+            "backend/migrations/versions/0004_auth.py",
             "backend/README.md",
-            "contracts/task-manifests/T-10.json",
-            "docs/verification/T-10.md",
+            "contracts/api/openapi.json",
+            "contracts/api/auth.md",
+            "contracts/task-manifests/T-11.json",
+            "web-admin/src/api/generated/**",
+            "mobile/lib/data/remote/generated/**",
+            "docs/decisions/DEC-T11-SESSIONS-20261025.md",
+            "docs/decisions/ledger.json",
+            "docs/verification/T-11.md",
             "docs/task-status.json",
             "docs/task-history.jsonl",
             "docs/handoff.md",
             "docs/task-list-pending.md",
-            ".tools/t10/**"
+            ".tools/t11/**"
           ],
+          "decision_refs": [
+            "docs/decisions/DEC-T11-SESSIONS-20261025.md"
+          ],
+          "blockers": [
+            "Approval required to correct failed verification SQL and resume, including replacing only lost synthetic test credential"
+          ],
+          "last_completed_step": "Clean/upgrade migration and client source generation completed; first integration SQL failed; retry rejected; owned test server stopped",
+          "next_safe_action": "Wait for explicit user approval; inspect existing synthetic DB state before resume; do not rerun migrations/bootstrap blindly",
           "command_in_flight": null,
-          "blockers": [],
           "evidence_refs": [
-            "docs/verification/T-10.md",
-            "backend/README.md",
-            "backend/alembic.ini",
-            "backend/migrations/versions/0001_schema.py",
-            "backend/migrations/versions/0002_transaction_primitives.py",
-            "backend/migrations/versions/0003_history_guards.py"
+            "docs/verification/T-11.md"
           ],
-          "last_completed_step": "PostgreSQL18.6 isolated clean+upgrade, Unicode retention, real concurrent commit-order/rollback, active resource races, history/outbox/role constraints and final per-reservation revision checks passed; owned cluster stopped",
-          "next_safe_action": "T-10 schema/primitives complete; wait for user instruction before T-11 or commit/push",
-          "owned_process_ref": ".tools/t10/runtime.json",
-          "verified_revision": 2,
-          "owned_process_status": "STOPPED",
-          "verification_notes": [
-            "18 real-DB check groups passed on3 synthetic test databases; existing/live PostgreSQL service/data/roles untouched",
-            "First verification SQL literal JSON bind failure preserved; corrected parameterized verification resumed missing checks only",
-            "3 successfully applied migration revisions remained byte-identical; no destructive downgrade",
-            "Final allocation notifications use per-row1/2 revision, verified after source review; no-op produces no cursor",
-            "No auth/grant/scoring/sync/result business handler or full crash durability claim; OPEN unchanged",
-            "No new unit tests/checker/reviewer/download/upgrade; no commit/push"
-          ]
+          "checkpoint_ref": "docs/verification/T-11.md",
+          "owned_process_ref": ".tools/t11/runtime.json",
+          "owned_process_status": "STOPPED"
         }
       },
       "run_control": {
         "autorun_authorized": false,
         "authorized_scope": [
-          "T-10 ONLY: schema/migrations/primitives and isolated PostgreSQL test cluster; no live DB/system mutation/download/upgrade/unit tests/checker/reviewer/commit"
+          "T-11 only; commit/push then shutdown after completion"
         ],
-        "authorization_ref": "contracts/task-manifests/T-10.json",
+        "authorization_ref": "contracts/task-manifests/T-11.json",
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-04",
@@ -3344,24 +3374,21 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "active_task_id": null,
+        "active_task_id": "T-11",
         "next_candidate_task_id": null,
-        "run_id": "RUN-T10-20261024",
-        "stop_latch": false,
+        "run_id": "RUN-T11-20261025",
+        "stop_latch": true,
         "owner_run_id": null,
-        "pending_questions": [],
-        "stop_reason": null,
-        "run_state": "COMPLETED",
-        "resume_condition": null
+        "pending_questions": [
+          "Allow corrected verification and replacement of process-only synthetic test password?"
+        ],
+        "stop_reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
+        "run_state": "STOPPED",
+        "resume_condition": "Explicit human approval; T-11 only; do not shutdown before completion/push"
       }
     },
     "evidence_refs": [
-      "docs/verification/T-10.md",
-      "backend/README.md",
-      "backend/alembic.ini",
-      "backend/migrations/versions/0001_schema.py",
-      "backend/migrations/versions/0002_transaction_primitives.py",
-      "backend/migrations/versions/0003_history_guards.py"
+      "docs/verification/T-11.md"
     ]
   },
   "execution_policy": {

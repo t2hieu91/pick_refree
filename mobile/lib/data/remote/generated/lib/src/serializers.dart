@@ -27,6 +27,9 @@ import 'package:pickle_referee_api/src/model/execution_head.dart';
 import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
+import 'package:pickle_referee_api/src/model/login_command.dart';
+import 'package:pickle_referee_api/src/model/login_response.dart';
+import 'package:pickle_referee_api/src/model/logout_response.dart';
 import 'package:pickle_referee_api/src/model/match_state.dart';
 import 'package:pickle_referee_api/src/model/pause_end_candidate.dart';
 import 'package:pickle_referee_api/src/model/pause_start_candidate.dart';
@@ -36,9 +39,12 @@ import 'package:pickle_referee_api/src/model/rally_candidate.dart';
 import 'package:pickle_referee_api/src/model/rally_payload.dart';
 import 'package:pickle_referee_api/src/model/reason_payload.dart';
 import 'package:pickle_referee_api/src/model/recovery_details.dart';
+import 'package:pickle_referee_api/src/model/refresh_command.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
+import 'package:pickle_referee_api/src/model/scope_grant.dart';
 import 'package:pickle_referee_api/src/model/sequence_details.dart';
+import 'package:pickle_referee_api/src/model/session_view.dart';
 import 'package:pickle_referee_api/src/model/setup_candidate.dart';
 import 'package:pickle_referee_api/src/model/setup_payload.dart';
 import 'package:pickle_referee_api/src/model/start_candidate.dart';
@@ -72,6 +78,9 @@ part 'serializers.g.dart';
   GameScore,
   GameSetup,
   HealthResponse,
+  LoginCommand,
+  LoginResponse,
+  LogoutResponse,
   MatchState,
   PauseEndCandidate,
   PauseStartCandidate,
@@ -81,9 +90,12 @@ part 'serializers.g.dart';
   RallyPayload,
   ReasonPayload,
   RecoveryDetails,
+  RefreshCommand,
   ReplayCandidate,
   RevisionDetails,
+  ScopeGrant,
   SequenceDetails,
+  SessionView,
   SetupCandidate,
   SetupPayload,
   StartCandidate,
@@ -117,6 +129,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AcceptedReceipt)]),
         () => ListBuilder<AcceptedReceipt>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ScopeGrant)]),
+        () => ListBuilder<ScopeGrant>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CandidatesInner)]),

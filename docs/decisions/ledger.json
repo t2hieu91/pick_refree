@@ -300,5 +300,19 @@
       "confirmation_source": null
     }
   ],
-  "execution_policy_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md"
+  "execution_policy_ref": "docs/changes/CHG-EXECUTION-LEAN-20261024-01.md",
+  "supplemental_decisions": [
+    {
+      "decision_id": "DEC-T11-SESSIONS-20261025",
+      "status": "APPROVED",
+      "source": "Direct human reply 2026-10-25",
+      "ref": "docs/decisions/DEC-T11-SESSIONS-20261025.md",
+      "approved_value": {
+        "web_seconds": 86400,
+        "mobile_access_seconds": 86400,
+        "mobile_refresh_family_seconds": 604800
+      },
+      "remaining_open": "OPEN-16 offline expiry/forced handover/correction unchanged"
+    }
+  ]
 }

@@ -1,0 +1,57 @@
+{
+  "task_id": "T-11",
+  "definition_revision": 1,
+  "objective": "Local auth/session/device binding/scoped RBAC and first scoped admin bootstrap",
+  "authority": "User: commit/push, execute T-11, commit/push and shutdown after completion; confirmed Web24h/Mobile access24h/refresh7days",
+  "depends_on": [
+    "T-10"
+  ],
+  "requirement_refs": [
+    "RBAC-01..03",
+    "NFR-06",
+    "API-06",
+    "plan6.3/11.11"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/modules/auth/**",
+    "backend/src/pickle_referee/bootstrap/__init__.py",
+    "backend/migrations/versions/0004_auth.py",
+    "backend/README.md",
+    "contracts/api/openapi.json",
+    "contracts/api/auth.md",
+    "contracts/task-manifests/T-11.json",
+    "web-admin/src/api/generated/**",
+    "mobile/lib/data/remote/generated/**",
+    "docs/decisions/DEC-T11-SESSIONS-20261025.md",
+    "docs/decisions/ledger.json",
+    "docs/verification/T-11.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t11/**"
+  ],
+  "protected": [
+    "applied migrations0001..0003",
+    "golden scoring/sync fixtures and event contract",
+    "plan.md",
+    "requirement.md",
+    "live databases/services",
+    "dependency locks",
+    "user Flutter/VSCode changes"
+  ],
+  "open_gates": [],
+  "decisions": [
+    "DEC-T11-SESSIONS-20261025; OPEN-16 partially decided for API session TTL only; offline/forced handover remain OPEN"
+  ],
+  "risk": "High: auth and scoped authorization; real PostgreSQL/HTTP integration, refresh concurrency, expiry/revocation, cookie/CSRF, upgrade persistence; compile/typecheck generated consumers",
+  "environment": "Existing dependencies/binaries only; isolated synthetic PostgreSQL cluster .tools/t11, loopback; no live DB or system config changes/download/upgrade",
+  "checks": [
+    "Real PostgreSQL migration clean/upgrade and prior migration hashes",
+    "ASGI HTTP login/me/logout/refresh, scope isolation and forged actor/device",
+    "CSRF+Origin, token hashes/rotation/reuse, expired/revoked sessions, concurrent refresh",
+    "Existing export/client generation and direct consumer typecheck/build; mobile storage integration contract only, no OS plugin downloads"
+  ],
+  "done": "Required evidence passes; no offline grants/assignment lifecycle/business mutations claimed; owned test server stopped; scoped files committed/pushed before requested shutdown",
+  "resume": "Stop on missing decision/download or failed issue handling; no next task/unit tests/checker/reviewer"
+}

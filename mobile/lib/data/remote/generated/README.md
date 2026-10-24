@@ -47,13 +47,14 @@ Please follow the [installation procedure](#installation--usage) and then run th
 import 'package:pickle_referee_api/pickle_referee_api.dart';
 
 
-final api = PickleRefereeApi().getSystemApi();
+final api = PickleRefereeApi().getAuthApi();
+final LoginCommand loginCommand = ; // LoginCommand | 
 
 try {
-    final response = await api.getHealth();
+    final response = await api.authLogin(loginCommand);
     print(response);
 } on DioException catch (e) {
-    print("Exception when calling SystemApi->getHealth: $e\n");
+    print("Exception when calling AuthApi->authLogin: $e\n");
 }
 
 ```
@@ -64,6 +65,11 @@ All URIs are relative to *http://localhost*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+[*AuthApi*](doc/AuthApi.md) | [**authLogin**](doc/AuthApi.md#authlogin) | **POST** /api/v1/auth/login | Login
+[*AuthApi*](doc/AuthApi.md) | [**authLogout**](doc/AuthApi.md#authlogout) | **POST** /api/v1/auth/logout | Logout
+[*AuthApi*](doc/AuthApi.md) | [**authMe**](doc/AuthApi.md#authme) | **GET** /api/v1/auth/me | Me
+[*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /api/v1/auth/refresh | Refresh
+[*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
 [*SystemApi*](doc/SystemApi.md) | [**getHealth**](doc/SystemApi.md#gethealth) | **GET** /health | Health
 
 
@@ -82,6 +88,9 @@ Class | Method | HTTP request | Description
  - [GameScore](doc/GameScore.md)
  - [GameSetup](doc/GameSetup.md)
  - [HealthResponse](doc/HealthResponse.md)
+ - [LoginCommand](doc/LoginCommand.md)
+ - [LoginResponse](doc/LoginResponse.md)
+ - [LogoutResponse](doc/LogoutResponse.md)
  - [MatchState](doc/MatchState.md)
  - [PauseEndCandidate](doc/PauseEndCandidate.md)
  - [PauseStartCandidate](doc/PauseStartCandidate.md)
@@ -91,9 +100,12 @@ Class | Method | HTTP request | Description
  - [RallyPayload](doc/RallyPayload.md)
  - [ReasonPayload](doc/ReasonPayload.md)
  - [RecoveryDetails](doc/RecoveryDetails.md)
+ - [RefreshCommand](doc/RefreshCommand.md)
  - [ReplayCandidate](doc/ReplayCandidate.md)
  - [RevisionDetails](doc/RevisionDetails.md)
+ - [ScopeGrant](doc/ScopeGrant.md)
  - [SequenceDetails](doc/SequenceDetails.md)
+ - [SessionView](doc/SessionView.md)
  - [SetupCandidate](doc/SetupCandidate.md)
  - [SetupPayload](doc/SetupPayload.md)
  - [StartCandidate](doc/StartCandidate.md)
@@ -114,7 +126,17 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Authorization
 
-Endpoints do not require authorization.
+
+Authentication schemes defined for the API:
+### APIKeyCookie
+
+- **Type**: API key
+- **API key parameter name**: pickle_session
+- **Location**: 
+
+### HTTPBearer
+
+- **Type**: HTTP Bearer Token authentication
 
 
 ## Author
