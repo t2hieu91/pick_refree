@@ -1,6 +1,6 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision253 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
+Nguồn: docs/task-status.json revision255 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
 T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ kiểm chứng toolchain Android ở lần nghiệm thu cũ và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 đã VERIFIED: khung ba ứng dụng, backend smoke/Web build/Dart analyze đạt; Android chưa kiểm chứng theo yêu cầu. T-07 đã VERIFIED phần tài liệu thuật ngữ/trạng thái/ownership/locking; T-06 đã VERIFIED phần hướng dẫn kiểm tra có sẵn trong README. T-08 đã VERIFIED contract nền/export/client-generation proof; chưa có business handlers hoặc Android proof. T-09 đã VERIFIED definition3 golden data1ván Side-out first-to-cap11/15/21 theo quyết định mới, không cách2; success workflows còn OPEN giữ gate. Người dùng mới xác nhận Android app chạy được trên máy ảo (user-reported launch). T-10 đã VERIFIED schema/primitives bằng PostgreSQL test thật; test cluster đã dừng, không dùng DB giải thật. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
@@ -30,7 +30,6 @@ Tổng 41 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-25 | Chưa bắt đầu | Mobile upload worker/backoff/receipt transaction/reconnect |
 | T-26 | Chưa bắt đầu | Normal handover: freeze→sync→transfer→new snapshot |
 | T-27 | Chưa bắt đầu | Forced handover/reconciliation/evidence quarantine |
 | T-28 | Chưa bắt đầu | Nhiệm vụ/cache/offline readiness; điểm danh/tung xu/chọn quyền/setup game |
@@ -72,3 +71,5 @@ Tổng 41 task gốc chưa hoàn thành.
 
 
 T-23 và T-24 đã VERIFIED phạm vi backend; xem docs/verification/T-23.md và T-24.md. Chưa bắt đầu T-25. PostgreSQL thử nghiệm do người dùng chạy vẫn được giữ.
+
+T-25 đã VERIFIED phạm vi foreground upload worker;chi tiết docs/verification/T-25.md. Chưa thực hiện T-26.

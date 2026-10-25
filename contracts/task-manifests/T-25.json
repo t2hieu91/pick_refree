@@ -1,0 +1,69 @@
+{
+  "task_id": "T-25",
+  "authority": "User:Thực hiện task25",
+  "objective": "Durable per-match Mobile upload worker/backoff/atomic receipts/reconnect without deleting queue",
+  "depends_on": [
+    "T-21",
+    "T-22",
+    "T-24"
+  ],
+  "allowed_files": [
+    "mobile/lib/application/sync_worker.dart",
+    "mobile/lib/data/remote/upload_transport.dart",
+    "mobile/lib/data/local/local_database.dart",
+    "mobile/README.md",
+    "contracts/task-manifests/T-25.json",
+    "docs/verification/T-25.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t25/**",
+    ".tools/t08/serialize-client.dart"
+  ],
+  "protected_files": [
+    "mobile/lib/data/local/schema.drift",
+    "mobile/lib/data/local/local_database.g.dart",
+    "mobile/lib/data/local/local_command_writer.dart",
+    "mobile/lib/data/local/local_match_recovery.dart",
+    "mobile/lib/data/local/recovery_clock.dart",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "plan.md",
+    "requirement.md",
+    "contracts/events/v1.schema.json"
+  ],
+  "requirement_refs": [
+    "SYNC04..09",
+    "AC21/23/24/33",
+    "plan11.4/11.5/11.7/16.3",
+    "contracts/fixtures/sync/cases.json",
+    "contracts/api/sync.md"
+  ],
+  "risk": "HIGH scoring/sync/durability",
+  "technical_choices": [
+    "Existing SQLite schema/upload_attempts append-only;no migration",
+    "Per-file/match OS lock and single-flight;server request identity persisted before HTTP",
+    "SDK HttpClient with injected transient Mobile credential provider,no secret persistence",
+    "Automatic foreground pump and explicit connectivity/auth resume;no background OS service or UI activation",
+    "Only contiguous verified receipts advance anchor;official package cannot overwrite pending working history"
+  ],
+  "checks": [
+    "Existing analyzer/kernel build",
+    "Real SQLite restart/rollback/concurrency/401/backoff/reanchor/malformed receipt/generation checks",
+    "Real PostgreSQL HTTP backend and Mobile adapter integration with unchanged golden scoring",
+    "Protected hashes and existing useful T21/T22 evidence reuse"
+  ],
+  "open_gates": [
+    "No Undo/correction/forced handover/confirmation success",
+    "Grant24h/session policy unchanged"
+  ],
+  "done": "Required checks pass;report native/UI limitations;no T26/commit/push",
+  "result": {
+    "status": "VERIFIED",
+    "implementation": "IMPLEMENTED",
+    "verification": "PASSED",
+    "report": "docs/verification/T-25.md",
+    "limits": "Windows foreground worker tested;Android/UI/OS background/cross-isolate behavior not claimed"
+  }
+}

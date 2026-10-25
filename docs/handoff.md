@@ -1,7 +1,7 @@
 # Handoff
 
-- generated_from_state_revision:253
-- T23 andT24 VERIFIED backend scope. See docs/verification/T-23.md andT-24.md for actual PG/HTTP/atomic/expiry/resource/golden/client evidence and limitations. No T25 started.
-- User foreground PostgreSQL .tools/t23/pgdata port56130 remains running. Do not stop. Isolated DBs:pick_refree_test_t23_clean,pick_refree_test_t23_upgrade,pick_refree_test_t24_clean at0009. T24clean generation intentionally changed in synthetic recovery-gate test;keep evidence,no automatic reset.
-- Applied0001..0009,standard wire/golden,T21/T22/dependency locks preserved. No download/upgrade/unit tests/checker/reviewer/commit/push/shutdown. Forced handover/correction gates remain OPEN;grant24h unchanged.
-- Web typecheck andDart generation/build/analyze passed;Dart20generated warnings remain. Android/UI/T25 worker/realtime/real-event DB/production restore not verified in this scope.
+- generated_from_state_revision:255
+- T25 VERIFIED foreground Mobile worker;actual evidence and limits in docs/verification/T-25.md. No T26/commit/push.
+- Real Dart/native SQLite+backend HTTP checks passed:lost ACK,restart,single-flight,reanchor,backoff,401,invalid receipt,rollback,process crash,automatic pump,reconnect and generation guard. Source analyzer/kernel passed.
+- User PostgreSQL .tools/t23/pgdata:56130 remains running. New test DB pick_refree_test_t25 at unchanged0009;generation intentionally changed for verifier scenario,one local candidate quarantined. Temporary HTTP56135 stopped;do not auto reset test history or stop user PG.
+- Protected schema/engine/T21/T22/dependencies/contracts untouched. Android/native UI/background/cross-isolate behavior not verified;user .kotlin error log preserved. No download/upgrade/checker/unit test/reviewer.

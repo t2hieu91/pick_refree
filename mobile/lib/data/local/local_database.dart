@@ -11,11 +11,14 @@ part 'local_database.g.dart';
 /// application layer; opening this database never changes an accepted anchor.
 @DriftDatabase(include: {'schema.drift'})
 class LocalDatabase extends _$LocalDatabase {
-  LocalDatabase._(File file, this.actorId, this.deviceId)
+  LocalDatabase._(this.file, this.actorId, this.deviceId)
     : super(NativeDatabase.createInBackground(file, setup: _configure));
 
   final String actorId;
   final String deviceId;
+
+  /// App-owned identity used by the upload worker's cross-process match lock.
+  final File file;
 
   /// The caller chooses an absolute app-owned file per actor/device. There is
   /// deliberately no memory/temp fallback or logout/reset operation.

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 253,
-  "updated_at_utc": "2026-10-25T12:40:01.405276+00:00",
+  "state_revision": 255,
+  "updated_at_utc": "2026-10-25T13:31:23.170237+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-23 then T-24 only"
+      "T-25 only"
     ],
-    "authorization_ref": "User manually started verified PG test cluster;continue authorized T23 thenT24",
+    "authorization_ref": "User:Thực hiện task25",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -38,7 +38,7 @@
     ],
     "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-T23-T24-20261025",
+    "run_id": "RUN-T25-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1618,13 +1618,91 @@
       ]
     },
     "T-25": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "97958d1a695ac802dc5386733451655555c6f9370dd1b3c4e4e898ff646e0e6f",
       "depends_on": [
         "T-21",
         "T-22",
         "T-24"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "manifest_ref": "contracts/task-manifests/T-25.json",
+      "approved_scope": [
+        "mobile/lib/application/sync_worker.dart",
+        "mobile/lib/data/remote/upload_transport.dart",
+        "mobile/lib/data/local/local_database.dart",
+        "mobile/README.md",
+        "contracts/task-manifests/T-25.json",
+        "docs/verification/T-25.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        ".tools/t25/**",
+        ".tools/t08/serialize-client.dart"
+      ],
+      "owner_run_id": null,
+      "attempts": 1,
+      "attempt_id": "T-25-A01",
+      "started_at_utc": "2026-10-25T12:58:40.714267+00:00",
+      "last_completed_step": "Dart analyzer/kernel and real SQLite+HTTP PostgreSQL lost ACK/restart/reanchor/backoff/401/races/crash/rollback/reconnect/generation checks passed",
+      "next_safe_action": "Assigned T25 scope complete;await user before T26/commit/push",
+      "blockers": [],
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "updated_at_utc": "2026-10-25T13:31:23.170237+00:00",
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-25.md",
+        "mobile/README.md"
+      ],
+      "checkpoint_ref": "docs/verification/T-25.md",
+      "manifest_fingerprint": "e9da87a9b43e8cd91a106231b7897e7cd2bd4f73d46f41b23a4cf22fafc1e0ac",
+      "changed_files": [
+        "mobile/lib/application/sync_worker.dart",
+        "mobile/lib/data/remote/upload_transport.dart",
+        "mobile/lib/data/local/local_database.dart",
+        "mobile/README.md",
+        "docs/verification/T-25.md",
+        "contracts/task-manifests/T-25.json",
+        ".tools/t08/serialize-client.dart"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "mobile/lib/application/sync_worker.dart",
+          "sha256": "72deba314adababc0a88ff95b1a8b32f46f14459aa5dcd5de1943ef28ef5dd75"
+        },
+        {
+          "path": "mobile/lib/data/remote/upload_transport.dart",
+          "sha256": "436403783b4fff1da73db4a487527472008c1318602ddcaae6a0d6d82704f58b"
+        },
+        {
+          "path": "mobile/lib/data/local/local_database.dart",
+          "sha256": "e00296d0798e19d1a04b1e540ef303dd7373f064a852c69484ad0b4b8f4fd8d1"
+        },
+        {
+          "path": "mobile/README.md",
+          "sha256": "d2afcd269d323f89672357bcd9526e14c6115a36d5a44ab26db31668d0699732"
+        },
+        {
+          "path": "docs/verification/T-25.md",
+          "sha256": "26833ca8810c2e6cf381adf0d34a218cd0f018f3a6df24e954f6611d97fea901"
+        },
+        {
+          "path": "contracts/task-manifests/T-25.json",
+          "sha256": "e9da87a9b43e8cd91a106231b7897e7cd2bd4f73d46f41b23a4cf22fafc1e0ac"
+        },
+        {
+          "path": ".tools/t08/serialize-client.dart",
+          "sha256": "d083d6326dbf29970779f6b542840e50802ec59002b1eaa5ef0efad3c3d26b74"
+        }
+      ],
+      "verification_notes": [
+        "Foreground Windows native integration only;Android/UI/OS background/cross-isolate proof not claimed",
+        "Existing T19/T21/T22 source/dependencies unchanged;no new migration/schema/framework/download",
+        "User Android Kotlin error log preserved;no T26/publication"
       ]
     },
     "T-26": {
