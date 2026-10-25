@@ -70,6 +70,11 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authMe**](doc/AuthApi.md#authme) | **GET** /api/v1/auth/me | Me
 [*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /api/v1/auth/refresh | Refresh
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
+[*MatchesApi*](doc/MatchesApi.md) | [**acquireMatchExecution**](doc/MatchesApi.md#acquirematchexecution) | **POST** /api/v1/matches/{match_id}/execution:acquire | Acquire
+[*MatchesApi*](doc/MatchesApi.md) | [**checkoutOfflineMatch**](doc/MatchesApi.md#checkoutofflinematch) | **POST** /api/v1/matches/{match_id}/offline-package | Checkout
+[*MatchesApi*](doc/MatchesApi.md) | [**getOfflinePackage**](doc/MatchesApi.md#getofflinepackage) | **GET** /api/v1/matches/{match_id}/offline-package | Package
+[*MatchesApi*](doc/MatchesApi.md) | [**previewOfflineCheckout**](doc/MatchesApi.md#previewofflinecheckout) | **GET** /api/v1/matches/{match_id}/offline-preview | Preview
+[*MatchesApi*](doc/MatchesApi.md) | [**releaseMatchExecution**](doc/MatchesApi.md#releasematchexecution) | **POST** /api/v1/matches/{match_id}/execution:release | Release
 [*RefereesApi*](doc/RefereesApi.md) | [**assignmentHistory**](doc/RefereesApi.md#assignmenthistory) | **GET** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id}/history | Assignment History
 [*RefereesApi*](doc/RefereesApi.md) | [**createAssignment**](doc/RefereesApi.md#createassignment) | **POST** /api/v1/tournaments/{tournament_id}/assignments | Create Assignment
 [*RefereesApi*](doc/RefereesApi.md) | [**createReferee**](doc/RefereesApi.md#createreferee) | **POST** /api/v1/tournaments/{tournament_id}/referees | Create Referee
@@ -91,6 +96,7 @@ Class | Method | HTTP request | Description
 [*RegistrationsApi*](doc/RegistrationsApi.md) | [**previewTeamRoster**](doc/RegistrationsApi.md#previewteamroster) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id}/roster-preview | Preview Team Roster
 [*RegistrationsApi*](doc/RegistrationsApi.md) | [**updatePlayer**](doc/RegistrationsApi.md#updateplayer) | **PUT** /api/v1/tournaments/{tournament_id}/players/{player_id} | Update Player
 [*RegistrationsApi*](doc/RegistrationsApi.md) | [**updateTeamRoster**](doc/RegistrationsApi.md#updateteamroster) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id} | Update Team Roster
+[*SyncApi*](doc/SyncApi.md) | [**uploadMatchEvents**](doc/SyncApi.md#uploadmatchevents) | **POST** /api/v1/matches/{match_id}/events:upload | Upload
 [*SystemApi*](doc/SystemApi.md) | [**getHealth**](doc/SystemApi.md#gethealth) | **GET** /health | Health
 [*TournamentsApi*](doc/TournamentsApi.md) | [**applyDivisionConfig**](doc/TournamentsApi.md#applydivisionconfig) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/config | Apply Config
 [*TournamentsApi*](doc/TournamentsApi.md) | [**archiveCourt**](doc/TournamentsApi.md#archivecourt) | **DELETE** /api/v1/tournaments/{tournament_id}/courts/{court_id} | Archive Court
@@ -117,6 +123,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [AcceptedReceipt](doc/AcceptedReceipt.md)
+ - [AcquireExecutionCommand](doc/AcquireExecutionCommand.md)
  - [ApiError](doc/ApiError.md)
  - [ApiErrorDetails](doc/ApiErrorDetails.md)
  - [AssignmentCreate](doc/AssignmentCreate.md)
@@ -125,6 +132,8 @@ Class | Method | HTTP request | Description
  - [AssignmentView](doc/AssignmentView.md)
  - [AssignmentWarning](doc/AssignmentWarning.md)
  - [CandidatesInner](doc/CandidatesInner.md)
+ - [CheckoutCommand](doc/CheckoutCommand.md)
+ - [CheckoutPreview](doc/CheckoutPreview.md)
  - [Command](doc/Command.md)
  - [ConfigApplyCommand](doc/ConfigApplyCommand.md)
  - [ConfigPreviewCommand](doc/ConfigPreviewCommand.md)
@@ -153,6 +162,8 @@ Class | Method | HTTP request | Description
  - [LoginResponse](doc/LoginResponse.md)
  - [LogoutResponse](doc/LogoutResponse.md)
  - [MatchState](doc/MatchState.md)
+ - [OfflineGrantView](doc/OfflineGrantView.md)
+ - [OfflinePackage](doc/OfflinePackage.md)
  - [PauseEndCandidate](doc/PauseEndCandidate.md)
  - [PauseStartCandidate](doc/PauseStartCandidate.md)
  - [PlayerCreate](doc/PlayerCreate.md)
@@ -170,6 +181,7 @@ Class | Method | HTTP request | Description
  - [RefreshCommand](doc/RefreshCommand.md)
  - [RegistrationCommand](doc/RegistrationCommand.md)
  - [RegistrationWarning](doc/RegistrationWarning.md)
+ - [ReleaseExecutionCommand](doc/ReleaseExecutionCommand.md)
  - [ReplayCandidate](doc/ReplayCandidate.md)
  - [RevisionDetails](doc/RevisionDetails.md)
  - [RuleProfileView](doc/RuleProfileView.md)

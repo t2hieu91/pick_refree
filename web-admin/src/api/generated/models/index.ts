@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AcceptedReceipt.js';
+export * from './AcquireExecutionCommand.js';
 export * from './ApiError.js';
 export * from './ApiErrorDetails.js';
 export * from './AssignmentCreate.js';
@@ -9,6 +10,8 @@ export * from './AssignmentTransition.js';
 export * from './AssignmentView.js';
 export * from './AssignmentWarning.js';
 export * from './CandidatesInner.js';
+export * from './CheckoutCommand.js';
+export * from './CheckoutPreview.js';
 export * from './Command.js';
 export * from './ConfigApplyCommand.js';
 export * from './ConfigPreviewCommand.js';
@@ -37,6 +40,8 @@ export * from './LoginCommand.js';
 export * from './LoginResponse.js';
 export * from './LogoutResponse.js';
 export * from './MatchState.js';
+export * from './OfflineGrantView.js';
+export * from './OfflinePackage.js';
 export * from './PauseEndCandidate.js';
 export * from './PauseStartCandidate.js';
 export * from './PlayerCreate.js';
@@ -54,6 +59,7 @@ export * from './RefereeView.js';
 export * from './RefreshCommand.js';
 export * from './RegistrationCommand.js';
 export * from './RegistrationWarning.js';
+export * from './ReleaseExecutionCommand.js';
 export * from './ReplayCandidate.js';
 export * from './RevisionDetails.js';
 export * from './RuleProfileView.js';

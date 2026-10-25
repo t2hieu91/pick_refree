@@ -1,0 +1,90 @@
+{
+  "task_id": "T-23",
+  "definition_revision": 1,
+  "authority": "User:Chuy\u76fb\u30cf T23,T24;explicit offline24h choice",
+  "objective": "Checkout/frozen source/owner/grants and atomic current resource reservation",
+  "depends_on": [
+    "T-10",
+    "T-11",
+    "T-16",
+    "T-19"
+  ],
+  "decision_refs": [
+    "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md",
+    "docs/decisions/DEC-T11-SESSIONS-20261025.md"
+  ],
+  "requirement_refs": [
+    "plan3.3/5/9.4/11.5/11.7/11.10/16.3",
+    "contracts/events/v1.schema.json",
+    "contracts/fixtures/sync/cases.json",
+    "contracts/scoring/spec.md"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/bootstrap/__init__.py",
+    "backend/README.md",
+    "contracts/api/openapi.json",
+    "contracts/api/README.md",
+    "web-admin/src/api/generated/**",
+    "mobile/lib/data/remote/generated/**",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    "backend/src/pickle_referee/modules/matches/**",
+    "backend/migrations/versions/0008_checkout.py",
+    "contracts/api/matches.md",
+    "contracts/task-manifests/T-23.json",
+    "docs/verification/T-23.md",
+    ".tools/t23/**",
+    "docs/decisions/ledger.json",
+    "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md"
+  ],
+  "protected": [
+    "backend/migrations/versions/0001_schema.py",
+    "backend/migrations/versions/0002_transaction_primitives.py",
+    "backend/migrations/versions/0003_history_guards.py",
+    "backend/migrations/versions/0004_auth.py",
+    "backend/migrations/versions/0005_tournaments.py",
+    "backend/migrations/versions/0006_registrations.py",
+    "backend/migrations/versions/0007_referees.py",
+    "mobile/lib/data/local/local_command_writer.dart",
+    "mobile/lib/data/local/local_match_recovery.dart",
+    "mobile/lib/data/local/recovery_clock.dart",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "backend/src/pickle_referee/scoring/engine.py",
+    "contracts/events/v1.schema.json",
+    "contracts/scoring/state.schema.json",
+    "plan.md",
+    "requirement.md",
+    "Other module internals/real data/system/SDK/golden/business policies not approved"
+  ],
+  "risk": "High auth/scoring/concurrency/migration;actual PostgreSQL clean+upgrade,races,rollback,HTTP/client contract evidence",
+  "open_gates": [
+    "OPEN16 only24h expiry resolved;no forced handover/correction success",
+    "OPEN04/15 result/Undo/correction gates unchanged;no UI/T25worker/T26handover started"
+  ],
+  "technical_choices": [
+    "Use existing T10 transaction/resource primitives and T11 scoped auth;all scoring state mutations pass Matches application,no cross-module private ORM writes",
+    "Initial SETUP_ONLY package has no invented setup/full state;first typed GAME_SETUP_RECORDED produces ready snapshot;EXECUTE promotion needs setup ACK and pending0 plus matching bound source",
+    "Grant server-confirmed persistent public ID/expiry,bound actor/device/generation/manifest/epoch;not a bearer secret and not API session",
+    "Promotion creates a server control barrier and obtains6current reservations atomically;expiry never releases/renews automatically",
+    "Normal physical release only by authenticated current owner after accepted FINISHED,never forced intervention",
+    "New forward migrations only;no automatic real DB migration/startup reset",
+    "Use installed PostgreSQL/Java/JAR/caches;no downloads/upgrades/new unit test/checker/reviewer"
+  ],
+  "checks": [
+    "Real PG clean/upgrade and preserved applied migration hashes",
+    "Scoped role/device/CSRF/expiry/idempotency/source freeze and resource races",
+    "Setup->execute barrier/binding/seq/current resources and rollback",
+    "HTTP/OpenAPI/generated TS+Dart compile using existing tools"
+  ],
+  "done": "Required scoped evidence passes,limits explicit;do not start T25",
+  "blocker": null,
+  "result": {
+    "status": "VERIFIED",
+    "report": "docs/verification/T-23.md",
+    "implementation": "IMPLEMENTED"
+  },
+  "deferred_to_T24": "Upload duplicates/anchors/atomic suffix integration belongs to dependent T24,not a circular T23 completion gate."
+}

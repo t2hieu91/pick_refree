@@ -128,3 +128,7 @@ See [referee API](../contracts/api/referees.md) and [actual T-16 verification](.
 `pickle_referee.scoring` exports ScoringContext,ScoringEngine,EngineState/TransitionResult and typed ScoringError. Build explicit context from the approved profile and participants; `ready(setup)` requires both starting servers,first serving team and physical end. `apply(state,action)` returns a full immutable state/error; `observe_timer(state,at)` takes an explicit UTC instant and never resumes automatically. `to_dict()` exports a fresh complete state-v2 mapping including timers/positions/ends/winner.
 
 The library performs no IO,auth,deduplication or persistence. Application owners must enforce those boundaries. Only approved one-game Side-out first-to-cap11/15/21 is supported;Undo/correction/submit remain gated. See [T-17 evidence](../docs/verification/T-17.md) and the protected [scoring specification](../contracts/scoring/spec.md).
+
+T-23: scoped Mobile checkout/grants/resource routes are described in ../contracts/api/matches.md. Apply forward0008 only to an explicitly selected database; no automatic startup migration. User test PostgreSQL is not managed/stopped by backend.
+
+T-24: authenticated bounded upload through Sync/Matches is implemented; see ../contracts/api/sync.md. Forward0009 adds immutable request/result and accepted wire evidence. Migration remains explicit,never on backend startup.

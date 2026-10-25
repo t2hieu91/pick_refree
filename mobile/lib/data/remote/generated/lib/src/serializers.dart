@@ -15,6 +15,7 @@ import 'package:pickle_referee_api/src/date_serializer.dart';
 import 'package:pickle_referee_api/src/model/date.dart';
 
 import 'package:pickle_referee_api/src/model/accepted_receipt.dart';
+import 'package:pickle_referee_api/src/model/acquire_execution_command.dart';
 import 'package:pickle_referee_api/src/model/api_error.dart';
 import 'package:pickle_referee_api/src/model/api_error_details.dart';
 import 'package:pickle_referee_api/src/model/assignment_create.dart';
@@ -23,6 +24,8 @@ import 'package:pickle_referee_api/src/model/assignment_transition.dart';
 import 'package:pickle_referee_api/src/model/assignment_view.dart';
 import 'package:pickle_referee_api/src/model/assignment_warning.dart';
 import 'package:pickle_referee_api/src/model/candidates_inner.dart';
+import 'package:pickle_referee_api/src/model/checkout_command.dart';
+import 'package:pickle_referee_api/src/model/checkout_preview.dart';
 import 'package:pickle_referee_api/src/model/command.dart';
 import 'package:pickle_referee_api/src/model/config_apply_command.dart';
 import 'package:pickle_referee_api/src/model/config_preview_command.dart';
@@ -51,6 +54,8 @@ import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
 import 'package:pickle_referee_api/src/model/match_state.dart';
+import 'package:pickle_referee_api/src/model/offline_grant_view.dart';
+import 'package:pickle_referee_api/src/model/offline_package.dart';
 import 'package:pickle_referee_api/src/model/pause_end_candidate.dart';
 import 'package:pickle_referee_api/src/model/pause_start_candidate.dart';
 import 'package:pickle_referee_api/src/model/player_create.dart';
@@ -68,6 +73,7 @@ import 'package:pickle_referee_api/src/model/referee_view.dart';
 import 'package:pickle_referee_api/src/model/refresh_command.dart';
 import 'package:pickle_referee_api/src/model/registration_command.dart';
 import 'package:pickle_referee_api/src/model/registration_warning.dart';
+import 'package:pickle_referee_api/src/model/release_execution_command.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
 import 'package:pickle_referee_api/src/model/rule_profile_view.dart';
@@ -104,6 +110,7 @@ part 'serializers.g.dart';
 
 @SerializersFor([
   AcceptedReceipt,
+  AcquireExecutionCommand,
   ApiError,
   ApiErrorDetails,
   AssignmentCreate,
@@ -112,6 +119,8 @@ part 'serializers.g.dart';
   AssignmentView,
   AssignmentWarning,
   CandidatesInner,
+  CheckoutCommand,
+  CheckoutPreview,
   Command,
   ConfigApplyCommand,
   ConfigPreviewCommand,
@@ -140,6 +149,8 @@ part 'serializers.g.dart';
   LoginResponse,
   LogoutResponse,
   MatchState,
+  OfflineGrantView,
+  OfflinePackage,
   PauseEndCandidate,
   PauseStartCandidate,
   PlayerCreate,
@@ -157,6 +168,7 @@ part 'serializers.g.dart';
   RefreshCommand,
   RegistrationCommand,
   RegistrationWarning,
+  ReleaseExecutionCommand,
   ReplayCandidate,
   RevisionDetails,
   RuleProfileView,
@@ -253,6 +265,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TeamView)]),
         () => ListBuilder<TeamView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ValidationError)]),

@@ -18,6 +18,10 @@ def create_app(*, auth_service=None, auth_transport=None) -> FastAPI:
     install_registrations(app)
     from pickle_referee.modules.referees.api import install as install_referees
     install_referees(app)
+    from pickle_referee.modules.matches.api import install as install_matches
+    install_matches(app)
+    from pickle_referee.modules.sync.api import install as install_sync
+    install_sync(app)
 
     @app.get("/health", tags=["system"], response_model=HealthResponse,
              operation_id="get_health")

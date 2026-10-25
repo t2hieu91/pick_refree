@@ -1,11 +1,14 @@
 apis/AuthApi.ts
+apis/MatchesApi.ts
 apis/RefereesApi.ts
 apis/RegistrationsApi.ts
+apis/SyncApi.ts
 apis/SystemApi.ts
 apis/TournamentsApi.ts
 apis/index.ts
 index.ts
 models/AcceptedReceipt.ts
+models/AcquireExecutionCommand.ts
 models/ApiError.ts
 models/ApiErrorDetails.ts
 models/AssignmentCreate.ts
@@ -14,6 +17,8 @@ models/AssignmentTransition.ts
 models/AssignmentView.ts
 models/AssignmentWarning.ts
 models/CandidatesInner.ts
+models/CheckoutCommand.ts
+models/CheckoutPreview.ts
 models/Command.ts
 models/ConfigApplyCommand.ts
 models/ConfigPreviewCommand.ts
@@ -42,6 +47,8 @@ models/LoginCommand.ts
 models/LoginResponse.ts
 models/LogoutResponse.ts
 models/MatchState.ts
+models/OfflineGrantView.ts
+models/OfflinePackage.ts
 models/PauseEndCandidate.ts
 models/PauseStartCandidate.ts
 models/PlayerCreate.ts
@@ -59,6 +66,7 @@ models/RefereeView.ts
 models/RefreshCommand.ts
 models/RegistrationCommand.ts
 models/RegistrationWarning.ts
+models/ReleaseExecutionCommand.ts
 models/ReplayCandidate.ts
 models/RevisionDetails.ts
 models/RuleProfileView.ts

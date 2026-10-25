@@ -1,7 +1,7 @@
 # Handoff
 
-- generated_from_state_revision:248
-- T22 VERIFIED definition1 only. Full snapshot+validated suffix recovery,retained queue evidence,append-only optional repaired head,and explicit monotonic/wall/domain timer uncertainty.40cases106events/115cold checkpoints19timers/13clock cases/receipt-backed fallback/rollback/process termination/concurrent20writes25recoveries/analyzer PASS.
-- Evidence docs/verification/T-22.md;ignored actual results .tools/t22/completion-evidence.json. No schema/dependency/migration change;preflight verifies all T21source/deps/report/card bytes preserved. Uncommitted T21 and new T22 work remain.
-- Accepted roots/receipts/binding still need authenticated T23/T25 producer. OPEN04/15/16 unchanged. Unknown restart remaining time never resets/resumes timer. Damaged old per-event snapshots retained;T21 old retry may still reject invalid original bundle rather than falsely acknowledge.
-- Android/device clock wiring,power loss/UI/network not claimed. No T23/commit/push/download/upgrade/new checker/unit test/framework/reviewer. Await user next scope.
+- generated_from_state_revision:253
+- T23 andT24 VERIFIED backend scope. See docs/verification/T-23.md andT-24.md for actual PG/HTTP/atomic/expiry/resource/golden/client evidence and limitations. No T25 started.
+- User foreground PostgreSQL .tools/t23/pgdata port56130 remains running. Do not stop. Isolated DBs:pick_refree_test_t23_clean,pick_refree_test_t23_upgrade,pick_refree_test_t24_clean at0009. T24clean generation intentionally changed in synthetic recovery-gate test;keep evidence,no automatic reset.
+- Applied0001..0009,standard wire/golden,T21/T22/dependency locks preserved. No download/upgrade/unit tests/checker/reviewer/commit/push/shutdown. Forced handover/correction gates remain OPEN;grant24h unchanged.
+- Web typecheck andDart generation/build/analyze passed;Dart20generated warnings remain. Android/UI/T25 worker/realtime/real-event DB/production restore not verified in this scope.

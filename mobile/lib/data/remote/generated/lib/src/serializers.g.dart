@@ -9,6 +9,7 @@ part of 'serializers.dart';
 Serializers _$serializers =
     (Serializers().toBuilder()
           ..add(AcceptedReceipt.serializer)
+          ..add(AcquireExecutionCommand.serializer)
           ..add(ApiError.serializer)
           ..add(ApiErrorContractVersionEnum.serializer)
           ..add(ApiErrorDetails.serializer)
@@ -22,6 +23,8 @@ Serializers _$serializers =
           ..add(AssignmentWarning.serializer)
           ..add(AssignmentWarningCodeEnum.serializer)
           ..add(CandidatesInner.serializer)
+          ..add(CheckoutCommand.serializer)
+          ..add(CheckoutPreview.serializer)
           ..add(Command.serializer)
           ..add(ConfigApplyCommand.serializer)
           ..add(ConfigApplyCommandRuleProfileIdEnum.serializer)
@@ -72,6 +75,11 @@ Serializers _$serializers =
           ..add(MatchStateInterruptionEnum.serializer)
           ..add(MatchStateLifecycleEnum.serializer)
           ..add(MatchStateTeamAEndEnum.serializer)
+          ..add(OfflineGrantView.serializer)
+          ..add(OfflineGrantViewCapabilityEnum.serializer)
+          ..add(OfflinePackage.serializer)
+          ..add(OfflinePackageContractVersionEnum.serializer)
+          ..add(OfflinePackageStateVersionEnum.serializer)
           ..add(PauseEndCandidate.serializer)
           ..add(PauseEndCandidateEventTypeEnum.serializer)
           ..add(PauseEndCandidatePayloadVersionEnum.serializer)
@@ -98,6 +106,7 @@ Serializers _$serializers =
           ..add(RegistrationCommand.serializer)
           ..add(RegistrationWarning.serializer)
           ..add(RegistrationWarningCodeEnum.serializer)
+          ..add(ReleaseExecutionCommand.serializer)
           ..add(ReplayCandidate.serializer)
           ..add(ReplayCandidateEventTypeEnum.serializer)
           ..add(ReplayCandidatePayloadVersionEnum.serializer)
@@ -247,6 +256,27 @@ Serializers _$serializers =
               const FullType(String),
             ]),
             () => MapBuilder<String, String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
           ))
         .build();
 

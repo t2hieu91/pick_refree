@@ -4,8 +4,10 @@ analysis_options.yaml
 lib/pickle_referee_api.dart
 lib/src/api.dart
 lib/src/api/auth_api.dart
+lib/src/api/matches_api.dart
 lib/src/api/referees_api.dart
 lib/src/api/registrations_api.dart
+lib/src/api/sync_api.dart
 lib/src/api/system_api.dart
 lib/src/api/tournaments_api.dart
 lib/src/api_util.dart
@@ -16,6 +18,7 @@ lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/date_serializer.dart
 lib/src/model/accepted_receipt.dart
+lib/src/model/acquire_execution_command.dart
 lib/src/model/api_error.dart
 lib/src/model/api_error_details.dart
 lib/src/model/assignment_create.dart
@@ -24,6 +27,8 @@ lib/src/model/assignment_transition.dart
 lib/src/model/assignment_view.dart
 lib/src/model/assignment_warning.dart
 lib/src/model/candidates_inner.dart
+lib/src/model/checkout_command.dart
+lib/src/model/checkout_preview.dart
 lib/src/model/command.dart
 lib/src/model/config_apply_command.dart
 lib/src/model/config_preview_command.dart
@@ -53,6 +58,8 @@ lib/src/model/login_command.dart
 lib/src/model/login_response.dart
 lib/src/model/logout_response.dart
 lib/src/model/match_state.dart
+lib/src/model/offline_grant_view.dart
+lib/src/model/offline_package.dart
 lib/src/model/pause_end_candidate.dart
 lib/src/model/pause_start_candidate.dart
 lib/src/model/player_create.dart
@@ -70,6 +77,7 @@ lib/src/model/referee_view.dart
 lib/src/model/refresh_command.dart
 lib/src/model/registration_command.dart
 lib/src/model/registration_warning.dart
+lib/src/model/release_execution_command.dart
 lib/src/model/replay_candidate.dart
 lib/src/model/revision_details.dart
 lib/src/model/rule_profile_view.dart

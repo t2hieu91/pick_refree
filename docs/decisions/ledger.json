@@ -313,6 +313,19 @@
         "mobile_refresh_family_seconds": 604800
       },
       "remaining_open": "OPEN-16 offline expiry/forced handover/correction unchanged"
+    },
+    {
+      "decision_id": "DEC-T23-GRANT-EXPIRY-20261025",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-25",
+      "ref": "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md",
+      "approved_value": {
+        "offline_grant_seconds": 86400,
+        "new_event_after_expiry": "REJECT_ACCEPTANCE_KEEP_QUEUE",
+        "accepted_duplicates": "ORIGINAL_RECEIPTS_AFTER_AUTH",
+        "automatic_resource_release": false
+      },
+      "remaining_open": "Forced handover/correction/intervention authority remains OPEN16/OPEN15"
     }
   ]
 }

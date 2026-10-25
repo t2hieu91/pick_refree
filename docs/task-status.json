@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 248,
-  "updated_at_utc": "2026-10-25T11:11:55.959454+00:00",
+  "state_revision": 253,
+  "updated_at_utc": "2026-10-25T12:40:01.405276+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-22 only"
+      "T-23 then T-24 only"
     ],
-    "authorization_ref": "User:Chuyển sang T-22",
+    "authorization_ref": "User manually started verified PG test cluster;continue authorized T23 thenT24",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -38,7 +38,7 @@
     ],
     "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-T22-20261025",
+    "run_id": "RUN-T23-T24-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1465,7 +1465,7 @@
       ]
     },
     "T-23": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "1381184171929c9b1d6839cca507ee6eaf80d41cab5ac7e58ea56af1f1aa9499",
       "depends_on": [
@@ -1473,10 +1473,75 @@
         "T-11",
         "T-16",
         "T-19"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-23-A01",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T11:43:41.668575+00:00",
+      "updated_at_utc": "2026-10-25T12:40:01.405276+00:00",
+      "manifest_ref": "contracts/task-manifests/T-23.json",
+      "decision_refs": [
+        "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md"
+      ],
+      "blockers": [],
+      "last_completed_step": "Real PG migrations/HTTP grants/resources/races/expiry/freeze and TS+Dart checks passed",
+      "next_safe_action": "Assigned T23/T24 scope complete;await user instruction before T25/publication",
+      "evidence_refs": [
+        "docs/verification/T-23.md"
+      ],
+      "manifest_fingerprint": "812272a3d927e35b9d3ba02a3d9a10ef6e79b07e10baa2a32ba259a2eac0c6cc",
+      "changed_files": [
+        "backend/src/pickle_referee/modules/matches/**",
+        "backend/migrations/versions/0008_checkout.py",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "docs/decisions/ledger.json",
+        "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md"
+      ],
+      "command_in_flight": null,
+      "owned_process_ref": ".tools/t23/runtime.json",
+      "owned_process_status": "USER_STARTED_RUNNING",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "approved_scope": [
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/README.md",
+        "contracts/api/openapi.json",
+        "contracts/api/README.md",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        "backend/src/pickle_referee/modules/matches/**",
+        "backend/migrations/versions/0008_checkout.py",
+        "contracts/api/matches.md",
+        "contracts/task-manifests/T-23.json",
+        "docs/verification/T-23.md",
+        ".tools/t23/**",
+        "docs/decisions/ledger.json",
+        "docs/decisions/DEC-T23-GRANT-EXPIRY-20261025.md"
+      ],
+      "checkpoint_ref": "docs/verification/T-23.md",
+      "output_fingerprints": [
+        {
+          "path": "docs/verification/T-23.md",
+          "sha256": "ab1c8d8ae6a012f5d20b14dd229a00afb751301c2f6828a72a165eaed84e8457"
+        },
+        {
+          "path": "contracts/api/matches.md",
+          "sha256": "4307d5598aa0b25d19deb1ce1392cea2726fabb62ec8f24c71edb1c63d4c3e3c"
+        },
+        {
+          "path": "backend/migrations/versions/0008_checkout.py",
+          "sha256": "a8d91df4226333f11bcc77ba445df9258a73db14c5602f03204de7f099cc1828"
+        }
       ]
     },
     "T-24": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "a1d91c890db62d468ec1d970c1ad74f8f90dafeaabf7bc800d76a7cda077b600",
       "depends_on": [
@@ -1484,6 +1549,72 @@
         "T-11",
         "T-19",
         "T-23"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "manifest_ref": "contracts/task-manifests/T-24.json",
+      "manifest_fingerprint": "793e6cbe88b7546e1ebd31455eef1a8de5380c294cdb4c77b7a79d8af9b7a236",
+      "blockers": [],
+      "next_safe_action": "Assigned T23/T24 scope complete;await user instruction before T25/publication",
+      "evidence_refs": [
+        "docs/verification/T-24.md",
+        "contracts/api/sync.md",
+        "docs/verification/T-23.md"
+      ],
+      "attempts": 1,
+      "attempt_id": "T-24-A01",
+      "started_at_utc": "2026-10-25T12:22:04.530830+00:00",
+      "updated_at_utc": "2026-10-25T12:40:01.405276+00:00",
+      "owner_run_id": null,
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "command_in_flight": null,
+      "approved_scope": [
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/README.md",
+        "contracts/api/openapi.json",
+        "contracts/api/README.md",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        "backend/src/pickle_referee/modules/sync/**",
+        "backend/migrations/versions/0009_upload.py",
+        "contracts/api/sync.md",
+        "contracts/task-manifests/T-24.json",
+        "docs/verification/T-24.md",
+        ".tools/t24/**",
+        "backend/src/pickle_referee/modules/matches/application.py"
+      ],
+      "checkpoint_ref": "docs/verification/T-24.md",
+      "last_completed_step": "Real PG/HTTP atomic suffix,duplicates,anchors,golden A/B/C,expiry,generation,races,rollback,immutability and TS/Dart checks passed",
+      "changed_files": [
+        "backend/src/pickle_referee/modules/sync/**",
+        "backend/src/pickle_referee/modules/matches/application.py",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/migrations/versions/0009_upload.py",
+        "contracts/api/openapi.json",
+        "contracts/api/sync.md",
+        "contracts/api/README.md",
+        "backend/README.md",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "docs/verification/T-24.md",
+          "sha256": "a1c15e789d4b5916a2d663b0391ecf1a239ba99b1bf9fae94f85cfa5da5204fc"
+        },
+        {
+          "path": "contracts/api/sync.md",
+          "sha256": "29016157b736cc8bf3adea1b54d9bebd839ee663946a164018f6bb651d5d0b69"
+        },
+        {
+          "path": "backend/migrations/versions/0009_upload.py",
+          "sha256": "6a0d7edeee7acf2594c7fdaf2c52ca4fe414e07cf5892513d803c833dcddbf01"
+        }
       ]
     },
     "T-25": {
