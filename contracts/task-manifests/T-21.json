@@ -1,0 +1,65 @@
+{
+  "task_id": "T-21",
+  "definition_revision": 1,
+  "objective": "One local scoring command transaction with stable action/event identity,serialized dispatch and truthful durable-save result",
+  "authority": "User:Tiếp tục công việc after T20 completed",
+  "depends_on": [
+    "T-19",
+    "T-20"
+  ],
+  "requirement_refs": [
+    "SYNC01/06/15,NFR02,UX08/18,AC09/21/24",
+    "plan4/5.5/9.4/11.5/11.10/16.3",
+    "contracts/events/v1.schema.json",
+    "contracts/scoring/spec.md",
+    "contracts/scoring/fixtures/index.json ACTIVE",
+    "backend/src/pickle_referee/shared/contracts/canonical.py"
+  ],
+  "allowed_files": [
+    "mobile/lib/data/local/local_command_writer.dart",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/README.md",
+    ".tools/t08/serialize-client.dart",
+    ".tools/t21/**",
+    "contracts/task-manifests/T-21.json",
+    "docs/verification/T-21.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md"
+  ],
+  "protected": [
+    "Applied SQLite v1 schema/local_database.g.dart and all backend migrations",
+    "Pure engines/golden/standard contracts/requirements/plan/decision ledger",
+    "Real data/SDK/system/dependency upgrades/unrelated apps"
+  ],
+  "open_gates": [
+    "OPEN16 offline authority/expiry remains T23:no production UI or permission implementation;caller must authorize externally before invoking this internal persistence boundary",
+    "OPEN04/15 Undo/correction/submit success remains POLICY_NOT_CONFIGURED via engine"
+  ],
+  "technical_choices": [
+    "Use existing schema1;event_id is stable action_id and immutable local snapshot_id;no schema migration",
+    "Per database+match FIFO writer and transaction;compute from bound persisted full head,same-event retry never replays or moves head backwards",
+    "Store candidate/full snapshot/outbox/head atomically;accepted anchor/revision remains unchanged",
+    "Return saved only after commit;storage failure throws saved=false;never acknowledge a command on an exception",
+    "Compute T08 canonical SHA256 using already cached crypto3.0.7,promote existing transitive pin to direct without downloads",
+    "No tap debounce that discards distinct IDs;caller reuses one ID per intent;two unique valid taps are serialized",
+    "Reuse existing IO adapter and installed native compiler mapping;no unit test/checker/reviewer"
+  ],
+  "risk": "High scoring/persistence;actual SQLite transactions and process restart/crash/SQLITE_FULL constraints,canonical fingerprint comparison",
+  "checks": [
+    "Existing golden actions/full states and transport fingerprints match",
+    "Stable-ID double dispatch,retry after later actions,conflicting reuse,serialized distinct taps and error recovery",
+    "Actual before/after-commit process termination/reopen and SQLITE_FULL fail-without-partial-write",
+    "Source/version/namespace/head validation and unchanged accepted anchor;analyze/compile"
+  ],
+  "done": "Required scoped checks pass,no missing authority for internal persistence foundation;Android/UI/T22/T23/T25 not claimed",
+  "blocker": null,
+  "result": {
+    "status": "VERIFIED",
+    "report": "docs/verification/T-21.md",
+    "checks": "40cases/127commands,106canonical fingerprints,real crash/SQLITE_FULL/rollback/FIFO/dedupe and final analyzer pass",
+    "limits": "Internal persistence only;Android/UI/T22/T23/T25 and OPEN16 authority not claimed"
+  }
+}

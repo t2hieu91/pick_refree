@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 244,
-  "updated_at_utc": "2026-10-25T09:24:18.100589+00:00",
+  "state_revision": 248,
+  "updated_at_utc": "2026-10-25T11:11:55.959454+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-20 only"
+      "T-22 only"
     ],
-    "authorization_ref": "User:cho phép sửa cách đọc sang UTF-8 và truyền receipt đúng schema",
+    "authorization_ref": "User:Chuyển sang T-22",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -38,7 +38,7 @@
     ],
     "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-T20-20261025",
+    "run_id": "RUN-T22-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1304,20 +1304,164 @@
       "checkpoint_ref": "docs/verification/T-20.md"
     },
     "T-21": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "c93e6b4f3e01e2054918d5e031d6d93868dbffa2e8b129a8ad517a95881b5e6d",
       "depends_on": [
         "T-19",
         "T-20"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-21-A01",
+      "started_at_utc": "2026-10-25T10:16:44.724595+00:00",
+      "updated_at_utc": "2026-10-25T10:33:24.100751+00:00",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-21.json",
+      "approved_scope": [
+        "mobile/lib/data/local/local_command_writer.dart",
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        ".tools/t21/**",
+        "contracts/task-manifests/T-21.json",
+        "docs/verification/T-21.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "manifest_fingerprint": "78f720fdbddda5e5cd67f695795d992a2742c651d69a1ba117b049289424478d",
+      "blockers": [],
+      "last_completed_step": "Atomic command/FIFO/stable-ID dedupe/canonical/40gold cases127steps/real crash+SQLITE_FULL+late rollback/source+branch guards/final analyzer passed",
+      "next_safe_action": "T21 complete;wait for user before T22/publication",
+      "evidence_refs": [
+        "docs/verification/T-21.md"
+      ],
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "changed_files": [
+        "mobile/lib/data/local/local_command_writer.dart",
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        "contracts/task-manifests/T-21.json",
+        "docs/verification/T-21.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "mobile/lib/data/local/local_command_writer.dart",
+          "sha256": "1011d2895be62ed831a9f4205f85aead6a4e8250ec37d9f614604220e3c10b2a"
+        },
+        {
+          "path": "mobile/pubspec.yaml",
+          "sha256": "8cdcdc21eb82d2ebc891557db73f1922f537fc141692d1cc13a73a68b2fc34d1"
+        },
+        {
+          "path": "mobile/pubspec.lock",
+          "sha256": "e5ce7f42f09ab7526cb269d4dd9eb7a27d5604724ab3d4a70dab6da32120268a"
+        },
+        {
+          "path": "mobile/README.md",
+          "sha256": "f3e705f184f37438e986d3075a54da8ab6e3716116894c02de2ca4fef98830ce"
+        }
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-19.md",
+        "docs/verification/T-20.md"
+      ],
+      "command_in_flight": null,
+      "checkpoint_ref": "docs/verification/T-21.md",
+      "reviewer_ref": null,
+      "verification_notes": [
+        "Windows SQLite/process/page-limit checks only;no Android/power-loss/full-filesystem claim",
+        "No production authorization/UI/network/T22 replay;OPEN16 unchanged",
+        "Applied schema1/golden/pure engine unchanged"
       ]
     },
     "T-22": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "dd113a8441f678d8399108d8c16001d0c6b97f930d6b88c791c13577e49b8de7",
       "depends_on": [
         "T-21"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-22-A01",
+      "started_at_utc": "2026-10-25T10:41:19.894420+00:00",
+      "updated_at_utc": "2026-10-25T11:11:55.959454+00:00",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-22.json",
+      "manifest_fingerprint": "3b0e811f7facec0332d468fb92a9307ce17684ae16e9b6bc81994e3d739e1714",
+      "approved_scope": [
+        "mobile/lib/data/local/local_match_recovery.dart",
+        "mobile/lib/data/local/recovery_clock.dart",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        ".tools/t22/**",
+        "contracts/task-manifests/T-22.json",
+        "docs/verification/T-22.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "blockers": [],
+      "last_completed_step": "40replay cases106events/115cold checkpoints19timers/13clock scenarios/receipt-backed fallback/append-only repair/queue+source guards/20writes25recoveries/process termination and analyzer passed",
+      "next_safe_action": "T22 complete;await user before T23/publication;OPEN16 remains unresolved",
+      "evidence_refs": [
+        "docs/verification/T-22.md"
+      ],
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "changed_files": [
+        "mobile/lib/data/local/local_match_recovery.dart",
+        "mobile/lib/data/local/recovery_clock.dart",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        "contracts/task-manifests/T-22.json",
+        "docs/verification/T-22.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "mobile/lib/data/local/local_match_recovery.dart",
+          "sha256": "4fa33b2af81cfeb149f82935023a5f9fbd7de36c47ad60b3bddf9093a8e0c37f"
+        },
+        {
+          "path": "mobile/lib/data/local/recovery_clock.dart",
+          "sha256": "7d8cbf463e5f22c3b81cd8219b1525f76e4a27c80d16417953d5fbd8256b7fb2"
+        },
+        {
+          "path": "mobile/README.md",
+          "sha256": "8048acfc2c44ee48e9bd3d8815ebc8e9c457e9a63b4f4079b43c1500553c7462"
+        }
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-21.md",
+        "docs/verification/T-20.md"
+      ],
+      "command_in_flight": null,
+      "checkpoint_ref": "docs/verification/T-22.md",
+      "reviewer_ref": null,
+      "verification_notes": [
+        "Android/physical clock adapter/power loss not run",
+        "Accepted roots/receipts require future authenticated producer;local checks are not authority proof",
+        "Historical corrupted event snapshots preserved;T21 old retry may reject invalid original bundle",
+        "Other-source/conflict pending retained with requires_reconciliation;no authority/upload inferred",
+        "No schema/deps/sourceT21 changes;uncommitted T21 preserved"
       ]
     },
     "T-23": {

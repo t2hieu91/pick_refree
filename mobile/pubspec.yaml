@@ -18,6 +18,7 @@ dependencies:
     path: lib/data/remote/generated
   drift: 2.35.3
   sqlite3: 3.8.0
+  crypto: 3.0.7
 
 dev_dependencies:
   drift_dev: 2.35.2

@@ -1,0 +1,77 @@
+{
+  "task_id": "T-22",
+  "definition_revision": 1,
+  "objective": "Rehydrate complete scoring state and pending evidence from accepted snapshot plus checked suffix;safe append-only materialization and explicit timer clock uncertainty",
+  "authority": "User:Chuyển sang T-22",
+  "depends_on": [
+    "T-21"
+  ],
+  "requirement_refs": [
+    "plan4/5.5/9.4/11.5/11.6/11.8.2/16.3",
+    "MOB12..16,UX18,AC20/24,SYNC06/15,NFR02",
+    "contracts/scoring/spec.md",
+    "contracts/scoring/state.schema.json",
+    "contracts/scoring/fixtures/index.json ACTIVE",
+    "contracts/events/v1.schema.json"
+  ],
+  "allowed_files": [
+    "mobile/lib/data/local/local_match_recovery.dart",
+    "mobile/lib/data/local/recovery_clock.dart",
+    "mobile/README.md",
+    ".tools/t08/serialize-client.dart",
+    ".tools/t22/**",
+    "contracts/task-manifests/T-22.json",
+    "docs/verification/T-22.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md"
+  ],
+  "protected": [
+    "mobile/lib/data/local/schema.drift",
+    "mobile/lib/data/local/local_database.dart",
+    "mobile/lib/data/local/local_database.g.dart",
+    "mobile/lib/data/local/local_command_writer.dart",
+    "mobile/lib/scoring/scoring_engine.dart",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "contracts/task-manifests/T-21.json",
+    "docs/verification/T-21.md",
+    "Golden/standard contracts/plan/requirements/decisions/applied migrations/SDK/system/real data"
+  ],
+  "open_gates": [
+    "OPEN04/15/16 remain: no Undo/submit/authority/expiry decisions or production UI",
+    "One-game first-to-cap11/15/21 only;no new between-game policy"
+  ],
+  "technical_choices": [
+    "No new dependency/schema/migration;preserve uncommitted T21 source/deps/evidence",
+    "Restore within consistent SQLite transaction;validate source/spec/fingerprint/contiguous branch-free suffix,outbox and receipts without creating ACK or advancing anchor",
+    "Replay from authoritative-caller accepted checkpoint;fallback to older compatible accepted checkpoint only with complete receipt-backed prefix,otherwise fail safely",
+    "Compare full materialized state;optional explicit fresh repair snapshot UUID appends immutable LOCAL snapshot and updates only head pointer atomically;keep broken history/evidence/counters",
+    "Return all non-ACKED queue records including other sources;separate active pending without silently deleting/quarantining anything",
+    "Timer observer uses explicit wall/monotonic/domain readings and caller-supplied nonnegative drift tolerance;no hidden engine clock/expiry policy",
+    "After restart without proven same monotonic origin,remaining time is unknown;preserve timer and demand confirmation,never reset duration or auto-resume",
+    "Reuse installed kernel/native mapping and existing IO adapter;no checker/framework/unit test/reviewer"
+  ],
+  "risk": "High recovery/persistence;real SQLite/reopen/rollback/corruption/gap/duplicate/source/timer/clock scenarios",
+  "checks": [
+    "Full state/queue equality on existing T21 golden files and process restarts",
+    "Corrupted working snapshot rebuild and append-only materialization,writer continuation,rollback preservation",
+    "Accepted snapshot fallback with receipt-complete prefix;reject missing/gap/hash/version/ambiguous evidence without resets",
+    "ACKed prefix beyond anchor replayed once;other-source pending retained",
+    "Timer15s/60s/pause/end-change/restart/no origin/backward-forward wall/monotonic-domain anomaly,never event/state mutation",
+    "Analyze/compile and reuse directly affected T21 save/retry evidence"
+  ],
+  "done": "Required scoped recovery/timer checks pass;explicit Android/physical clock/UI/network/authority limits",
+  "blocker": null,
+  "result": {
+    "status": "VERIFIED",
+    "report": "docs/verification/T-22.md",
+    "checks": "40replay cases/106events,115cold checkpoints/19timers,13clock cases,repair/receipt/queue/corruption/race/process termination/analyzer pass",
+    "limits": [
+      "Android/physical clock adapter/power loss not run",
+      "Accepted roots/receipts require future authenticated producer;local checks are not authority proof",
+      "Historical corrupted event snapshots preserved;T21 old retry may reject invalid original bundle"
+    ]
+  }
+}

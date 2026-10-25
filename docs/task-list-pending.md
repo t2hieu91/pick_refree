@@ -1,6 +1,6 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision244 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
+Nguồn: docs/task-status.json revision248 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
 T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ kiểm chứng toolchain Android ở lần nghiệm thu cũ và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 đã VERIFIED: khung ba ứng dụng, backend smoke/Web build/Dart analyze đạt; Android chưa kiểm chứng theo yêu cầu. T-07 đã VERIFIED phần tài liệu thuật ngữ/trạng thái/ownership/locking; T-06 đã VERIFIED phần hướng dẫn kiểm tra có sẵn trong README. T-08 đã VERIFIED contract nền/export/client-generation proof; chưa có business handlers hoặc Android proof. T-09 đã VERIFIED definition3 golden data1ván Side-out first-to-cap11/15/21 theo quyết định mới, không cách2; success workflows còn OPEN giữ gate. Người dùng mới xác nhận Android app chạy được trên máy ảo (user-reported launch). T-10 đã VERIFIED schema/primitives bằng PostgreSQL test thật; test cluster đã dừng, không dùng DB giải thật. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
@@ -22,12 +22,14 @@ T-17/T-18/T-19 đã VERIFIED engine Python/Dart thuần và parity: golden hiệ
 
 T-20 đã VERIFIED nền tảng Drift/SQLite trên file Windows thật:115snapshot đầy đủ,rollback/guards/namespace/version/concurrency đạt;Android và command/replay/sync workflow thuộc các task sau.
 
-Tổng 43 task gốc chưa hoàn thành.
+T-21 đã VERIFIED lớp ghi lệnh nguyên tử/counter/snapshot/outbox,serialization và retry đúng mã;127lệnh chuẩn,crash tiến trình/SQLite_FULL/rollback đạt. Chưa bật quyền offline/UI hoặc T22replay.
+
+T-22 đã VERIFIED khôi phục full snapshot+suffix/queue,repair append-only và timer/clock uncertainty;115checkpoint/19timer và40ca replay đạt. Không tự resume;Android/UI/authority còn ngoài phạm vi.
+
+Tổng 41 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-21 | Chưa bắt đầu | One local command transaction, command serialization/tap handling |
-| T-22 | Chưa bắt đầu | Rehydrate snapshot+suffix, timers/restart/clock anomaly |
 | T-23 | Chưa bắt đầu | Checkout manifest/ownership tách grant SETUP_ONLY và EXECUTE_MATCH; atomic reservation sân/VĐV/trọng tài hiện tại trước cấp quyền start offline |
 | T-24 | Chưa bắt đầu | Server upload verifier/atomic suffix/receipts/evidence |
 | T-25 | Chưa bắt đầu | Mobile upload worker/backoff/receipt transaction/reconnect |
