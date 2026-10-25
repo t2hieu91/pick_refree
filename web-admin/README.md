@@ -26,4 +26,4 @@ The shadcn CLI is already in the locked tooling set; no `init`/`add` or remote r
 - `src/i18n/format.ts` uses built-in Intl (`vi-VN`/`en-GB`) for finite numbers and explicit UTC timestamps. Dates require the tournament's configured IANA timezone; no machine-timezone fallback or inferred business timezone. Invalid timestamps/zones fail rather than silently displaying a fabricated time. Formatting returns display strings and does not rewrite the original wire value.
 - Document language/title follow the selected locale. The native select has an associated translated label and keyboard focus styling. The current desktop shell was checked in both languages; future forms, long player-name layouts and target-device approval remain their respective feature tasks/OPEN-09.
 
-Actual T-12 evidence is in [the verification report](../docs/verification/T-12.md). Existing npm typecheck/build and focused compiler/runtime/browser checks were used; no unit tests, checker program, test framework, independent review or download is added. Android/Flutter localization is T-13, not this task.
+[Actual T-12 verification and remaining UI/device limits](../docs/verification/T-12.md).

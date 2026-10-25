@@ -19,6 +19,8 @@ Chạy khung hiện tại theo **R-WEB** hoặc **R-MOBILE** bên dưới; backe
 
 Lặp chuỗi này theo từng chức năng/mốc; không đợi làm xong toàn bộ giao diện của cả hệ thống mới nối API. Có API/logic phù hợp thì nối ngay, tránh làm lại. Bản mẫu chỉ được dùng dữ liệu riêng và phải hiện rõ **“Bản xem trước — dữ liệu mẫu”**; không báo đã lưu, đã đồng bộ, đã xác nhận kết quả hoặc đã cấp quyền thật.
 
+Danh mục task chi tiết xem plan mục 9; trạng thái đọc từ task-status.json, không duy trì thêm bảng pending trùng lặp. Khi preview đã bàn giao nhưng còn cần backend, ghi ứng viên backend phù hợp thay vì lặp preview hoặc đóng task trước hạn.
+
 Một task có thể bàn giao bản xem trước trước khi đủ dependency tích hợp. Thẻ được giao phải ghi rõ giai đoạn, file, nguồn dữ liệu và phần chưa chạy. Task vẫn IN_PROGRESS cho tới khi đủ điều kiện hoàn thành gốc; không tạo task con chỉ để xác nhận preview. Mốc sản phẩm không thay task status và không tự đóng gate.
 
 ## Thứ tự bàn giao và cách dùng thử

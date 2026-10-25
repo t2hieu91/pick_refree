@@ -3,41 +3,15 @@
 Hệ thống điều hành giải pickleball trên Windows/LAN: backend, Web Admin/Dashboard và ứng dụng trọng tài Android.
 
 - [Yêu cầu sản phẩm](requirement.md) và [plan thực hiện](plan.md), phiên bản 1.3.
-- [Trạng thái hiện hành](docs/task-status.json), [bàn giao](docs/handoff.md), [task chưa hoàn thành](docs/task-list-pending.md).
+- [Trạng thái hiện hành](docs/task-status.json), [bàn giao](docs/handoff.md), [thứ tự bàn giao](docs/product-milestones.md).
 - **[Mốc sản phẩm: mở gì, chạy thế nào, giới hạn ra sao](docs/product-milestones.md)** — ưu tiên Web quản lý T-50, rồi Mobile chuẩn bị/chấm trận và Dashboard; không chạy task theo số mặc định.
 - [Phiên bản công cụ và hướng dẫn offline](docs/toolchain.lock.md).
 
-Quy trình thực hiện ngắn: đọc phần liên quan → xác định phạm vi/rủi ro → làm → kiểm tra phù hợp → cập nhật kết quả. Không tạo checker hoặc review độc lập. Mức kiểm tra và checkpoint theo plan mục 8/15–18; quyền thực hiện vẫn do người dùng cấp.
-
 T-04 đã nghiệm thu với các ngoại lệ đã ghi. Các task sản phẩm chưa thực hiện không được coi là đã có chỉ vì xuất hiện trong plan. Không tự download, update/upgrade hoặc bắt đầu task ngoài phạm vi được giao.
-
-Không viết unit test mới hoặc đặt target coverage/cài thêm framework test. Ưu tiên build/typecheck, smoke và kiểm thử tích hợp/kịch bản thực tế theo rủi ro; test cũ còn hữu ích được giữ.
-
-SDK/runtime/môi trường và thư viện nặng: dùng cache trước; nếu thiếu thì agent hướng dẫn tải/cài thủ công một lượt và chờ người dùng xác nhận, không tự tải/upgrade hoặc online fallback.
 
 T-01…T-25 đã VERIFIED trong phạm vi từng báo cáo; API quản lý/quyền/checkout/upload và các module Mobile đã có, nhưng Web/Mobile hiện chỉ mở shell/chọn ngôn ngữ. Hướng dẫn mở hiện tại và điều kiện cho từng bản tích hợp nằm ở [mốc sản phẩm](docs/product-milestones.md). Không coi module đã kiểm chứng là luồng điều hành giải đã nối xong.
 
-Để dùng Node đã cài trong phiên PowerShell hiện tại, chạy từ thư mục repo:
-
-```powershell
-$taskNodeRoot = Join-Path (Get-Location) '.tools/node-24.19.0/node-v24.19.0-win-x64'
-$env:PATH = "$taskNodeRoot;$env:PATH"
-npm --prefix web-admin run dev
-```
-
-Backend đã qua smoke liveness; Web đã qua typecheck/build; Dart đã qua phân tích mã. Android chưa build/chạy trên thiết bị theo phạm vi người dùng đã chọn. Kết quả và giới hạn được ghi tại [bằng chứng T-05](docs/verification/T-05.md).
-
-## Chọn kiểm tra theo phần thay đổi
-
-| Thay đổi | Kiểm tra cần chọn |
-|---|---|
-| Tài liệu, UI hoặc cấu hình cục bộ | Đọc diff, kiểm nội dung/liên kết/cú pháp/hiển thị hoặc build phần liên quan. Không chạy toàn hệ thống. |
-| Chức năng thường | Build/typecheck phần bị ảnh hưởng, thử luồng chính và lỗi đầu vào cơ bản; tái dùng kiểm tra cũ còn phù hợp. |
-| Scoring, sync, quyền, migration; correction/cascade có rủi ro dữ liệu | Kiểm thử tích hợp sâu theo contract: đúng/sai, duplicate/gap, race, rollback, crash/restart, mất mạng/khôi phục và bất biến/parity khi liên quan. Dùng PostgreSQL test riêng cho server, persistence/thiết bị thật khi cần; không thay bằng SQLite/mock hoặc chỉ build. |
-
-Trước khi làm: đọc state/handoff và thẻ task, xác nhận dependency/quyết định/allowlist; giữ diff của người dùng. Sau khi làm: ghi lệnh/kịch bản thực sự chạy, kết quả, phần chưa chạy và lý do. Chỉ lưu trạng thái ở mốc bắt đầu/kết thúc/phần lớn hoặc bị chặn; dùng lại bằng chứng còn hiệu lực, không chạy lại để tạo thêm log.
-
-Nguồn bất biến và owner: [thuật ngữ](docs/glossary.md), [trạng thái](docs/state-transitions.md), [ownership/locking](docs/ownership-locking.md). Những tài liệu này là đặc tả, không chứng minh handler/race đã chạy. Quy tắc đầy đủ tại plan mục 8/15–17; không có công cụ tự động cưỡng chế toàn bộ quy trình.
+Quy tắc làm việc nằm ở [AGENTS.md](AGENTS.md); chọn kiểm tra theo plan mục 16.3. Cách mở ứng dụng và giới hạn từng bản thử dùng [mốc sản phẩm](docs/product-milestones.md).
 
 ## Lệnh kiểm tra hiện có
 
@@ -90,4 +64,10 @@ Các biến môi trường chỉ áp dụng trong phiên PowerShell này; đóng
 
 **Tích hợp/contract/parity**: hiện chưa có suite test sản phẩm trong ba app; chưa có lệnh chạy suite để ghi PASS. Backend đã có pytest trong toolchain, nhưng không tự tạo unit test, framework, checker hoặc một chương trình thay thế. Khi task hiện thực có kiểm thử tích hợp/kịch bản thực tế, ghi đúng file/case/lệnh đang tồn tại và database test đích, chạy phần trực tiếp bị ảnh hưởng theo mức rủi ro. Không chạy migration/seed lên database giải thật, sửa fixture chuẩn hoặc đặt target coverage. OpenAPI export/client generation và engine parity phải theo contract/fixture ở task được giao, không suy từ `/docs` hoặc skeleton hiện tại.
 
-Bằng chứng T-05/T-06/T-07 ở các liên kết trên là lịch sử theo phạm vi. Tiến độ mới nhất theo [state](docs/task-status.json), các báo cáo trong `docs/verification/` và [mốc bàn giao](docs/product-milestones.md). Lượt chuyển tài liệu sang mốc sản phẩm không chạy lại ứng dụng/build; luôn phân biệt lệnh hướng dẫn với kết quả thực sự đã chạy.
+Bằng chứng theo task được tham chiếu từ [state](docs/task-status.json); chỉ đọc báo cáo liên quan khi cần xác minh. Lệnh hướng dẫn không phải kết quả đã chạy.
+
+## Hồ sơ lịch sử đã rút khỏi working tree
+
+Một số snapshot/checkpoint, bản thay đổi và bản sao đã được dọn theo phê duyệt người dùng. Nội dung trước cleanup còn nguyên trong Git commit `3cc1e1032972080c4cb9bb9b9054b05f6f124020`; xem bằng `git show 3cc1e1032972080c4cb9bb9b9054b05f6f124020:<đường-dẫn-cũ>`. Tham chiếu trong history/bằng chứng cũ mô tả đường dẫn tại thời điểm đó; không ghi lại history để giả rằng file vẫn nằm trong working tree. Không có bản archive/report mới.
+
+Backend dùng một nguồn dependency tại `backend/requirements.in` và `backend/requirements.lock`; các chú thích sinh lock nhắc đường dẫn infra cũ là provenance, không phải input runtime. Các coordinator/checker/repair script trong docs/verification là công cụ lịch sử, không thuộc luồng build/runtime hiện tại. Riêng checker T-04.15 đã CANCELLED và không được chạy/sửa lại; giữ các script làm bằng chứng, không tái dùng để cập nhật state hiện hành.

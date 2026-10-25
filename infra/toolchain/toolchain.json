@@ -25,6 +25,6 @@
   },
   "android_verification": "SKIPPED_BY_USER",
   "api_health": "NOT_CONFIGURED_PRE_T05",
-  "backend_lock": "infra/toolchain/backend.requirements.lock",
+  "backend_lock": "backend/requirements.lock",
   "web_lock": "infra/toolchain/web/package-lock.json"
 }

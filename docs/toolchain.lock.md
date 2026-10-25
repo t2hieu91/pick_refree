@@ -17,7 +17,7 @@ This is the reviewed pre-T05 toolchain/reference environment. It is not a deploy
 | AGP / Gradle / Kotlin | 9.1.0 / 9.3.1 / 2.4.0 | Cached Flutter-template candidates only; not Android build proof |
 
 Backend direct candidates: fastapi0.162.0, SQLAlchemy2.1.6, Alembic1.20.1, psycopg[binary]3.3.6, uvicorn0.54.0, httpx0.28.1, pytest9.1.1.
-All indirect backend versions and wheel hashes are fixed in infra/toolchain/backend.requirements.lock; acquisition is the user manual fixed-PyPI wheel set. No SQLite substitute was used.
+All indirect backend versions and wheel hashes are fixed in backend/requirements.lock; acquisition is the user manual fixed-PyPI wheel set. No SQLite substitute was used.
 
 ## Web exact direct versions
 

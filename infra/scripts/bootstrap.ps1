@@ -51,7 +51,7 @@ try {
     if ($Target -eq 'Backend') {
         $uv = Join-Path $root '.tools/uv-0.13.5/uv.exe'
         $python = Join-Path $root '.tools/python-3.14.9/python.exe'
-        $lock = Join-Path $root 'infra/toolchain/backend.requirements.lock'
+        $lock = Join-Path $root 'backend/requirements.lock'
         if (-not (Test-Path -LiteralPath $lock)) { throw 'Reviewed backend lock is missing.' }
         Invoke-OfflineTool $uv @('--no-config','--offline','--no-python-downloads','--cache-dir',$cachePath,'venv','--python',$python,$destinationPath)
         $envPython = Join-Path $destinationPath 'Scripts/python.exe'

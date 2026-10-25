@@ -60,7 +60,7 @@ Only a `LocalCommitResult` returned after SQLite commit has `saved=true`. A fail
 
 Candidate fingerprints use contract-v1 sorted UTF-8 JSON/SHA256, with UTC strings normalized to the backend representation. The already installed `crypto3.0.7` dependency is now direct; no version or SDK upgrade was performed. No SQLite schema/migration change was needed.
 
-[T-21 evidence](../docs/verification/T-21.md) covers 40 ACTIVE golden cases/127 command steps, backend fingerprint agreement, FIFO/idempotency/source/corruption guards, two-process writes, real SQLite page-limit failure and owned-process termination before/after commit. Physical device restart, power loss, network sync and authority/expiry remain at their corresponding later tasks. The shell still does not invoke this service.
+[T-21 verification and platform limits](../docs/verification/T-21.md). The shell still does not invoke this service.
 
 
 ## Recovery and timer continuity (T-22)
@@ -75,7 +75,7 @@ If `persisted_head_matches` is false,the returned state is rebuilt in memory and
 
 `RecoveryTimerClock` in `recovery_clock.dart` observes a validated immutable EngineState. Supply an explicit UTC/monotonic/domain reading and a nonnegative `allowedClockDrift` based on the real clock adapter's precision;there is no hardcoded production tolerance or authorization expiry. An optional `RecoveryTimerOrigin` must be the original reading for that timer start_event_id,with matching persisted start instant and proven same monotonic domain. Never create a new origin at restart for an already running timer. Without that proof,the result is UNVERIFIED_RESTART with unknown remaining seconds/warning;the original start,duration,quota,end-change and interruption remain unchanged. Backward/forward wall jumps,monotonic reversal or domain/origin mismatch produce a latched CLOCK_ANOMALY. A verified clock uses monotonic elapsed time,ceil-second display and the existing15second reminder. At0seconds the referee still confirms continuation;no event,timer reset,quota change or auto-resume is generated. Pause has no invented countdown. Device clock wiring/notification and controls belong to T30;the shell does not invoke these services yet.
 
-[T-22 evidence](../docs/verification/T-22.md):40snapshot+suffix cases/106events,115cold checkpoints including19active timers,13clock scenarios,corruption/receipt/queue/source guards,append-only repair and crash boundaries,plus concurrent writer/recovery transactions. Android/physical reboot and power loss remain unverified;no new dependency/schema/migration or download was needed. T21's uncommitted implementation and its prior evidence are preserved.
+[T-22 verification and platform limits](../docs/verification/T-22.md). Android/physical reboot and power loss remain unverified.
 
 
 ## Foreground upload worker (T-25)

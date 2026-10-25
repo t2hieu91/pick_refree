@@ -58,7 +58,7 @@ Each reservation has exactly two immutable lifecycle states, acquired then first
 
 These are primitives, not grant/auth/scoring services. T-23 must validate the exact court/four distinct players/referee set, frozen rules/participants, capability and policy, and update barrier/epoch/head/revision/grant in the same transaction. T-24 must validate canonical event identity, contiguous accepted head, replay and receipts and record audit/journal/outbox atomically. DB structure alone does not validate sports transitions, four-person readiness, actor authority or complete event history; raw structural test rows are not authorized matches. No manual SQL scoreboard edit or bypass route is provided.
 
-T-10 verification used PostgreSQL18.6 binaries in `.tools/t10/pgdata`, a separate loopback port and only pick_refree_test_t10_* databases. Temporary cluster trust authentication is test-only, no real secrets/data, and the owned server is now stopped. The normal installed service remains running. Do not reuse that cluster/config for real events; test data/logs are ignored and not shipped. [Actual checks and limitations](../docs/verification/T-10.md).
+[Actual T-10 checks and historical environment limits](../docs/verification/T-10.md). Historical test clusters/configuration are not real-event environments.
 
 ## Local authentication (T-11)
 
