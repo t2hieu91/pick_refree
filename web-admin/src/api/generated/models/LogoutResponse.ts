@@ -29,20 +29,22 @@ export interface LogoutResponse {
     revoked?: LogoutResponseRevokedEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum LogoutResponsePreserveLocalPendingDataEnum {
-    True = true
-}
+ * @export
+ */
+export const LogoutResponsePreserveLocalPendingDataEnum = {
+    True: true,
+} as const;
+export type LogoutResponsePreserveLocalPendingDataEnum = typeof LogoutResponsePreserveLocalPendingDataEnum[keyof typeof LogoutResponsePreserveLocalPendingDataEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum LogoutResponseRevokedEnum {
-    True = true
-}
+ * @export
+ */
+export const LogoutResponseRevokedEnum = {
+    True: true,
+} as const;
+export type LogoutResponseRevokedEnum = typeof LogoutResponseRevokedEnum[keyof typeof LogoutResponseRevokedEnum];
 
 
 /**

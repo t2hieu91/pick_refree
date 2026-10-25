@@ -93,20 +93,22 @@ export interface TimeoutStartCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum TimeoutStartCandidateEventTypeEnum {
-    TimeoutStarted = 'TIMEOUT_STARTED'
-}
+ * @export
+ */
+export const TimeoutStartCandidateEventTypeEnum = {
+    TimeoutStarted: 'TIMEOUT_STARTED',
+} as const;
+export type TimeoutStartCandidateEventTypeEnum = typeof TimeoutStartCandidateEventTypeEnum[keyof typeof TimeoutStartCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum TimeoutStartCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const TimeoutStartCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type TimeoutStartCandidatePayloadVersionEnum = typeof TimeoutStartCandidatePayloadVersionEnum[keyof typeof TimeoutStartCandidatePayloadVersionEnum];
 
 
 /**

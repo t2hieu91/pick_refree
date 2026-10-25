@@ -12,31 +12,32 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ErrorCode {
-    AuthRequired = 'AUTH_REQUIRED',
-    Forbidden = 'FORBIDDEN',
-    ValidationFailed = 'VALIDATION_FAILED',
-    RevisionConflict = 'REVISION_CONFLICT',
-    PolicyNotConfigured = 'POLICY_NOT_CONFIGURED',
-    MatchNotOfflineReady = 'MATCH_NOT_OFFLINE_READY',
-    OwnershipRevoked = 'OWNERSHIP_REVOKED',
-    MissingSequence = 'MISSING_SEQUENCE',
-    EventIdPayloadMismatch = 'EVENT_ID_PAYLOAD_MISMATCH',
-    InvalidTransition = 'INVALID_TRANSITION',
-    UnsupportedVersion = 'UNSUPPORTED_VERSION',
-    DependencyLocked = 'DEPENDENCY_LOCKED',
-    RecoveryReconciliationRequired = 'RECOVERY_RECONCILIATION_REQUIRED',
-    ReanchorRequired = 'REANCHOR_REQUIRED',
-    LogSealed = 'LOG_SEALED',
-    IdempotencyKeyReused = 'IDEMPOTENCY_KEY_REUSED',
-    ImpactPreviewStale = 'IMPACT_PREVIEW_STALE',
-    ResetRequired = 'RESET_REQUIRED'
-}
+export const ErrorCode = {
+    AuthRequired: 'AUTH_REQUIRED',
+    Forbidden: 'FORBIDDEN',
+    ValidationFailed: 'VALIDATION_FAILED',
+    RevisionConflict: 'REVISION_CONFLICT',
+    PolicyNotConfigured: 'POLICY_NOT_CONFIGURED',
+    MatchNotOfflineReady: 'MATCH_NOT_OFFLINE_READY',
+    OwnershipRevoked: 'OWNERSHIP_REVOKED',
+    MissingSequence: 'MISSING_SEQUENCE',
+    EventIdPayloadMismatch: 'EVENT_ID_PAYLOAD_MISMATCH',
+    InvalidTransition: 'INVALID_TRANSITION',
+    UnsupportedVersion: 'UNSUPPORTED_VERSION',
+    DependencyLocked: 'DEPENDENCY_LOCKED',
+    RecoveryReconciliationRequired: 'RECOVERY_RECONCILIATION_REQUIRED',
+    ReanchorRequired: 'REANCHOR_REQUIRED',
+    LogSealed: 'LOG_SEALED',
+    IdempotencyKeyReused: 'IDEMPOTENCY_KEY_REUSED',
+    ImpactPreviewStale: 'IMPACT_PREVIEW_STALE',
+    ResetRequired: 'RESET_REQUIRED',
+} as const;
+export type ErrorCode = typeof ErrorCode[keyof typeof ErrorCode];
 
 
 export function instanceOfErrorCode(value: any): boolean {

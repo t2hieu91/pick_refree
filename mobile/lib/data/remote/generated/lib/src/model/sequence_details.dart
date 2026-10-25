@@ -139,6 +139,8 @@ class _$SequenceDetailsSerializer implements PrimitiveSerializer<SequenceDetails
 }
 
 
+
+
 class SequenceDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'SEQUENCE')
@@ -151,4 +153,5 @@ class SequenceDetailsKindEnum extends EnumClass {
   static BuiltSet<SequenceDetailsKindEnum> get values => _$sequenceDetailsKindEnumValues;
   static SequenceDetailsKindEnum valueOf(String name) => _$sequenceDetailsKindEnumValueOf(name);
 }
+
 

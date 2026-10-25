@@ -139,6 +139,8 @@ class _$TransitionDetailsSerializer implements PrimitiveSerializer<TransitionDet
 }
 
 
+
+
 class TransitionDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'TRANSITION')
@@ -151,4 +153,5 @@ class TransitionDetailsKindEnum extends EnumClass {
   static BuiltSet<TransitionDetailsKindEnum> get values => _$transitionDetailsKindEnumValues;
   static TransitionDetailsKindEnum valueOf(String name) => _$transitionDetailsKindEnumValueOf(name);
 }
+
 

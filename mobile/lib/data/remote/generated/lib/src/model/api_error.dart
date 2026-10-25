@@ -191,6 +191,8 @@ class _$ApiErrorSerializer implements PrimitiveSerializer<ApiError> {
 }
 
 
+
+
 class ApiErrorContractVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -203,4 +205,8 @@ class ApiErrorContractVersionEnum extends EnumClass {
   static BuiltSet<ApiErrorContractVersionEnum> get values => _$apiErrorContractVersionEnumValues;
   static ApiErrorContractVersionEnum valueOf(String name) => _$apiErrorContractVersionEnumValueOf(name);
 }
+
+
+
+
 

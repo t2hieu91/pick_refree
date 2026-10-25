@@ -93,20 +93,22 @@ export interface EndChangeCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum EndChangeCandidateEventTypeEnum {
-    EndChangeConfirmed = 'END_CHANGE_CONFIRMED'
-}
+ * @export
+ */
+export const EndChangeCandidateEventTypeEnum = {
+    EndChangeConfirmed: 'END_CHANGE_CONFIRMED',
+} as const;
+export type EndChangeCandidateEventTypeEnum = typeof EndChangeCandidateEventTypeEnum[keyof typeof EndChangeCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum EndChangeCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const EndChangeCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type EndChangeCandidatePayloadVersionEnum = typeof EndChangeCandidatePayloadVersionEnum[keyof typeof EndChangeCandidatePayloadVersionEnum];
 
 
 /**

@@ -31,6 +31,10 @@ Serializers _$serializers =
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
           ..add(HealthResponseStatusEnum.serializer)
+          ..add(LoginCommand.serializer)
+          ..add(LoginCommandClientEnum.serializer)
+          ..add(LoginResponse.serializer)
+          ..add(LogoutResponse.serializer)
           ..add(MatchState.serializer)
           ..add(MatchStateGamePhaseEnum.serializer)
           ..add(MatchStateInterruptionEnum.serializer)
@@ -52,13 +56,18 @@ Serializers _$serializers =
           ..add(ReasonPayload.serializer)
           ..add(RecoveryDetails.serializer)
           ..add(RecoveryDetailsKindEnum.serializer)
+          ..add(RefreshCommand.serializer)
           ..add(ReplayCandidate.serializer)
           ..add(ReplayCandidateEventTypeEnum.serializer)
           ..add(ReplayCandidatePayloadVersionEnum.serializer)
           ..add(RevisionDetails.serializer)
           ..add(RevisionDetailsKindEnum.serializer)
+          ..add(ScopeGrant.serializer)
+          ..add(ScopeGrantRoleEnum.serializer)
           ..add(SequenceDetails.serializer)
           ..add(SequenceDetailsKindEnum.serializer)
+          ..add(SessionView.serializer)
+          ..add(SessionViewClientEnum.serializer)
           ..add(SetupCandidate.serializer)
           ..add(SetupCandidateEventTypeEnum.serializer)
           ..add(SetupCandidatePayloadVersionEnum.serializer)
@@ -106,6 +115,10 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(GameScore)]),
             () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(ScopeGrant)]),
+            () => ListBuilder<ScopeGrant>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),

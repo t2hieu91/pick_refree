@@ -33,13 +33,14 @@ export interface TransitionDetails {
     reasonCode: string;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum TransitionDetailsKindEnum {
-    Transition = 'TRANSITION'
-}
+ * @export
+ */
+export const TransitionDetailsKindEnum = {
+    Transition: 'TRANSITION',
+} as const;
+export type TransitionDetailsKindEnum = typeof TransitionDetailsKindEnum[keyof typeof TransitionDetailsKindEnum];
 
 
 /**

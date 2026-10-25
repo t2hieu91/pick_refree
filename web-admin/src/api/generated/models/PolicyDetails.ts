@@ -29,13 +29,14 @@ export interface PolicyDetails {
     kind: PolicyDetailsKindEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum PolicyDetailsKindEnum {
-    Policy = 'POLICY'
-}
+ * @export
+ */
+export const PolicyDetailsKindEnum = {
+    Policy: 'POLICY',
+} as const;
+export type PolicyDetailsKindEnum = typeof PolicyDetailsKindEnum[keyof typeof PolicyDetailsKindEnum];
 
 
 /**

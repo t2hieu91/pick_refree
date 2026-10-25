@@ -37,13 +37,14 @@ export interface ValidationDetails {
     kind: ValidationDetailsKindEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum ValidationDetailsKindEnum {
-    Validation = 'VALIDATION'
-}
+ * @export
+ */
+export const ValidationDetailsKindEnum = {
+    Validation: 'VALIDATION',
+} as const;
+export type ValidationDetailsKindEnum = typeof ValidationDetailsKindEnum[keyof typeof ValidationDetailsKindEnum];
 
 
 /**

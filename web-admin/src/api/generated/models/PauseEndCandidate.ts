@@ -93,20 +93,22 @@ export interface PauseEndCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum PauseEndCandidateEventTypeEnum {
-    PauseEnded = 'PAUSE_ENDED'
-}
+ * @export
+ */
+export const PauseEndCandidateEventTypeEnum = {
+    PauseEnded: 'PAUSE_ENDED',
+} as const;
+export type PauseEndCandidateEventTypeEnum = typeof PauseEndCandidateEventTypeEnum[keyof typeof PauseEndCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum PauseEndCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const PauseEndCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type PauseEndCandidatePayloadVersionEnum = typeof PauseEndCandidatePayloadVersionEnum[keyof typeof PauseEndCandidatePayloadVersionEnum];
 
 
 /**

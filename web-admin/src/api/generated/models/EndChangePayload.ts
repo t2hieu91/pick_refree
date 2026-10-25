@@ -37,22 +37,24 @@ export interface EndChangePayload {
     teamAEndBefore: EndChangePayloadTeamAEndBeforeEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum EndChangePayloadTeamAEndAfterEnum {
-    EndA = 'END_A',
-    EndB = 'END_B'
-}
+ * @export
+ */
+export const EndChangePayloadTeamAEndAfterEnum = {
+    EndA: 'END_A',
+    EndB: 'END_B',
+} as const;
+export type EndChangePayloadTeamAEndAfterEnum = typeof EndChangePayloadTeamAEndAfterEnum[keyof typeof EndChangePayloadTeamAEndAfterEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum EndChangePayloadTeamAEndBeforeEnum {
-    EndA = 'END_A',
-    EndB = 'END_B'
-}
+ * @export
+ */
+export const EndChangePayloadTeamAEndBeforeEnum = {
+    EndA: 'END_A',
+    EndB: 'END_B',
+} as const;
+export type EndChangePayloadTeamAEndBeforeEnum = typeof EndChangePayloadTeamAEndBeforeEnum[keyof typeof EndChangePayloadTeamAEndBeforeEnum];
 
 
 /**

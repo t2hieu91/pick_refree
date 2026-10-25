@@ -41,14 +41,15 @@ export interface GameSetup {
     teamAEnd: GameSetupTeamAEndEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum GameSetupTeamAEndEnum {
-    EndA = 'END_A',
-    EndB = 'END_B'
-}
+ * @export
+ */
+export const GameSetupTeamAEndEnum = {
+    EndA: 'END_A',
+    EndB: 'END_B',
+} as const;
+export type GameSetupTeamAEndEnum = typeof GameSetupTeamAEndEnum[keyof typeof GameSetupTeamAEndEnum];
 
 
 /**

@@ -178,6 +178,8 @@ class _$UploadResponseSerializer implements PrimitiveSerializer<UploadResponse> 
 }
 
 
+
+
 class UploadResponseContractVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -190,4 +192,7 @@ class UploadResponseContractVersionEnum extends EnumClass {
   static BuiltSet<UploadResponseContractVersionEnum> get values => _$uploadResponseContractVersionEnumValues;
   static UploadResponseContractVersionEnum valueOf(String name) => _$uploadResponseContractVersionEnumValueOf(name);
 }
+
+
+
 

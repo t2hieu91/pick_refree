@@ -349,6 +349,14 @@ class _$SubmitCandidateSerializer implements PrimitiveSerializer<SubmitCandidate
 }
 
 
+
+
+
+
+
+
+
+
 class SubmitCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'SUBMIT_RESULT')
@@ -362,6 +370,12 @@ class SubmitCandidateEventTypeEnum extends EnumClass {
   static SubmitCandidateEventTypeEnum valueOf(String name) => _$submitCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class SubmitCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class SubmitCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<SubmitCandidatePayloadVersionEnum> get values => _$submitCandidatePayloadVersionEnumValues;
   static SubmitCandidatePayloadVersionEnum valueOf(String name) => _$submitCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

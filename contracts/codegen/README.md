@@ -22,13 +22,15 @@ if ($LASTEXITCODE -ne 0) { throw 'TypeScript generation failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Dart generation failed' }
 ```
 
-TS config keeps timestamps as strings and uses `.js` import specifiers, compatible with Vite and Node ESM. Generated internals contain upstream `any` conversion code; these serializers are not runtime schema validators and must not be used to bypass backend validation or unknown-version handling. Handwritten schemas define the actual contract.
+TS config keeps timestamps as strings and uses `.js` import specifiers, compatible with Vite and Node ESM. `stringEnums: false` emits const objects with union types: string enum wire values remain unchanged, and T-11's literal boolean values compile without invalid TypeScript boolean enum members. Generated internals contain upstream `any` conversion code; these serializers are not runtime schema validators and must not be used to bypass backend validation or unknown-version handling. Handwritten schemas define the actual contract.
 
 ## Build the generated Dart library
 
 `mobile/lib/data/remote/generated` is a standalone generated library, not a fourth product app. It has its own pubspec/lock/package_config; root `mobile` pub get does not restore this nested package. It is not imported into the Flutter UI yet; root mobile/pubspec remains unchanged. Future feature wiring must explicitly authorize a path dependency/adapter and check the app. Android packaging is outside T-08.
 
-Only pubspec/gitignore templates are overridden: pinned dependencies without package:test, and retaining the library lock in this monorepo. Serialization/model templates remain upstream. Direct versions: dio5.11.1, one_of/one_of_serializer1.5.0, built_value/built_value_generator8.13.0, built_collection5.1.2, build_runner2.16.2. pubspec.lock retains all transitive resolutions; test_api/matcher are transitive build tooling dependencies, not a newly introduced test suite.
+Pubspec/gitignore templates pin dependencies without package:test and retain the library lock. T-11 also overrides five upstream built_value partials under `dart-templates/serialization/built_value/`: variable_type, variable_serializer_type, class_members, class_inline_enums and deserialize_properties. Their only added conditions keep boolean properties, defaults and serializer types as native bool and omit inappropriate inline string-enum classes. Other template behavior stays upstream. Literal-true constraints in the source schema/server are preserved; clients remain transport adapters, not schema validators. Do not repair generated models by hand or replace true with the string "true".
+
+Direct versions: dio5.11.1, one_of/one_of_serializer1.5.0, built_value/built_value_generator8.13.0, built_collection5.1.2, build_runner2.16.2. pubspec.lock retains all transitive resolutions; test_api/matcher are transitive build tooling dependencies, not a newly introduced test suite. No dependency change is needed for the auth API.
 
 ```powershell
 $taskRepoRoot = (Get-Location).Path
@@ -51,7 +53,9 @@ try {
 }
 ```
 
-With `--packages` and a source file, Dart uses direct VM mode: do not pass dartdev's `--suppress-analytics` flag on that invocation. Scoped environment suppresses telemetry and directs writable home/cache paths to this workspace. `analyze --no-fatal-warnings` deliberately reports six known upstream unused-import/unused-parameter warnings; this is not a clean/no-warning claim. Error-level diagnostics still fail. No warning policy in the main app or system settings was changed.
+With `--packages` and a source file, Dart uses direct VM mode: do not pass dartdev's `--suppress-analytics` flag on that invocation. Scoped environment suppresses telemetry and directs writable home/cache paths to this workspace. `analyze --no-fatal-warnings` deliberately reports generated unused-import/unused-parameter warnings: six at T-08, nine with the T-11 auth API. This is not a clean/no-warning claim. Error-level diagnostics still fail. No warning policy in the main app or system settings was changed.
+
+Web consumers put Origin/CSRF headers in `Configuration.headers` so the generated request's JSON Content-Type is merged. An `initOverrides.headers` object replaces the complete header set; if that override is necessary, explicitly retain Content-Type. Browser Web sessions use cookies/credentials, never a bearer token copied to localStorage. See [auth and Mobile secure-storage integration contract](../api/auth.md).
 
 For Web use the existing `npm --prefix web-admin run typecheck`/build commands in root README with pinned Node on the process PATH; no install is needed after generating models. T-08 additionally compiled generated TS with strict NodeNext to execute real serialization/HTTP scenarios. Build/typecheck does not prove runtime authorization or transaction correctness.
 

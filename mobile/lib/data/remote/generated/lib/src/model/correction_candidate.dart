@@ -349,6 +349,14 @@ class _$CorrectionCandidateSerializer implements PrimitiveSerializer<CorrectionC
 }
 
 
+
+
+
+
+
+
+
+
 class CorrectionCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'STATE_CORRECTION_APPLIED')
@@ -362,6 +370,12 @@ class CorrectionCandidateEventTypeEnum extends EnumClass {
   static CorrectionCandidateEventTypeEnum valueOf(String name) => _$correctionCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class CorrectionCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class CorrectionCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<CorrectionCandidatePayloadVersionEnum> get values => _$correctionCandidatePayloadVersionEnumValues;
   static CorrectionCandidatePayloadVersionEnum valueOf(String name) => _$correctionCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

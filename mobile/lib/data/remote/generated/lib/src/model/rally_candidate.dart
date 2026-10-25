@@ -349,6 +349,14 @@ class _$RallyCandidateSerializer implements PrimitiveSerializer<RallyCandidate> 
 }
 
 
+
+
+
+
+
+
+
+
 class RallyCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'RALLY_WON')
@@ -362,6 +370,12 @@ class RallyCandidateEventTypeEnum extends EnumClass {
   static RallyCandidateEventTypeEnum valueOf(String name) => _$rallyCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class RallyCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class RallyCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<RallyCandidatePayloadVersionEnum> get values => _$rallyCandidatePayloadVersionEnumValues;
   static RallyCandidatePayloadVersionEnum valueOf(String name) => _$rallyCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

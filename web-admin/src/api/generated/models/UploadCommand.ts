@@ -81,13 +81,14 @@ export interface UploadCommand {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum UploadCommandContractVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const UploadCommandContractVersionEnum = {
+    _1: '1',
+} as const;
+export type UploadCommandContractVersionEnum = typeof UploadCommandContractVersionEnum[keyof typeof UploadCommandContractVersionEnum];
 
 
 /**

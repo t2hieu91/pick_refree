@@ -1,7 +1,7 @@
 {
   "hideGenerationTimestamp": true,
   "legacyDiscriminatorBehavior": false,
-  "stringEnums": true,
+  "stringEnums": false,
   "dateLibrary": "string",
   "importFileExtension": ".js",
   "disallowAdditionalPropertiesIfNotPresent": false

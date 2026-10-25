@@ -124,6 +124,8 @@ class _$ValidationDetailsSerializer implements PrimitiveSerializer<ValidationDet
 }
 
 
+
+
 class ValidationDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'VALIDATION')

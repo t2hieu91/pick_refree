@@ -57,14 +57,15 @@ export interface SessionView {
     grants: Array<ScopeGrant>;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SessionViewClientEnum {
-    Web = 'WEB',
-    Mobile = 'MOBILE'
-}
+ * @export
+ */
+export const SessionViewClientEnum = {
+    Web: 'WEB',
+    Mobile: 'MOBILE',
+} as const;
+export type SessionViewClientEnum = typeof SessionViewClientEnum[keyof typeof SessionViewClientEnum];
 
 
 /**

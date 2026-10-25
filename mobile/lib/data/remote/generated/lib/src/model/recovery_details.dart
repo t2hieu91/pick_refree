@@ -123,6 +123,8 @@ class _$RecoveryDetailsSerializer implements PrimitiveSerializer<RecoveryDetails
 }
 
 
+
+
 class RecoveryDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'RECOVERY')

@@ -93,20 +93,22 @@ export interface TimeoutEndCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum TimeoutEndCandidateEventTypeEnum {
-    TimeoutEnded = 'TIMEOUT_ENDED'
-}
+ * @export
+ */
+export const TimeoutEndCandidateEventTypeEnum = {
+    TimeoutEnded: 'TIMEOUT_ENDED',
+} as const;
+export type TimeoutEndCandidateEventTypeEnum = typeof TimeoutEndCandidateEventTypeEnum[keyof typeof TimeoutEndCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum TimeoutEndCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const TimeoutEndCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type TimeoutEndCandidatePayloadVersionEnum = typeof TimeoutEndCandidatePayloadVersionEnum[keyof typeof TimeoutEndCandidatePayloadVersionEnum];
 
 
 /**

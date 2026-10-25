@@ -60,13 +60,14 @@ export interface ApiError {
     params: { [key: string]: string; };
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum ApiErrorContractVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const ApiErrorContractVersionEnum = {
+    _1: '1',
+} as const;
+export type ApiErrorContractVersionEnum = typeof ApiErrorContractVersionEnum[keyof typeof ApiErrorContractVersionEnum];
 
 
 /**

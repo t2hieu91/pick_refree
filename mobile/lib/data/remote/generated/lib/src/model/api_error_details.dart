@@ -195,6 +195,8 @@ class _$ApiErrorDetailsSerializer implements PrimitiveSerializer<ApiErrorDetails
 }
 
 
+
+
 class ApiErrorDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'TRANSITION')
@@ -207,4 +209,11 @@ class ApiErrorDetailsKindEnum extends EnumClass {
   static BuiltSet<ApiErrorDetailsKindEnum> get values => _$apiErrorDetailsKindEnumValues;
   static ApiErrorDetailsKindEnum valueOf(String name) => _$apiErrorDetailsKindEnumValueOf(name);
 }
+
+
+
+
+
+
+
 

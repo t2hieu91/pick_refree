@@ -349,6 +349,14 @@ class _$SetupCandidateSerializer implements PrimitiveSerializer<SetupCandidate> 
 }
 
 
+
+
+
+
+
+
+
+
 class SetupCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'GAME_SETUP_RECORDED')
@@ -362,6 +370,12 @@ class SetupCandidateEventTypeEnum extends EnumClass {
   static SetupCandidateEventTypeEnum valueOf(String name) => _$setupCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class SetupCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class SetupCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<SetupCandidatePayloadVersionEnum> get values => _$setupCandidatePayloadVersionEnumValues;
   static SetupCandidatePayloadVersionEnum valueOf(String name) => _$setupCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

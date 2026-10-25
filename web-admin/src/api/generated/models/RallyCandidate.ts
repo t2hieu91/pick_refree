@@ -93,20 +93,22 @@ export interface RallyCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum RallyCandidateEventTypeEnum {
-    RallyWon = 'RALLY_WON'
-}
+ * @export
+ */
+export const RallyCandidateEventTypeEnum = {
+    RallyWon: 'RALLY_WON',
+} as const;
+export type RallyCandidateEventTypeEnum = typeof RallyCandidateEventTypeEnum[keyof typeof RallyCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum RallyCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const RallyCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type RallyCandidatePayloadVersionEnum = typeof RallyCandidatePayloadVersionEnum[keyof typeof RallyCandidatePayloadVersionEnum];
 
 
 /**

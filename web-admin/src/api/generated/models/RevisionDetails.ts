@@ -37,13 +37,14 @@ export interface RevisionDetails {
     kind: RevisionDetailsKindEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum RevisionDetailsKindEnum {
-    Revision = 'REVISION'
-}
+ * @export
+ */
+export const RevisionDetailsKindEnum = {
+    Revision: 'REVISION',
+} as const;
+export type RevisionDetailsKindEnum = typeof RevisionDetailsKindEnum[keyof typeof RevisionDetailsKindEnum];
 
 
 /**

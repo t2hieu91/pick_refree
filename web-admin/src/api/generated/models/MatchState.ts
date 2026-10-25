@@ -92,44 +92,48 @@ export interface MatchState {
     timeoutsUsedB: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum MatchStateGamePhaseEnum {
-    Setup = 'SETUP',
-    Ready = 'READY',
-    Playing = 'PLAYING',
-    Finished = 'FINISHED'
-}
+ * @export
+ */
+export const MatchStateGamePhaseEnum = {
+    Setup: 'SETUP',
+    Ready: 'READY',
+    Playing: 'PLAYING',
+    Finished: 'FINISHED',
+} as const;
+export type MatchStateGamePhaseEnum = typeof MatchStateGamePhaseEnum[keyof typeof MatchStateGamePhaseEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum MatchStateInterruptionEnum {
-    None = 'NONE',
-    Paused = 'PAUSED',
-    Timeout = 'TIMEOUT',
-    ChangeEndsPending = 'CHANGE_ENDS_PENDING',
-    BetweenGames = 'BETWEEN_GAMES'
-}
+ * @export
+ */
+export const MatchStateInterruptionEnum = {
+    None: 'NONE',
+    Paused: 'PAUSED',
+    Timeout: 'TIMEOUT',
+    ChangeEndsPending: 'CHANGE_ENDS_PENDING',
+    BetweenGames: 'BETWEEN_GAMES',
+} as const;
+export type MatchStateInterruptionEnum = typeof MatchStateInterruptionEnum[keyof typeof MatchStateInterruptionEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum MatchStateLifecycleEnum {
-    NotStarted = 'NOT_STARTED',
-    InProgress = 'IN_PROGRESS',
-    Finished = 'FINISHED'
-}
+ * @export
+ */
+export const MatchStateLifecycleEnum = {
+    NotStarted: 'NOT_STARTED',
+    InProgress: 'IN_PROGRESS',
+    Finished: 'FINISHED',
+} as const;
+export type MatchStateLifecycleEnum = typeof MatchStateLifecycleEnum[keyof typeof MatchStateLifecycleEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum MatchStateTeamAEndEnum {
-    EndA = 'END_A',
-    EndB = 'END_B'
-}
+ * @export
+ */
+export const MatchStateTeamAEndEnum = {
+    EndA: 'END_A',
+    EndB: 'END_B',
+} as const;
+export type MatchStateTeamAEndEnum = typeof MatchStateTeamAEndEnum[keyof typeof MatchStateTeamAEndEnum];
 
 
 /**

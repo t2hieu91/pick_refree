@@ -29,7 +29,14 @@
     "docs/task-history.jsonl",
     "docs/handoff.md",
     "docs/task-list-pending.md",
-    ".tools/t11/**"
+    ".tools/t11/**",
+    "contracts/codegen/typescript.json",
+    "contracts/codegen/README.md",
+    "contracts/codegen/dart-templates/serialization/built_value/variable_type.mustache",
+    "contracts/codegen/dart-templates/serialization/built_value/variable_serializer_type.mustache",
+    "contracts/codegen/dart-templates/serialization/built_value/class_members.mustache",
+    "contracts/codegen/dart-templates/serialization/built_value/class_inline_enums.mustache",
+    "contracts/codegen/dart-templates/serialization/built_value/deserialize_properties.mustache"
   ],
   "protected": [
     "applied migrations0001..0003",
@@ -38,7 +45,8 @@
     "requirement.md",
     "live databases/services",
     "dependency locks",
-    "user Flutter/VSCode changes"
+    "user Flutter/VSCode changes",
+    "applied0004_auth is now immutable"
   ],
   "open_gates": [],
   "decisions": [
@@ -53,5 +61,14 @@
     "Existing export/client generation and direct consumer typecheck/build; mobile storage integration contract only, no OS plugin downloads"
   ],
   "done": "Required evidence passes; no offline grants/assignment lifecycle/business mutations claimed; owned test server stopped; scoped files committed/pushed before requested shutdown",
-  "resume": "Stop on missing decision/download or failed issue handling; no next task/unit tests/checker/reviewer"
+  "resume": "Stop on missing decision/download or failed issue handling; no next task/unit tests/checker/reviewer",
+  "resume_authority": "2026-10-25 human: Kiểm tra task T-11 và tiếp tục hoàn thành nó. Resume corrected verification and replace only process-only synthetic test credential after inspecting state. Prior checkpoint dd9dd05 pushed and shutdown request already fulfilled; no new shutdown requested.",
+  "technical_choices": "Fix existing generator boolean-const compatibility only in existing codegen config/templates; never edit generated models or weaken source OpenAPI/server validators. TS const-object unions support boolean singleton values; Dart boolean properties serialize native bool. Generated clients remain transport adapters, not runtime schema validators.",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-11.md",
+    "completed_at_utc": "2026-10-25T00:36:34.984961Z",
+    "boundary": "Backend local auth/scoped guards + generated transport and Mobile storage contract only; no offline grants/assignment lifecycle/Android integration or next task",
+    "publication": "WIP dd9dd05 already pushed earlier; continuation saved locally, no new shutdown requested"
+  }
 }

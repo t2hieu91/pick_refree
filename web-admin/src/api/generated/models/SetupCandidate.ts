@@ -93,20 +93,22 @@ export interface SetupCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SetupCandidateEventTypeEnum {
-    GameSetupRecorded = 'GAME_SETUP_RECORDED'
-}
+ * @export
+ */
+export const SetupCandidateEventTypeEnum = {
+    GameSetupRecorded: 'GAME_SETUP_RECORDED',
+} as const;
+export type SetupCandidateEventTypeEnum = typeof SetupCandidateEventTypeEnum[keyof typeof SetupCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SetupCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const SetupCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type SetupCandidatePayloadVersionEnum = typeof SetupCandidatePayloadVersionEnum[keyof typeof SetupCandidatePayloadVersionEnum];
 
 
 /**

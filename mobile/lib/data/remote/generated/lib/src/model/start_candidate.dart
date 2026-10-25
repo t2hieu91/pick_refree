@@ -349,6 +349,14 @@ class _$StartCandidateSerializer implements PrimitiveSerializer<StartCandidate> 
 }
 
 
+
+
+
+
+
+
+
+
 class StartCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'GAME_STARTED')
@@ -362,6 +370,12 @@ class StartCandidateEventTypeEnum extends EnumClass {
   static StartCandidateEventTypeEnum valueOf(String name) => _$startCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class StartCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class StartCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<StartCandidatePayloadVersionEnum> get values => _$startCandidatePayloadVersionEnumValues;
   static StartCandidatePayloadVersionEnum valueOf(String name) => _$startCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

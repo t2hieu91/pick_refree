@@ -33,13 +33,14 @@ export interface SequenceDetails {
     receivedEventSeq: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SequenceDetailsKindEnum {
-    Sequence = 'SEQUENCE'
-}
+ * @export
+ */
+export const SequenceDetailsKindEnum = {
+    Sequence: 'SEQUENCE',
+} as const;
+export type SequenceDetailsKindEnum = typeof SequenceDetailsKindEnum[keyof typeof SequenceDetailsKindEnum];
 
 
 /**

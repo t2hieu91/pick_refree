@@ -29,20 +29,22 @@ export interface HealthResponse {
     status: HealthResponseStatusEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum HealthResponseServiceEnum {
-    Backend = 'backend'
-}
+ * @export
+ */
+export const HealthResponseServiceEnum = {
+    Backend: 'backend',
+} as const;
+export type HealthResponseServiceEnum = typeof HealthResponseServiceEnum[keyof typeof HealthResponseServiceEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum HealthResponseStatusEnum {
-    Ok = 'ok'
-}
+ * @export
+ */
+export const HealthResponseStatusEnum = {
+    Ok: 'ok',
+} as const;
+export type HealthResponseStatusEnum = typeof HealthResponseStatusEnum[keyof typeof HealthResponseStatusEnum];
 
 
 /**

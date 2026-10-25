@@ -159,6 +159,7 @@ class _$LoginCommandSerializer implements PrimitiveSerializer<LoginCommand> {
 }
 
 
+
 class LoginCommandClientEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'WEB')
@@ -173,4 +174,7 @@ class LoginCommandClientEnum extends EnumClass {
   static BuiltSet<LoginCommandClientEnum> get values => _$loginCommandClientEnumValues;
   static LoginCommandClientEnum valueOf(String name) => _$loginCommandClientEnumValueOf(name);
 }
+
+
+
 

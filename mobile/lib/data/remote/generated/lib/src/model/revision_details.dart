@@ -124,6 +124,8 @@ class _$RevisionDetailsSerializer implements PrimitiveSerializer<RevisionDetails
 }
 
 
+
+
 class RevisionDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'REVISION')

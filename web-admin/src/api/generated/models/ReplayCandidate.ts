@@ -93,20 +93,22 @@ export interface ReplayCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum ReplayCandidateEventTypeEnum {
-    ReplayRecorded = 'REPLAY_RECORDED'
-}
+ * @export
+ */
+export const ReplayCandidateEventTypeEnum = {
+    ReplayRecorded: 'REPLAY_RECORDED',
+} as const;
+export type ReplayCandidateEventTypeEnum = typeof ReplayCandidateEventTypeEnum[keyof typeof ReplayCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum ReplayCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const ReplayCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type ReplayCandidatePayloadVersionEnum = typeof ReplayCandidatePayloadVersionEnum[keyof typeof ReplayCandidatePayloadVersionEnum];
 
 
 /**

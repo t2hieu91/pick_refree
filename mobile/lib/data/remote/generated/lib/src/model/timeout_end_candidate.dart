@@ -349,6 +349,14 @@ class _$TimeoutEndCandidateSerializer implements PrimitiveSerializer<TimeoutEndC
 }
 
 
+
+
+
+
+
+
+
+
 class TimeoutEndCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'TIMEOUT_ENDED')
@@ -362,6 +370,12 @@ class TimeoutEndCandidateEventTypeEnum extends EnumClass {
   static TimeoutEndCandidateEventTypeEnum valueOf(String name) => _$timeoutEndCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class TimeoutEndCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class TimeoutEndCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<TimeoutEndCandidatePayloadVersionEnum> get values => _$timeoutEndCandidatePayloadVersionEnumValues;
   static TimeoutEndCandidatePayloadVersionEnum valueOf(String name) => _$timeoutEndCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

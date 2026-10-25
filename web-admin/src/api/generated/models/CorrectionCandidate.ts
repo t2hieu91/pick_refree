@@ -93,20 +93,22 @@ export interface CorrectionCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum CorrectionCandidateEventTypeEnum {
-    StateCorrectionApplied = 'STATE_CORRECTION_APPLIED'
-}
+ * @export
+ */
+export const CorrectionCandidateEventTypeEnum = {
+    StateCorrectionApplied: 'STATE_CORRECTION_APPLIED',
+} as const;
+export type CorrectionCandidateEventTypeEnum = typeof CorrectionCandidateEventTypeEnum[keyof typeof CorrectionCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum CorrectionCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const CorrectionCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type CorrectionCandidatePayloadVersionEnum = typeof CorrectionCandidatePayloadVersionEnum[keyof typeof CorrectionCandidatePayloadVersionEnum];
 
 
 /**

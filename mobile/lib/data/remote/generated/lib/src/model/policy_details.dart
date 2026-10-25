@@ -123,6 +123,8 @@ class _$PolicyDetailsSerializer implements PrimitiveSerializer<PolicyDetails> {
 }
 
 
+
+
 class PolicyDetailsKindEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'POLICY')

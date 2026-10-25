@@ -12,18 +12,19 @@
  * Do not edit the class manually.
  */
 
+
 /**
  * 
  * @export
- * @enum {string}
  */
-export enum ProcessingStatus {
-    Accepted = 'ACCEPTED',
-    Duplicate = 'DUPLICATE',
-    ReanchorRequired = 'REANCHOR_REQUIRED',
-    Rejected = 'REJECTED',
-    ReviewRequired = 'REVIEW_REQUIRED'
-}
+export const ProcessingStatus = {
+    Accepted: 'ACCEPTED',
+    Duplicate: 'DUPLICATE',
+    ReanchorRequired: 'REANCHOR_REQUIRED',
+    Rejected: 'REJECTED',
+    ReviewRequired: 'REVIEW_REQUIRED',
+} as const;
+export type ProcessingStatus = typeof ProcessingStatus[keyof typeof ProcessingStatus];
 
 
 export function instanceOfProcessingStatus(value: any): boolean {

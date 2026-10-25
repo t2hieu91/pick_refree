@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 211,
-  "updated_at_utc": "2026-10-24T18:00:13.258755Z",
+  "state_revision": 217,
+  "updated_at_utc": "2026-10-25T00:55:40.268861Z",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-11 only; commit/push then shutdown after completion"
+      "T-12 only; preserve T-11 and user changes; no next task/commit/download/upgrade/shutdown"
     ],
-    "authorization_ref": "contracts/task-manifests/T-11.json",
+    "authorization_ref": "contracts/task-manifests/T-12.json",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -36,17 +36,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-11",
+    "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-T11-20261025",
-    "stop_latch": true,
+    "run_id": "RUN-T12-20261025",
+    "stop_latch": false,
     "owner_run_id": null,
-    "pending_questions": [
-      "Allow corrected verification and replacement of process-only synthetic test password?"
-    ],
-    "stop_reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
-    "run_state": "STOPPED",
-    "resume_condition": "Explicit human approval; T-11 only; do not shutdown before completion/push"
+    "pending_questions": [],
+    "stop_reason": null,
+    "run_state": "COMPLETED",
+    "resume_condition": null
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -805,18 +803,18 @@
       ]
     },
     "T-11": {
-      "status": "BLOCKED_DECISION",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "d52c903f45d19248a34422c20e653e82b851190b57cd65fc131d0e8a08dcd7e2",
       "depends_on": [
         "T-10"
       ],
-      "implementation_state": "IN_PROGRESS",
-      "verification_state": "FAILED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
       "attempts": 1,
       "attempt_id": "T-11-A01",
       "started_at_utc": "2026-10-24T17:52:00.423714Z",
-      "updated_at_utc": "2026-10-24T18:00:13.258755Z",
+      "updated_at_utc": "2026-10-25T00:36:34.984961Z",
       "owner_run_id": null,
       "manifest_ref": "contracts/task-manifests/T-11.json",
       "approved_scope": [
@@ -836,31 +834,90 @@
         "docs/task-history.jsonl",
         "docs/handoff.md",
         "docs/task-list-pending.md",
-        ".tools/t11/**"
+        ".tools/t11/**",
+        "contracts/codegen/typescript.json",
+        "contracts/codegen/README.md",
+        "contracts/codegen/dart-templates/serialization/built_value/variable_type.mustache",
+        "contracts/codegen/dart-templates/serialization/built_value/variable_serializer_type.mustache",
+        "contracts/codegen/dart-templates/serialization/built_value/class_members.mustache",
+        "contracts/codegen/dart-templates/serialization/built_value/class_inline_enums.mustache",
+        "contracts/codegen/dart-templates/serialization/built_value/deserialize_properties.mustache"
       ],
       "decision_refs": [
         "docs/decisions/DEC-T11-SESSIONS-20261025.md"
       ],
-      "blockers": [
-        "Approval required to correct failed verification SQL and resume, including replacing only lost synthetic test credential"
-      ],
-      "last_completed_step": "Clean/upgrade migration and client source generation completed; first integration SQL failed; retry rejected; owned test server stopped",
-      "next_safe_action": "Wait for explicit user approval; inspect existing synthetic DB state before resume; do not rerun migrations/bootstrap blindly",
+      "blockers": [],
+      "last_completed_step": "Required scoped auth/PostgreSQL/HTTP/permission/race/restart and generated-client evidence passed; docs completed; immutable contracts/migrations preserved and owned test processes stopped",
+      "next_safe_action": "T-11 complete; wait for user instruction before publication or another task",
       "command_in_flight": null,
       "evidence_refs": [
-        "docs/verification/T-11.md"
+        "docs/verification/T-11.md",
+        "contracts/api/auth.md",
+        "backend/README.md",
+        "contracts/codegen/README.md"
       ],
       "checkpoint_ref": "docs/verification/T-11.md",
       "owned_process_ref": ".tools/t11/runtime.json",
-      "owned_process_status": "STOPPED"
+      "owned_process_status": "STOPPED",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "verification_notes": [
+        "Backend scoped authentication and guards verified; not full-system security or offline writer authorization",
+        "Web/access24h, refresh family7days per human decision; remaining OPEN unchanged",
+        "Generated TS/Dart compile passed; Dart9generated warnings/0errors",
+        "Final actual HTTP Web fix explicitly approved and passed; previous failures retained",
+        "No unit tests/checker/reviewer/download/upgrade; no real DB/config mutation; continuation uncommitted"
+      ]
     },
     "T-12": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "559d7c23dc9f09af2485c3e90390113ecfb4bf91a82dbdb6feef3e7e9d048ef1",
       "depends_on": [
         "T-06",
         "T-08"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-12-A01",
+      "started_at_utc": "2026-10-25T00:41:51.332065Z",
+      "updated_at_utc": "2026-10-25T00:55:40.268861Z",
+      "owner_run_id": null,
+      "manifest_ref": "contracts/task-manifests/T-12.json",
+      "approved_scope": [
+        "web-admin/src/i18n/**",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/features/dashboard/Dashboard.tsx",
+        "web-admin/src/api/adapters/errors.ts",
+        "web-admin/README.md",
+        "contracts/task-manifests/T-12.json",
+        "docs/verification/T-12.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md",
+        ".tools/t12/**"
+      ],
+      "blockers": [],
+      "last_completed_step": "Typed vi/en resources/preference/selector/error/Intl adapters implemented; existing typecheck/build, focused runtime/compiler-negative and actual browser reload/reopen persistence passed; preview stopped",
+      "next_safe_action": "T-12 complete; wait for human instruction before T-13 or publication",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "command_in_flight": null,
+      "evidence_refs": [
+        "docs/verification/T-12.md",
+        "web-admin/README.md",
+        "web-admin/src/i18n/index.ts",
+        "web-admin/src/api/adapters/errors.ts"
+      ],
+      "checkpoint_ref": "docs/verification/T-12.md",
+      "owned_process_ref": ".tools/t12/runtime.json",
+      "owned_process_status": "STOPPED",
+      "verification_notes": [
+        "Current Web foundation only; no business/domain/auth/queue mutation or target-device layout claim",
+        "Existing CLI rejects missing translation key, wrong placeholder, unknown UI key; human-approved verification correction recorded",
+        "No unit tests/checker/reviewer/download/upgrade; T-11/user changes preserved; no commit/push/next task"
       ]
     },
     "T-13": {
@@ -3290,75 +3347,76 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "event_id": "EVT-T11-20261025-211",
-    "event_type": "TASK_BLOCKED",
-    "previous_state_revision": 210,
-    "state_revision": 211,
-    "occurred_at_utc": "2026-10-24T18:00:13.258755Z",
+    "event_id": "EVT-T12-20261025-217",
+    "event_type": "TASK_FINISH",
+    "previous_state_revision": 216,
+    "state_revision": 217,
+    "occurred_at_utc": "2026-10-25T00:55:40.268861Z",
     "actor": "implementer",
-    "task_id": "T-11",
-    "attempt_id": "T-11-A01",
-    "run_id": "RUN-T11-20261025",
-    "reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
+    "task_id": "T-12",
+    "attempt_id": "T-12-A01",
+    "run_id": "RUN-T12-20261025",
+    "reason": "Required scoped Web locale/key/placeholder/error/Intl and browser persistence evidence passed after human-approved CLI verification; owned preview stopped, prior work preserved",
     "changes": {
       "tasks": {
-        "T-11": {
-          "status": "BLOCKED_DECISION",
+        "T-12": {
+          "status": "VERIFIED",
           "definition_revision": 1,
-          "definition_sha256": "d52c903f45d19248a34422c20e653e82b851190b57cd65fc131d0e8a08dcd7e2",
+          "definition_sha256": "559d7c23dc9f09af2485c3e90390113ecfb4bf91a82dbdb6feef3e7e9d048ef1",
           "depends_on": [
-            "T-10"
+            "T-06",
+            "T-08"
           ],
-          "implementation_state": "IN_PROGRESS",
-          "verification_state": "FAILED",
+          "implementation_state": "IMPLEMENTED",
+          "verification_state": "PASSED",
           "attempts": 1,
-          "attempt_id": "T-11-A01",
-          "started_at_utc": "2026-10-24T17:52:00.423714Z",
-          "updated_at_utc": "2026-10-24T18:00:13.258755Z",
+          "attempt_id": "T-12-A01",
+          "started_at_utc": "2026-10-25T00:41:51.332065Z",
+          "updated_at_utc": "2026-10-25T00:55:40.268861Z",
           "owner_run_id": null,
-          "manifest_ref": "contracts/task-manifests/T-11.json",
+          "manifest_ref": "contracts/task-manifests/T-12.json",
           "approved_scope": [
-            "backend/src/pickle_referee/modules/auth/**",
-            "backend/src/pickle_referee/bootstrap/__init__.py",
-            "backend/migrations/versions/0004_auth.py",
-            "backend/README.md",
-            "contracts/api/openapi.json",
-            "contracts/api/auth.md",
-            "contracts/task-manifests/T-11.json",
-            "web-admin/src/api/generated/**",
-            "mobile/lib/data/remote/generated/**",
-            "docs/decisions/DEC-T11-SESSIONS-20261025.md",
-            "docs/decisions/ledger.json",
-            "docs/verification/T-11.md",
+            "web-admin/src/i18n/**",
+            "web-admin/src/app/App.tsx",
+            "web-admin/src/features/dashboard/Dashboard.tsx",
+            "web-admin/src/api/adapters/errors.ts",
+            "web-admin/README.md",
+            "contracts/task-manifests/T-12.json",
+            "docs/verification/T-12.md",
             "docs/task-status.json",
             "docs/task-history.jsonl",
             "docs/handoff.md",
             "docs/task-list-pending.md",
-            ".tools/t11/**"
+            ".tools/t12/**"
           ],
-          "decision_refs": [
-            "docs/decisions/DEC-T11-SESSIONS-20261025.md"
-          ],
-          "blockers": [
-            "Approval required to correct failed verification SQL and resume, including replacing only lost synthetic test credential"
-          ],
-          "last_completed_step": "Clean/upgrade migration and client source generation completed; first integration SQL failed; retry rejected; owned test server stopped",
-          "next_safe_action": "Wait for explicit user approval; inspect existing synthetic DB state before resume; do not rerun migrations/bootstrap blindly",
+          "blockers": [],
+          "last_completed_step": "Typed vi/en resources/preference/selector/error/Intl adapters implemented; existing typecheck/build, focused runtime/compiler-negative and actual browser reload/reopen persistence passed; preview stopped",
+          "next_safe_action": "T-12 complete; wait for human instruction before T-13 or publication",
+          "verified_revision": 1,
+          "required_verification_revision": 1,
           "command_in_flight": null,
           "evidence_refs": [
-            "docs/verification/T-11.md"
+            "docs/verification/T-12.md",
+            "web-admin/README.md",
+            "web-admin/src/i18n/index.ts",
+            "web-admin/src/api/adapters/errors.ts"
           ],
-          "checkpoint_ref": "docs/verification/T-11.md",
-          "owned_process_ref": ".tools/t11/runtime.json",
-          "owned_process_status": "STOPPED"
+          "checkpoint_ref": "docs/verification/T-12.md",
+          "owned_process_ref": ".tools/t12/runtime.json",
+          "owned_process_status": "STOPPED",
+          "verification_notes": [
+            "Current Web foundation only; no business/domain/auth/queue mutation or target-device layout claim",
+            "Existing CLI rejects missing translation key, wrong placeholder, unknown UI key; human-approved verification correction recorded",
+            "No unit tests/checker/reviewer/download/upgrade; T-11/user changes preserved; no commit/push/next task"
+          ]
         }
       },
       "run_control": {
         "autorun_authorized": false,
         "authorized_scope": [
-          "T-11 only; commit/push then shutdown after completion"
+          "T-12 only; preserve T-11 and user changes; no next task/commit/download/upgrade/shutdown"
         ],
-        "authorization_ref": "contracts/task-manifests/T-11.json",
+        "authorization_ref": "contracts/task-manifests/T-12.json",
         "unresolved_project_decision_ids": [
           "OPEN-01",
           "OPEN-04",
@@ -3374,21 +3432,22 @@
           "OPEN-15",
           "OPEN-16"
         ],
-        "active_task_id": "T-11",
+        "active_task_id": null,
         "next_candidate_task_id": null,
-        "run_id": "RUN-T11-20261025",
-        "stop_latch": true,
+        "run_id": "RUN-T12-20261025",
+        "stop_latch": false,
         "owner_run_id": null,
-        "pending_questions": [
-          "Allow corrected verification and replacement of process-only synthetic test password?"
-        ],
-        "stop_reason": "Verification SQL error; automatic approval rejected retry under human stop-and-ask rule",
-        "run_state": "STOPPED",
-        "resume_condition": "Explicit human approval; T-11 only; do not shutdown before completion/push"
+        "pending_questions": [],
+        "stop_reason": null,
+        "run_state": "COMPLETED",
+        "resume_condition": null
       }
     },
     "evidence_refs": [
-      "docs/verification/T-11.md"
+      "docs/verification/T-12.md",
+      "web-admin/README.md",
+      "web-admin/src/i18n/index.ts",
+      "web-admin/src/api/adapters/errors.ts"
     ]
   },
   "execution_policy": {

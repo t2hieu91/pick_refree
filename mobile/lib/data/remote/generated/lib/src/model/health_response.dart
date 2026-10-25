@@ -124,6 +124,7 @@ class _$HealthResponseSerializer implements PrimitiveSerializer<HealthResponse> 
 }
 
 
+
 class HealthResponseServiceEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'backend')
@@ -136,6 +137,7 @@ class HealthResponseServiceEnum extends EnumClass {
   static BuiltSet<HealthResponseServiceEnum> get values => _$healthResponseServiceEnumValues;
   static HealthResponseServiceEnum valueOf(String name) => _$healthResponseServiceEnumValueOf(name);
 }
+
 
 class HealthResponseStatusEnum extends EnumClass {
 

@@ -349,6 +349,14 @@ class _$EndChangeCandidateSerializer implements PrimitiveSerializer<EndChangeCan
 }
 
 
+
+
+
+
+
+
+
+
 class EndChangeCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'END_CHANGE_CONFIRMED')
@@ -362,6 +370,12 @@ class EndChangeCandidateEventTypeEnum extends EnumClass {
   static EndChangeCandidateEventTypeEnum valueOf(String name) => _$endChangeCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class EndChangeCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class EndChangeCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<EndChangeCandidatePayloadVersionEnum> get values => _$endChangeCandidatePayloadVersionEnumValues;
   static EndChangeCandidatePayloadVersionEnum valueOf(String name) => _$endChangeCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

@@ -93,20 +93,22 @@ export interface PauseStartCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum PauseStartCandidateEventTypeEnum {
-    PauseStarted = 'PAUSE_STARTED'
-}
+ * @export
+ */
+export const PauseStartCandidateEventTypeEnum = {
+    PauseStarted: 'PAUSE_STARTED',
+} as const;
+export type PauseStartCandidateEventTypeEnum = typeof PauseStartCandidateEventTypeEnum[keyof typeof PauseStartCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum PauseStartCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const PauseStartCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type PauseStartCandidatePayloadVersionEnum = typeof PauseStartCandidatePayloadVersionEnum[keyof typeof PauseStartCandidatePayloadVersionEnum];
 
 
 /**

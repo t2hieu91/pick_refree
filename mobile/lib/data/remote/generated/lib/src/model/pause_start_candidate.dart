@@ -349,6 +349,14 @@ class _$PauseStartCandidateSerializer implements PrimitiveSerializer<PauseStartC
 }
 
 
+
+
+
+
+
+
+
+
 class PauseStartCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'PAUSE_STARTED')
@@ -362,6 +370,12 @@ class PauseStartCandidateEventTypeEnum extends EnumClass {
   static PauseStartCandidateEventTypeEnum valueOf(String name) => _$pauseStartCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class PauseStartCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class PauseStartCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<PauseStartCandidatePayloadVersionEnum> get values => _$pauseStartCandidatePayloadVersionEnumValues;
   static PauseStartCandidatePayloadVersionEnum valueOf(String name) => _$pauseStartCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

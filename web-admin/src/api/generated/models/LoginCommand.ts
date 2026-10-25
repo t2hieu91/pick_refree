@@ -37,14 +37,15 @@ export interface LoginCommand {
     username: string;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum LoginCommandClientEnum {
-    Web = 'WEB',
-    Mobile = 'MOBILE'
-}
+ * @export
+ */
+export const LoginCommandClientEnum = {
+    Web: 'WEB',
+    Mobile: 'MOBILE',
+} as const;
+export type LoginCommandClientEnum = typeof LoginCommandClientEnum[keyof typeof LoginCommandClientEnum];
 
 
 /**

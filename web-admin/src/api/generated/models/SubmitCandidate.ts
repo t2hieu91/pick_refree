@@ -93,20 +93,22 @@ export interface SubmitCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SubmitCandidateEventTypeEnum {
-    SubmitResult = 'SUBMIT_RESULT'
-}
+ * @export
+ */
+export const SubmitCandidateEventTypeEnum = {
+    SubmitResult: 'SUBMIT_RESULT',
+} as const;
+export type SubmitCandidateEventTypeEnum = typeof SubmitCandidateEventTypeEnum[keyof typeof SubmitCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum SubmitCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const SubmitCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type SubmitCandidatePayloadVersionEnum = typeof SubmitCandidatePayloadVersionEnum[keyof typeof SubmitCandidatePayloadVersionEnum];
 
 
 /**

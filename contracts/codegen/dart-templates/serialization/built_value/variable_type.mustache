@@ -1,0 +1,1 @@
+{{#isContainer}}{{baseType}}<{{#isMap}}String, {{/isMap}}{{#items}}{{>serialization/built_value/variable_type}}{{/items}}>{{/isContainer}}{{^isContainer}}{{#isBoolean}}bool{{/isBoolean}}{{^isBoolean}}{{{datatypeWithEnum}}}{{/isBoolean}}{{/isContainer}}{{#isNullable}}{{^vendorExtensions.x-is-optional}}?{{/vendorExtensions.x-is-optional}}{{/isNullable}}

@@ -349,6 +349,14 @@ class _$ReplayCandidateSerializer implements PrimitiveSerializer<ReplayCandidate
 }
 
 
+
+
+
+
+
+
+
+
 class ReplayCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'REPLAY_RECORDED')
@@ -362,6 +370,12 @@ class ReplayCandidateEventTypeEnum extends EnumClass {
   static ReplayCandidateEventTypeEnum valueOf(String name) => _$replayCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class ReplayCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class ReplayCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<ReplayCandidatePayloadVersionEnum> get values => _$replayCandidatePayloadVersionEnumValues;
   static ReplayCandidatePayloadVersionEnum valueOf(String name) => _$replayCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

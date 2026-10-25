@@ -349,6 +349,14 @@ class _$UndoCandidateSerializer implements PrimitiveSerializer<UndoCandidate> {
 }
 
 
+
+
+
+
+
+
+
+
 class UndoCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'UNDO_APPLIED')
@@ -362,6 +370,12 @@ class UndoCandidateEventTypeEnum extends EnumClass {
   static UndoCandidateEventTypeEnum valueOf(String name) => _$undoCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class UndoCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class UndoCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<UndoCandidatePayloadVersionEnum> get values => _$undoCandidatePayloadVersionEnumValues;
   static UndoCandidatePayloadVersionEnum valueOf(String name) => _$undoCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

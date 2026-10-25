@@ -37,14 +37,15 @@ export interface ScopeGrant {
     tournamentId: string;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum ScopeGrantRoleEnum {
-    Admin = 'ADMIN',
-    Referee = 'REFEREE'
-}
+ * @export
+ */
+export const ScopeGrantRoleEnum = {
+    Admin: 'ADMIN',
+    Referee: 'REFEREE',
+} as const;
+export type ScopeGrantRoleEnum = typeof ScopeGrantRoleEnum[keyof typeof ScopeGrantRoleEnum];
 
 
 /**

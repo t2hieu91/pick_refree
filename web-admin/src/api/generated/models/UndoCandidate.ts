@@ -93,20 +93,22 @@ export interface UndoCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum UndoCandidateEventTypeEnum {
-    UndoApplied = 'UNDO_APPLIED'
-}
+ * @export
+ */
+export const UndoCandidateEventTypeEnum = {
+    UndoApplied: 'UNDO_APPLIED',
+} as const;
+export type UndoCandidateEventTypeEnum = typeof UndoCandidateEventTypeEnum[keyof typeof UndoCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum UndoCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const UndoCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type UndoCandidatePayloadVersionEnum = typeof UndoCandidatePayloadVersionEnum[keyof typeof UndoCandidatePayloadVersionEnum];
 
 
 /**

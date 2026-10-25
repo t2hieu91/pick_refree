@@ -326,6 +326,7 @@ class _$MatchStateSerializer implements PrimitiveSerializer<MatchState> {
 }
 
 
+
 class MatchStateGamePhaseEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'SETUP')
@@ -344,6 +345,9 @@ class MatchStateGamePhaseEnum extends EnumClass {
   static BuiltSet<MatchStateGamePhaseEnum> get values => _$matchStateGamePhaseEnumValues;
   static MatchStateGamePhaseEnum valueOf(String name) => _$matchStateGamePhaseEnumValueOf(name);
 }
+
+
+
 
 class MatchStateInterruptionEnum extends EnumClass {
 
@@ -366,6 +370,7 @@ class MatchStateInterruptionEnum extends EnumClass {
   static MatchStateInterruptionEnum valueOf(String name) => _$matchStateInterruptionEnumValueOf(name);
 }
 
+
 class MatchStateLifecycleEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'NOT_STARTED')
@@ -383,6 +388,11 @@ class MatchStateLifecycleEnum extends EnumClass {
   static MatchStateLifecycleEnum valueOf(String name) => _$matchStateLifecycleEnumValueOf(name);
 }
 
+
+
+
+
+
 class MatchStateTeamAEndEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'END_A')
@@ -397,4 +407,8 @@ class MatchStateTeamAEndEnum extends EnumClass {
   static BuiltSet<MatchStateTeamAEndEnum> get values => _$matchStateTeamAEndEnumValues;
   static MatchStateTeamAEndEnum valueOf(String name) => _$matchStateTeamAEndEnumValueOf(name);
 }
+
+
+
+
 

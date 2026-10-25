@@ -156,6 +156,9 @@ class _$EndChangePayloadSerializer implements PrimitiveSerializer<EndChangePaylo
 }
 
 
+
+
+
 class EndChangePayloadTeamAEndAfterEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'END_A')
@@ -170,6 +173,7 @@ class EndChangePayloadTeamAEndAfterEnum extends EnumClass {
   static BuiltSet<EndChangePayloadTeamAEndAfterEnum> get values => _$endChangePayloadTeamAEndAfterEnumValues;
   static EndChangePayloadTeamAEndAfterEnum valueOf(String name) => _$endChangePayloadTeamAEndAfterEnumValueOf(name);
 }
+
 
 class EndChangePayloadTeamAEndBeforeEnum extends EnumClass {
 

@@ -17,11 +17,11 @@ part 'logout_response.g.dart';
 @BuiltValue()
 abstract class LogoutResponse implements Built<LogoutResponse, LogoutResponseBuilder> {
   @BuiltValueField(wireName: r'preserve_local_pending_data')
-  LogoutResponsePreserveLocalPendingDataEnum? get preserveLocalPendingData;
+  bool? get preserveLocalPendingData;
   // enum preserveLocalPendingDataEnum {  true,  };
 
   @BuiltValueField(wireName: r'revoked')
-  LogoutResponseRevokedEnum? get revoked;
+  bool? get revoked;
   // enum revokedEnum {  true,  };
 
   LogoutResponse._();
@@ -30,8 +30,8 @@ abstract class LogoutResponse implements Built<LogoutResponse, LogoutResponseBui
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(LogoutResponseBuilder b) => b
-      ..preserveLocalPendingData = LogoutResponsePreserveLocalPendingDataEnum.valueOf(true)
-      ..revoked = LogoutResponseRevokedEnum.valueOf(true);
+      ..preserveLocalPendingData = true
+      ..revoked = true;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<LogoutResponse> get serializer => _$LogoutResponseSerializer();
@@ -53,14 +53,14 @@ class _$LogoutResponseSerializer implements PrimitiveSerializer<LogoutResponse> 
       yield r'preserve_local_pending_data';
       yield serializers.serialize(
         object.preserveLocalPendingData,
-        specifiedType: const FullType(LogoutResponsePreserveLocalPendingDataEnum),
+        specifiedType: const FullType(bool),
       );
     }
     if (object.revoked != null) {
       yield r'revoked';
       yield serializers.serialize(
         object.revoked,
-        specifiedType: const FullType(LogoutResponseRevokedEnum),
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -89,16 +89,16 @@ class _$LogoutResponseSerializer implements PrimitiveSerializer<LogoutResponse> 
         case r'preserve_local_pending_data':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(LogoutResponsePreserveLocalPendingDataEnum),
-          ) as LogoutResponsePreserveLocalPendingDataEnum?;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
           if (valueDes == null) continue;
           result.preserveLocalPendingData = valueDes;
           break;
         case r'revoked':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(LogoutResponseRevokedEnum),
-          ) as LogoutResponseRevokedEnum?;
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
           if (valueDes == null) continue;
           result.revoked = valueDes;
           break;
@@ -131,30 +131,4 @@ class _$LogoutResponseSerializer implements PrimitiveSerializer<LogoutResponse> 
   }
 }
 
-
-class LogoutResponsePreserveLocalPendingDataEnum extends EnumClass {
-
-  @BuiltValueEnumConst(wireName: r'true')
-  static const LogoutResponsePreserveLocalPendingDataEnum true_ = _$logoutResponsePreserveLocalPendingDataEnum_true_;
-
-  static Serializer<LogoutResponsePreserveLocalPendingDataEnum> get serializer => _$logoutResponsePreserveLocalPendingDataEnumSerializer;
-
-  const LogoutResponsePreserveLocalPendingDataEnum._(String name): super(name);
-
-  static BuiltSet<LogoutResponsePreserveLocalPendingDataEnum> get values => _$logoutResponsePreserveLocalPendingDataEnumValues;
-  static LogoutResponsePreserveLocalPendingDataEnum valueOf(String name) => _$logoutResponsePreserveLocalPendingDataEnumValueOf(name);
-}
-
-class LogoutResponseRevokedEnum extends EnumClass {
-
-  @BuiltValueEnumConst(wireName: r'true')
-  static const LogoutResponseRevokedEnum true_ = _$logoutResponseRevokedEnum_true_;
-
-  static Serializer<LogoutResponseRevokedEnum> get serializer => _$logoutResponseRevokedEnumSerializer;
-
-  const LogoutResponseRevokedEnum._(String name): super(name);
-
-  static BuiltSet<LogoutResponseRevokedEnum> get values => _$logoutResponseRevokedEnumValues;
-  static LogoutResponseRevokedEnum valueOf(String name) => _$logoutResponseRevokedEnumValueOf(name);
-}
 

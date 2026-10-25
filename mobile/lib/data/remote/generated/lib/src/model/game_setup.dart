@@ -171,6 +171,11 @@ class _$GameSetupSerializer implements PrimitiveSerializer<GameSetup> {
 }
 
 
+
+
+
+
+
 class GameSetupTeamAEndEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'END_A')

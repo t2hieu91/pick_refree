@@ -300,6 +300,11 @@ class _$UploadCommandSerializer implements PrimitiveSerializer<UploadCommand> {
 }
 
 
+
+
+
+
+
 class UploadCommandContractVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -312,4 +317,12 @@ class UploadCommandContractVersionEnum extends EnumClass {
   static BuiltSet<UploadCommandContractVersionEnum> get values => _$uploadCommandContractVersionEnumValues;
   static UploadCommandContractVersionEnum valueOf(String name) => _$uploadCommandContractVersionEnumValueOf(name);
 }
+
+
+
+
+
+
+
+
 

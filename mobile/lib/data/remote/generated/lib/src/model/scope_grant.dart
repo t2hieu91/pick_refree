@@ -157,6 +157,9 @@ class _$ScopeGrantSerializer implements PrimitiveSerializer<ScopeGrant> {
 }
 
 
+
+
+
 class ScopeGrantRoleEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'ADMIN')
@@ -171,4 +174,5 @@ class ScopeGrantRoleEnum extends EnumClass {
   static BuiltSet<ScopeGrantRoleEnum> get values => _$scopeGrantRoleEnumValues;
   static ScopeGrantRoleEnum valueOf(String name) => _$scopeGrantRoleEnumValueOf(name);
 }
+
 

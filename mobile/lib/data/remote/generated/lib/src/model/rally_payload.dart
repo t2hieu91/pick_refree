@@ -105,3 +105,4 @@ class _$RallyPayloadSerializer implements PrimitiveSerializer<RallyPayload> {
 }
 
 
+

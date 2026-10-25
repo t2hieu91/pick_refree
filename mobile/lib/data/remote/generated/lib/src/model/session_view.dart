@@ -206,6 +206,9 @@ class _$SessionViewSerializer implements PrimitiveSerializer<SessionView> {
 }
 
 
+
+
+
 class SessionViewClientEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'WEB')
@@ -220,4 +223,8 @@ class SessionViewClientEnum extends EnumClass {
   static BuiltSet<SessionViewClientEnum> get values => _$sessionViewClientEnumValues;
   static SessionViewClientEnum valueOf(String name) => _$sessionViewClientEnumValueOf(name);
 }
+
+
+
+
 

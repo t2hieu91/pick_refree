@@ -1,0 +1,30 @@
+const vi = {
+  app: {title: 'Pickle Referee', description: 'Điều hành giải pickleball'},
+  language: {
+    label: 'Ngôn ngữ', vi: 'Tiếng Việt', en: 'English',
+    notSaved: 'Chưa lưu được lựa chọn ngôn ngữ. Lựa chọn vẫn dùng được trong phiên này.',
+  },
+  errors: {
+    unknown: 'Không thể hoàn thành yêu cầu. Vui lòng thử lại.',
+    reference: 'Mã tham chiếu: {{id}}',
+    AUTH_REQUIRED: 'Vui lòng đăng nhập lại. Dữ liệu chưa gửi vẫn được giữ nguyên.',
+    FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.',
+    VALIDATION_FAILED: 'Dữ liệu chưa hợp lệ. Vui lòng kiểm tra lại.',
+    REVISION_CONFLICT: 'Dữ liệu đã thay đổi. Vui lòng tải lại để đối chiếu.',
+    POLICY_NOT_CONFIGURED: 'Chưa cấu hình đủ quy định cho thao tác này.',
+    MATCH_NOT_OFFLINE_READY: 'Trận chưa đủ điều kiện để chấm ngoại tuyến.',
+    OWNERSHIP_REVOKED: 'Quyền ghi đã bị thu hồi. Giữ dữ liệu chưa gửi để đối soát.',
+    MISSING_SEQUENCE: 'Lịch sử đang thiếu thao tác. Cần đối soát trước khi tiếp tục.',
+    EVENT_ID_PAYLOAD_MISMATCH: 'Nội dung thao tác không khớp với mã đã ghi nhận.',
+    INVALID_TRANSITION: 'Không thể thực hiện thao tác ở trạng thái hiện tại.',
+    UNSUPPORTED_VERSION: 'Phiên bản dữ liệu chưa được hỗ trợ.',
+    DEPENDENCY_LOCKED: 'Dữ liệu liên quan đang được bảo vệ. Cần xử lý theo quy trình.',
+    RECOVERY_RECONCILIATION_REQUIRED: 'Cần đối soát dữ liệu sau khi máy chủ được khôi phục.',
+    REANCHOR_REQUIRED: 'Cần đối chiếu lại mốc đồng bộ trước khi gửi tiếp.',
+    LOG_SEALED: 'Lịch sử chấm đã được chốt. Cần dùng quy trình điều chỉnh có quyền.',
+    IDEMPOTENCY_KEY_REUSED: 'Mã yêu cầu đã được dùng cho một nội dung khác.',
+    IMPACT_PREVIEW_STALE: 'Dữ liệu đã thay đổi. Cần xem lại tác động trước khi áp dụng.',
+    RESET_REQUIRED: 'Cần tải lại dữ liệu hiển thị từ máy chủ.',
+  },
+} as const;
+export default vi;

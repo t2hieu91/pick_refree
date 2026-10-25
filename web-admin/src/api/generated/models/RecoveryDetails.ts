@@ -29,13 +29,14 @@ export interface RecoveryDetails {
     kind: RecoveryDetailsKindEnum;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum RecoveryDetailsKindEnum {
-    Recovery = 'RECOVERY'
-}
+ * @export
+ */
+export const RecoveryDetailsKindEnum = {
+    Recovery: 'RECOVERY',
+} as const;
+export type RecoveryDetailsKindEnum = typeof RecoveryDetailsKindEnum[keyof typeof RecoveryDetailsKindEnum];
 
 
 /**

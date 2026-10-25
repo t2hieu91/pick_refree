@@ -217,3 +217,11 @@ class _$AcceptedReceiptSerializer implements PrimitiveSerializer<AcceptedReceipt
 }
 
 
+
+
+
+
+
+
+
+

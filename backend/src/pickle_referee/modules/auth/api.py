@@ -22,6 +22,17 @@ cookie_security = APIKeyCookie(name=COOKIE, auto_error=False)
 bearer_security = HTTPBearer(auto_error=False)
 
 
+def get_auth_service(request: Request) -> AuthService:
+    """Public HTTP wiring dependency for protected feature routes."""
+    return request.app.state.auth_runtime()[0]
+
+
+def current_principal(request: Request, cookie=Depends(cookie_security),
+                      bearer=Depends(bearer_security)) -> Principal:
+    """Authenticate transport; callers must also authorize the requested object."""
+    return request.app.state.auth_resolve_principal(request, cookie, bearer)
+
+
 @dataclass(frozen=True)
 class AuthTransport:
     origins: tuple[str, ...]
@@ -81,7 +92,7 @@ def install(app, service: AuthService | None = None, transport: AuthTransport | 
         if config.secure_cookie and request.url.scheme != "https":
             raise AuthFailure(403, "FORBIDDEN")
 
-    def principal(request: Request, cookie=Depends(cookie_security), bearer=Depends(bearer_security)) -> Principal:
+    def principal(request: Request, cookie, bearer) -> Principal:
         auth, config = runtime()
         origin(request, config, required=False)
         if cookie and bearer:
@@ -103,6 +114,9 @@ def install(app, service: AuthService | None = None, transport: AuthTransport | 
             if not token.isascii() or not hmac.compare_digest(token, current.csrf or ""):
                 raise AuthFailure(403, "FORBIDDEN")
         return current
+
+    app.state.auth_runtime = runtime
+    app.state.auth_resolve_principal = principal
 
     def error_response(status: int, code: str) -> JSONResponse:
         body = ApiError(contract_version="1", code=ErrorCode(code),
@@ -147,11 +161,11 @@ def install(app, service: AuthService | None = None, transport: AuthTransport | 
         return auth.refresh(command.refresh_token, command.device_id)
 
     @router.get("/me", response_model=SessionView, operation_id="auth_me")
-    def me(current: Principal = Depends(principal)):
+    def me(current: Principal = Depends(current_principal)):
         return runtime()[0].me(current)
 
     @router.post("/logout", response_model=LogoutResponse, operation_id="auth_logout")
-    def logout(response: Response, current: Principal = Depends(principal)):
+    def logout(response: Response, current: Principal = Depends(current_principal)):
         runtime()[0].logout(current)
         if current.client == "WEB":
             response.delete_cookie(COOKIE, path="/api/v1", httponly=True,
@@ -159,7 +173,7 @@ def install(app, service: AuthService | None = None, transport: AuthTransport | 
         return LogoutResponse()
 
     @router.delete("/devices/{device_id}", response_model=LogoutResponse, operation_id="auth_revoke_device")
-    def revoke_device(device_id: UUID, current: Principal = Depends(principal)):
+    def revoke_device(device_id: UUID, current: Principal = Depends(current_principal)):
         runtime()[0].revoke_device(current, device_id)
         return LogoutResponse()
 

@@ -291,6 +291,14 @@ class _$CandidatesInnerSerializer implements PrimitiveSerializer<CandidatesInner
 }
 
 
+
+
+
+
+
+
+
+
 class CandidatesInnerEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'SUBMIT_RESULT')
@@ -304,6 +312,12 @@ class CandidatesInnerEventTypeEnum extends EnumClass {
   static CandidatesInnerEventTypeEnum valueOf(String name) => _$candidatesInnerEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class CandidatesInnerPayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -316,4 +330,6 @@ class CandidatesInnerPayloadVersionEnum extends EnumClass {
   static BuiltSet<CandidatesInnerPayloadVersionEnum> get values => _$candidatesInnerPayloadVersionEnumValues;
   static CandidatesInnerPayloadVersionEnum valueOf(String name) => _$candidatesInnerPayloadVersionEnumValueOf(name);
 }
+
+
 

@@ -349,6 +349,14 @@ class _$PauseEndCandidateSerializer implements PrimitiveSerializer<PauseEndCandi
 }
 
 
+
+
+
+
+
+
+
+
 class PauseEndCandidateEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'PAUSE_ENDED')
@@ -362,6 +370,12 @@ class PauseEndCandidateEventTypeEnum extends EnumClass {
   static PauseEndCandidateEventTypeEnum valueOf(String name) => _$pauseEndCandidateEventTypeEnumValueOf(name);
 }
 
+
+
+
+
+
+
 class PauseEndCandidatePayloadVersionEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'1')
@@ -374,4 +388,6 @@ class PauseEndCandidatePayloadVersionEnum extends EnumClass {
   static BuiltSet<PauseEndCandidatePayloadVersionEnum> get values => _$pauseEndCandidatePayloadVersionEnumValues;
   static PauseEndCandidatePayloadVersionEnum valueOf(String name) => _$pauseEndCandidatePayloadVersionEnumValueOf(name);
 }
+
+
 

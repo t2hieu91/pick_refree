@@ -1,17 +1,19 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision211 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
+Nguồn: docs/task-status.json revision217 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
 T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ kiểm chứng toolchain Android ở lần nghiệm thu cũ và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 đã VERIFIED: khung ba ứng dụng, backend smoke/Web build/Dart analyze đạt; Android chưa kiểm chứng theo yêu cầu. T-07 đã VERIFIED phần tài liệu thuật ngữ/trạng thái/ownership/locking; T-06 đã VERIFIED phần hướng dẫn kiểm tra có sẵn trong README. T-08 đã VERIFIED contract nền/export/client-generation proof; chưa có business handlers hoặc Android proof. T-09 đã VERIFIED definition3 golden data1ván Side-out first-to-cap11/15/21 theo quyết định mới, không cách2; success workflows còn OPEN giữ gate. Người dùng mới xác nhận Android app chạy được trên máy ảo (user-reported launch). T-10 đã VERIFIED schema/primitives bằng PostgreSQL test thật; test cluster đã dừng, không dùng DB giải thật. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
+T-11 đã VERIFIED phạm vi backend auth/session/device/scoped RBAC/admin bootstrap và contract lưu trữ Mobile; kiểm chứng PostgreSQL/HTTP/đồng thời/restart và biên dịch client đạt. Chưa tích hợp OS secure storage/Android auth/UI; OPEN vẫn giữ nguyên.
+
+T-12 đã VERIFIED nền tảng Web vi/en, ghi nhớ lựa chọn, lỗi và định dạng; typecheck/build, compiler key/placeholder và kiểm tra trình duyệt đạt. Chưa thay UI nghiệp vụ hoặc Mobile.
+
 Quy trình mới: không unit test/checker mới/review độc lập; SDK/runtime/thư viện nặng tải thủ công; kiểm tra theo rủi ro, dùng bằng chứng còn hiệu lực và checkpoint ở mốc có ý nghĩa. Chi tiết ở plan mục 8/15–18; không lặp thêm quy trình tại đây.
 
-Tổng 53 task gốc chưa hoàn thành.
+Tổng 51 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-11 | Chờ cho phép tiếp tục sau lỗi truy vấn kiểm chứng; chưa nghiệm thu | Local auth/session/device binding/scoped RBAC/admin bootstrap |
-| T-12 | Chưa bắt đầu | Web i18n vi/en, locale preference, errors/formatting adapters |
 | T-13 | Chưa bắt đầu | Flutter l10n vi/en, local preference |
 | T-14 | Chưa bắt đầu | CRUD giải/division/court, config versions/lifecycle |
 | T-15 | Chưa bắt đầu | Player/TeamRegistration, doubles validation/duplicate warnings |

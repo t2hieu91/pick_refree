@@ -93,20 +93,22 @@ export interface StartCandidate {
     writerEpoch: number;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum StartCandidateEventTypeEnum {
-    GameStarted = 'GAME_STARTED'
-}
+ * @export
+ */
+export const StartCandidateEventTypeEnum = {
+    GameStarted: 'GAME_STARTED',
+} as const;
+export type StartCandidateEventTypeEnum = typeof StartCandidateEventTypeEnum[keyof typeof StartCandidateEventTypeEnum];
+
 /**
-* @export
-* @enum {string}
-*/
-export enum StartCandidatePayloadVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const StartCandidatePayloadVersionEnum = {
+    _1: '1',
+} as const;
+export type StartCandidatePayloadVersionEnum = typeof StartCandidatePayloadVersionEnum[keyof typeof StartCandidatePayloadVersionEnum];
 
 
 /**

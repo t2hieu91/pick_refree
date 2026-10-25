@@ -70,13 +70,14 @@ export interface UploadResponse {
     processingStatus: ProcessingStatus;
 }
 
+
 /**
-* @export
-* @enum {string}
-*/
-export enum UploadResponseContractVersionEnum {
-    _1 = '1'
-}
+ * @export
+ */
+export const UploadResponseContractVersionEnum = {
+    _1: '1',
+} as const;
+export type UploadResponseContractVersionEnum = typeof UploadResponseContractVersionEnum[keyof typeof UploadResponseContractVersionEnum];
 
 
 /**

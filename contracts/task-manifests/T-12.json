@@ -1,0 +1,56 @@
+{
+  "task_id": "T-12",
+  "definition_revision": 1,
+  "objective": "Web bundled vi/en resources, default/persisted locale, safe API-error and locale/timezone formatting adapters",
+  "authority": "Human: Làm task tiếp theo; T-12 is next ready plan task",
+  "depends_on": [
+    "T-06",
+    "T-08"
+  ],
+  "requirement_refs": [
+    "I18N-01..08 (Web foundation scope)",
+    "AC-30/32 (Web shell scope)",
+    "plan6.2/9 T-12/13.7/16.3",
+    "docs/glossary.md",
+    "T-08 ApiError/T-11 auth contract"
+  ],
+  "allowed_files": [
+    "web-admin/src/i18n/**",
+    "web-admin/src/app/App.tsx",
+    "web-admin/src/features/dashboard/Dashboard.tsx",
+    "web-admin/src/api/adapters/errors.ts",
+    "web-admin/README.md",
+    "contracts/task-manifests/T-12.json",
+    "docs/verification/T-12.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t12/**"
+  ],
+  "protected": [
+    "all pre-existing T-11 completion changes",
+    "applied migrations/contracts/golden fixtures",
+    "dependency manifests and locks",
+    "mobile and user VSCode/Flutter/Java changes",
+    "plan/requirements/OPEN decisions"
+  ],
+  "open_gates": [],
+  "risk": "Presentation and local preference, plus safe error-code display; does not change auth/domain state. Existing TypeScript key/placeholder constraints, build, focused locale/resource/error/Intl smoke and browser shell checks. No database/full scoring suite needed.",
+  "technical_choices": "Existing pinned i18next/react-i18next; bundled TS const resources for typed keys/interpolation contracts; localStorage stores only locale. No navigator language detection, CDN/plugin/download. Locale switching leaves root/query client/cache identity intact. Intl date formatter requires explicit tournament timezone; invalid data is not silently coerced.",
+  "checks": [
+    "Existing npm typecheck/build with cached dependencies",
+    "TS resource key/placeholder/type constraints and focused inline resource/error/formatter scenarios",
+    "Browser defaultvi, switchen/reload persistence, invalid preference fallback and vi/en shell/Unicode behavior where available",
+    "Final changed-file scope and preserve current user/T-11 changes"
+  ],
+  "done": "Web foundation and adapters implemented, required focused checks pass, honest future UI/Android/OPEN09 layout limits and actual evidence recorded; owned server stopped; no next task/commit/push/shutdown",
+  "resume": "Stop on missing decision/download or failed issue handling; no new unit test/checker/framework/reviewer",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-12.md",
+    "completed_at_utc": "2026-10-25T00:55:40.268861Z",
+    "authority_note": "Human explicitly approved remaining key/placeholder verification with existing CLI after unsupported compiler API",
+    "limits": "Current Web foundation only; future business layouts/Mobile/OPEN09 and browser-process restart not claimed; no commit/push/shutdown/next task"
+  }
+}
