@@ -5,6 +5,7 @@ lib/pickle_referee_api.dart
 lib/src/api.dart
 lib/src/api/auth_api.dart
 lib/src/api/system_api.dart
+lib/src/api/tournaments_api.dart
 lib/src/api_util.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
@@ -16,9 +17,21 @@ lib/src/model/accepted_receipt.dart
 lib/src/model/api_error.dart
 lib/src/model/api_error_details.dart
 lib/src/model/candidates_inner.dart
+lib/src/model/command.dart
+lib/src/model/config_apply_command.dart
+lib/src/model/config_preview_command.dart
+lib/src/model/config_preview_view.dart
+lib/src/model/config_version_view.dart
 lib/src/model/correction_candidate.dart
 lib/src/model/correction_payload.dart
+lib/src/model/court_create.dart
+lib/src/model/court_metadata_view.dart
+lib/src/model/court_update.dart
+lib/src/model/court_view.dart
 lib/src/model/date.dart
+lib/src/model/division_create.dart
+lib/src/model/division_update.dart
+lib/src/model/division_view.dart
 lib/src/model/end_change_candidate.dart
 lib/src/model/end_change_payload.dart
 lib/src/model/error_code.dart
@@ -26,6 +39,7 @@ lib/src/model/execution_head.dart
 lib/src/model/game_score.dart
 lib/src/model/game_setup.dart
 lib/src/model/health_response.dart
+lib/src/model/lifecycle_command.dart
 lib/src/model/login_command.dart
 lib/src/model/login_response.dart
 lib/src/model/logout_response.dart
@@ -41,6 +55,7 @@ lib/src/model/recovery_details.dart
 lib/src/model/refresh_command.dart
 lib/src/model/replay_candidate.dart
 lib/src/model/revision_details.dart
+lib/src/model/rule_profile_view.dart
 lib/src/model/scope_grant.dart
 lib/src/model/sequence_details.dart
 lib/src/model/session_view.dart
@@ -53,6 +68,9 @@ lib/src/model/timeout_end_candidate.dart
 lib/src/model/timeout_start_candidate.dart
 lib/src/model/timeout_start_payload.dart
 lib/src/model/timer_end_payload.dart
+lib/src/model/tournament_create.dart
+lib/src/model/tournament_update.dart
+lib/src/model/tournament_view.dart
 lib/src/model/transition_details.dart
 lib/src/model/undo_candidate.dart
 lib/src/model/undo_payload.dart

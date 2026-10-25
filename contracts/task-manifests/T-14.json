@@ -1,0 +1,72 @@
+{
+  "task_id": "T-14",
+  "definition_revision": 1,
+  "objective": "Scoped backend Tournament/Division/Court CRUD, immutable approved config versions and lifecycle; RUNNING field-level changes preserve frozen snapshots",
+  "authority": "Human explicitly requested T-13 then T-14 after commit/push; T-13 scoped foundation now verified, T-10/T-11 dependencies verified",
+  "depends_on": [
+    "T-10",
+    "T-11"
+  ],
+  "requirement_refs": [
+    "ADM-01..05",
+    "DATA-03",
+    "OPS-01/08",
+    "AC-01",
+    "plan4/9 T-14/12.A-D",
+    "docs/ownership-locking.md",
+    "T09 first-to-cap decision/profiles",
+    "T11 auth public guard contract"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/modules/tournaments/**",
+    "backend/src/pickle_referee/modules/auth/application.py",
+    "backend/src/pickle_referee/bootstrap/__init__.py",
+    "backend/migrations/versions/0005_tournaments.py",
+    "backend/README.md",
+    "contracts/api/openapi.json",
+    "contracts/api/tournaments.md",
+    "contracts/task-manifests/T-14.json",
+    "web-admin/src/api/generated/**",
+    "mobile/lib/data/remote/generated/**",
+    "docs/verification/T-14.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t14/**",
+    "contracts/api/README.md"
+  ],
+  "protected": [
+    "all applied0001..0004 migration bytes",
+    "scoring/event contracts and golden fixtures/decisions",
+    "all T13 and user Flutter/VSCode/Java changes",
+    "SDK/system/live DB/service/config/dependency locks",
+    "plan/requirements/OPEN",
+    "0005_tournaments is now applied/immutable; fixes require another authorized forward revision"
+  ],
+  "open_gates": [],
+  "risk": "High: scoped authorization, migrations, revision/idempotency/audit/journal, configuration snapshot invariants. Existing real PostgreSQL + ASGI HTTP/concurrency/rollback/upgrade evidence required; generate/typecheck direct clients only.",
+  "technical_choices": [
+    "Use synchronous T10 mutation and T11 public authentication/authorization; no auth/UI-only bypass. Full tournament ADMIN can create an explicitly new tournament with an explicit scoped creator grant through Auth application interface; it never grants access to other existing tournaments. Division/match grants cannot create tournaments or manage shared courts. This implements P0 Admin creates tournaments from requirement section3, no system Super Admin.",
+    "Metadata uses expected row revision/command UUID/reason, audit and journal/receipt same transaction; per-actor command ID replay is authenticated and payload-bound. CRUD deletion archives without cascading history; active usage blocks archival.",
+    "Approved rule profiles only from T09 active first-to-cap11/15/21, no business defaults. Immutable config version history; preview/apply binds actor/payload/current source fingerprint and preserves all frozen manifests, accepted events and snapshots; never updates match scores/ownership.",
+    "Lifecycle moves forward DRAFT/PREPARING/RUNNING/COMPLETED, no automatic reopen; completed transition cannot bypass active/unconfirmed match or reservation state. Metadata edits allowed in RUNNING; structural dependencies checked per object. Court availability reflects actual active execution reservation, not planned schedule or heartbeat.",
+    "New forward0005 migration only; isolated synthetic PostgreSQL cluster .tools/t14 loopback port56127, no live service mutation. No business Web UI (T50), scheduling/assignment/checkout/result/correction handler or OPEN closure.",
+    "Court mutations return metadata-only row revisions; GET/list availability is a separate single-statement MVCC observation with scope stream/cursor, not mislabeled as metadata revision. Creator grant audit includes authority scope/role/device context."
+  ],
+  "checks": [
+    "Clean and upgrade migration preserving old metadata/config/history; applied hashes immutable",
+    "ASGI + actual PostgreSQL CRUD, scope isolation, forged parameters, CSRF inherited, revisions/idempotent replay/mismatch, rollback and concurrent commands",
+    "RUNNING metadata and unrelated divisions editable; preview stale/recheck, approved config versions, frozen manifest/event/snapshot hashes unchanged",
+    "Court active reservation archival guard and scope, atomic journal/outbox/audit/receipt; no cascade delete history",
+    "Export/generate via existing JAR/caches, TS typecheck and Dart standalone serializer build/analyze; no SDK download/upgrade/unit tests/checker/reviewer"
+  ],
+  "done": "Required scoped backend/DB/security/config/migration and direct-consumer evidence passes; owned test processes stopped; record actual skips; no T15 or publication/shutdown unless requested",
+  "resume": "Stop on required decision/download or failed issue handling; do not edit applied migration/fixture to pass",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-14.md",
+    "completed_at_utc": "2026-10-25T02:03:35.976244Z",
+    "limits": "Backend management scope only; no Web business forms, native Android/LAN/recovery/scoring/assignment/checkout/result implementation; no live DB migration or publication/shutdown"
+  }
+}

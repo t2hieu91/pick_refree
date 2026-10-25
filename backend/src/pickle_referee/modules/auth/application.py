@@ -234,6 +234,33 @@ class AuthService:
                 return
         raise AuthFailure(403, "FORBIDDEN")
 
+    def management_scope_ids(self, db: Session, principal: Principal) -> tuple[UUID, ...]:
+        """Full tournament Admin scopes only, never an unscoped system role."""
+        self._validate_principal(db, principal, lock=True)
+        return tuple(db.execute(text("""SELECT tournament_id FROM auth_roles
+            WHERE user_id=:id AND role='ADMIN' AND division_id IS NULL AND match_id IS NULL
+              AND revoked_at IS NULL ORDER BY tournament_id FOR SHARE"""),
+            {"id": principal.actor_id}).scalars())
+
+    def grant_created_tournament(self, db: Session, principal: Principal,
+                                 authority: UUID, tournament: UUID) -> UUID:
+        """P0 Admin creates a new scope; this never grants access to an existing scope.
+
+        Called only in the creator's domain transaction, with both scope journals
+        locked, after inserting the new DRAFT tournament. Auth owns the role row;
+        the caller records the role change/audit in that same transaction.
+        """
+        self.authorize(db, principal, authority, capability="MANAGE")
+        row = db.execute(text("SELECT lifecycle,row_revision FROM tournaments WHERE id=:id"),
+                         {"id": tournament}).one_or_none()
+        if (row is None or tournament == authority or row.lifecycle != "DRAFT" or row.row_revision != 1
+                or db.execute(text("SELECT id FROM auth_roles WHERE tournament_id=:id"), {"id": tournament}).first()):
+            raise AuthFailure(403, "FORBIDDEN")
+        role = uuid4()
+        db.execute(text("INSERT INTO auth_roles(id,user_id,tournament_id,role) VALUES (:id,:user,:t,'ADMIN')"),
+                   {"id": role, "user": principal.actor_id, "t": tournament})
+        return role
+
 
 def bootstrap_admin(sessions: sessionmaker[Session], username: str, password: str,
                     tournament: UUID, *, name: str | None = None, timezone: str | None = None) -> UUID:

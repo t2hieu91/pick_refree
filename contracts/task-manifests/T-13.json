@@ -1,0 +1,56 @@
+{
+  "task_id": "T-13",
+  "definition_revision": 1,
+  "objective": "Flutter native bundled vi/en gen-l10n resources and device-local locale preference; stable app identity on locale change",
+  "authority": "Human: commit/push then start T-13 and T-14; first commit/push6d17337 confirmed on origin/master",
+  "depends_on": [
+    "T-06",
+    "T-08"
+  ],
+  "requirement_refs": [
+    "I18N-01..08",
+    "AC-30..32 (foundation scope)",
+    "plan6.2/9 T-13/13.7/16.3"
+  ],
+  "allowed_files": [
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/l10n.yaml",
+    "mobile/lib/l10n/**",
+    "mobile/lib/core/locale/**",
+    "mobile/lib/app/app.dart",
+    "mobile/lib/main.dart",
+    "mobile/README.md",
+    "contracts/task-manifests/T-13.json",
+    "docs/verification/T-13.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t13/**"
+  ],
+  "protected": [
+    "all existing user analysis_options/VSCode/Android Java changes",
+    "Android Gradle/project config and native source",
+    "API/generated remote library/contracts/golden/migrations",
+    "plan/requirements/OPEN",
+    "installed SDK/system configuration"
+  ],
+  "open_gates": [],
+  "technical_choices": "Flutter SDK gen-l10n ARB resources, explicit vi default, existing cached shared_preferences2.5.5 pinned and restored offline only. Preference is not secret/scoring data. Flutter ChangeNotifier for locale-only presentation, stable MaterialApp/root identity; no Riverpod/Drift/domain/queue feature added. Direct Dart pub offline with FLUTTER_ROOT avoids Flutter pub post-processing of existing user Android registrants. No package/platform upgrades or online fallback.",
+  "risk": "Local UI/preference; existing generator/formatter/analyzer and scoped resource inspection. Native Android verification remains explicitly unverified per existing user instruction; no real scoring-state/target-device layout claim.",
+  "checks": [
+    "Offline restore only from already cached packages; generator keys/placeholders and missing translations",
+    "Existing Dart format/analyze on changed foundation and generated localizations, preserve user/remote generated files",
+    "Source review stable locale switching, fallback on read/write failure and UTF8 resource parity",
+    "Report native preference/device integration limits rather than inventing emulator proof; no new unit tests/checker/reviewer"
+  ],
+  "done": "Scoped foundation implemented with generated bundled resources/persisted preference API and appropriate actual checks; explicit Android/layout/domain limits; no next task beyond authorized T-14",
+  "resume": "Stop on missing cached dependency/download/mandatory decision or failed issue handling; do not skip a blocker to another task",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-13.md",
+    "completed_at_utc": "2026-10-25T01:17:02.049698Z",
+    "limits": "Android build/plugin/native restart/real scoring state/target-device layout explicitly unverified; existing instruction retained"
+  }
+}

@@ -1,9 +1,10 @@
 # Handoff
 
-- generated_from_state_revision: 217
-- last_transition_id: EVT-T12-20261025-217
-- T-12 VERIFIED definition1: Web defaultvi/persisteden selector, typed bundled vi/en key/placeholder contracts, safe18-code API error display and explicit-timezone Intl formatting. docs/verification/T-12.md and web-admin/README.md record scope/evidence/limits.
-- Existing npm typecheck/build, focused resource/storage/error/Intl checks, CLI compiler positive/negative inputs and actual browser reload/closed-tab reopen persistence passed. Screenshot .tools/t12/web-en.png. Failed verification assumptions and human-approved CLI correction retained.
-- OWNED PREVIEW STOPPED port56126; temporary tabs closed; .tools/t12/runtime.json. No backend/PostgreSQL opened, no download/upgrade/unit tests/checker/reviewer/OPEN change.
-- T-11 remains VERIFIED and its completion changes remain uncommitted alongside T-12; existing user Flutter analysis_options/.vscode/Java changes preserved. No commit/push/shutdown or T-13 started. Await human instruction.
-- Future functional/target-device layouts and Mobile localization/storage require their own tasks; no full-system/offline-score/Android claim.
+- generated_from_state_revision: 222
+- last_transition_id: EVT-T14-20261025-222
+- T-13 VERIFIED scoped Flutter vi/en/preference foundation;manual gen-l10n/all8keys/typed placeholder/no untranslated + changed app analyzer passed.Native Android/plugin/cold-restart/device/queue proof unrun per existing instruction.
+- T-14 VERIFIED definition1 backend Tournament/Division/Court CRUD/config versions/preview/lifecycle,scoped Auth creator grants,idempotency/audit/journal/outbox. docs/verification/T-14.md and contracts/api/tournaments.md are current evidence/contract.
+- Real PostgreSQL clean+upgrade,scope/RUNNING/frozen-history,concurrent revision/idempotency/resource,DB guards,CSRF,deferred commit rollback and TS actual DTO roundtrip passed.TS compile and standalone Dart build/analyze passed;Dart0errors/11generated warnings.
+- Applied0001..0005 immutable;old data/golden/event/OPEN unchanged.NewCourt mutation metadata revision is separate from GET/list availability stream/cursor.No live DB migrated,Web business forms remain T-50.
+- OWNED T14 CLUSTER STOPPED .tools/t14/runtime.json port56127,main PostgreSQL service Running.Test fault trigger removed;do not blindly reinit/migrate/seed.
+- Initial requested commit/push T11/T12 completed6d17337.T13/T14 completion remains local/uncommitted.Preserve user analysis_options/.vscode/Android Java (fingerprints unchanged).No further task/commit/push/shutdown authorized by this run;await user.

@@ -9,7 +9,7 @@ Source: `backend/src/pickle_referee/shared/contracts/`. `openapi.json` and `../e
 | GET `/health`, operationId `get_health` | Implemented | Public process liveness, HealthResponse; no database/schema/readiness claim. |
 | POST `/api/v1/matches/{match_id}/events:upload` | Reserved contract; no running route | UploadCommand → UploadResponse; ApiError for failure. Future handler checks session, scoped permission, registered device, actor binding, manifest/grant, generation, epoch, head and sequence. The path match_id must equal body match_id. Duplicate/receipt access is authenticated before any information is returned. |
 
-Reserved upload is documented here, not published as an executable OpenAPI path. The export includes its DTO components so both clients share exact types now; the generated HTTP API currently contains health only. T-24 implements the upload handler/transaction, T-11 authentication, T-23/26/27 grant/handover. Do not enable a fake handler, accept unvalidated scores or infer authority from model construction.
+Reserved upload is documented here, not published as an executable OpenAPI path. The export includes its DTO components so both clients share exact types now; the current generated HTTP API also includes the implemented [T-11 auth](auth.md) and [T-14 management](tournaments.md) routes; reserved upload still has no handler. T-24 implements the upload handler/transaction, T-11 authentication, T-23/26/27 grant/handover. Do not enable a fake handler, accept unvalidated scores or infer authority from model construction.
 
 Other route families in plan§5.2 are design inventory. Their feature task must finalize DTO/path changes through the same typed source/export/regeneration workflow before using them; T-08 does not claim all future CRUD/auth/result handlers or workflows exist.
 
@@ -34,6 +34,6 @@ Other route families in plan§5.2 are design inventory. Their feature task must 
 
 RESET_REQUIRED belongs to realtime recovery, not scoring ACK. Known duplicate processing may return historical receipts plus a current conflict/recovery status as plan§11.4/11.5 requires; a single HTTP status never replaces per-event receipt interpretation. Existing unimplemented paths still return FastAPI404; this document does not claim the future ApiError handler is already installed.
 
-OPEN-02..07/13..16 remain open. A schema enum/nullable field does not supply a default format, confirmation/Undo/forced-handover authority, offline expiry, branch policy or retention decision. No field enables those workflows by itself.
+OPEN-02/03 now use the human-approved T-09 first-to-cap definitions; unresolved OPEN-04..07/13..16 keep their gates. A schema enum/nullable field does not supply a default format, confirmation/Undo/forced-handover authority, offline expiry, branch policy or retention decision. No field enables those workflows by itself.
 
 Export and client regeneration: [codegen instructions](../codegen/README.md). Owners/state/locks: [T-07 specification](../../docs/ownership-locking.md), [state matrix](../../docs/state-transitions.md). Runtime/compatibility scope: [T-08 evidence](../../docs/verification/T-08.md).

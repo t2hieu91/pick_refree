@@ -13,10 +13,29 @@ Serializers _$serializers =
           ..add(ApiErrorContractVersionEnum.serializer)
           ..add(ApiErrorDetails.serializer)
           ..add(CandidatesInner.serializer)
+          ..add(Command.serializer)
+          ..add(ConfigApplyCommand.serializer)
+          ..add(ConfigApplyCommandRuleProfileIdEnum.serializer)
+          ..add(ConfigPreviewCommand.serializer)
+          ..add(ConfigPreviewCommandRuleProfileIdEnum.serializer)
+          ..add(ConfigPreviewView.serializer)
+          ..add(ConfigPreviewViewRuleProfileIdEnum.serializer)
+          ..add(ConfigVersionView.serializer)
+          ..add(ConfigVersionViewRuleProfileIdEnum.serializer)
+          ..add(ConfigVersionViewSource_Enum.serializer)
           ..add(CorrectionCandidate.serializer)
           ..add(CorrectionCandidateEventTypeEnum.serializer)
           ..add(CorrectionCandidatePayloadVersionEnum.serializer)
           ..add(CorrectionPayload.serializer)
+          ..add(CourtCreate.serializer)
+          ..add(CourtMetadataView.serializer)
+          ..add(CourtUpdate.serializer)
+          ..add(CourtView.serializer)
+          ..add(CourtViewAvailabilityEnum.serializer)
+          ..add(DivisionCreate.serializer)
+          ..add(DivisionUpdate.serializer)
+          ..add(DivisionView.serializer)
+          ..add(DivisionViewRuleProfileIdEnum.serializer)
           ..add(EndChangeCandidate.serializer)
           ..add(EndChangeCandidateEventTypeEnum.serializer)
           ..add(EndChangeCandidatePayloadVersionEnum.serializer)
@@ -31,6 +50,8 @@ Serializers _$serializers =
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
           ..add(HealthResponseStatusEnum.serializer)
+          ..add(LifecycleCommand.serializer)
+          ..add(LifecycleCommandLifecycleEnum.serializer)
           ..add(LoginCommand.serializer)
           ..add(LoginCommandClientEnum.serializer)
           ..add(LoginResponse.serializer)
@@ -62,6 +83,8 @@ Serializers _$serializers =
           ..add(ReplayCandidatePayloadVersionEnum.serializer)
           ..add(RevisionDetails.serializer)
           ..add(RevisionDetailsKindEnum.serializer)
+          ..add(RuleProfileView.serializer)
+          ..add(RuleProfileViewRuleProfileIdEnum.serializer)
           ..add(ScopeGrant.serializer)
           ..add(ScopeGrantRoleEnum.serializer)
           ..add(SequenceDetails.serializer)
@@ -87,6 +110,10 @@ Serializers _$serializers =
           ..add(TimeoutStartCandidatePayloadVersionEnum.serializer)
           ..add(TimeoutStartPayload.serializer)
           ..add(TimerEndPayload.serializer)
+          ..add(TournamentCreate.serializer)
+          ..add(TournamentUpdate.serializer)
+          ..add(TournamentView.serializer)
+          ..add(TournamentViewLifecycleEnum.serializer)
           ..add(TransitionDetails.serializer)
           ..add(TransitionDetailsKindEnum.serializer)
           ..add(UndoCandidate.serializer)
@@ -119,6 +146,14 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ScopeGrant)]),
             () => ListBuilder<ScopeGrant>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),

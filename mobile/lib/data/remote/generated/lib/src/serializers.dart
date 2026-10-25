@@ -18,8 +18,20 @@ import 'package:pickle_referee_api/src/model/accepted_receipt.dart';
 import 'package:pickle_referee_api/src/model/api_error.dart';
 import 'package:pickle_referee_api/src/model/api_error_details.dart';
 import 'package:pickle_referee_api/src/model/candidates_inner.dart';
+import 'package:pickle_referee_api/src/model/command.dart';
+import 'package:pickle_referee_api/src/model/config_apply_command.dart';
+import 'package:pickle_referee_api/src/model/config_preview_command.dart';
+import 'package:pickle_referee_api/src/model/config_preview_view.dart';
+import 'package:pickle_referee_api/src/model/config_version_view.dart';
 import 'package:pickle_referee_api/src/model/correction_candidate.dart';
 import 'package:pickle_referee_api/src/model/correction_payload.dart';
+import 'package:pickle_referee_api/src/model/court_create.dart';
+import 'package:pickle_referee_api/src/model/court_metadata_view.dart';
+import 'package:pickle_referee_api/src/model/court_update.dart';
+import 'package:pickle_referee_api/src/model/court_view.dart';
+import 'package:pickle_referee_api/src/model/division_create.dart';
+import 'package:pickle_referee_api/src/model/division_update.dart';
+import 'package:pickle_referee_api/src/model/division_view.dart';
 import 'package:pickle_referee_api/src/model/end_change_candidate.dart';
 import 'package:pickle_referee_api/src/model/end_change_payload.dart';
 import 'package:pickle_referee_api/src/model/error_code.dart';
@@ -27,6 +39,7 @@ import 'package:pickle_referee_api/src/model/execution_head.dart';
 import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
+import 'package:pickle_referee_api/src/model/lifecycle_command.dart';
 import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
@@ -42,6 +55,7 @@ import 'package:pickle_referee_api/src/model/recovery_details.dart';
 import 'package:pickle_referee_api/src/model/refresh_command.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
+import 'package:pickle_referee_api/src/model/rule_profile_view.dart';
 import 'package:pickle_referee_api/src/model/scope_grant.dart';
 import 'package:pickle_referee_api/src/model/sequence_details.dart';
 import 'package:pickle_referee_api/src/model/session_view.dart';
@@ -54,6 +68,9 @@ import 'package:pickle_referee_api/src/model/timeout_end_candidate.dart';
 import 'package:pickle_referee_api/src/model/timeout_start_candidate.dart';
 import 'package:pickle_referee_api/src/model/timeout_start_payload.dart';
 import 'package:pickle_referee_api/src/model/timer_end_payload.dart';
+import 'package:pickle_referee_api/src/model/tournament_create.dart';
+import 'package:pickle_referee_api/src/model/tournament_update.dart';
+import 'package:pickle_referee_api/src/model/tournament_view.dart';
 import 'package:pickle_referee_api/src/model/transition_details.dart';
 import 'package:pickle_referee_api/src/model/undo_candidate.dart';
 import 'package:pickle_referee_api/src/model/undo_payload.dart';
@@ -69,8 +86,20 @@ part 'serializers.g.dart';
   ApiError,
   ApiErrorDetails,
   CandidatesInner,
+  Command,
+  ConfigApplyCommand,
+  ConfigPreviewCommand,
+  ConfigPreviewView,
+  ConfigVersionView,
   CorrectionCandidate,
   CorrectionPayload,
+  CourtCreate,
+  CourtMetadataView,
+  CourtUpdate,
+  CourtView,
+  DivisionCreate,
+  DivisionUpdate,
+  DivisionView,
   EndChangeCandidate,
   EndChangePayload,
   ErrorCode,
@@ -78,6 +107,7 @@ part 'serializers.g.dart';
   GameScore,
   GameSetup,
   HealthResponse,
+  LifecycleCommand,
   LoginCommand,
   LoginResponse,
   LogoutResponse,
@@ -93,6 +123,7 @@ part 'serializers.g.dart';
   RefreshCommand,
   ReplayCandidate,
   RevisionDetails,
+  RuleProfileView,
   ScopeGrant,
   SequenceDetails,
   SessionView,
@@ -105,6 +136,9 @@ part 'serializers.g.dart';
   TimeoutStartCandidate,
   TimeoutStartPayload,
   TimerEndPayload,
+  TournamentCreate,
+  TournamentUpdate,
+  TournamentView,
   TransitionDetails,
   UndoCandidate,
   UndoPayload,
@@ -114,6 +148,10 @@ part 'serializers.g.dart';
   ValidationIssue,
 ])
 Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DivisionView)]),
+        () => ListBuilder<DivisionView>(),
+      )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(String)]),
         () => MapBuilder<String, String>(),
@@ -135,12 +173,28 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ScopeGrant>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TournamentView)]),
+        () => ListBuilder<TournamentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RuleProfileView)]),
+        () => ListBuilder<RuleProfileView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CandidatesInner)]),
         () => ListBuilder<CandidatesInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CourtView)]),
+        () => ListBuilder<CourtView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
         () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ConfigVersionView)]),
+        () => ListBuilder<ConfigVersionView>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

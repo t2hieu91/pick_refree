@@ -1,0 +1,41 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Pickle Referee",
+  "@appTitle": {
+    "description": "Application brand title"
+  },
+  "appDescription": "Điều hành giải pickleball",
+  "@appDescription": {
+    "description": "Application description"
+  },
+  "languageLabel": "Ngôn ngữ",
+  "@languageLabel": {
+    "description": "Label for native language selector"
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Vietnamese option endonym"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English option endonym"
+  },
+  "languageNotSaved": "Chưa lưu được lựa chọn ngôn ngữ. Lựa chọn vẫn dùng được trong phiên này.",
+  "@languageNotSaved": {
+    "description": "Preference storage failure; no domain data affected"
+  },
+  "errorUnknown": "Không thể hoàn thành yêu cầu. Vui lòng thử lại.",
+  "@errorUnknown": {
+    "description": "Generic safe error for future presentation consumers"
+  },
+  "errorReference": "Mã tham chiếu: {id}",
+  "@errorReference": {
+    "description": "Safe correlation identifier, never a password/token",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "4c549dc2-0e32-4cbb-8a74-54b9d35c67d7"
+      }
+    }
+  }
+}

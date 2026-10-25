@@ -1,6 +1,6 @@
 # Backend
 
-Application entrypoint: `src/pickle_referee/main.py`. `/health` reports process liveness only. T-10 supplies schema/migrations/persistence primitives; T-11 adds local authentication and scoped guards. Health does not claim database or authentication readiness.
+Application entrypoint: `src/pickle_referee/main.py`. `/health` reports process liveness only. T-10 supplies persistence primitives; T-11 adds local authentication/scoped guards and T-14 implements tournament/division/court management APIs. Health does not claim database or authentication readiness.
 
 The selected manager is uv. `requirements.lock` is the exact hash lock already exercised in T-04, including the existing development tools; no new test framework is introduced. `pyproject.toml` declares runtime and development dependencies. This is a source application (`tool.uv.package=false`); no editable package build or build-backend download is needed.
 
@@ -10,7 +10,7 @@ From the repository root, using the restored local environment:
 & .\backend\.venv\Scripts\python.exe -m uvicorn pickle_referee.main:app --app-dir backend/src --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000/health`. The expected liveness body is `{"status":"ok","service":"backend"}`. Interactive schema is at `/docs`; T-08/T-11 export the typed contract to `contracts/api/openapi.json`.
+Open `http://127.0.0.1:8000/health`. The expected liveness body is `{"status":"ok","service":"backend"}`. Interactive schema is at `/docs`; T-08/T-11/T-14 export the typed contract to `contracts/api/openapi.json`.
 
 Local `.env` files stay outside Git. The example is configuration guidance, not an operational database selection or secret. No file is implicitly loaded; installed PostgreSQL service/data/accounts are untouched by the skeleton. T-10 was verified in its own temporary PostgreSQL cluster.
 
@@ -96,3 +96,17 @@ Bootstrap refuses if any account already exists; it cannot overwrite an existing
 Protected features reuse `modules.auth.api.current_principal` and `get_auth_service`. Authorize the actual tournament/division/match using the public AuthService guard in the same transaction as the domain operation, after acquiring the T-10 journal/entity locks. Authentication alone is not authorization; generic MANAGE does not grant scoring/confirmation/correction/forced-handover capabilities. Session/role/user/device revocation is checked server-side.
 
 T-11 verification uses only synthetic data in the owned `.tools/t11` PostgreSQL cluster. Its stopped/running status is in `.tools/t11/runtime.json`; never restart/reinitialize or rerun migrations blindly. See [actual evidence and limitations](../docs/verification/T-11.md).
+
+## Tournament management (T-14)
+
+`modules/tournaments` owns scoped tournament/division/court CRUD, metadata/lifecycle and immutable configuration versions. See [management API contract](../contracts/api/tournaments.md) for routes, command fields, permissions, lifecycle/archive/previews and the distinction between court metadata revision and execution-availability stream/cursor. This is backend/API behavior; Web management forms remain T-50.
+
+Revision0005_tournaments is a new forward-only expansion, verified on fresh and upgraded isolated test databases. It preserves legacy configuration/snapshot/history, adds metadata/date/location/archive fields, current config pointers/history, actor-bound previews and immutable per-actor command receipts, plus pointer and court archive/allocation guards. All applied0001..0005 are immutable. No startup migration runs automatically and no live event database was migrated.
+
+Use the same explicit DB environment/least-privilege runtime role and T-11 transport configuration. Migrations use the separately authorized migration role against a named target; do not point a test command at an event database or alter old migrations to repair an upgrade. T-14 introduced no Python/npm/Dart dependency change; existing JAR/cache generated both clients.
+
+A full tournament Admin can create an explicitly new tournament with an explicit scoped creator grant through Auth's public interface, never acquire unrelated existing scopes. Every mutation requires expected_revision, command_id and reason; audit/receipt/journal/outbox commit with domain changes before response. RUNNING metadata edits and new division config preserve frozen execution. Profile selection is limited to the human-approved T-09 first-to-cap definitions, with no default config or unresolved-policy fallback. DELETE archives without cascading history; active/unconfirmed dependencies block it.
+
+Court mutation results are metadata-only. Court GET/list uses one SQL snapshot for active holder and scope journal position; availability is ordered by availability_stream_id/availability_cursor, not court row_revision. This does not create planned scheduling, physical release, checkout/ownership, confirmation/correction or WebSocket behavior. Those owners must reuse the public transaction/auth guards.
+
+Actual PostgreSQL/HTTP/concurrency/rollback/immutable-data/client evidence and skips: [T-14 verification](../docs/verification/T-14.md). Standalone generated Dart build/analyze has0errors and11generated warnings; Android integration was not run or claimed. Owned test cluster/process state is .tools/t14/runtime.json, not the live Windows service. Never rerun initdb/migrations/fixtures blindly.

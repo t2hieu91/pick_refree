@@ -71,6 +71,26 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /api/v1/auth/refresh | Refresh
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
 [*SystemApi*](doc/SystemApi.md) | [**getHealth**](doc/SystemApi.md#gethealth) | **GET** /health | Health
+[*TournamentsApi*](doc/TournamentsApi.md) | [**applyDivisionConfig**](doc/TournamentsApi.md#applydivisionconfig) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/config | Apply Config
+[*TournamentsApi*](doc/TournamentsApi.md) | [**archiveCourt**](doc/TournamentsApi.md#archivecourt) | **DELETE** /api/v1/tournaments/{tournament_id}/courts/{court_id} | Archive Court
+[*TournamentsApi*](doc/TournamentsApi.md) | [**archiveDivision**](doc/TournamentsApi.md#archivedivision) | **DELETE** /api/v1/tournaments/{tournament_id}/divisions/{division_id} | Archive Division
+[*TournamentsApi*](doc/TournamentsApi.md) | [**archiveTournament**](doc/TournamentsApi.md#archivetournament) | **DELETE** /api/v1/tournaments/{tournament_id} | Archive Tournament
+[*TournamentsApi*](doc/TournamentsApi.md) | [**changeTournamentLifecycle**](doc/TournamentsApi.md#changetournamentlifecycle) | **POST** /api/v1/tournaments/{tournament_id}/lifecycle | Lifecycle
+[*TournamentsApi*](doc/TournamentsApi.md) | [**createCourt**](doc/TournamentsApi.md#createcourt) | **POST** /api/v1/tournaments/{tournament_id}/courts | Create Court
+[*TournamentsApi*](doc/TournamentsApi.md) | [**createDivision**](doc/TournamentsApi.md#createdivision) | **POST** /api/v1/tournaments/{tournament_id}/divisions | Create Division
+[*TournamentsApi*](doc/TournamentsApi.md) | [**createTournament**](doc/TournamentsApi.md#createtournament) | **POST** /api/v1/tournaments | Create Tournament
+[*TournamentsApi*](doc/TournamentsApi.md) | [**getCourt**](doc/TournamentsApi.md#getcourt) | **GET** /api/v1/tournaments/{tournament_id}/courts/{court_id} | Get Court
+[*TournamentsApi*](doc/TournamentsApi.md) | [**getDivision**](doc/TournamentsApi.md#getdivision) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id} | Get Division
+[*TournamentsApi*](doc/TournamentsApi.md) | [**getTournament**](doc/TournamentsApi.md#gettournament) | **GET** /api/v1/tournaments/{tournament_id} | Get Tournament
+[*TournamentsApi*](doc/TournamentsApi.md) | [**listCourts**](doc/TournamentsApi.md#listcourts) | **GET** /api/v1/tournaments/{tournament_id}/courts | List Courts
+[*TournamentsApi*](doc/TournamentsApi.md) | [**listDivisionConfigVersions**](doc/TournamentsApi.md#listdivisionconfigversions) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/config-versions | Config Versions
+[*TournamentsApi*](doc/TournamentsApi.md) | [**listDivisions**](doc/TournamentsApi.md#listdivisions) | **GET** /api/v1/tournaments/{tournament_id}/divisions | List Divisions
+[*TournamentsApi*](doc/TournamentsApi.md) | [**listRuleProfiles**](doc/TournamentsApi.md#listruleprofiles) | **GET** /api/v1/rule-profiles | Profiles
+[*TournamentsApi*](doc/TournamentsApi.md) | [**listTournaments**](doc/TournamentsApi.md#listtournaments) | **GET** /api/v1/tournaments | List Tournaments
+[*TournamentsApi*](doc/TournamentsApi.md) | [**previewDivisionConfig**](doc/TournamentsApi.md#previewdivisionconfig) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/config-preview | Preview Config
+[*TournamentsApi*](doc/TournamentsApi.md) | [**updateCourt**](doc/TournamentsApi.md#updatecourt) | **PUT** /api/v1/tournaments/{tournament_id}/courts/{court_id} | Update Court
+[*TournamentsApi*](doc/TournamentsApi.md) | [**updateDivision**](doc/TournamentsApi.md#updatedivision) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id} | Update Division
+[*TournamentsApi*](doc/TournamentsApi.md) | [**updateTournament**](doc/TournamentsApi.md#updatetournament) | **PUT** /api/v1/tournaments/{tournament_id} | Update Tournament
 
 
 ## Documentation For Models
@@ -79,8 +99,20 @@ Class | Method | HTTP request | Description
  - [ApiError](doc/ApiError.md)
  - [ApiErrorDetails](doc/ApiErrorDetails.md)
  - [CandidatesInner](doc/CandidatesInner.md)
+ - [Command](doc/Command.md)
+ - [ConfigApplyCommand](doc/ConfigApplyCommand.md)
+ - [ConfigPreviewCommand](doc/ConfigPreviewCommand.md)
+ - [ConfigPreviewView](doc/ConfigPreviewView.md)
+ - [ConfigVersionView](doc/ConfigVersionView.md)
  - [CorrectionCandidate](doc/CorrectionCandidate.md)
  - [CorrectionPayload](doc/CorrectionPayload.md)
+ - [CourtCreate](doc/CourtCreate.md)
+ - [CourtMetadataView](doc/CourtMetadataView.md)
+ - [CourtUpdate](doc/CourtUpdate.md)
+ - [CourtView](doc/CourtView.md)
+ - [DivisionCreate](doc/DivisionCreate.md)
+ - [DivisionUpdate](doc/DivisionUpdate.md)
+ - [DivisionView](doc/DivisionView.md)
  - [EndChangeCandidate](doc/EndChangeCandidate.md)
  - [EndChangePayload](doc/EndChangePayload.md)
  - [ErrorCode](doc/ErrorCode.md)
@@ -88,6 +120,7 @@ Class | Method | HTTP request | Description
  - [GameScore](doc/GameScore.md)
  - [GameSetup](doc/GameSetup.md)
  - [HealthResponse](doc/HealthResponse.md)
+ - [LifecycleCommand](doc/LifecycleCommand.md)
  - [LoginCommand](doc/LoginCommand.md)
  - [LoginResponse](doc/LoginResponse.md)
  - [LogoutResponse](doc/LogoutResponse.md)
@@ -103,6 +136,7 @@ Class | Method | HTTP request | Description
  - [RefreshCommand](doc/RefreshCommand.md)
  - [ReplayCandidate](doc/ReplayCandidate.md)
  - [RevisionDetails](doc/RevisionDetails.md)
+ - [RuleProfileView](doc/RuleProfileView.md)
  - [ScopeGrant](doc/ScopeGrant.md)
  - [SequenceDetails](doc/SequenceDetails.md)
  - [SessionView](doc/SessionView.md)
@@ -115,6 +149,9 @@ Class | Method | HTTP request | Description
  - [TimeoutStartCandidate](doc/TimeoutStartCandidate.md)
  - [TimeoutStartPayload](doc/TimeoutStartPayload.md)
  - [TimerEndPayload](doc/TimerEndPayload.md)
+ - [TournamentCreate](doc/TournamentCreate.md)
+ - [TournamentUpdate](doc/TournamentUpdate.md)
+ - [TournamentView](doc/TournamentView.md)
  - [TransitionDetails](doc/TransitionDetails.md)
  - [UndoCandidate](doc/UndoCandidate.md)
  - [UndoPayload](doc/UndoPayload.md)
