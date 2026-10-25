@@ -14,6 +14,23 @@ dependencies:
     sdk: flutter
   intl: 0.20.3
   shared_preferences: 2.5.5
+  pickle_referee_api:
+    path: lib/data/remote/generated
+  drift: 2.35.3
+  sqlite3: 3.8.0
+
+dev_dependencies:
+  drift_dev: 2.35.2
+  build_runner: 2.16.2
+
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        windows: system
+        default: sqlite3
+      name:
+        windows: winsqlite3
 
 flutter:
   generate: true

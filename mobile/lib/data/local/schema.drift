@@ -1,0 +1,243 @@
+-- T20 initial local schema. Append-only evidence is never replaced by cache refresh.
+
+CREATE TABLE local_identity (
+  singleton INTEGER NOT NULL PRIMARY KEY CHECK (singleton = 1),
+  actor_id TEXT NOT NULL CHECK (length(actor_id) = 36 AND actor_id GLOB '????????-????-4???-[89ab]???-????????????' AND actor_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(actor_id, '-', '')) = 32) ,
+  device_id TEXT NOT NULL CHECK (length(device_id) = 36 AND device_id GLOB '????????-????-4???-[89ab]???-????????????' AND device_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(device_id, '-', '')) = 32) 
+);
+
+CREATE TABLE match_cache (
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) ,
+  cache_revision INTEGER NOT NULL CHECK (typeof(cache_revision) = 'integer' AND cache_revision BETWEEN 1 AND 9007199254740991),
+  tournament_id TEXT NOT NULL CHECK (length(tournament_id) = 36 AND tournament_id GLOB '????????-????-4???-[89ab]???-????????????' AND tournament_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(tournament_id, '-', '')) = 32) ,
+  division_id TEXT NOT NULL CHECK (length(division_id) = 36 AND division_id GLOB '????????-????-4???-[89ab]???-????????????' AND division_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(division_id, '-', '')) = 32) ,
+  document TEXT NOT NULL CHECK (json_valid(document) AND json_type(document) = 'object'),
+  PRIMARY KEY (match_id, cache_revision)
+);
+
+CREATE TABLE local_matches (
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) PRIMARY KEY
+);
+
+CREATE TABLE accepted_anchors (
+  snapshot_id TEXT NOT NULL REFERENCES state_snapshots(snapshot_id),
+  anchor_id TEXT NOT NULL CHECK (length(anchor_id) = 36 AND anchor_id GLOB '????????-????-4???-[89ab]???-????????????' AND anchor_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(anchor_id, '-', '')) = 32) PRIMARY KEY,
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) REFERENCES local_matches(match_id),
+  recovery_generation TEXT NOT NULL CHECK (length(recovery_generation) = 36 AND recovery_generation GLOB '????????-????-4???-[89ab]???-????????????' AND recovery_generation NOT GLOB '*[^0-9a-f-]*' AND length("replace"(recovery_generation, '-', '')) = 32) ,
+  writer_epoch INTEGER NOT NULL CHECK (typeof(writer_epoch) = 'integer' AND writer_epoch BETWEEN 1 AND 9007199254740991),
+  event_seq INTEGER NOT NULL CHECK (typeof(event_seq) = 'integer' AND event_seq BETWEEN 0 AND 9007199254740991),
+  match_revision INTEGER NOT NULL CHECK (typeof(match_revision) = 'integer' AND match_revision BETWEEN 0 AND 9007199254740991),
+  manifest_id TEXT NOT NULL CHECK (length(manifest_id) = 36 AND manifest_id GLOB '????????-????-4???-[89ab]???-????????????' AND manifest_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(manifest_id, '-', '')) = 32) ,
+  manifest_revision INTEGER NOT NULL CHECK (typeof(manifest_revision) = 'integer' AND manifest_revision BETWEEN 1 AND 9007199254740991),
+  grant_id TEXT NOT NULL CHECK (length(grant_id) = 36 AND grant_id GLOB '????????-????-4???-[89ab]???-????????????' AND grant_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(grant_id, '-', '')) = 32) ,
+  ruleset_version TEXT NOT NULL CHECK (length(ruleset_version) > 0),
+  engine_spec_version TEXT NOT NULL CHECK (length(engine_spec_version) > 0),
+  document TEXT NOT NULL CHECK (json_valid(document) AND json_type(document) = 'object')
+);
+
+CREATE TABLE candidate_log (
+  event_id TEXT NOT NULL CHECK (length(event_id) = 36 AND event_id GLOB '????????-????-4???-[89ab]???-????????????' AND event_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(event_id, '-', '')) = 32) PRIMARY KEY,
+  recovery_generation_at_creation TEXT NOT NULL CHECK (length(recovery_generation_at_creation) = 36 AND recovery_generation_at_creation GLOB '????????-????-4???-[89ab]???-????????????' AND recovery_generation_at_creation NOT GLOB '*[^0-9a-f-]*' AND length("replace"(recovery_generation_at_creation, '-', '')) = 32) ,
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) REFERENCES local_matches(match_id),
+  manifest_id TEXT NOT NULL CHECK (length(manifest_id) = 36 AND manifest_id GLOB '????????-????-4???-[89ab]???-????????????' AND manifest_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(manifest_id, '-', '')) = 32) ,
+  grant_id TEXT NOT NULL CHECK (length(grant_id) = 36 AND grant_id GLOB '????????-????-4???-[89ab]???-????????????' AND grant_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(grant_id, '-', '')) = 32) ,
+  device_id TEXT NOT NULL CHECK (length(device_id) = 36 AND device_id GLOB '????????-????-4???-[89ab]???-????????????' AND device_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(device_id, '-', '')) = 32) ,
+  actor_id TEXT NOT NULL CHECK (length(actor_id) = 36 AND actor_id GLOB '????????-????-4???-[89ab]???-????????????' AND actor_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(actor_id, '-', '')) = 32) ,
+  manifest_revision INTEGER NOT NULL CHECK (typeof(manifest_revision) = 'integer' AND manifest_revision BETWEEN 1 AND 9007199254740991),
+  event_seq INTEGER NOT NULL CHECK (typeof(event_seq) = 'integer' AND event_seq BETWEEN 1 AND 9007199254740991),
+  writer_epoch INTEGER NOT NULL CHECK (typeof(writer_epoch) = 'integer' AND writer_epoch BETWEEN 1 AND 9007199254740991),
+  base_match_revision_at_creation INTEGER NOT NULL CHECK (typeof(base_match_revision_at_creation) = 'integer' AND base_match_revision_at_creation BETWEEN 0 AND 9007199254740991),
+  anchor_event_seq_at_creation INTEGER NOT NULL CHECK (typeof(anchor_event_seq_at_creation) = 'integer' AND anchor_event_seq_at_creation BETWEEN 0 AND 9007199254740991),
+  fingerprint TEXT NOT NULL CHECK (length(fingerprint) = 64 AND fingerprint NOT GLOB '*[^0-9a-f]*'),
+  document TEXT NOT NULL CHECK (json_valid(document) AND json_type(document) = 'object'),
+  CHECK (json_type(document, '$.event_id') = 'text' AND json_extract(document, '$.event_id') IS event_id),
+  CHECK (json_type(document, '$.recovery_generation_at_creation') = 'text' AND json_extract(document, '$.recovery_generation_at_creation') IS recovery_generation_at_creation),
+  CHECK (json_type(document, '$.match_id') = 'text' AND json_extract(document, '$.match_id') IS match_id),
+  CHECK (json_type(document, '$.manifest_id') = 'text' AND json_extract(document, '$.manifest_id') IS manifest_id),
+  CHECK (json_type(document, '$.grant_id') = 'text' AND json_extract(document, '$.grant_id') IS grant_id),
+  CHECK (json_type(document, '$.device_id') = 'text' AND json_extract(document, '$.device_id') IS device_id),
+  CHECK (json_type(document, '$.actor_id') = 'text' AND json_extract(document, '$.actor_id') IS actor_id),
+  CHECK (json_type(document, '$.manifest_revision') = 'integer' AND json_extract(document, '$.manifest_revision') IS manifest_revision),
+  CHECK (json_type(document, '$.event_seq') = 'integer' AND json_extract(document, '$.event_seq') IS event_seq),
+  CHECK (json_type(document, '$.writer_epoch') = 'integer' AND json_extract(document, '$.writer_epoch') IS writer_epoch),
+  CHECK (json_type(document, '$.base_match_revision_at_creation') = 'integer' AND json_extract(document, '$.base_match_revision_at_creation') IS base_match_revision_at_creation),
+  CHECK (json_type(document, '$.anchor_event_seq_at_creation') = 'integer' AND json_extract(document, '$.anchor_event_seq_at_creation') IS anchor_event_seq_at_creation),
+  CHECK (json_extract(document, '$.payload_version') IS '1'),
+  CHECK (json_type(document, '$.payload') IS 'object'),
+  CHECK (json_type(document, '$.event_type') IS 'text'),
+  CHECK (json_type(document, '$.client_created_at') IS 'text')
+);
+
+CREATE INDEX candidate_branch ON candidate_log(match_id, recovery_generation_at_creation, writer_epoch, event_seq);
+
+CREATE TABLE state_snapshots (
+  snapshot_id TEXT NOT NULL CHECK (length(snapshot_id) = 36 AND snapshot_id GLOB '????????-????-4???-[89ab]???-????????????' AND snapshot_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(snapshot_id, '-', '')) = 32) PRIMARY KEY,
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) REFERENCES local_matches(match_id),
+  recovery_generation TEXT NOT NULL CHECK (length(recovery_generation) = 36 AND recovery_generation GLOB '????????-????-4???-[89ab]???-????????????' AND recovery_generation NOT GLOB '*[^0-9a-f-]*' AND length("replace"(recovery_generation, '-', '')) = 32) ,
+  writer_epoch INTEGER NOT NULL CHECK (typeof(writer_epoch) = 'integer' AND writer_epoch BETWEEN 1 AND 9007199254740991),
+  event_seq INTEGER NOT NULL CHECK (typeof(event_seq) = 'integer' AND event_seq BETWEEN 0 AND 9007199254740991),
+  match_revision INTEGER NOT NULL CHECK (typeof(match_revision) = 'integer' AND match_revision BETWEEN 0 AND 9007199254740991),
+  manifest_id TEXT NOT NULL CHECK (length(manifest_id) = 36 AND manifest_id GLOB '????????-????-4???-[89ab]???-????????????' AND manifest_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(manifest_id, '-', '')) = 32) ,
+  manifest_revision INTEGER NOT NULL CHECK (typeof(manifest_revision) = 'integer' AND manifest_revision BETWEEN 1 AND 9007199254740991),
+  grant_id TEXT NOT NULL CHECK (length(grant_id) = 36 AND grant_id GLOB '????????-????-4???-[89ab]???-????????????' AND grant_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(grant_id, '-', '')) = 32) ,
+  ruleset_version TEXT NOT NULL CHECK (length(ruleset_version) > 0),
+  engine_spec_version TEXT NOT NULL CHECK (length(engine_spec_version) > 0),
+  origin TEXT NOT NULL CHECK (origin IN ('LOCAL', 'ACCEPTED')),
+  state_json TEXT NOT NULL CHECK (json_valid(state_json) AND json_type(state_json) = 'object'),
+  CHECK (json_extract(state_json, '$.state_version') IS '2'),
+  CHECK (json_type(state_json, '$.execution') IS 'object'),
+  CHECK (coalesce(json_type(state_json, '$.timer'), '') IN ('null', 'object')),
+  CHECK (json_type(state_json, '$.end_change') IS 'object'),
+  CHECK (coalesce(json_type(state_json, '$.winner_team_id'), '') IN ('null', 'text')),
+  CHECK (json_type(state_json, '$.positions') IS 'object'),
+  CHECK (coalesce(json_type(state_json, '$.score_call'), '') IN ('null', 'text')),
+  CHECK (json_type(state_json, '$.profile_id') IS 'text')
+);
+
+CREATE TABLE accepted_receipts (
+  event_id TEXT NOT NULL CHECK (length(event_id) = 36 AND event_id GLOB '????????-????-4???-[89ab]???-????????????' AND event_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(event_id, '-', '')) = 32) ,
+  accepted_recovery_generation TEXT NOT NULL CHECK (length(accepted_recovery_generation) = 36 AND accepted_recovery_generation GLOB '????????-????-4???-[89ab]???-????????????' AND accepted_recovery_generation NOT GLOB '*[^0-9a-f-]*' AND length("replace"(accepted_recovery_generation, '-', '')) = 32) ,
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) REFERENCES local_matches(match_id),
+  event_seq INTEGER NOT NULL CHECK (typeof(event_seq) = 'integer' AND event_seq BETWEEN 1 AND 9007199254740991),
+  writer_epoch_at_acceptance INTEGER NOT NULL CHECK (typeof(writer_epoch_at_acceptance) = 'integer' AND writer_epoch_at_acceptance BETWEEN 1 AND 9007199254740991),
+  accepted_match_revision INTEGER NOT NULL CHECK (typeof(accepted_match_revision) = 'integer' AND accepted_match_revision BETWEEN 0 AND 9007199254740991),
+  fingerprint TEXT NOT NULL CHECK (length(fingerprint) = 64 AND fingerprint NOT GLOB '*[^0-9a-f]*'),
+  document TEXT NOT NULL CHECK (json_valid(document) AND json_type(document) = 'object'),
+  PRIMARY KEY (accepted_recovery_generation, event_id),
+  CHECK (json_type(document, '$.event_id') IS 'text' AND json_extract(document, '$.event_id') IS event_id),
+  CHECK (json_type(document, '$.accepted_recovery_generation') IS 'text' AND json_extract(document, '$.accepted_recovery_generation') IS accepted_recovery_generation),
+  CHECK (json_type(document, '$.match_id') IS 'text' AND json_extract(document, '$.match_id') IS match_id),
+  CHECK (json_type(document, '$.fingerprint') IS 'text' AND json_extract(document, '$.fingerprint') IS fingerprint),
+  CHECK (json_type(document, '$.event_seq') IS 'integer' AND json_extract(document, '$.event_seq') IS event_seq),
+  CHECK (json_type(document, '$.writer_epoch_at_acceptance') IS 'integer' AND json_extract(document, '$.writer_epoch_at_acceptance') IS writer_epoch_at_acceptance),
+  CHECK (json_type(document, '$.accepted_match_revision') IS 'integer' AND json_extract(document, '$.accepted_match_revision') IS accepted_match_revision),
+  CHECK (json_type(document, '$.accepted_at') IS 'text')
+);
+
+CREATE TABLE outbox (
+  event_id TEXT NOT NULL CHECK (length(event_id) = 36 AND event_id GLOB '????????-????-4???-[89ab]???-????????????' AND event_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(event_id, '-', '')) = 32) PRIMARY KEY REFERENCES candidate_log(event_id),
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SENDING', 'ACKED', 'CONFLICT')),
+  attempt_count INTEGER NOT NULL CHECK (typeof(attempt_count) = 'integer' AND attempt_count BETWEEN 0 AND 9007199254740991),
+  next_attempt_at TEXT,
+  last_error_code TEXT CHECK (last_error_code IS NULL OR (length(last_error_code) BETWEEN 1 AND 80 AND last_error_code NOT GLOB '*[^A-Z0-9_]*')),
+  accepted_recovery_generation TEXT,
+  CHECK (status != 'ACKED' OR accepted_recovery_generation IS NOT NULL)
+);
+
+CREATE TABLE local_heads (
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) PRIMARY KEY REFERENCES local_matches(match_id),
+  recovery_generation TEXT NOT NULL CHECK (length(recovery_generation) = 36 AND recovery_generation GLOB '????????-????-4???-[89ab]???-????????????' AND recovery_generation NOT GLOB '*[^0-9a-f-]*' AND length("replace"(recovery_generation, '-', '')) = 32) ,
+  writer_epoch INTEGER NOT NULL CHECK (typeof(writer_epoch) = 'integer' AND writer_epoch BETWEEN 1 AND 9007199254740991),
+  last_candidate_seq INTEGER NOT NULL CHECK (typeof(last_candidate_seq) = 'integer' AND last_candidate_seq BETWEEN 0 AND 9007199254740991),
+  snapshot_id TEXT NOT NULL CHECK (length(snapshot_id) = 36 AND snapshot_id GLOB '????????-????-4???-[89ab]???-????????????' AND snapshot_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(snapshot_id, '-', '')) = 32) REFERENCES state_snapshots(snapshot_id),
+  anchor_id TEXT NOT NULL CHECK (length(anchor_id) = 36 AND anchor_id GLOB '????????-????-4???-[89ab]???-????????????' AND anchor_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(anchor_id, '-', '')) = 32) REFERENCES accepted_anchors(anchor_id)
+);
+
+CREATE TABLE upload_attempts (
+  request_id TEXT NOT NULL CHECK (length(request_id) = 36 AND request_id GLOB '????????-????-4???-[89ab]???-????????????' AND request_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(request_id, '-', '')) = 32) PRIMARY KEY,
+  match_id TEXT NOT NULL CHECK (length(match_id) = 36 AND match_id GLOB '????????-????-4???-[89ab]???-????????????' AND match_id NOT GLOB '*[^0-9a-f-]*' AND length("replace"(match_id, '-', '')) = 32) REFERENCES local_matches(match_id),
+  document TEXT NOT NULL CHECK (json_valid(document) AND json_type(document) = 'object')
+);
+
+CREATE TRIGGER local_identity_no_update BEFORE UPDATE ON local_identity BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER local_identity_no_delete BEFORE DELETE ON local_identity BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER local_matches_no_update BEFORE UPDATE ON local_matches BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER local_matches_no_delete BEFORE DELETE ON local_matches BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER match_cache_no_update BEFORE UPDATE ON match_cache BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER match_cache_no_delete BEFORE DELETE ON match_cache BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER accepted_anchors_no_update BEFORE UPDATE ON accepted_anchors BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER accepted_anchors_no_delete BEFORE DELETE ON accepted_anchors BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER candidate_log_no_update BEFORE UPDATE ON candidate_log BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER candidate_log_no_delete BEFORE DELETE ON candidate_log BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER state_snapshots_no_update BEFORE UPDATE ON state_snapshots BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER state_snapshots_no_delete BEFORE DELETE ON state_snapshots BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER accepted_receipts_no_update BEFORE UPDATE ON accepted_receipts BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER accepted_receipts_no_delete BEFORE DELETE ON accepted_receipts BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER upload_attempts_no_update BEFORE UPDATE ON upload_attempts BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER upload_attempts_no_delete BEFORE DELETE ON upload_attempts BEGIN SELECT RAISE(ABORT, 'immutable local evidence'); END;
+
+CREATE TRIGGER match_cache_no_secrets BEFORE INSERT ON match_cache
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.document) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER accepted_anchors_no_secrets BEFORE INSERT ON accepted_anchors
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.document) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER candidate_log_no_secrets BEFORE INSERT ON candidate_log
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.document) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER state_snapshots_no_secrets BEFORE INSERT ON state_snapshots
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.state_json) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER accepted_receipts_no_secrets BEFORE INSERT ON accepted_receipts
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.document) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER upload_attempts_no_secrets BEFORE INSERT ON upload_attempts
+WHEN EXISTS (SELECT 1 FROM json_tree(NEW.document) WHERE lower("replace"("replace"("key", '_', ''), '-', '')) IN
+ ('password','accesstoken','refreshtoken','secret','grantsecret','authorization','cookie','csrftoken','bearertoken','token','credential','privatekey'))
+BEGIN SELECT RAISE(ABORT, 'credentials belong in secure storage'); END;
+
+CREATE TRIGGER candidate_scope BEFORE INSERT ON candidate_log
+WHEN NOT EXISTS (SELECT 1 FROM local_identity WHERE actor_id = NEW.actor_id AND device_id = NEW.device_id)
+BEGIN SELECT RAISE(ABORT, 'candidate namespace mismatch'); END;
+CREATE TRIGGER head_binding BEFORE INSERT ON local_heads
+WHEN NOT EXISTS (SELECT 1 FROM state_snapshots s WHERE s.snapshot_id = NEW.snapshot_id AND s.match_id = NEW.match_id AND s.recovery_generation = NEW.recovery_generation AND s.writer_epoch = NEW.writer_epoch AND s.event_seq = NEW.last_candidate_seq)
+ OR NOT EXISTS (SELECT 1 FROM accepted_anchors a WHERE a.anchor_id = NEW.anchor_id AND a.match_id = NEW.match_id AND a.recovery_generation = NEW.recovery_generation AND a.writer_epoch = NEW.writer_epoch)
+BEGIN SELECT RAISE(ABORT, 'head source mismatch'); END;
+CREATE TRIGGER head_update_binding BEFORE UPDATE ON local_heads
+WHEN NOT EXISTS (SELECT 1 FROM state_snapshots s WHERE s.snapshot_id = NEW.snapshot_id AND s.match_id = NEW.match_id AND s.recovery_generation = NEW.recovery_generation AND s.writer_epoch = NEW.writer_epoch AND s.event_seq = NEW.last_candidate_seq)
+ OR NOT EXISTS (SELECT 1 FROM accepted_anchors a WHERE a.anchor_id = NEW.anchor_id AND a.match_id = NEW.match_id AND a.recovery_generation = NEW.recovery_generation AND a.writer_epoch = NEW.writer_epoch)
+BEGIN SELECT RAISE(ABORT, 'head source mismatch'); END;
+CREATE TRIGGER outbox_ack_insert BEFORE INSERT ON outbox
+WHEN NEW.status = 'ACKED' AND NOT EXISTS (
+ SELECT 1 FROM accepted_receipts r JOIN candidate_log c ON c.event_id = r.event_id
+ WHERE r.event_id = NEW.event_id AND r.accepted_recovery_generation = NEW.accepted_recovery_generation
+ AND r.match_id = c.match_id AND r.event_seq = c.event_seq AND r.fingerprint = c.fingerprint
+ AND r.accepted_recovery_generation = c.recovery_generation_at_creation)
+BEGIN SELECT RAISE(ABORT, 'ACK requires matching receipt'); END;
+CREATE TRIGGER outbox_ack_update BEFORE UPDATE ON outbox
+WHEN NEW.event_id != OLD.event_id OR (NEW.status = 'ACKED' AND NOT EXISTS (
+ SELECT 1 FROM accepted_receipts r JOIN candidate_log c ON c.event_id = r.event_id
+ WHERE r.event_id = NEW.event_id AND r.accepted_recovery_generation = NEW.accepted_recovery_generation
+ AND r.match_id = c.match_id AND r.event_seq = c.event_seq AND r.fingerprint = c.fingerprint
+ AND r.accepted_recovery_generation = c.recovery_generation_at_creation))
+BEGIN SELECT RAISE(ABORT, 'outbox identity or receipt mismatch'); END;
+
+CREATE TRIGGER outbox_no_delete BEFORE DELETE ON outbox BEGIN SELECT RAISE(ABORT, 'retain queue evidence'); END;
+CREATE TRIGGER local_heads_no_delete BEFORE DELETE ON local_heads BEGIN SELECT RAISE(ABORT, 'retain local head'); END;
+
+-- Explicit source-binding constraints are storage invariants.
+
+CREATE TRIGGER anchor_snapshot_binding BEFORE INSERT ON accepted_anchors
+WHEN NOT EXISTS (SELECT 1 FROM state_snapshots s
+ WHERE s.snapshot_id = NEW.snapshot_id AND s.origin = 'ACCEPTED'
+ AND s.match_id = NEW.match_id AND s.recovery_generation = NEW.recovery_generation
+ AND s.writer_epoch = NEW.writer_epoch AND s.event_seq = NEW.event_seq
+ AND s.match_revision = NEW.match_revision AND s.manifest_id = NEW.manifest_id
+ AND s.manifest_revision = NEW.manifest_revision AND s.grant_id = NEW.grant_id
+ AND s.ruleset_version = NEW.ruleset_version AND s.engine_spec_version = NEW.engine_spec_version)
+BEGIN SELECT RAISE(ABORT, 'anchor snapshot source mismatch'); END;

@@ -1,0 +1,65 @@
+{
+  "task_id": "T-20",
+  "definition_revision": 1,
+  "objective": "Drift/SQLite local schema/cache/candidate log/full snapshots/outbox/receipt metadata and non-destructive migration foundation",
+  "authority": "User: Tiếp tục task;next dependency-ready task T20",
+  "depends_on": [
+    "T-08",
+    "T-13"
+  ],
+  "requirement_refs": [
+    "SYNC-01/06/15",
+    "NFR-02",
+    "plan4/9.4/11.5/11.10/16.3",
+    "contracts/events/v1.schema.json",
+    "contracts/fixtures/sync/cases.json",
+    "contracts/scoring/state.schema.json"
+  ],
+  "allowed_files": [
+    "mobile/lib/data/local/**",
+    "mobile/pubspec.yaml",
+    "mobile/pubspec.lock",
+    "mobile/build.yaml",
+    "mobile/README.md",
+    ".tools/t08/serialize-client.dart",
+    ".tools/t20/**",
+    "contracts/task-manifests/T-20.json",
+    "docs/verification/T-20.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md"
+  ],
+  "protected": [
+    "Golden/events/scoring/decision/plan/requirements",
+    "Applied backend migrations and unrelated backend/Web/scoring source",
+    "User Android cache/staging/settings;SDK/system/live DB/data",
+    "No token/password/refresh/grant secret in SQLite"
+  ],
+  "open_gates": [
+    "OPEN16 grant expiry/authority not selected;store versioned metadata only,do not issue/revoke grants or infer permission",
+    "No T21command transaction or T22rehydration/T25worker automatically started"
+  ],
+  "risk": "High persistence/migration risk;must verify actual SQLite files,non-destructive migration/reopen and transaction rollback with installed tools;no mock/checker/new unit tests",
+  "technical_choices": [
+    "Pure local storage module with explicit app-owned path and namespace;full state-v2 timer/end metadata,immutable candidate/receipt identity and source versions. No secret storage or engine/queue default reset.",
+    "Generated T08 API library may be declared as existing local path dependency for typed candidate/receipt reuse;no new API/stack/app.",
+    "Candidate dependency set follows current official setup:drift2.35.3/sqlite3 3.8.0/drift_dev2.35.2/build_runner2.16.2;not accepted as compatible until manual resolver/runtime proof.",
+    "Manual preparation package includes existing Flutter constraints and direct pins,and uses a copy of the current mobile lock to prefer existing versions. Actual Mobile manifests remain untouched until dependencies are ready.",
+    "Windows preparation uses documented sqlite3 hook system source/winsqlite3 already installed3.53.4;other platforms keep package bundled default. No SDK/system/native library is installed or upgraded. Android native build would require separate explicit manual preparation if artifacts missing.",
+    "Reuse existing codegen/IO invocation tools;no new unit tests,checker/framework or independent reviewer."
+  ],
+  "checks": [
+    "Cache/native prerequisites before dependent source changes",
+    "Actual SQLite file migration/reopen/rollback preserves candidates,snapshot,outbox,receipt and namespace/source identities",
+    "Unique/FK/check/immutable history guards and wrong namespace/version/duplicate behavior",
+    "Cached Drift generation/analyze and meaningful integration scenarios;no Android/device proof inferred from Windows"
+  ],
+  "done": "Required schema/persistence/migration evidence passes with actual skipped checks disclosed;stop at T20",
+  "blocker": null,
+  "result": {
+    "status": "VERIFIED",
+    "report": "docs/verification/T-20.md",
+    "note": "Actual Windows SQLite initial migration/reopen/rollback/guards/concurrent duplicate checks pass;Android/future workflows explicitly excluded"
+  }
+}

@@ -1,0 +1,11 @@
+targets:
+  $default:
+    sources:
+      - lib/data/local/**
+      - pubspec.yaml
+      - lib/$lib$
+      - $package$
+    builders:
+      drift_dev:
+        options:
+          store_date_time_values_as_text: true

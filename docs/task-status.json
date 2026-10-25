@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 235,
-  "updated_at_utc": "2026-10-25T07:07:54.787752+00:00",
+  "state_revision": 244,
+  "updated_at_utc": "2026-10-25T09:24:18.100589+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,11 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-17",
-      "T-18",
-      "T-19"
+      "T-20 only"
     ],
-    "authorization_ref": "User explicitly assigned T17 throughT19",
+    "authorization_ref": "User:cho phép sửa cách đọc sang UTF-8 và truyền receipt đúng schema",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -40,7 +38,7 @@
     ],
     "active_task_id": null,
     "next_candidate_task_id": null,
-    "run_id": "RUN-T17-T19-20261025",
+    "run_id": "RUN-T20-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1176,13 +1174,134 @@
       ]
     },
     "T-20": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "81489f9ff3c6879e228009b79f40395381acc5588ddf7d9f703899a761b3dba7",
       "depends_on": [
         "T-08",
         "T-13"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "attempts": 1,
+      "attempt_id": "T-20-A01",
+      "manifest_ref": "contracts/task-manifests/T-20.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T08:05:19.295315+00:00",
+      "updated_at_utc": "2026-10-25T09:24:18.100589+00:00",
+      "last_completed_step": "115full state snapshots,35guard/rollback cases,receipt/generation guards,5namespace/version/path rejections,reopen/concurrent duplicate and final analyzer passed",
+      "next_safe_action": "T20 scope complete;wait for user before T21 or publication",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-20.md"
+      ],
+      "changed_files": [
+        "mobile/lib/data/local/schema.drift",
+        "mobile/lib/data/local/local_database.dart",
+        "mobile/lib/data/local/local_database.g.dart",
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/build.yaml",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        "contracts/task-manifests/T-20.json",
+        "docs/verification/T-20.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "command_in_flight": null,
+      "manifest_fingerprint": "f115a908b19d785d620b241f28a92f7411b4b83e08547026c4a2cd7e45214abc",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "approved_scope": [
+        "mobile/lib/data/local/**",
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/build.yaml",
+        "mobile/README.md",
+        ".tools/t08/serialize-client.dart",
+        ".tools/t20/**",
+        "contracts/task-manifests/T-20.json",
+        "docs/verification/T-20.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "docs/task-list-pending.md"
+      ],
+      "output_fingerprints": [
+        {
+          "path": "mobile/lib/data/local/schema.drift",
+          "sha256": "ee92279525bd0de188ca569298e68a8ee20a8b7d29986c7330fedd419ab7653e"
+        },
+        {
+          "path": "mobile/lib/data/local/local_database.dart",
+          "sha256": "a18a212c8e4de164d6a2dea4672ebf94a20af79fc311056b6c414d21bb716366"
+        },
+        {
+          "path": "mobile/lib/data/local/local_database.g.dart",
+          "sha256": "d22b407e79dfad4eb821c1bfbb248bf72a10605e474405e6d6ba9ed8c22d0647"
+        },
+        {
+          "path": "mobile/pubspec.yaml",
+          "sha256": "623bd0cb324837867f4c83c191c57911819c677be1cd544a504d4f9eb587b69a"
+        },
+        {
+          "path": "mobile/pubspec.lock",
+          "sha256": "208decb200ced8adcf26f3a62391132a95e5b387a276817c8afdafbc3fdc95d7"
+        },
+        {
+          "path": "mobile/build.yaml",
+          "sha256": "72ee86368d0bdffda4255748e86515261f5fb16932fed5fe95d541a33e1b4ded"
+        },
+        {
+          "path": "mobile/README.md",
+          "sha256": "23748fc2dd39c2fa5b0c57f5925e423ec1a050a45af5370605d7a2ce397a9f1b"
+        }
+      ],
+      "input_fingerprints": [
+        {
+          "path": "plan.md",
+          "sha256": "c064c4754239bb85622901e0179ae3964bc9401cb233f8760c20f72882ecb549"
+        },
+        {
+          "path": "requirement.md",
+          "sha256": "e808886df8c598a36dbb4be115ca6961fdc9db3a27efde1cf5038d32c655d08a"
+        },
+        {
+          "path": "contracts/events/v1.schema.json",
+          "sha256": "56d94acabf64ff3bdd0c07ea1f9eb32b36202f261686d286e4ff61ad72e4a6a9"
+        },
+        {
+          "path": "contracts/scoring/state.schema.json",
+          "sha256": "3379780a506b4b70ffd3671a6a88ee4fbf4797db9c1c7404db6a7a9f9e50a76f"
+        },
+        {
+          "path": "contracts/fixtures/sync/cases.json",
+          "sha256": "b18593c0ff045539484ce64c806265821984ca908070e446edbe513fc7d76ae9"
+        },
+        {
+          "path": "contracts/scoring/fixtures/single-game-first-to-11.json",
+          "sha256": "42c953d2c346b1230254ba6165d7d2407bccb73ccdcf9e7b699b0d5141753dd0"
+        },
+        {
+          "path": "contracts/scoring/fixtures/single-game-first-to-15.json",
+          "sha256": "292922b97cbecbd885e9f037c3a469c1a1c286cb4271499278d3a7b64eb45217"
+        },
+        {
+          "path": "contracts/scoring/fixtures/single-game-first-to-21.json",
+          "sha256": "e31423dd8b10efb70deb9b96d91e4d38d609b6a31c946a8d896277d98587a098"
+        }
+      ],
+      "reviewer_ref": null,
+      "verification_notes": [
+        "Android native build/device restart",
+        "power-loss/disk-full",
+        "historical schema upgrade:no previous client schema exists",
+        "T21 command writer/T22 replay/T25 worker and authenticated receipt validation"
+      ],
+      "checkpoint_ref": "docs/verification/T-20.md"
     },
     "T-21": {
       "status": "NOT_STARTED",
