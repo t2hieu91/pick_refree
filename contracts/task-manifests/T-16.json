@@ -1,0 +1,67 @@
+{
+  "task_id": "T-16",
+  "definition_revision": 1,
+  "objective": "Backend referee accounts/activity and assignment lifecycle/audit with scope/conflict warnings; assignment never grants writer ownership",
+  "authority": "User: Tiếp tục làm tasks; next dependency-ready task T16 under plan17.1",
+  "depends_on": [
+    "T-11",
+    "T-14",
+    "T-15"
+  ],
+  "requirement_refs": [
+    "REF-01..06 scoped across T16/23/26/27/53",
+    "AC-06",
+    "plan4/11.10/11.11/12.G",
+    "docs/ownership-locking.md"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/modules/referees/**",
+    "backend/src/pickle_referee/modules/auth/application.py",
+    "backend/src/pickle_referee/bootstrap/__init__.py",
+    "backend/migrations/versions/0007_referees.py",
+    "backend/README.md",
+    "contracts/api/openapi.json",
+    "contracts/api/referees.md",
+    "contracts/api/README.md",
+    "contracts/task-manifests/T-16.json",
+    "web-admin/src/api/generated/**",
+    "mobile/lib/data/remote/generated/**",
+    "docs/verification/T-16.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t16/**"
+  ],
+  "protected": [
+    "All applied0001..0006 migrations",
+    "T15 handwritten source/report/manifest,existing user changes,dependency locks",
+    "gold/event/scoring/plan/requirement/decisions/live DB/system/SDK",
+    "0007_referees is now applied/immutable;fixes require an authorized forward revision"
+  ],
+  "open_gates": [
+    "Offline authority/forced handover OPEN16 and policy exceptions remain blocked; do not implement T23/26/27",
+    "Schedule windows/heartbeat not implemented by T16: return UNKNOWN/POTENTIAL warnings, never invent conflict-free/timeouts"
+  ],
+  "risk": "High: accounts/scoped RBAC/migrations/atomic assignment/read-role changes; PostgreSQL clean+upgrade/real HTTP/permission/concurrency/rollback and direct generated client checks required",
+  "technical_choices": [
+    "Full tournament Admin provisions a new scoped referee account via public Auth interfaces; division Admin may assign only own matches. No public signup,existing account capture,password reset/global Admin creation. Active toggle is scoped,blocked while assignments/execution remain protected.",
+    "Command UUID/expected revision/reason,immutable receipts/audit/history and journal/outbox atomic. Password KDF before journal locks; stable per-command salted scrypt binds credential retry without storing plaintext.",
+    "WAITING->ACCEPTED by assigned authenticated referee; IN_PROGRESS/COMPLETED require corresponding actual match lifecycle. Cancel only before execution protection; no owner/grant/reservation/event writes. Admin cannot accept as referee.",
+    "Assignment grants only existing Auth match-scoped REFEREE read permission; owned grant revoked on safe cancellation. Existing external roles preserved. One current assignment per match; new assignment after safe cancellation retains history.",
+    "Explicit planned court reference does not allocate actual court. Warn other outstanding assignments/current resource holders; missing schedule/heartbeat is UNKNOWN. No fake green schedule check. Web/Mobile UI and actual handover in later tasks."
+  ],
+  "checks": [
+    "PostgreSQL clean+upgrade preserving old referees/history and applied bytes",
+    "Account credential secrecy/login/activity,scope/roles/CSRF/assignment transitions/read grants not writer,conflict warnings/frozen guard",
+    "Concurrent duplicate/revision,immutable history,deferred commit rollback with no partial Auth/journal effects",
+    "Typed export/regenerate existing JAR;TS compile/actual DTO roundtrip;cached Dart build/analyze"
+  ],
+  "done": "Scoped required evidence passes;test processes stopped;record limitations,do not publish/start gated task without authority",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-16.md",
+    "completed_at_utc": "2026-10-25T05:31:47.836773+00:00",
+    "limits": "Backend account/activity/assignment tracking only;no writer grant/native UI/real scheduling/contact or live migration;16generated Dart warnings"
+  }
+}

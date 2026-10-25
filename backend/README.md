@@ -110,3 +110,15 @@ A full tournament Admin can create an explicitly new tournament with an explicit
 Court mutation results are metadata-only. Court GET/list uses one SQL snapshot for active holder and scope journal position; availability is ordered by availability_stream_id/availability_cursor, not court row_revision. This does not create planned scheduling, physical release, checkout/ownership, confirmation/correction or WebSocket behavior. Those owners must reuse the public transaction/auth guards.
 
 Actual PostgreSQL/HTTP/concurrency/rollback/immutable-data/client evidence and skips: [T-14 verification](../docs/verification/T-14.md). Standalone generated Dart build/analyze has0errors and11generated warnings; Android integration was not run or claimed. Owned test cluster/process state is .tools/t14/runtime.json, not the live Windows service. Never rerun initdb/migrations/fixtures blindly.
+
+## T-15 registration management
+
+The backend exposes authenticated Player/TeamRegistration management with Unicode display/short names, scoped duplicate warnings and exactly two distinct players. Roster changes require actor-bound impact preview and recheck; checkout/started matches remain protected. RUNNING does not freeze independent edits. No existing manifest or match history is rewritten. Soft archive preserves referenced data. Full tournament Admin owns profiles; division Admin owns own teams.
+
+See [registration API](../contracts/api/registrations.md) and [actual T-15 verification](../docs/verification/T-15.md). New forward migration0006 is exercised only in synthetic PostgreSQL; startup does not apply migrations. No Web forms(T-50), approval/substitution policy(OPEN-07), group/bracket workflow or native Android feature is claimed. No dependency installation/upgrade is needed.
+
+## T-16 referee accounts and assignments
+
+Backend now provides scoped referee account/activity and assignment tracking with immutable history, revision/idempotency/audit/journal/outbox. Assignment grants only match read access; checkout/writer ownership remains T-23/26/27. Current schedule windows/contact evidence are explicitly UNKNOWN, never presumed safe. Parent and execution guards apply.
+
+See [referee API](../contracts/api/referees.md) and [actual T-16 verification](../docs/verification/T-16.md). Forward0007 includes Auth session epochs so activity changes invalidate old access/refresh credentials even after reactivation;approved Web24h/Mobile24h/refresh7day ceilings remain. No Web/Mobile business UI or live DB migration was performed. Legacy referees retain nullable account linkage;no credentials or elevated roles are invented.

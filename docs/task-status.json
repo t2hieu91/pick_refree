@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 222,
-  "updated_at_utc": "2026-10-25T02:03:35.976244Z",
+  "state_revision": 229,
+  "updated_at_utc": "2026-10-25T05:31:47.836773+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-13 then T-14 only; stop on required download/decision/failed issue handling; no further task/commit/shutdown"
+      "Continue dependency-ready tasks per user;T16 selected;stop on decisions/download/failed issue handling"
     ],
-    "authorization_ref": "contracts/task-manifests/T-14.json",
+    "authorization_ref": "contracts/task-manifests/T-16.json",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -37,8 +37,8 @@
       "OPEN-16"
     ],
     "active_task_id": null,
-    "next_candidate_task_id": null,
-    "run_id": "RUN-T13-T14-20261025",
+    "next_candidate_task_id": "T-17",
+    "run_id": "RUN-T16-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1029,24 +1029,58 @@
       ]
     },
     "T-15": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "c107fbdf7444d6b5ca9a9a7faafa54ac71184090004b5f7cc792d8b6309daa22",
       "depends_on": [
         "T-10",
         "T-11",
         "T-14"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "attempts": 1,
+      "attempt_id": "T-15-A01",
+      "manifest_ref": "contracts/task-manifests/T-15.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T02:25:31.256029+00:00",
+      "updated_at_utc": "2026-10-25T02:39:28.223122+00:00",
+      "next_safe_action": "T15 complete;await user assignment, no next task authorized",
+      "verification_state": "PASSED",
+      "last_completed_step": "Scoped PostgreSQL/API/security/rollback/concurrency and both generated clients passed;owned cluster stopped",
+      "evidence_refs": [
+        "docs/verification/T-15.md",
+        "contracts/api/registrations.md"
+      ],
+      "blockers": [],
+      "verified_revision": 1,
+      "required_verification_revision": 1
     },
     "T-16": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "932889c2f867b76e4bcef67e6f654561ac07613401d610dba8cdc44f99a5c794",
       "depends_on": [
         "T-11",
         "T-14",
         "T-15"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "attempts": 1,
+      "attempt_id": "T-16-A01",
+      "manifest_ref": "contracts/task-manifests/T-16.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T02:49:15.622669+00:00",
+      "updated_at_utc": "2026-10-25T05:31:47.836773+00:00",
+      "next_safe_action": "T16 milestone complete;next candidate T17 not started",
+      "last_completed_step": "Required scoped PostgreSQL/API/Auth/security/rollback/concurrency and generated clients passed;owned cluster stopped",
+      "evidence_refs": [
+        "docs/verification/T-16.md",
+        "contracts/api/referees.md"
+      ],
+      "verification_state": "PASSED",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "blockers": []
     },
     "T-17": {
       "status": "NOT_STARTED",

@@ -14,6 +14,10 @@ def create_app(*, auth_service=None, auth_transport=None) -> FastAPI:
     install(app, auth_service, auth_transport)
     from pickle_referee.modules.tournaments.api import install as install_tournaments
     install_tournaments(app)
+    from pickle_referee.modules.registrations.api import install as install_registrations
+    install_registrations(app)
+    from pickle_referee.modules.referees.api import install as install_referees
+    install_referees(app)
 
     @app.get("/health", tags=["system"], response_model=HealthResponse,
              operation_id="get_health")

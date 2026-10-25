@@ -11,7 +11,7 @@ Source: `backend/src/pickle_referee/shared/contracts/`. `openapi.json` and `../e
 
 Reserved upload is documented here, not published as an executable OpenAPI path. The export includes its DTO components so both clients share exact types now; the current generated HTTP API also includes the implemented [T-11 auth](auth.md) and [T-14 management](tournaments.md) routes; reserved upload still has no handler. T-24 implements the upload handler/transaction, T-11 authentication, T-23/26/27 grant/handover. Do not enable a fake handler, accept unvalidated scores or infer authority from model construction.
 
-Other route families in plan§5.2 are design inventory. Their feature task must finalize DTO/path changes through the same typed source/export/regeneration workflow before using them; T-08 does not claim all future CRUD/auth/result handlers or workflows exist.
+The implemented [T-15 registration API](registrations.md) adds scoped player/team management, duplicate warnings and guarded roster previews. The [T-16 referee API](referees.md) adds scoped accounts, work assignments and history; assignment grants read access only, never writer ownership. Other route families in plan§5.2 are design inventory. Their feature task must finalize DTO/path changes through the same typed source/export/regeneration workflow before using them; T-08 does not claim all future CRUD/auth/result handlers or workflows exist.
 
 ## Transport shape and application checks
 

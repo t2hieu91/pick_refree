@@ -46,7 +46,7 @@ def _active(db: Session, session_id: UUID, *, lock: bool = False):
     row = db.execute(text("""SELECT s.* FROM auth_sessions s
         JOIN auth_users u ON u.id=s.user_id
         LEFT JOIN auth_devices d ON d.id=s.device_id AND d.user_id=s.user_id
-        WHERE s.id=:id AND NOT u.disabled AND s.revoked_at IS NULL
+        WHERE s.id=:id AND NOT u.disabled AND s.revoked_at IS NULL AND s.auth_epoch=u.auth_epoch
           AND (s.kind='WEB' OR (d.id IS NOT NULL AND d.revoked_at IS NULL))"""
         + (" FOR UPDATE OF s" if lock else "")), {"id": session_id}).mappings().one_or_none()
     if row is None or row["family_expires_at"] <= _now(db):
@@ -100,10 +100,11 @@ class AuthService:
                     expires = now + timedelta(hours=24)
                     family = now + timedelta(days=7) if refresh else expires
                     row = db.execute(text("""INSERT INTO auth_sessions
-                        (id,user_id,device_id,kind,access_hash,access_expires_at,family_expires_at)
-                        VALUES (:id,:user,:device,:kind,:hash,:expires,:family) RETURNING *"""),
+                        (id,user_id,device_id,kind,access_hash,access_expires_at,family_expires_at,auth_epoch)
+                        VALUES (:id,:user,:device,:kind,:hash,:expires,:family,:epoch) RETURNING *"""),
                         {"id": sid, "user": user["id"], "device": device, "kind": command.client,
-                         "hash": digest(access), "expires": expires, "family": family}).mappings().one()
+                         "hash": digest(access), "expires": expires, "family": family,
+                         "epoch": user["auth_epoch"]}).mappings().one()
                     if refresh:
                         db.execute(text("INSERT INTO auth_refresh_tokens(token_hash,session_id) VALUES (:hash,:id)"),
                                    {"hash": digest(refresh), "id": sid})
@@ -233,6 +234,81 @@ class AuthService:
                     and (grant["match_id"] is None or grant["match_id"] == match)):
                 return
         raise AuthFailure(403, "FORBIDDEN")
+
+    def require_active_principal(self, db: Session, principal: Principal) -> None:
+        """Validate a transaction-bound identity; this does not grant scope access."""
+        self._validate_principal(db, principal, lock=True)
+
+    @staticmethod
+    def prepare_referee_password(password: str, actor: UUID, command: UUID) -> str:
+        """Bounded KDF before domain locks; command salt preserves credential retry.
+
+        The salt is public, domain-separated and unique to actor/UUID command.
+        Fingerprints bind the slow salted verifier, never a fast plaintext hash.
+        """
+        if not _PASSWORD_WORK.acquire(timeout=1):
+            raise AuthFailure(429)
+        try:
+            salt = bytes.fromhex(digest(f"referee-account:v1:{actor}:{command}"))[:16]
+            return password_hash(password, salt)
+        finally:
+            _PASSWORD_WORK.release()
+
+    def provision_referee_account(self, db: Session, principal: Principal, tournament: UUID,
+                                  user: UUID, username: str, encoded: str) -> None:
+        """Public account creation interface; only explicitly new scoped accounts."""
+        self.authorize(db, principal, tournament, capability="MANAGE")
+        key = int.from_bytes(bytes.fromhex(digest(f"auth-username:{username}"))[:8], "big", signed=True)
+        db.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": key})
+        if db.execute(text("SELECT id FROM auth_users WHERE id=:id OR username=:name"),
+                      {"id": user, "name": username}).first():
+            raise AuthFailure(409, "REVISION_CONFLICT")
+        db.execute(text("INSERT INTO auth_users(id,username,password_hash) VALUES (:id,:name,:hash)"),
+                   {"id": user, "name": username, "hash": encoded})
+        db.execute(text("INSERT INTO auth_referee_accounts(user_id,tournament_id) VALUES (:id,:t)"),
+                   {"id": user, "t": tournament})
+
+    def set_referee_account_active(self, db: Session, principal: Principal, tournament: UUID,
+                                  user: UUID, active: bool) -> None:
+        self.authorize(db, principal, tournament, capability="MANAGE")
+        if not db.execute(text("SELECT 1 FROM auth_referee_accounts WHERE user_id=:u AND tournament_id=:t"),
+                          {"u": user, "t": tournament}).first():
+            raise AuthFailure(403, "FORBIDDEN")
+        # A later elevated/shared account requires a separate authority workflow.
+        if db.execute(text("""SELECT 1 FROM auth_roles WHERE user_id=:u AND revoked_at IS NULL
+            AND (role='ADMIN' OR tournament_id<>:t)"""), {"u": user, "t": tournament}).first():
+            raise AuthFailure(403, "FORBIDDEN")
+        db.execute(text("UPDATE auth_users SET disabled=:disabled,auth_epoch=auth_epoch+1 WHERE id=:u"),
+                   {"u": user, "disabled": not active})
+        # Epoch invalidates old sessions even after reactivation, without locking
+        # every session after user locks and inverting the existing lock order.
+
+    def grant_assignment_reader(self, db: Session, principal: Principal, tournament: UUID,
+                                division: UUID, match: UUID, user: UUID) -> UUID | None:
+        self.authorize(db, principal, tournament, division=division, match=match, capability="MANAGE")
+        if not db.execute(text("""SELECT 1 FROM auth_referee_accounts a JOIN auth_users u ON u.id=a.user_id
+            WHERE a.user_id=:u AND a.tournament_id=:t AND NOT u.disabled"""), {"u": user, "t": tournament}).first():
+            raise AuthFailure(403, "FORBIDDEN")
+        row = db.execute(text("""SELECT id,revoked_at FROM auth_roles WHERE user_id=:u
+            AND tournament_id=:t AND division_id=:d AND match_id=:m AND role='REFEREE' FOR UPDATE"""),
+            {"u": user, "t": tournament, "d": division, "m": match}).mappings().one_or_none()
+        if row and row["revoked_at"] is None:
+            return None  # An external active read grant is not owned by this assignment.
+        role = row["id"] if row else uuid4()
+        if row:
+            db.execute(text("UPDATE auth_roles SET revoked_at=NULL WHERE id=:id"), {"id": role})
+        else:
+            db.execute(text("""INSERT INTO auth_roles(id,user_id,tournament_id,division_id,match_id,role)
+                VALUES (:id,:u,:t,:d,:m,'REFEREE')"""),
+                {"id": role, "u": user, "t": tournament, "d": division, "m": match})
+        return role
+
+    def revoke_assignment_reader(self, db: Session, principal: Principal, tournament: UUID,
+                                 division: UUID, match: UUID, user: UUID, role: UUID) -> None:
+        self.authorize(db, principal, tournament, division=division, match=match, capability="MANAGE")
+        db.execute(text("""UPDATE auth_roles SET revoked_at=clock_timestamp() WHERE id=:id
+            AND user_id=:u AND tournament_id=:t AND division_id=:d AND match_id=:m AND role='REFEREE'
+            AND revoked_at IS NULL"""), {"id": role, "u": user, "t": tournament, "d": division, "m": match})
 
     def management_scope_ids(self, db: Session, principal: Principal) -> tuple[UUID, ...]:
         """Full tournament Admin scopes only, never an unscoped system role."""

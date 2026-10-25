@@ -70,6 +70,27 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authMe**](doc/AuthApi.md#authme) | **GET** /api/v1/auth/me | Me
 [*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /api/v1/auth/refresh | Refresh
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
+[*RefereesApi*](doc/RefereesApi.md) | [**assignmentHistory**](doc/RefereesApi.md#assignmenthistory) | **GET** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id}/history | Assignment History
+[*RefereesApi*](doc/RefereesApi.md) | [**createAssignment**](doc/RefereesApi.md#createassignment) | **POST** /api/v1/tournaments/{tournament_id}/assignments | Create Assignment
+[*RefereesApi*](doc/RefereesApi.md) | [**createReferee**](doc/RefereesApi.md#createreferee) | **POST** /api/v1/tournaments/{tournament_id}/referees | Create Referee
+[*RefereesApi*](doc/RefereesApi.md) | [**getAssignment**](doc/RefereesApi.md#getassignment) | **GET** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id} | Get Assignment
+[*RefereesApi*](doc/RefereesApi.md) | [**listAssignments**](doc/RefereesApi.md#listassignments) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/assignments | List Assignments
+[*RefereesApi*](doc/RefereesApi.md) | [**listReferees**](doc/RefereesApi.md#listreferees) | **GET** /api/v1/tournaments/{tournament_id}/referees | List Referees
+[*RefereesApi*](doc/RefereesApi.md) | [**myAssignments**](doc/RefereesApi.md#myassignments) | **GET** /api/v1/tournaments/{tournament_id}/my-assignments | My Assignments
+[*RefereesApi*](doc/RefereesApi.md) | [**transitionAssignment**](doc/RefereesApi.md#transitionassignment) | **POST** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id}/transition | Transition Assignment
+[*RefereesApi*](doc/RefereesApi.md) | [**unassignedMatches**](doc/RefereesApi.md#unassignedmatches) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/unassigned-matches | Unassigned Matches
+[*RefereesApi*](doc/RefereesApi.md) | [**updateReferee**](doc/RefereesApi.md#updatereferee) | **PUT** /api/v1/tournaments/{tournament_id}/referees/{referee_id} | Update Referee
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**archivePlayer**](doc/RegistrationsApi.md#archiveplayer) | **DELETE** /api/v1/tournaments/{tournament_id}/players/{player_id} | Archive Player
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**archiveTeam**](doc/RegistrationsApi.md#archiveteam) | **DELETE** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id} | Archive Team
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**createPlayer**](doc/RegistrationsApi.md#createplayer) | **POST** /api/v1/tournaments/{tournament_id}/players | Create Player
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**createTeam**](doc/RegistrationsApi.md#createteam) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams | Create Team
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**getPlayer**](doc/RegistrationsApi.md#getplayer) | **GET** /api/v1/tournaments/{tournament_id}/players/{player_id} | Get Player
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**getTeam**](doc/RegistrationsApi.md#getteam) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id} | Get Team
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**listPlayers**](doc/RegistrationsApi.md#listplayers) | **GET** /api/v1/tournaments/{tournament_id}/players | List Players
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**listTeams**](doc/RegistrationsApi.md#listteams) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams | List Teams
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**previewTeamRoster**](doc/RegistrationsApi.md#previewteamroster) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id}/roster-preview | Preview Team Roster
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**updatePlayer**](doc/RegistrationsApi.md#updateplayer) | **PUT** /api/v1/tournaments/{tournament_id}/players/{player_id} | Update Player
+[*RegistrationsApi*](doc/RegistrationsApi.md) | [**updateTeamRoster**](doc/RegistrationsApi.md#updateteamroster) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/teams/{team_id} | Update Team Roster
 [*SystemApi*](doc/SystemApi.md) | [**getHealth**](doc/SystemApi.md#gethealth) | **GET** /health | Health
 [*TournamentsApi*](doc/TournamentsApi.md) | [**applyDivisionConfig**](doc/TournamentsApi.md#applydivisionconfig) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/config | Apply Config
 [*TournamentsApi*](doc/TournamentsApi.md) | [**archiveCourt**](doc/TournamentsApi.md#archivecourt) | **DELETE** /api/v1/tournaments/{tournament_id}/courts/{court_id} | Archive Court
@@ -98,6 +119,11 @@ Class | Method | HTTP request | Description
  - [AcceptedReceipt](doc/AcceptedReceipt.md)
  - [ApiError](doc/ApiError.md)
  - [ApiErrorDetails](doc/ApiErrorDetails.md)
+ - [AssignmentCreate](doc/AssignmentCreate.md)
+ - [AssignmentHistoryView](doc/AssignmentHistoryView.md)
+ - [AssignmentTransition](doc/AssignmentTransition.md)
+ - [AssignmentView](doc/AssignmentView.md)
+ - [AssignmentWarning](doc/AssignmentWarning.md)
  - [CandidatesInner](doc/CandidatesInner.md)
  - [Command](doc/Command.md)
  - [ConfigApplyCommand](doc/ConfigApplyCommand.md)
@@ -119,21 +145,31 @@ Class | Method | HTTP request | Description
  - [ExecutionHead](doc/ExecutionHead.md)
  - [GameScore](doc/GameScore.md)
  - [GameSetup](doc/GameSetup.md)
+ - [HTTPValidationError](doc/HTTPValidationError.md)
  - [HealthResponse](doc/HealthResponse.md)
  - [LifecycleCommand](doc/LifecycleCommand.md)
+ - [LocationInner](doc/LocationInner.md)
  - [LoginCommand](doc/LoginCommand.md)
  - [LoginResponse](doc/LoginResponse.md)
  - [LogoutResponse](doc/LogoutResponse.md)
  - [MatchState](doc/MatchState.md)
  - [PauseEndCandidate](doc/PauseEndCandidate.md)
  - [PauseStartCandidate](doc/PauseStartCandidate.md)
+ - [PlayerCreate](doc/PlayerCreate.md)
+ - [PlayerUpdate](doc/PlayerUpdate.md)
+ - [PlayerView](doc/PlayerView.md)
  - [PolicyDetails](doc/PolicyDetails.md)
  - [ProcessingStatus](doc/ProcessingStatus.md)
  - [RallyCandidate](doc/RallyCandidate.md)
  - [RallyPayload](doc/RallyPayload.md)
  - [ReasonPayload](doc/ReasonPayload.md)
  - [RecoveryDetails](doc/RecoveryDetails.md)
+ - [RefereeCreate](doc/RefereeCreate.md)
+ - [RefereeUpdate](doc/RefereeUpdate.md)
+ - [RefereeView](doc/RefereeView.md)
  - [RefreshCommand](doc/RefreshCommand.md)
+ - [RegistrationCommand](doc/RegistrationCommand.md)
+ - [RegistrationWarning](doc/RegistrationWarning.md)
  - [ReplayCandidate](doc/ReplayCandidate.md)
  - [RevisionDetails](doc/RevisionDetails.md)
  - [RuleProfileView](doc/RuleProfileView.md)
@@ -145,6 +181,11 @@ Class | Method | HTTP request | Description
  - [StartCandidate](doc/StartCandidate.md)
  - [SubmitCandidate](doc/SubmitCandidate.md)
  - [SubmitPayload](doc/SubmitPayload.md)
+ - [TeamCreate](doc/TeamCreate.md)
+ - [TeamRosterPreviewCommand](doc/TeamRosterPreviewCommand.md)
+ - [TeamRosterPreviewView](doc/TeamRosterPreviewView.md)
+ - [TeamRosterUpdate](doc/TeamRosterUpdate.md)
+ - [TeamView](doc/TeamView.md)
  - [TimeoutEndCandidate](doc/TimeoutEndCandidate.md)
  - [TimeoutStartCandidate](doc/TimeoutStartCandidate.md)
  - [TimeoutStartPayload](doc/TimeoutStartPayload.md)
@@ -158,6 +199,7 @@ Class | Method | HTTP request | Description
  - [UploadCommand](doc/UploadCommand.md)
  - [UploadResponse](doc/UploadResponse.md)
  - [ValidationDetails](doc/ValidationDetails.md)
+ - [ValidationError](doc/ValidationError.md)
  - [ValidationIssue](doc/ValidationIssue.md)
 
 

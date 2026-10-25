@@ -1,10 +1,8 @@
 # Handoff
 
-- generated_from_state_revision: 222
-- last_transition_id: EVT-T14-20261025-222
-- T-13 VERIFIED scoped Flutter vi/en/preference foundation;manual gen-l10n/all8keys/typed placeholder/no untranslated + changed app analyzer passed.Native Android/plugin/cold-restart/device/queue proof unrun per existing instruction.
-- T-14 VERIFIED definition1 backend Tournament/Division/Court CRUD/config versions/preview/lifecycle,scoped Auth creator grants,idempotency/audit/journal/outbox. docs/verification/T-14.md and contracts/api/tournaments.md are current evidence/contract.
-- Real PostgreSQL clean+upgrade,scope/RUNNING/frozen-history,concurrent revision/idempotency/resource,DB guards,CSRF,deferred commit rollback and TS actual DTO roundtrip passed.TS compile and standalone Dart build/analyze passed;Dart0errors/11generated warnings.
-- Applied0001..0005 immutable;old data/golden/event/OPEN unchanged.NewCourt mutation metadata revision is separate from GET/list availability stream/cursor.No live DB migrated,Web business forms remain T-50.
-- OWNED T14 CLUSTER STOPPED .tools/t14/runtime.json port56127,main PostgreSQL service Running.Test fault trigger removed;do not blindly reinit/migrate/seed.
-- Initial requested commit/push T11/T12 completed6d17337.T13/T14 completion remains local/uncommitted.Preserve user analysis_options/.vscode/Android Java (fingerprints unchanged).No further task/commit/push/shutdown authorized by this run;await user.
+- generated_from_state_revision: 229
+- T16 VERIFIED scoped backend referee accounts/activity,assignment tracking/read grants/unknown conflict warnings/audit/history. Evidence docs/verification/T-16.md;contract contracts/api/referees.md.
+- PostgreSQL clean/upgrade/legacy sessions/API/RBAC/Auth epoch/24h24h7day/CSRF/concurrent commands/deferred rollback/immutable guards passed. TS strict compile+8DTO roundtrip,Dart build/analyze passed(0errors16generated warnings).
+- Metadata mis-target of T15 report repaired against exact pre-task hash;state/history reconciled,prior evidence retained. Additional test multi-session hash collision corrected to exact device;no product policy/constraint relaxed.
+- Applied0001..0007 immutable;T15 source/manifest/report and existing user files preserved. Owned PG56129 STOPPED;synthetic DBs retained .tools/t16/runtime.json.No live DB/service migration.
+- T15/T16 uncommitted;last earlier push8417aae.No commit/push/shutdown in this run. Next candidate T17,not started. No writer/offline transfer/native UI/schedule or heartbeat proof claimed;OPEN unchanged.

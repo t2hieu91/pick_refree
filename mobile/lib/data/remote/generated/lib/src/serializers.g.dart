@@ -12,6 +12,15 @@ Serializers _$serializers =
           ..add(ApiError.serializer)
           ..add(ApiErrorContractVersionEnum.serializer)
           ..add(ApiErrorDetails.serializer)
+          ..add(AssignmentCreate.serializer)
+          ..add(AssignmentHistoryView.serializer)
+          ..add(AssignmentHistoryViewStatusEnum.serializer)
+          ..add(AssignmentTransition.serializer)
+          ..add(AssignmentTransitionStatusEnum.serializer)
+          ..add(AssignmentView.serializer)
+          ..add(AssignmentViewStatusEnum.serializer)
+          ..add(AssignmentWarning.serializer)
+          ..add(AssignmentWarningCodeEnum.serializer)
           ..add(CandidatesInner.serializer)
           ..add(Command.serializer)
           ..add(ConfigApplyCommand.serializer)
@@ -47,11 +56,13 @@ Serializers _$serializers =
           ..add(GameScore.serializer)
           ..add(GameSetup.serializer)
           ..add(GameSetupTeamAEndEnum.serializer)
+          ..add(HTTPValidationError.serializer)
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
           ..add(HealthResponseStatusEnum.serializer)
           ..add(LifecycleCommand.serializer)
           ..add(LifecycleCommandLifecycleEnum.serializer)
+          ..add(LocationInner.serializer)
           ..add(LoginCommand.serializer)
           ..add(LoginCommandClientEnum.serializer)
           ..add(LoginResponse.serializer)
@@ -67,6 +78,9 @@ Serializers _$serializers =
           ..add(PauseStartCandidate.serializer)
           ..add(PauseStartCandidateEventTypeEnum.serializer)
           ..add(PauseStartCandidatePayloadVersionEnum.serializer)
+          ..add(PlayerCreate.serializer)
+          ..add(PlayerUpdate.serializer)
+          ..add(PlayerView.serializer)
           ..add(PolicyDetails.serializer)
           ..add(PolicyDetailsKindEnum.serializer)
           ..add(ProcessingStatus.serializer)
@@ -77,7 +91,13 @@ Serializers _$serializers =
           ..add(ReasonPayload.serializer)
           ..add(RecoveryDetails.serializer)
           ..add(RecoveryDetailsKindEnum.serializer)
+          ..add(RefereeCreate.serializer)
+          ..add(RefereeUpdate.serializer)
+          ..add(RefereeView.serializer)
           ..add(RefreshCommand.serializer)
+          ..add(RegistrationCommand.serializer)
+          ..add(RegistrationWarning.serializer)
+          ..add(RegistrationWarningCodeEnum.serializer)
           ..add(ReplayCandidate.serializer)
           ..add(ReplayCandidateEventTypeEnum.serializer)
           ..add(ReplayCandidatePayloadVersionEnum.serializer)
@@ -102,6 +122,11 @@ Serializers _$serializers =
           ..add(SubmitCandidateEventTypeEnum.serializer)
           ..add(SubmitCandidatePayloadVersionEnum.serializer)
           ..add(SubmitPayload.serializer)
+          ..add(TeamCreate.serializer)
+          ..add(TeamRosterPreviewCommand.serializer)
+          ..add(TeamRosterPreviewView.serializer)
+          ..add(TeamRosterUpdate.serializer)
+          ..add(TeamView.serializer)
           ..add(TimeoutEndCandidate.serializer)
           ..add(TimeoutEndCandidateEventTypeEnum.serializer)
           ..add(TimeoutEndCandidatePayloadVersionEnum.serializer)
@@ -126,10 +151,17 @@ Serializers _$serializers =
           ..add(UploadResponseContractVersionEnum.serializer)
           ..add(ValidationDetails.serializer)
           ..add(ValidationDetailsKindEnum.serializer)
+          ..add(ValidationError.serializer)
           ..add(ValidationIssue.serializer)
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(AcceptedReceipt)]),
             () => ListBuilder<AcceptedReceipt>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(AssignmentWarning),
+            ]),
+            () => ListBuilder<AssignmentWarning>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(CandidatesInner)]),
@@ -142,6 +174,22 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(GameScore)]),
             () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(LocationInner)]),
+            () => ListBuilder<LocationInner>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(RegistrationWarning),
+            ]),
+            () => ListBuilder<RegistrationWarning>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(RegistrationWarning),
+            ]),
+            () => ListBuilder<RegistrationWarning>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ScopeGrant)]),
@@ -162,6 +210,32 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),
             () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(RegistrationWarning),
+            ]),
+            () => ListBuilder<RegistrationWarning>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(ValidationError)]),
+            () => ListBuilder<ValidationError>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ValidationIssue)]),

@@ -17,6 +17,11 @@ import 'package:pickle_referee_api/src/model/date.dart';
 import 'package:pickle_referee_api/src/model/accepted_receipt.dart';
 import 'package:pickle_referee_api/src/model/api_error.dart';
 import 'package:pickle_referee_api/src/model/api_error_details.dart';
+import 'package:pickle_referee_api/src/model/assignment_create.dart';
+import 'package:pickle_referee_api/src/model/assignment_history_view.dart';
+import 'package:pickle_referee_api/src/model/assignment_transition.dart';
+import 'package:pickle_referee_api/src/model/assignment_view.dart';
+import 'package:pickle_referee_api/src/model/assignment_warning.dart';
 import 'package:pickle_referee_api/src/model/candidates_inner.dart';
 import 'package:pickle_referee_api/src/model/command.dart';
 import 'package:pickle_referee_api/src/model/config_apply_command.dart';
@@ -38,21 +43,31 @@ import 'package:pickle_referee_api/src/model/error_code.dart';
 import 'package:pickle_referee_api/src/model/execution_head.dart';
 import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
+import 'package:pickle_referee_api/src/model/http_validation_error.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
 import 'package:pickle_referee_api/src/model/lifecycle_command.dart';
+import 'package:pickle_referee_api/src/model/location_inner.dart';
 import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
 import 'package:pickle_referee_api/src/model/match_state.dart';
 import 'package:pickle_referee_api/src/model/pause_end_candidate.dart';
 import 'package:pickle_referee_api/src/model/pause_start_candidate.dart';
+import 'package:pickle_referee_api/src/model/player_create.dart';
+import 'package:pickle_referee_api/src/model/player_update.dart';
+import 'package:pickle_referee_api/src/model/player_view.dart';
 import 'package:pickle_referee_api/src/model/policy_details.dart';
 import 'package:pickle_referee_api/src/model/processing_status.dart';
 import 'package:pickle_referee_api/src/model/rally_candidate.dart';
 import 'package:pickle_referee_api/src/model/rally_payload.dart';
 import 'package:pickle_referee_api/src/model/reason_payload.dart';
 import 'package:pickle_referee_api/src/model/recovery_details.dart';
+import 'package:pickle_referee_api/src/model/referee_create.dart';
+import 'package:pickle_referee_api/src/model/referee_update.dart';
+import 'package:pickle_referee_api/src/model/referee_view.dart';
 import 'package:pickle_referee_api/src/model/refresh_command.dart';
+import 'package:pickle_referee_api/src/model/registration_command.dart';
+import 'package:pickle_referee_api/src/model/registration_warning.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
 import 'package:pickle_referee_api/src/model/rule_profile_view.dart';
@@ -64,6 +79,11 @@ import 'package:pickle_referee_api/src/model/setup_payload.dart';
 import 'package:pickle_referee_api/src/model/start_candidate.dart';
 import 'package:pickle_referee_api/src/model/submit_candidate.dart';
 import 'package:pickle_referee_api/src/model/submit_payload.dart';
+import 'package:pickle_referee_api/src/model/team_create.dart';
+import 'package:pickle_referee_api/src/model/team_roster_preview_command.dart';
+import 'package:pickle_referee_api/src/model/team_roster_preview_view.dart';
+import 'package:pickle_referee_api/src/model/team_roster_update.dart';
+import 'package:pickle_referee_api/src/model/team_view.dart';
 import 'package:pickle_referee_api/src/model/timeout_end_candidate.dart';
 import 'package:pickle_referee_api/src/model/timeout_start_candidate.dart';
 import 'package:pickle_referee_api/src/model/timeout_start_payload.dart';
@@ -77,6 +97,7 @@ import 'package:pickle_referee_api/src/model/undo_payload.dart';
 import 'package:pickle_referee_api/src/model/upload_command.dart';
 import 'package:pickle_referee_api/src/model/upload_response.dart';
 import 'package:pickle_referee_api/src/model/validation_details.dart';
+import 'package:pickle_referee_api/src/model/validation_error.dart';
 import 'package:pickle_referee_api/src/model/validation_issue.dart';
 
 part 'serializers.g.dart';
@@ -85,6 +106,11 @@ part 'serializers.g.dart';
   AcceptedReceipt,
   ApiError,
   ApiErrorDetails,
+  AssignmentCreate,
+  AssignmentHistoryView,
+  AssignmentTransition,
+  AssignmentView,
+  AssignmentWarning,
   CandidatesInner,
   Command,
   ConfigApplyCommand,
@@ -106,21 +132,31 @@ part 'serializers.g.dart';
   ExecutionHead,
   GameScore,
   GameSetup,
+  HTTPValidationError,
   HealthResponse,
   LifecycleCommand,
+  LocationInner,
   LoginCommand,
   LoginResponse,
   LogoutResponse,
   MatchState,
   PauseEndCandidate,
   PauseStartCandidate,
+  PlayerCreate,
+  PlayerUpdate,
+  PlayerView,
   PolicyDetails,
   ProcessingStatus,
   RallyCandidate,
   RallyPayload,
   ReasonPayload,
   RecoveryDetails,
+  RefereeCreate,
+  RefereeUpdate,
+  RefereeView,
   RefreshCommand,
+  RegistrationCommand,
+  RegistrationWarning,
   ReplayCandidate,
   RevisionDetails,
   RuleProfileView,
@@ -132,6 +168,11 @@ part 'serializers.g.dart';
   StartCandidate,
   SubmitCandidate,
   SubmitPayload,
+  TeamCreate,
+  TeamRosterPreviewCommand,
+  TeamRosterPreviewView,
+  TeamRosterUpdate,
+  TeamView,
   TimeoutEndCandidate,
   TimeoutStartCandidate,
   TimeoutStartPayload,
@@ -145,24 +186,57 @@ part 'serializers.g.dart';
   UploadCommand,
   UploadResponse,
   ValidationDetails,
+  ValidationError,
   ValidationIssue,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DivisionView)]),
-        () => ListBuilder<DivisionView>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(String)]),
         () => MapBuilder<String, String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PlayerView)]),
+        () => ListBuilder<PlayerView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AssignmentView)]),
+        () => ListBuilder<AssignmentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AssignmentWarning)]),
+        () => ListBuilder<AssignmentWarning>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TournamentView)]),
+        () => ListBuilder<TournamentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RuleProfileView)]),
+        () => ListBuilder<RuleProfileView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AssignmentHistoryView)]),
+        () => ListBuilder<AssignmentHistoryView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DivisionView)]),
+        () => ListBuilder<DivisionView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(GameScore)]),
         () => ListBuilder<GameScore>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RegistrationWarning)]),
+        () => ListBuilder<RegistrationWarning>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ValidationIssue)]),
         () => ListBuilder<ValidationIssue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RefereeView)]),
+        () => ListBuilder<RefereeView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AcceptedReceipt)]),
@@ -173,12 +247,16 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ScopeGrant>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(TournamentView)]),
-        () => ListBuilder<TournamentView>(),
+        const FullType(BuiltList, [FullType(LocationInner)]),
+        () => ListBuilder<LocationInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RuleProfileView)]),
-        () => ListBuilder<RuleProfileView>(),
+        const FullType(BuiltList, [FullType(TeamView)]),
+        () => ListBuilder<TeamView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ValidationError)]),
+        () => ListBuilder<ValidationError>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CandidatesInner)]),

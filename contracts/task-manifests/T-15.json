@@ -1,0 +1,65 @@
+{
+  "task_id": "T-15",
+  "definition_revision": 1,
+  "objective": "Scoped Player/TeamRegistration management, doubles validation, contextual duplicate warnings and guarded pre-lock roster changes",
+  "authority": "User: Làm task 15. plan17.1 permits preparing missing short card",
+  "depends_on": [
+    "T-10",
+    "T-11",
+    "T-14"
+  ],
+  "requirement_refs": [
+    "TEAM-01..04 (group/bracket assignment belongs T37/T40/T42)",
+    "DATA-04",
+    "AC-01",
+    "plan4/12.B-D/16.3",
+    "docs/ownership-locking.md"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/modules/registrations/**",
+    "backend/src/pickle_referee/bootstrap/__init__.py",
+    "backend/migrations/versions/0006_registrations.py",
+    "backend/README.md",
+    "contracts/api/openapi.json",
+    "contracts/api/registrations.md",
+    "contracts/api/README.md",
+    "contracts/task-manifests/T-15.json",
+    "web-admin/src/api/generated/**",
+    "mobile/lib/data/remote/generated/**",
+    "docs/verification/T-15.md",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    ".tools/t15/**"
+  ],
+  "open_gates": [
+    "OPEN-07 replacement exceptions after lock stay blocked; no approval/substitution policy implemented"
+  ],
+  "risk": "High: scope, membership/immutable execution dependencies, migration/transaction; real PostgreSQL clean/upgrade, HTTP and concurrency/rollback checks plus direct generated clients.",
+  "technical_choices": [
+    "Stable Player IDs scoped through tournament_players; this API creates a new profile in one tournament and does not link/modify existing foreign profiles. Full tournament Admin owns shared player profiles; division Admin owns teams in own division. Shared multi-tournament profiles cannot be edited here.",
+    "Exactly two distinct players, contextual non-blocking warnings for duplicate names/pairs/player membership in same division; no merge/delete or cross-division prohibition.",
+    "Roster preview binds actor/revision/players and current match sources, rechecked under journal lock. Locked/started/manifest/ownership dependencies block roster changes; no modification of match/event/snapshot. Future group/bracket owners must integrate their locks when implemented.",
+    "Display names/short names are current profile data; historical manifests retain frozen names. Name update does not alter identity/membership.",
+    "Soft archive only; preserve used teams and all history. No Web forms(T50), CSV(P1), assignment/scoring/approval workflow or OPEN closure."
+  ],
+  "checks": [
+    "Installed tools only; clean and upgrade real PostgreSQL preserving old records and applied migration hashes",
+    "Scope/role/CSRF/validation/Unicode/multiple divisions/duplicate warnings and stale preview/revision/idempotent replay",
+    "Frozen history/locked roster/cross-scope denial, concurrent requests and transaction rollback",
+    "Export/generate both clients, existing Web typecheck/TS DTO roundtrip and cached Dart serializer build/analyze"
+  ],
+  "done": "Required backend/data/security/migration and direct consumer checks pass; evidence and actual skips recorded; stop at T15; no commit/push/shutdown",
+  "result": {
+    "status": "PASSED",
+    "evidence_ref": "docs/verification/T-15.md",
+    "completed_at_utc": "2026-10-25T02:39:28.223122+00:00",
+    "limits": "Backend management only;locked replacement remains blocked;no Web/Android/business approval/live migration;14generated Dart warnings;main service status unconfirmed"
+  },
+  "protected": [
+    "Applied migrations0001..0006 bytes; golden/event/policy/decision files",
+    "User Flutter analysis options/.vscode/Android Java, dependency locks, live DB/system services",
+    "plan/requirements/OPEN decisions"
+  ]
+}
