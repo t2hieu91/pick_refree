@@ -1,5 +1,7 @@
 # Mobile
 
+Thứ tự bàn giao hiện hành: [M2 chuẩn bị → M3 chấm trận → M5 dùng thử luồng thường](../docs/product-milestones.md), với [cách mở Mobile và giới hạn](../docs/product-milestones.md#r-mobile--người-dùng-mở-trên-emulatorandroid-đã-chuẩn-bị). Shell chưa kích hoạt các module T-18…T-25. Phần có mốc T-* bên dưới ghi phạm vi/bằng chứng của lần triển khai đó; không suy rằng màn hình đã có hoặc tự xóa pending để mở bản thử.
+
 Flutter native Android shell using the installed Flutter3.47.1/Dart3.13.1. T-13 adds the application identity/description and a vi/en selector. T-20 adds a file-backed Drift storage module; it is not yet connected to the shell. Scoring command persistence, sync, permissions and assignment UI retain their own assigned tasks.
 
 App resources use the SDK's gen-l10n with `lib/l10n/app_vi.arb` as template and matching en resources. Typed generated output is under `lib/l10n/generated`, controlled by `l10n.yaml`. All resource attributes/placeholder metadata are provided; inspect `.dart_tool/l10n_untranslated.json` and the analyzer after generation. Generated files are not hand-edited. No unit test, counter demo or new test framework is created.

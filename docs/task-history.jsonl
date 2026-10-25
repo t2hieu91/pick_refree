@@ -253,3 +253,4 @@
 {"state_revision": 253, "occurred_at_utc": "2026-10-25T12:40:01.405276+00:00", "event_type": "T24_VERIFIED_SCOPE_COMPLETE", "task_id": "T-24", "evidence_ref": "docs/verification/T-24.md", "scope": "T23/T24 only;no T25/commit/push/shutdown"}
 {"state_revision": 254, "event_type": "T25_START", "occurred_at_utc": "2026-10-25T12:58:40.714267+00:00"}
 {"state_revision": 255, "event_type": "T25_VERIFIED", "occurred_at_utc": "2026-10-25T13:31:23.170237+00:00", "task_id": "T-25", "evidence_ref": "docs/verification/T-25.md"}
+{"state_revision": 256, "event_type": "DOCUMENTATION_PRODUCT_MILESTONES", "occurred_at_utc": "2026-10-25T14:08:19.282948+00:00", "authority": "User requested product milestone documentation", "change_ref": "docs/changes/CHG-PRODUCT-MILESTONES-20261025.md", "task_statuses_unchanged": true, "next_product_candidate": "T-50", "product_execution_authorized": false}

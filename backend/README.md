@@ -1,5 +1,7 @@
 # Backend
 
+Thứ tự bàn giao hiện hành và cách mở bản tích hợp: [mốc sản phẩm, R-API](../docs/product-milestones.md#r-api--chạy-backend-cho-bản-tích-hợp). API/DB đã có không có nghĩa Web/Mobile đã nối màn hình; state và báo cáo task là nguồn trạng thái, các phần T-* bên dưới giữ ngữ cảnh của từng lần triển khai.
+
 Application entrypoint: `src/pickle_referee/main.py`. `/health` reports process liveness only. T-10 supplies persistence primitives; T-11 adds local authentication/scoped guards and T-14 implements tournament/division/court management APIs. Health does not claim database or authentication readiness.
 
 The selected manager is uv. `requirements.lock` is the exact hash lock already exercised in T-04, including the existing development tools; no new test framework is introduced. `pyproject.toml` declares runtime and development dependencies. This is a source application (`tool.uv.package=false`); no editable package build or build-backend download is needed.

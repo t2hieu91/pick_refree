@@ -4,6 +4,7 @@ Hệ thống điều hành giải pickleball trên Windows/LAN: backend, Web Adm
 
 - [Yêu cầu sản phẩm](requirement.md) và [plan thực hiện](plan.md), phiên bản 1.3.
 - [Trạng thái hiện hành](docs/task-status.json), [bàn giao](docs/handoff.md), [task chưa hoàn thành](docs/task-list-pending.md).
+- **[Mốc sản phẩm: mở gì, chạy thế nào, giới hạn ra sao](docs/product-milestones.md)** — ưu tiên Web quản lý T-50, rồi Mobile chuẩn bị/chấm trận và Dashboard; không chạy task theo số mặc định.
 - [Phiên bản công cụ và hướng dẫn offline](docs/toolchain.lock.md).
 
 Quy trình thực hiện ngắn: đọc phần liên quan → xác định phạm vi/rủi ro → làm → kiểm tra phù hợp → cập nhật kết quả. Không tạo checker hoặc review độc lập. Mức kiểm tra và checkpoint theo plan mục 8/15–18; quyền thực hiện vẫn do người dùng cấp.
@@ -14,7 +15,7 @@ Không viết unit test mới hoặc đặt target coverage/cài thêm framework
 
 SDK/runtime/môi trường và thư viện nặng: dùng cache trước; nếu thiếu thì agent hướng dẫn tải/cài thủ công một lượt và chờ người dùng xác nhận, không tự tải/upgrade hoặc online fallback.
 
-Khung ba ứng dụng T-05 đã có. Hướng dẫn khởi động nằm trong [Backend](backend/README.md), [Web Admin/Dashboard](web-admin/README.md) và [Mobile](mobile/README.md). Đây là khung ứng dụng, chưa có chức năng điều hành giải.
+T-01…T-25 đã VERIFIED trong phạm vi từng báo cáo; API quản lý/quyền/checkout/upload và các module Mobile đã có, nhưng Web/Mobile hiện chỉ mở shell/chọn ngôn ngữ. Hướng dẫn mở hiện tại và điều kiện cho từng bản tích hợp nằm ở [mốc sản phẩm](docs/product-milestones.md). Không coi module đã kiểm chứng là luồng điều hành giải đã nối xong.
 
 Để dùng Node đã cài trong phiên PowerShell hiện tại, chạy từ thư mục repo:
 
@@ -89,4 +90,4 @@ Các biến môi trường chỉ áp dụng trong phiên PowerShell này; đóng
 
 **Tích hợp/contract/parity**: hiện chưa có suite test sản phẩm trong ba app; chưa có lệnh chạy suite để ghi PASS. Backend đã có pytest trong toolchain, nhưng không tự tạo unit test, framework, checker hoặc một chương trình thay thế. Khi task hiện thực có kiểm thử tích hợp/kịch bản thực tế, ghi đúng file/case/lệnh đang tồn tại và database test đích, chạy phần trực tiếp bị ảnh hưởng theo mức rủi ro. Không chạy migration/seed lên database giải thật, sửa fixture chuẩn hoặc đặt target coverage. OpenAPI export/client generation và engine parity phải theo contract/fixture ở task được giao, không suy từ `/docs` hoặc skeleton hiện tại.
 
-Kết quả mới nhất: [T-05](docs/verification/T-05.md) cho source/build/smoke, [T-07](docs/verification/T-07.md) cho đặc tả và [T-06](docs/verification/T-06.md) cho hướng dẫn kiểm tra. Luôn phân biệt bằng chứng đã chạy và lệnh chỉ được ghi để dùng sau.
+Bằng chứng T-05/T-06/T-07 ở các liên kết trên là lịch sử theo phạm vi. Tiến độ mới nhất theo [state](docs/task-status.json), các báo cáo trong `docs/verification/` và [mốc bàn giao](docs/product-milestones.md). Lượt chuyển tài liệu sang mốc sản phẩm không chạy lại ứng dụng/build; luôn phân biệt lệnh hướng dẫn với kết quả thực sự đã chạy.

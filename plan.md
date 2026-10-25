@@ -2,8 +2,9 @@
 
 > **Phiên bản:** 1.3 — 24/10/2026.
 > **Nguồn yêu cầu:** [requirement.md v1.3](requirement.md).
-> **Trạng thái:** Tiến độ thực tế ở `docs/task-status.json`; T-04 đã nghiệm thu, T-05 chưa bắt đầu. Không coi các artifact dự kiến bên dưới là đã triển khai.
+> **Trạng thái:** Tiến độ thực tế ở `docs/task-status.json`; T-01…T-25 đã VERIFIED theo phạm vi từng báo cáo, nhưng các màn nghiệp vụ chưa được nối vào shell. Không coi module đã có là luồng sản phẩm đã dùng được.
 > **Phạm vi cập nhật:** Tinh gọn thực thi theo yêu cầu người dùng; không đổi stack, nghiệp vụ P0, ID task hoặc tự đóng OPEN. Bản ghi: `docs/changes/CHG-EXECUTION-LEAN-20261024-01.md`.
+> **Bổ sung 25/10/2026:** Bàn giao theo [mốc sản phẩm có thể mở và dùng thử](docs/product-milestones.md), ưu tiên T-50 → T-28 → T-29/30 → Dashboard → một trận thông thường. Bản ghi: [CHG-PRODUCT-MILESTONES](docs/changes/CHG-PRODUCT-MILESTONES-20261025.md). Giữ phiên bản nghiệp vụ 1.3 và bằng chứng cũ còn hiệu lực.
 > **Quy tắc:** Không tạo checker/framework điều phối mới, không tạo review độc lập. Người thực hiện dùng công cụ sẵn có, kiểm tra theo rủi ro và báo kết quả thật; quyền thực hiện vẫn do người dùng cấp.
 
 ## Mục lục
@@ -500,6 +501,8 @@ Múi giờ là cấu hình của từng Tournament với định danh IANA hợp
 
 Một task cho một mục tiêu có thể nghiệm thu. Chỉ tách khi khác mục tiêu, dependency, mức rủi ro hoặc phạm vi quyền; không tạo thẻ chỉ để ghi trạng thái, hash hoặc xác nhận lại một lệnh routine. Có thể gom các chỉnh sửa phục vụ cùng mục tiêu vào một task.
 
+Task có màn hình phải ghi cách mở, đường thao tác, dữ liệu mẫu/thật và giới hạn theo mốc sản phẩm mục 9.0. Nếu được giao giai đoạn preview, ghi rõ phần chưa tích hợp; không coi preview là VERIFIED toàn task. Dùng báo cáo/handoff hiện có, không thêm một lớp checker/review hay task xác nhận bàn giao.
+
 Thẻ mới gồm: ID/mục tiêu; dependency/quyết định cần; phạm vi file; mức rủi ro và ảnh hưởng trực tiếp; kiểm tra cần chạy; điều kiện hoàn thành; kết quả thực tế/phần còn thiếu. Thẻ có thể ở manifest hoặc bản ghi task hiện có, không nhân đôi nội dung. Tham chiếu requirement/contract cần thiết, không sao chép toàn bộ common rules. Không bắt buộc reviewer, chữ ký hoặc fingerprint mọi file. Quyền vẫn đến từ yêu cầu người dùng, không do agent tự ghi approved=true.
 
 Không cấp allowlist toàn repo; không reset/revert/clean thay đổi có sẵn của người dùng. Dữ liệu thật, fixture chuẩn, contract/policy và migration đã áp dụng vẫn được bảo vệ.
@@ -529,11 +532,31 @@ Kiểm tra resource, placeholder, default vi/en và trạng thái khi đổi loc
 
 ## 9. Danh mục task và dependency graph
 
+### 9.0. Thứ tự bàn giao theo sản phẩm
+
+Nguồn cách chạy, giới hạn và dependency theo giai đoạn: [docs/product-milestones.md](docs/product-milestones.md). Đây là kế hoạch ưu tiên hiện hành, thay việc mặc định chạy task theo số tăng dần:
+
+| Thứ tự | Mốc mở/dùng thử | Task chính |
+|---|---|---|
+| M0 | Khung hiện tại, Việt/Anh; chưa có màn nghiệp vụ | Giữ T-01…25 và bằng chứng còn hiệu lực |
+| M1 | Web đăng nhập, quản lý giải/nội dung/VĐV/đội/sân, lưu và tải lại | **T-50 trước**, dùng backend T-11/14/15 |
+| M2 | Mobile nhận nhiệm vụ và chuẩn bị trận | T-28 |
+| M3 | Màn sân, chấm điểm, timeout/tạm dừng/đổi sân | T-29 → T-30 |
+| M4 | Dashboard nhìn thấy diễn biến | T-34 preview → T-33 → T-34 tích hợp → T-35 |
+| M5 | Một trận thông thường xuyên Mobile/backend/Dashboard | Giai đoạn dùng thử sớm T-36; chưa đóng toàn T-36 |
+| M6 | Bảng, nhánh, lịch thao tác trên Web | T-37…44 và T-51…53 theo từng chức năng |
+| M7 | Kết quả và can thiệp/bàn giao có kiểm soát | T-26/27/31/32/45…49/54; hoàn tất T-36 |
+| M8 | Bản vận hành, hướng dẫn và nghiệm thu cuối | T-55…63 |
+
+Trong từng chức năng: giao diện → thao tác → logic → API **cùng phân quyền** → lưu dữ liệu → đồng bộ/offline. Tận dụng module đã có, không làm lại nền hoặc đợi xong giao diện toàn dự án mới nối API. Thao tác chấm điểm thật dùng writer bền vững ngay khi nối engine; không trì hoãn kiểm quyền/lưu an toàn tới cuối. Preview dữ liệu mẫu phải được nhận diện rõ, không gọi API giả thành công hoặc bật nghiệp vụ còn OPEN.
+
+Mốc sản phẩm là lớp trình bày tiến độ, không thêm task ID, quyền autorun hoặc trạng thái nghiệm thu. Phần dùng thử sớm T-36 không cần chờ luồng cưỡng chế/correction; nhưng VERIFIED T-36 và G-VERTICAL vẫn cần đủ dependency/kiểm tra gốc. M1…M8 chưa có chức năng chỉ vì tài liệu liệt kê cách mở dự kiến.
+
 ### 9.1. Cách đọc bảng
 
-`T-*` là task, không phải requirement. Mỗi dòng có dependencies tối thiểu; nếu manifest phát hiện thêm dependency thì phải ghi trước chạy. Các package nghiệp vụ cuối chỉ được bật khi OPEN tương ứng có quyết định. Chỉ tách task khi khác mục tiêu/dependency/rủi ro/quyền; không bắt buộc mỗi thao tác một thẻ. Không tự thực hiện task ngoài phạm vi được giao.
+`T-*` là task, không phải requirement. Bảng dưới giữ dependency tối thiểu cho **nghiệm thu đầy đủ**. Giai đoạn preview/dùng thử sớm chỉ được làm trong phạm vi được giao rõ và dependency theo giai đoạn tại tài liệu mốc; giữ task IN_PROGRESS cho đến đủ toàn bộ điều kiện. Nếu manifest phát hiện thêm dependency thì phải ghi trước chạy. Các package nghiệp vụ cuối chỉ được bật khi OPEN tương ứng có quyết định. Chỉ tách task khi khác mục tiêu/dependency/rủi ro/quyền; không bắt buộc mỗi thao tác một thẻ. Không tự thực hiện task ngoài phạm vi được giao.
 
-Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/phạm vi format. Ưu tiên kiểm chứng một trận xuyên suốt ở T-36 trước khi đầu tư toàn bộ màn quản lý giải.
+Không ấn định sprint/ngày công khi chưa có toolchain/thiết bị/phạm vi format. Ưu tiên Web quản lý cơ bản dùng được ở M1, rồi Mobile/Dashboard và trận thông thường M5; không chờ hoàn thiện toàn bộ màn quản trị hoặc can thiệp đặc biệt mới cho người dùng xem sản phẩm.
 
 ### 9.2. Quản trị và nền môi trường
 
@@ -649,6 +672,8 @@ Fixture có thể dùng profile mẫu ghi rõ `TEST_ONLY`, nhưng profile đó k
 | G-ACCEPT | AC-01…47 và capacity/target device có bằng chứng phù hợp; không có cổng review độc lập | T-61…63 |
 
 Gate không được ghi PASS nếu test bị bỏ qua hoặc quyết định liên quan còn mở. Một gate fail không cho tự sửa golden test/policy. Không chạy lại mọi suite sau mỗi sửa UI nhỏ; focused checks trước, full gates tại mốc tích hợp tương ứng và khi thay rủi ro liên quan.
+
+Các mốc M0…M8 không đồng nghĩa các gate G-* đã PASS. Có thể bàn giao preview/giai đoạn thường trong phạm vi độc lập được giao trước gate tổng thể; ghi đúng nhãn và phần chưa chạy. G-OFFLINE/G-VERTICAL đầy đủ vẫn giữ các điều kiện bàn giao/xung đột/thiết bị tương ứng, không chặn việc mở xem giao diện hoặc thử luồng thường đã đủ điều kiện.
 
 ### 10.2. Ma trận truy vết requirement → task → kiểm chứng
 
@@ -1759,6 +1784,8 @@ Giữ ID/dependencies; chỉ tăng definition revision khi ý nghĩa/điều ki�
 ### 17.1. Quyền và chọn task
 
 Chỉ làm trong phạm vi người dùng giao, theo dependency và quyết định liên quan. Nếu scope chỉ là tài liệu thì không code sản phẩm hay bắt đầu T-05. Thiếu thẻ cho task đã rõ có thể chuẩn bị thẻ ngắn trong quyền đã có; không cần reviewer hoặc approval receipt. Không tự chọn điều lệ hoặc đóng OPEN bằng cờ metadata. Không tạo task chỉ để quản lý hash/checkpoint.
+
+Khi được giao chọn task tiếp theo, ưu tiên mốc sản phẩm mục 9.0, không lấy ID nhỏ nhất làm thứ tự mặc định. Ứng viên sau lượt cập nhật tài liệu là T-50/M1; đây không phải quyền tự bắt đầu. Trước mỗi phần tích hợp vẫn đối soát source/dependency/quyền và những quyết định cần thiết. Phần preview chỉ dùng ngoại lệ giai đoạn đã nêu rõ, không tự hạ điều kiện nghiệm thu task/gate.
 
 ### 17.2. Vòng thực hiện
 

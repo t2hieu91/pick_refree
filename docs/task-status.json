@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 255,
-  "updated_at_utc": "2026-10-25T13:31:23.170237+00:00",
+  "state_revision": 256,
+  "updated_at_utc": "2026-10-25T14:08:19.282948+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
       "version": "1.3",
-      "sha256": "c064c4754239bb85622901e0179ae3964bc9401cb233f8760c20f72882ecb549"
+      "sha256": "6ea1a3e697aec871b539773369312ec87e724b9afdf81e734d5104950eb75777"
     },
     "requirement": {
       "path": "requirement.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "T-25 only"
+      "Documentation only:product milestones/run instructions/limits"
     ],
-    "authorization_ref": "User:Thực hiện task25",
+    "authorization_ref": "User:đổi tài liệu sang các mốc sản phẩm có thể mở và dùng thử",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -37,8 +37,8 @@
       "OPEN-16"
     ],
     "active_task_id": null,
-    "next_candidate_task_id": null,
-    "run_id": "RUN-T25-20261025",
+    "next_candidate_task_id": "T-50",
+    "run_id": "DOC-PRODUCT-MILESTONES-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -4120,6 +4120,53 @@
       "other_downloads": "ASK_FIRST",
       "use_existing_installations_and_cache_first": true,
       "automatic_online_fallback": false
+    },
+    "product_delivery": {
+      "authority_ref": "docs/changes/CHG-PRODUCT-MILESTONES-20261025.md",
+      "guide_ref": "docs/product-milestones.md",
+      "next_product_candidate": "T-50",
+      "task_order": [
+        "T-50",
+        "T-28",
+        "T-29",
+        "T-30",
+        "T-34",
+        "T-33",
+        "T-35",
+        "T-36",
+        "T-51",
+        "T-37",
+        "T-38",
+        "T-39",
+        "T-52",
+        "T-40",
+        "T-41",
+        "T-42",
+        "T-53",
+        "T-43",
+        "T-44",
+        "T-54",
+        "T-26",
+        "T-27",
+        "T-31",
+        "T-32",
+        "T-45",
+        "T-46",
+        "T-47",
+        "T-48",
+        "T-49",
+        "T-55",
+        "T-56",
+        "T-57",
+        "T-58",
+        "T-59",
+        "T-60",
+        "T-61",
+        "T-62",
+        "T-63"
+      ],
+      "stage_rule": "Preview/dùng thử sớm có scope rõ;giữ dependency nghiệm thu đầy đủ;không tự VERIFIED task/gate",
+      "reuse_verified_evidence": true
     }
   }
 }

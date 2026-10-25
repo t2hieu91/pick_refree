@@ -1,5 +1,7 @@
 # Web Admin and Dashboard
 
+Ưu tiên tiếp theo là T-50/M1 quản lý giải cơ bản. Xem [mốc sản phẩm và cách chạy Web](../docs/product-milestones.md#r-web--mở-web-trên-laptop). Hiện shell chưa có form/login/proxy API; bản preview và bản tích hợp phải ghi rõ nguồn dữ liệu, đường thao tác và giới hạn. Không coi việc khởi động Web/backend là đã nối CRUD.
+
 Single React/TypeScript/Vite app. Dashboard remains inside `src/features/dashboard`; there is no public fourth app. The shell renders the application identity and a language selector, with bundled vi/en resources and default vi. No tournament, authentication or live-score behavior is simulated.
 
 Run from this folder with the selected Node/npm on the process PATH:
