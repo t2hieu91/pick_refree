@@ -1,8 +1,11 @@
 # Handoff
 
-- generated_from_state_revision: 229
-- T16 VERIFIED scoped backend referee accounts/activity,assignment tracking/read grants/unknown conflict warnings/audit/history. Evidence docs/verification/T-16.md;contract contracts/api/referees.md.
-- PostgreSQL clean/upgrade/legacy sessions/API/RBAC/Auth epoch/24h24h7day/CSRF/concurrent commands/deferred rollback/immutable guards passed. TS strict compile+8DTO roundtrip,Dart build/analyze passed(0errors16generated warnings).
-- Metadata mis-target of T15 report repaired against exact pre-task hash;state/history reconciled,prior evidence retained. Additional test multi-session hash collision corrected to exact device;no product policy/constraint relaxed.
-- Applied0001..0007 immutable;T15 source/manifest/report and existing user files preserved. Owned PG56129 STOPPED;synthetic DBs retained .tools/t16/runtime.json.No live DB/service migration.
-- T15/T16 uncommitted;last earlier push8417aae.No commit/push/shutdown in this run. Next candidate T17,not started. No writer/offline transfer/native UI/schedule or heartbeat proof claimed;OPEN unchanged.
+- generated_from_state_revision: 235
+- T17/T18/T19 VERIFIED scoped pure Python/Dart engine and parity. Reports docs/verification/T-17.md,T-18.md,T-19.md.
+- Independent gold115states/12negative/40cases129steps/2timer views passed both;259canonical invocations per language. Additional2015source-derived invocations exact expected/parity/immutability/invariants PASS(322expected errors,153timer,57validations,688typed).
+- T19 caught Python24:00 normalization;strict UTC field comparison fixed and all259canonical+2015additional revalidated.Expected/golden unchanged. Source/kernel hashes .tools/t19/results.json.
+- Reused existing T08 IO serializer adapter with --scoring,no expected/assert/check logic;legacy body preserved,original backup .tools/t18/serialize-client-original.txt. Initial CLI-only analytics flag corrected for compiled VM run;prior failure retained.
+- No UI/DB/HTTP/implicit clock/random in engines,no native/offline/permission/scoring upload integration or successful gated workflow claim. OPEN unchanged;caller must enforce version/auth/dedup/history/durability.
+- Existing pre-batch commit b0eafdb651a1 exact .tools/t17/start-head.txt;this batch uncommitted. User Android .kotlin cache retained,no download/install/upgrade/reviewer/new checker/unit tests. All invocations finished,no server/DB started. Stop afterT19,no commit/push/shutdown/T20.
+
+- Git index contains staged changes observed outside agent Git commands(including user Android cache);preserved. Current final edits are also unstaged;no commit/push performed. Inspect both staged/unstaged before any later publication.

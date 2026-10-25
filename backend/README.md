@@ -122,3 +122,9 @@ See [registration API](../contracts/api/registrations.md) and [actual T-15 verif
 Backend now provides scoped referee account/activity and assignment tracking with immutable history, revision/idempotency/audit/journal/outbox. Assignment grants only match read access; checkout/writer ownership remains T-23/26/27. Current schedule windows/contact evidence are explicitly UNKNOWN, never presumed safe. Parent and execution guards apply.
 
 See [referee API](../contracts/api/referees.md) and [actual T-16 verification](../docs/verification/T-16.md). Forward0007 includes Auth session epochs so activity changes invalidate old access/refresh credentials even after reactivation;approved Web24h/Mobile24h/refresh7day ceilings remain. No Web/Mobile business UI or live DB migration was performed. Legacy referees retain nullable account linkage;no credentials or elevated roles are invented.
+
+## T-17 pure scoring engine
+
+`pickle_referee.scoring` exports ScoringContext,ScoringEngine,EngineState/TransitionResult and typed ScoringError. Build explicit context from the approved profile and participants; `ready(setup)` requires both starting servers,first serving team and physical end. `apply(state,action)` returns a full immutable state/error; `observe_timer(state,at)` takes an explicit UTC instant and never resumes automatically. `to_dict()` exports a fresh complete state-v2 mapping including timers/positions/ends/winner.
+
+The library performs no IO,auth,deduplication or persistence. Application owners must enforce those boundaries. Only approved one-game Side-out first-to-cap11/15/21 is supported;Undo/correction/submit remain gated. See [T-17 evidence](../docs/verification/T-17.md) and the protected [scoring specification](../contracts/scoring/spec.md).

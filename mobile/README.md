@@ -23,3 +23,9 @@ The agent must not automatically invoke a Flutter command that may fetch missing
 ```
 
 No upgrade is required. Missing artifacts must be downloaded/cached manually under the current user instructions. See [actual T-13 evidence](../docs/verification/T-13.md) for checks and remaining native/device limits.
+
+## T-18 pure Dart scoring
+
+`lib/scoring/scoring_engine.dart` exports ScoringContext.fromJson,ScoringEngine.ready/apply/validateState/observeTimer,EngineState,TransitionResult and ScoringError. Explicit context/setup selects both starting servers,first serving team and physical end. Full immutable state-v2 toJson retains timer/end-change/position/winner data;it is larger than the existing transport MatchState projection.
+
+Engine has no Flutter/IO/HTTP/database/clock dependency and is not wired into the UI yet. Native scoring/persistence/upload/auth/history belong to later tasks;application must enforce deduplication,permission/revision and durability. Only approved one-game first-to-cap11/15/21 is enabled;gated actions never grant authority. See [T18 evidence](../docs/verification/T-18.md).

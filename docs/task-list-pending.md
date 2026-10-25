@@ -1,6 +1,6 @@
 # Các task chưa hoàn thành
 
-Nguồn: docs/task-status.json revision229 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
+Nguồn: docs/task-status.json revision235 và plan.md v1.3. Danh sách chỉ là bản đọc nhanh, không cấp quyền thực hiện task.
 
 T-01…T-04 đã VERIFIED; T-04 giữ ngoại lệ kiểm chứng toolchain Android ở lần nghiệm thu cũ và checker cũ đã CANCELLED theo yêu cầu người dùng. T-05 đã VERIFIED: khung ba ứng dụng, backend smoke/Web build/Dart analyze đạt; Android chưa kiểm chứng theo yêu cầu. T-07 đã VERIFIED phần tài liệu thuật ngữ/trạng thái/ownership/locking; T-06 đã VERIFIED phần hướng dẫn kiểm tra có sẵn trong README. T-08 đã VERIFIED contract nền/export/client-generation proof; chưa có business handlers hoặc Android proof. T-09 đã VERIFIED definition3 golden data1ván Side-out first-to-cap11/15/21 theo quyết định mới, không cách2; success workflows còn OPEN giữ gate. Người dùng mới xác nhận Android app chạy được trên máy ảo (user-reported launch). T-10 đã VERIFIED schema/primitives bằng PostgreSQL test thật; test cluster đã dừng, không dùng DB giải thật. Không còn blocker cài PostgreSQL/UAC trong danh sách pending hiện tại.
 
@@ -18,13 +18,12 @@ T-15 đã VERIFIED backend VĐV/đội, cảnh báo trùng và bảo vệ đội
 
 T-16 đã VERIFIED backend tài khoản/phân công trọng tài, quyền đọc và lịch sử; không cấp quyền chấm. API/PostgreSQL/client đạt; Dart còn16cảnh báo mã sinh. Giao diện và lịch/heartbeat thực tế thuộc task sau.
 
-Tổng 47 task gốc chưa hoàn thành.
+T-17/T-18/T-19 đã VERIFIED engine Python/Dart thuần và parity: golden hiện hành cùng2015lần gọi bổ sung đạt. Chưa nối UI/offline/DB; các gate nghiệp vụ giữ nguyên.
+
+Tổng 44 task gốc chưa hoàn thành.
 
 | Task | Trạng thái | Nội dung theo plan |
 |---|---|---|
-| T-17 | Chưa bắt đầu | Pure Python scoring engine |
-| T-18 | Chưa bắt đầu | Pure Dart scoring engine |
-| T-19 | Chưa bắt đầu | Kiểm thử parity/invariant deterministic bằng ca tích hợp và kịch bản có expected từ đặc tả |
 | T-20 | Chưa bắt đầu | Drift schema/cache/candidate log/snapshot/outbox/receipt metadata + migration |
 | T-21 | Chưa bắt đầu | One local command transaction, command serialization/tap handling |
 | T-22 | Chưa bắt đầu | Rehydrate snapshot+suffix, timers/restart/clock anomaly |

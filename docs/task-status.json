@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 229,
-  "updated_at_utc": "2026-10-25T05:31:47.836773+00:00",
+  "state_revision": 235,
+  "updated_at_utc": "2026-10-25T07:07:54.787752+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,11 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "Continue dependency-ready tasks per user;T16 selected;stop on decisions/download/failed issue handling"
+      "T-17",
+      "T-18",
+      "T-19"
     ],
-    "authorization_ref": "contracts/task-manifests/T-16.json",
+    "authorization_ref": "User explicitly assigned T17 throughT19",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -37,8 +39,8 @@
       "OPEN-16"
     ],
     "active_task_id": null,
-    "next_candidate_task_id": "T-17",
-    "run_id": "RUN-T16-20261025",
+    "next_candidate_task_id": null,
+    "run_id": "RUN-T17-T19-20261025",
     "stop_latch": false,
     "owner_run_id": null,
     "pending_questions": [],
@@ -1083,23 +1085,55 @@
       "blockers": []
     },
     "T-17": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "89d11f95eee11f8007a215f41495d0b3a7056c2a9cfab1ab9bc38aeaff18d1fb",
       "depends_on": [
         "T-09"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "attempts": 1,
+      "attempt_id": "T-17-A01",
+      "manifest_ref": "contracts/task-manifests/T-17.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T06:24:41.037613+00:00",
+      "updated_at_utc": "2026-10-25T06:33:24.236584+00:00",
+      "next_safe_action": "Continue assigned T18",
+      "verification_state": "PASSED",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "last_completed_step": "Full Python golden/invalid/immutability checks passed",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-17.md"
       ]
     },
     "T-18": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "7a20dacc422ed9323de69da7371da7ddace52105230191f20ae650f63afbabf4",
       "depends_on": [
         "T-09"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "attempts": 1,
+      "attempt_id": "T-18-A01",
+      "manifest_ref": "contracts/task-manifests/T-18.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T06:33:24.236584+00:00",
+      "updated_at_utc": "2026-10-25T06:44:11.126849+00:00",
+      "next_safe_action": "Continue assigned T19 parity/invariants",
+      "verification_state": "PASSED",
+      "verified_revision": 1,
+      "required_verification_revision": 1,
+      "last_completed_step": "Dart format/analyze/kernel runtime and full independent golden/immutability passed",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-18.md"
       ]
     },
     "T-19": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 3,
       "definition_sha256": "1a09fe1b534e31017c8a007c8b57c63fbb33566f4d63ff92a140c422c111339a",
       "depends_on": [
@@ -1122,7 +1156,24 @@
         }
       ],
       "definition_text": "| T-19 | T-17, T-18 | Kiểm thử parity/invariant deterministic bằng ca tích hợp và kịch bản có expected từ đặc tả | State từng bước giống nhau; lỗi tái hiện được; dùng công cụ/test cũ phù hợp, không unit test mới hoặc checker/framework riêng | CONS-09, NFR-09, AC-12…20 |",
-      "required_verification_revision": 3
+      "required_verification_revision": 3,
+      "implementation_state": "IMPLEMENTED",
+      "attempts": 1,
+      "attempt_id": "T-19-A01",
+      "manifest_ref": "contracts/task-manifests/T-19.json",
+      "owner_run_id": null,
+      "started_at_utc": "2026-10-25T06:44:11.126849+00:00",
+      "updated_at_utc": "2026-10-25T07:07:54.787752+00:00",
+      "next_safe_action": "Assigned T17-T19 complete;stop beforeT20",
+      "verification_state": "PASSED",
+      "verified_revision": 3,
+      "last_completed_step": "129golden steps +2015source-derived invocations exact parity/expected/invariants passed;strict UTC fix revalidated",
+      "blockers": [],
+      "evidence_refs": [
+        "docs/verification/T-19.md",
+        "docs/verification/T-17.md",
+        "docs/verification/T-18.md"
+      ]
     },
     "T-20": {
       "status": "NOT_STARTED",

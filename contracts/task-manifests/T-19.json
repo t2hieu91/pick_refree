@@ -1,0 +1,67 @@
+{
+  "task_id": "T-19",
+  "definition_revision": 3,
+  "objective": "Full-state parity and deterministic invariant scenarios against independent T09 expected states",
+  "authority": "User explicitly assigned T17 through T19; no other task/commit/push",
+  "depends_on": [
+    "T-17",
+    "T-18"
+  ],
+  "requirement_refs": [
+    "plan4/5.5/9.4/16.3",
+    "SCR01..16 and AC12..20 subject to approved T09 first-to-cap override",
+    "CONS09/NFR09",
+    "contracts/scoring/spec.md",
+    "contracts/scoring/fixtures/index.json ACTIVE only",
+    "DEC-T09-FIRST-TO-CAP-20261024"
+  ],
+  "allowed_files": [
+    "backend/src/pickle_referee/scoring/**",
+    "mobile/lib/scoring/**",
+    ".tools/t08/serialize-client.dart",
+    ".tools/t19/**",
+    "docs/task-status.json",
+    "docs/task-history.jsonl",
+    "docs/handoff.md",
+    "docs/task-list-pending.md",
+    "contracts/task-manifests/T-19.json",
+    "docs/verification/T-19.md",
+    "docs/verification/T-17.md",
+    ".tools/t17/results.json"
+  ],
+  "protected": [
+    "All canonical/golden/event/scoring fixtures/spec/decisions",
+    "Applied migrations,Auth/registrations/referees source,deps/SDK/system/live DB,existing user changes"
+  ],
+  "open_gates": [
+    "OPEN15 Undo/correction success remains rejected with POLICY_NOT_CONFIGURED;no policy selection",
+    "OPEN04/16 submit/confirmed/offline authority remain outside pure engine;no success/permission implied"
+  ],
+  "risk": "High scoring risk;compare every state field to independent golden,invalid transitions,immutability/timers;no DB/UI/clock/random/IO in engine",
+  "technical_choices": [
+    "Only ACTIVE one-game Side-out first-to-cap11/15/21,win_by1;quota2/2/3,ends6/8/11;explicit setup chooses both starting servers/first team/end.",
+    "Immutable input/context/state;full state-v2 projection includes execution,timer/end flags/winner/score call/all4positions;strict structural/context/invariant validation before transitions.",
+    "Explicit instants/event IDs for timers;15second warning/60second reminder never auto-resume;pause/end-change do not spend standard quota. Timer observation is an application stimulus,not MatchEvent.",
+    "Reuse installed Python/Dart commands and existing .tools/t08/serialize-client.dart as an IO-only invocation adapter with old behavior preserved. No golden expectations/assertions/case catalog in Dart adapter,no new checker/framework/unit test/reviewer.",
+    "No transport-schema changes,Flutter app wiring,Android build or scoring upload/ownership/result workflow. API/application owners must enforce auth/revision/history around this pure library.",
+    "T19 strict UTC parser fix remains within assigned T17/T19 engine scope;revalidate T17 and update its evidence,never golden values."
+  ],
+  "checks": [
+    "T09 ACTIVE115state/40case/129step full projections and12 invalid snapshots;strict input/invalid transition/immutability",
+    "Explicit timer views and UTC/null/UUID serialization;known policy gates unchanged",
+    "Dart format/analyze/compile via installed standalone SDK;reuse existing invocation for actual runtime output",
+    "T19 compare both languages independently to gold plus deterministic source-derived invariant traces with reproducible request data;not engine-output oracle"
+  ],
+  "done": "Assigned engine/parity checks pass and actual limits recorded;stop afterT19",
+  "result": {
+    "status": "PASSED",
+    "completed_at_utc": "2026-10-25T07:07:54.787752+00:00",
+    "evidence_ref": "docs/verification/T-19.md",
+    "counts": {
+      "canonical_steps": 129,
+      "additional_invocations": 2015,
+      "expected_errors": 322
+    },
+    "limits": "Pure libraries/parity only;no UI/storage/network/permission workflows,policy gates unchanged"
+  }
+}
