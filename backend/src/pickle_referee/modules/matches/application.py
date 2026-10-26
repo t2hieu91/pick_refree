@@ -19,7 +19,7 @@ from pickle_referee.shared.contracts.models import ExecutionHead
 from pickle_referee.shared.persistence.transactions import (LockRef, PersistenceConflict, mutation,
                                                             reserve_resources, release_resources)
 from .models import (AcquireExecutionCommand, CheckoutCommand, CheckoutPreview, OfflineGrantView,
-                     OfflinePackage, ReleaseExecutionCommand)
+                     OfflinePackage, ReleaseExecutionCommand, MatchPreparation)
 
 MAX_COUNTER = 9007199254740991
 
@@ -62,6 +62,33 @@ class MatchService:
         if principal.client != "MOBILE" or principal.device_id is None:
             raise MatchFailure("FORBIDDEN", 403)
 
+    def _presentation(self, db, match):
+        # Called only after read_match's scoped guard. This is a match projection,
+        # never a player directory or a new registration-management capability.
+        row = db.execute(text("""SELECT t.name AS tournament_name,d.name AS division_name,
+            d.rule_profile_id,d.ruleset_version,c.id AS court_id,c.name AS court_name
+            FROM tournaments t JOIN divisions d ON d.tournament_id=t.id
+            LEFT JOIN referee_assignments a ON a.match_id=:m AND a.status<>'CANCELLED'
+            LEFT JOIN courts c ON c.id=a.planned_court_id AND c.tournament_id=t.id
+            WHERE t.id=:t AND d.id=:d"""),
+            dict(m=match['id'],t=match['tournament_id'],d=match['division_id'])).mappings().one()
+        players = {}
+        for label in ('a','b'):
+            players['players_'+label] = db.execute(text("""SELECT p.id,p.display_name,p.short_name
+                FROM team_registrations r JOIN players p ON p.id IN (r.player1_id,r.player2_id)
+                WHERE r.id=:team AND r.tournament_id=:t AND r.division_id=:d
+                ORDER BY CASE WHEN p.id=r.player1_id THEN 0 ELSE 1 END"""),
+                dict(team=match['team_'+label+'_id'],t=match['tournament_id'],d=match['division_id'])).mappings().all()
+        return MatchPreparation(match_id=match['id'],tournament_id=match['tournament_id'],
+            division_id=match['division_id'],lifecycle=match['lifecycle'],
+            team_a_id=match['team_a_id'],team_b_id=match['team_b_id'],**row,**players)
+
+    def preparation(self, principal, match_id):
+        self._mobile(principal)
+        with self.sessions.begin() as db:
+            match = self.read_match(db, principal, match_id)
+            return self._presentation(db, match)
+
     def _source(self, db, principal, match):
         self._mobile(principal)
         scope, division = match["tournament_id"], match["division_id"]
@@ -103,7 +130,8 @@ class MatchService:
                     engine_spec_version=ENGINE_SPEC_VERSION, context=context,
                     assignment_id=str(assignment["id"]), assignment_revision=assignment["row_revision"],
                     referee_id=str(assignment["referee_id"]),
-                    planned_court_id=str(assignment["planned_court_id"]) if assignment["planned_court_id"] else None)
+                    planned_court_id=str(assignment["planned_court_id"]) if assignment["planned_court_id"] else None,
+                    presentation=self._presentation(db, match).model_dump(mode="json"))
 
     def preview(self, principal, match_id):
         with self.sessions.begin() as db:
@@ -252,7 +280,13 @@ class MatchService:
             match, _, old = self._active(db, principal, match_id)
             source_now = self._source(db, principal, match)
             manifest = db.execute(text("SELECT frozen_input FROM execution_manifests WHERE id=:id"), {"id": old["manifest_id"]}).scalar_one()
-            if digest(source_now) != digest(manifest) or digest(source_now) != digest(source):
+            source_at_preflight = source
+            # Additive display data must not invalidate a pre-T28 frozen source.
+            # Do not backfill or rewrite that historical manifest.
+            if "presentation" not in manifest:
+                source_now = {k: v for k, v in source_now.items() if k != "presentation"}
+                source_at_preflight = {k: v for k, v in source.items() if k != "presentation"}
+            if digest(source_now) != digest(manifest) or digest(source_now) != digest(source_at_preflight):
                 raise MatchFailure("REVISION_CONFLICT")
             if old["capability"] != "SETUP_ONLY" or match["lifecycle"] != "NOT_STARTED":
                 raise MatchFailure("INVALID_TRANSITION")

@@ -26,7 +26,7 @@ if ($listeners.Count -eq 0) { throw 'Selected database port has no listener.' }
 foreach ($listener in $listeners) {
     if (-not [Net.IPAddress]::IsLoopback($listener.Address)) { throw 'Selected database port has a non-loopback listener.' }
 }
-foreach ($file in @('infra/toolchain/backend.requirements.lock','infra/toolchain/web/package.json','infra/toolchain/web/package-lock.json')) {
+foreach ($file in @('backend/requirements.lock','infra/toolchain/web/package.json','infra/toolchain/web/package-lock.json')) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file))) { throw "Missing reference lock: $file" }
 }
 $api = 'NOT_CONFIGURED_PRE_T05'

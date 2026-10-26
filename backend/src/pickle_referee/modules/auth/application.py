@@ -239,6 +239,19 @@ class AuthService:
         """Validate a transaction-bound identity; this does not grant scope access."""
         self._validate_principal(db, principal, lock=True)
 
+    def authorize_observation(self, db: Session, principal: Principal, tournament: UUID) -> None:
+        """Read-only P0 full-tournament Admin projection, including RR snapshots.
+
+        No row lock is acquired in a READ ONLY transaction. This guard grants no
+        mutation authority; streaming consumers revalidate on every read batch.
+        """
+        self._validate_principal(db, principal)
+        if not db.execute(text("""SELECT 1 FROM auth_roles r JOIN tournaments t ON t.id=r.tournament_id
+            WHERE r.user_id=:u AND r.tournament_id=:t AND r.role='ADMIN'
+              AND r.division_id IS NULL AND r.match_id IS NULL AND r.revoked_at IS NULL"""),
+            {'u':principal.actor_id,'t':tournament}).first():
+            raise AuthFailure(403, 'FORBIDDEN')
+
     @staticmethod
     def prepare_referee_password(password: str, actor: UUID, command: UUID) -> str:
         """Bounded KDF before domain locks; command salt preserves credential retry.

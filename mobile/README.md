@@ -1,12 +1,38 @@
 # Mobile
 
-Flutter native Android shell using the installed Flutter3.47.1/Dart3.13.1. T-13 adds the application identity/description and a vi/en selector. T-20 adds a file-backed Drift storage module; it is not yet connected to the shell. Scoring command persistence, sync, permissions and assignment UI retain their own assigned tasks.
+M4 dev heartbeat is opt-in: add `--dart-define=M4_DEV_PRESENCE=true` to the existing debug APK build command, with Backend `DASHBOARD_DEV_PRESENCE=true` in dev/test and migration0010_presence applied. Foreground workers send owner-bound contact every5seconds; background/close stops it. Failed contact never blocks offline scoring or acknowledges queue events. Release builds ignore this dev flag; 5s/15s are reviewed dev values, not a production SLA.
+
+Thứ tự bàn giao hiện hành: [M2 chuẩn bị → M3 chấm trận → M5 dùng thử luồng thường](../docs/product-milestones.md). T-28 đã nối và kiểm chứng chuẩn bị trận; T-29/T-30 đã nối màn chấm và controls với API thật và SQLite/engine/recovery/worker hiện có. Phần có mốc T-* bên dưới ghi bằng chứng lịch sử; không xóa pending để mở bản thử.
+
+Flutter native Android application using installed Flutter3.47.1/Dart3.13.1. Open the APK → enter the explicit backend origin → sign in with a provisioned referee account → refresh assignments → open match → accept assignment → download offline package → confirm match/four players/toss/starting servers/physical ends → inspect court preview → save setup locally → sync → acquire execution authority → start → Open scoring court. A started or locally finished cached match also exposes that entry. Starting records `0-0-2` with both scores zero.
+
+The landscape court shows four legal player cells, server/receiver icons and labels, diagonal serve direction, team scores/call and two rally-win buttons. Flip View rotates the drawing only. Score updates wait for the existing durable writer; an uncertain failure blocks new commands and retries the original event ID. Session authentication and offline execution authority remain separate. Recovery preserves positions, ordinal, physical ends and pending evidence. Undo/Replay, privileged correction, official-result submission and Dashboard remain their assigned tasks.
+
+Time-out A/B show remaining quota from the approved engine profile. Pause requires a reason and has no standard quota charge; physical end changes require explicit referee confirmation and do not change points/server. Read-only countdown uses T22 with device UTC/Stopwatch, an explicit one-second sampling comparison tolerance (not a scoring or grant policy), a last15seconds notice and no automatic resume. After restart without proven clock continuity, show an unverified clock instead of restarting60seconds; the referee checks elapsed time before confirming resume. Only the approved one-game first-to-cap11/15/21 profiles are enabled. A completed game has no next game in that format and is not an official result.
+
+M3 verification used the existing development Pixel4 emulator:2280×1080 landscape,density440,about829×393dp;status/navigation insets66px each leave about829×345dp. Native vi/en layout and final11–1 recovery fit without court scrolling. Native timeout/pause/physical-end/finish checks used the11point profile;unchanged T19/T22 evidence covers the other approved profiles and recovery/clock edge cases. This does not close OPEN09 or claim physical production-device/full-system/load acceptance. The isolated review backend is laptop56138 / emulator `http://10.0.2.2:56138`; synthetic fixture `Sân nghiệm thu M2` is finished11–1 with no pending events. Do not reset its history or simulate a physical resource release to prepare another match.
+
+For the existing Android emulator, the development origin is `http://10.0.2.2:8000` when the laptop backend listens on loopback8000. Use the actual port for an isolated backend. Backend HTTP requires explicit dev/test DB configuration and `AUTH_ALLOW_HTTP_DEV=true`; debug Android alone permits cleartext, while release requires HTTPS. No automatic DB/account/match provisioning or address discovery is performed. A Web Admin login is not a referee assignment.
+
+Refresh secret/session binding use OS secure storage; the access secret is memory-only. SQLite lives in app support under an origin hash/actor/device scope. Setup and its exact upload request are committed before network I/O; accepted setup is initialized only from a matching server receipt and package. Active streams use T21/T22/T25. The foreground worker pauses outside the resumed app lifecycle, restarts on a new execution grant and wakes after a durable start commit. Local lifecycle comes from the current SQLite snapshot, so an already-started match does not offer another start. A connection failure before refresh can be sent retains the secret for offline restart/reconnect; a lost response after sending requires login instead of reusing a consumed secret. Logout/forget retains scoring evidence; a new login creates a new device binding and cannot silently take over an old device's package. Round/planned time remain unspecified until their scheduling source exists. Historical packages without frozen presentation are incomplete for named preparation.
 
 App resources use the SDK's gen-l10n with `lib/l10n/app_vi.arb` as template and matching en resources. Typed generated output is under `lib/l10n/generated`, controlled by `l10n.yaml`. All resource attributes/placeholder metadata are provided; inspect `.dart_tool/l10n_untranslated.json` and the analyzer after generation. Generated files are not hand-edited. No unit test, counter demo or new test framework is created.
 
 Android project files and wrapper are taken from the existing SDK templates/cache; no Android build, device check or SDK download is performed in T-05. The project is a development scaffold, not a signed release. Do not run wrapper/build commands that could fetch artifacts automatically; obtain any missing SDK/Gradle/native dependency manually first.
 
-`android/local.properties` is machine-local and ignored. Flutter/pub package configuration is restored offline using the existing cache; `pubspec.lock` belongs in Git. Android runtime/build remains explicitly unverified by the user's instruction.
+`android/local.properties` is machine-local and ignored. Flutter/pub package configuration uses the existing pinned dependencies; `pubspec.lock` belongs in Git. T-28 setup downloads were separately authorized. Current APK builds and native auth/storage/UI were verified on the existing development emulator; no M3 download/upgrade was performed.
+
+On Windows with this project on D: and Pub cache on C:, `android/gradle.properties` disables Kotlin incremental compilation and uses the in-process compiler to avoid cross-drive incremental-cache failures. This affects build optimization only; versions and application behavior are unchanged. For Codex sessions whose long process TEMP causes JBR25 socket errors, use a short workspace TEMP/TMP only for that build process:
+
+```powershell
+$buildTemp = 'D:\Projects\pick_refree\.tools\tmp'
+New-Item -ItemType Directory -Path $buildTemp -Force | Out-Null
+$env:TEMP = $buildTemp
+$env:TMP = $buildTemp
+& 'D:\flutter\bin\flutter.bat' --suppress-analytics --no-version-check build apk --debug --no-pub
+```
+
+Run from `mobile` only after dependency setup is complete and required artifacts are cached or downloads explicitly authorized. Do not change Windows TEMP globally, clean caches or upgrade tooling as part of this workaround. APK: `build/app/outputs/flutter-apk/app-debug.apk`; this is a debug build, not a signed event release or completed T-28 acceptance.
 
 ## Locale preference (T-13)
 
@@ -58,7 +84,7 @@ Only a `LocalCommitResult` returned after SQLite commit has `saved=true`. A fail
 
 Candidate fingerprints use contract-v1 sorted UTF-8 JSON/SHA256, with UTC strings normalized to the backend representation. The already installed `crypto3.0.7` dependency is now direct; no version or SDK upgrade was performed. No SQLite schema/migration change was needed.
 
-[T-21 evidence](../docs/verification/T-21.md) covers 40 ACTIVE golden cases/127 command steps, backend fingerprint agreement, FIFO/idempotency/source/corruption guards, two-process writes, real SQLite page-limit failure and owned-process termination before/after commit. Physical device restart, power loss, network sync and authority/expiry remain at their corresponding later tasks. The shell still does not invoke this service.
+[T-21 verification and platform limits](../docs/verification/T-21.md). The shell still does not invoke this service.
 
 
 ## Recovery and timer continuity (T-22)
@@ -73,7 +99,7 @@ If `persisted_head_matches` is false,the returned state is rebuilt in memory and
 
 `RecoveryTimerClock` in `recovery_clock.dart` observes a validated immutable EngineState. Supply an explicit UTC/monotonic/domain reading and a nonnegative `allowedClockDrift` based on the real clock adapter's precision;there is no hardcoded production tolerance or authorization expiry. An optional `RecoveryTimerOrigin` must be the original reading for that timer start_event_id,with matching persisted start instant and proven same monotonic domain. Never create a new origin at restart for an already running timer. Without that proof,the result is UNVERIFIED_RESTART with unknown remaining seconds/warning;the original start,duration,quota,end-change and interruption remain unchanged. Backward/forward wall jumps,monotonic reversal or domain/origin mismatch produce a latched CLOCK_ANOMALY. A verified clock uses monotonic elapsed time,ceil-second display and the existing15second reminder. At0seconds the referee still confirms continuation;no event,timer reset,quota change or auto-resume is generated. Pause has no invented countdown. Device clock wiring/notification and controls belong to T30;the shell does not invoke these services yet.
 
-[T-22 evidence](../docs/verification/T-22.md):40snapshot+suffix cases/106events,115cold checkpoints including19active timers,13clock scenarios,corruption/receipt/queue/source guards,append-only repair and crash boundaries,plus concurrent writer/recovery transactions. Android/physical reboot and power loss remain unverified;no new dependency/schema/migration or download was needed. T21's uncommitted implementation and its prior evidence are preserved.
+[T-22 verification and platform limits](../docs/verification/T-22.md). Android/physical reboot and power loss remain unverified.
 
 
 ## Foreground upload worker (T-25)

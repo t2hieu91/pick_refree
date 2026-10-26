@@ -13,6 +13,7 @@ import 'package:pickle_referee_api/src/model/acquire_execution_command.dart';
 import 'package:pickle_referee_api/src/model/api_error.dart';
 import 'package:pickle_referee_api/src/model/checkout_command.dart';
 import 'package:pickle_referee_api/src/model/checkout_preview.dart';
+import 'package:pickle_referee_api/src/model/match_preparation.dart';
 import 'package:pickle_referee_api/src/model/offline_package.dart';
 import 'package:pickle_referee_api/src/model/release_execution_command.dart';
 
@@ -229,6 +230,92 @@ class MatchesApi {
     }
 
     return Response<OfflinePackage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Preparation
+  /// 
+  ///
+  /// Parameters:
+  /// * [matchId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MatchPreparation] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MatchPreparation>> getMatchPreparation({ 
+    required String matchId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/matches/{match_id}/preparation'.replaceAll('{' r'match_id' '}', encodeQueryParameter(_serializers, matchId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MatchPreparation? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(MatchPreparation),
+      ) as MatchPreparation;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MatchPreparation>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

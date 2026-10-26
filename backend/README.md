@@ -1,5 +1,11 @@
 # Backend
 
+M4 adds scoped Dashboard snapshot/history/journal and cookie-authenticated WebSocket transport; see [realtime contract](../contracts/api/realtime.md). `wsproto==1.3.2` is pinned with its official wheel hash; it reuses the already pinned h11. The dispatcher belongs to Backend and reads the existing PostgreSQL journal/outbox, with no broker or extra product app.
+
+User-approved M4 development contact: set process `DASHBOARD_DEV_PRESENCE=true` with `APP_ENV=dev` or `test`, and apply forward revision0010_presence to the explicitly selected database. The active owning Mobile may POST its generation/grant/epoch to `/api/v1/matches/{id}/presence`; this updates a separate presence revision and the existing journal, never scoring head/receipts/ownership/grant expiry/resources. Snapshot exposes contact and a 15-second stale threshold. Without this explicit dev flag, source freshness is UNKNOWN and heartbeat is disabled (503). This is not a production SLA/configuration.
+
+Thứ tự bàn giao hiện hành và cách mở bản tích hợp: [mốc sản phẩm, R-API](../docs/product-milestones.md#r-api--chạy-backend-cho-bản-tích-hợp). API/DB đã có không có nghĩa Web/Mobile đã nối màn hình; state và báo cáo task là nguồn trạng thái, các phần T-* bên dưới giữ ngữ cảnh của từng lần triển khai.
+
 Application entrypoint: `src/pickle_referee/main.py`. `/health` reports process liveness only. T-10 supplies persistence primitives; T-11 adds local authentication/scoped guards and T-14 implements tournament/division/court management APIs. Health does not claim database or authentication readiness.
 
 The selected manager is uv. `requirements.lock` is the exact hash lock already exercised in T-04, including the existing development tools; no new test framework is introduced. `pyproject.toml` declares runtime and development dependencies. This is a source application (`tool.uv.package=false`); no editable package build or build-backend download is needed.
@@ -56,7 +62,7 @@ Each reservation has exactly two immutable lifecycle states, acquired then first
 
 These are primitives, not grant/auth/scoring services. T-23 must validate the exact court/four distinct players/referee set, frozen rules/participants, capability and policy, and update barrier/epoch/head/revision/grant in the same transaction. T-24 must validate canonical event identity, contiguous accepted head, replay and receipts and record audit/journal/outbox atomically. DB structure alone does not validate sports transitions, four-person readiness, actor authority or complete event history; raw structural test rows are not authorized matches. No manual SQL scoreboard edit or bypass route is provided.
 
-T-10 verification used PostgreSQL18.6 binaries in `.tools/t10/pgdata`, a separate loopback port and only pick_refree_test_t10_* databases. Temporary cluster trust authentication is test-only, no real secrets/data, and the owned server is now stopped. The normal installed service remains running. Do not reuse that cluster/config for real events; test data/logs are ignored and not shipped. [Actual checks and limitations](../docs/verification/T-10.md).
+[Actual T-10 checks and historical environment limits](../docs/verification/T-10.md). Historical test clusters/configuration are not real-event environments.
 
 ## Local authentication (T-11)
 

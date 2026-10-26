@@ -5,6 +5,7 @@ lib/pickle_referee_api.dart
 lib/src/api.dart
 lib/src/api/auth_api.dart
 lib/src/api/matches_api.dart
+lib/src/api/realtime_api.dart
 lib/src/api/referees_api.dart
 lib/src/api/registrations_api.dart
 lib/src/api/sync_api.dart
@@ -40,6 +41,8 @@ lib/src/model/court_create.dart
 lib/src/model/court_metadata_view.dart
 lib/src/model/court_update.dart
 lib/src/model/court_view.dart
+lib/src/model/dashboard_match.dart
+lib/src/model/dashboard_snapshot.dart
 lib/src/model/date.dart
 lib/src/model/division_create.dart
 lib/src/model/division_update.dart
@@ -52,11 +55,16 @@ lib/src/model/game_score.dart
 lib/src/model/game_setup.dart
 lib/src/model/health_response.dart
 lib/src/model/http_validation_error.dart
+lib/src/model/journal_change.dart
+lib/src/model/journal_envelope.dart
+lib/src/model/journal_replay.dart
 lib/src/model/lifecycle_command.dart
 lib/src/model/location_inner.dart
 lib/src/model/login_command.dart
 lib/src/model/login_response.dart
 lib/src/model/logout_response.dart
+lib/src/model/match_history.dart
+lib/src/model/match_preparation.dart
 lib/src/model/match_state.dart
 lib/src/model/offline_grant_view.dart
 lib/src/model/offline_package.dart
@@ -66,6 +74,9 @@ lib/src/model/player_create.dart
 lib/src/model/player_update.dart
 lib/src/model/player_view.dart
 lib/src/model/policy_details.dart
+lib/src/model/preparation_player.dart
+lib/src/model/presence_command.dart
+lib/src/model/presence_view.dart
 lib/src/model/processing_status.dart
 lib/src/model/rally_candidate.dart
 lib/src/model/rally_payload.dart

@@ -1212,6 +1212,278 @@
         "title": "CourtView",
         "type": "object"
       },
+      "DashboardMatch": {
+        "additionalProperties": false,
+        "properties": {
+          "court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Id"
+          },
+          "court_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Name"
+          },
+          "division_id": {
+            "format": "uuid4",
+            "title": "Division Id",
+            "type": "string"
+          },
+          "division_name": {
+            "title": "Division Name",
+            "type": "string"
+          },
+          "game_scores": {
+            "items": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "Game Scores",
+            "type": "array"
+          },
+          "head_event_seq": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Head Event Seq",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "interruption": {
+            "title": "Interruption",
+            "type": "string"
+          },
+          "last_accepted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Accepted At"
+          },
+          "last_device_seen_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Device Seen At"
+          },
+          "lifecycle": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "FINISHED"
+            ],
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Match Revision",
+            "type": "integer"
+          },
+          "official_status": {
+            "enum": [
+              "NOT_SUBMITTED",
+              "PENDING",
+              "CONFIRMED"
+            ],
+            "title": "Official Status",
+            "type": "string"
+          },
+          "referee_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referee Id"
+          },
+          "referee_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referee Name"
+          },
+          "review_warning": {
+            "title": "Review Warning",
+            "type": "boolean"
+          },
+          "score_call": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Call"
+          },
+          "source_status": {
+            "enum": [
+              "UNKNOWN",
+              "RECENT",
+              "STALE"
+            ],
+            "title": "Source Status",
+            "type": "string"
+          },
+          "team_a": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Team A",
+            "type": "array"
+          },
+          "team_b": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Team B",
+            "type": "array"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "division_id",
+          "division_name",
+          "court_id",
+          "court_name",
+          "referee_id",
+          "referee_name",
+          "team_a",
+          "team_b",
+          "lifecycle",
+          "interruption",
+          "game_scores",
+          "score_call",
+          "match_revision",
+          "head_event_seq",
+          "writer_epoch",
+          "last_accepted_at",
+          "last_device_seen_at",
+          "source_status",
+          "official_status",
+          "review_warning"
+        ],
+        "title": "DashboardMatch",
+        "type": "object"
+      },
+      "DashboardSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardMatch"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "presence_stale_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Presence Stale Seconds"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "snapshot_cursor": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Snapshot Cursor",
+            "type": "integer"
+          },
+          "stream_id": {
+            "format": "uuid4",
+            "title": "Stream Id",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tournament_id",
+          "timezone",
+          "stream_id",
+          "recovery_generation",
+          "snapshot_cursor",
+          "observed_at",
+          "matches"
+        ],
+        "title": "DashboardSnapshot",
+        "type": "object"
+      },
       "DivisionCreate": {
         "additionalProperties": false,
         "properties": {
@@ -1695,6 +1967,116 @@
         "title": "HealthResponse",
         "type": "object"
       },
+      "JournalChange": {
+        "additionalProperties": false,
+        "properties": {
+          "entity_id": {
+            "format": "uuid4",
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "entity_type": {
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "entity_type",
+          "entity_id",
+          "revision",
+          "operation"
+        ],
+        "title": "JournalChange",
+        "type": "object"
+      },
+      "JournalEnvelope": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/JournalChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "cursor": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "stream_id": {
+            "format": "uuid4",
+            "title": "Stream Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stream_id",
+          "cursor",
+          "changes"
+        ],
+        "title": "JournalEnvelope",
+        "type": "object"
+      },
+      "JournalReplay": {
+        "additionalProperties": false,
+        "properties": {
+          "caught_up_cursor": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Caught Up Cursor",
+            "type": "integer"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/JournalEnvelope"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "stream_id": {
+            "format": "uuid4",
+            "title": "Stream Id",
+            "type": "string"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tournament_id",
+          "stream_id",
+          "recovery_generation",
+          "caught_up_cursor",
+          "observed_at",
+          "events"
+        ],
+        "title": "JournalReplay",
+        "type": "object"
+      },
       "LifecycleCommand": {
         "additionalProperties": false,
         "properties": {
@@ -1833,6 +2215,219 @@
           }
         },
         "title": "LogoutResponse",
+        "type": "object"
+      },
+      "MatchHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "head_event_seq": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Head Event Seq",
+            "type": "integer"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Match Revision",
+            "type": "integer"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "snapshot_cursor": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Snapshot Cursor",
+            "type": "integer"
+          },
+          "stream_id": {
+            "format": "uuid4",
+            "title": "Stream Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "match_id",
+          "stream_id",
+          "recovery_generation",
+          "snapshot_cursor",
+          "match_revision",
+          "head_event_seq",
+          "events"
+        ],
+        "title": "MatchHistory",
+        "type": "object"
+      },
+      "MatchPreparation": {
+        "additionalProperties": false,
+        "properties": {
+          "court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Id"
+          },
+          "court_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Name"
+          },
+          "division_id": {
+            "format": "uuid4",
+            "title": "Division Id",
+            "type": "string"
+          },
+          "division_name": {
+            "title": "Division Name",
+            "type": "string"
+          },
+          "lifecycle": {
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "planned_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Start"
+          },
+          "players_a": {
+            "items": {
+              "$ref": "#/components/schemas/PreparationPlayer"
+            },
+            "title": "Players A",
+            "type": "array"
+          },
+          "players_b": {
+            "items": {
+              "$ref": "#/components/schemas/PreparationPlayer"
+            },
+            "title": "Players B",
+            "type": "array"
+          },
+          "round_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Round Name"
+          },
+          "rule_profile_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Profile Id"
+          },
+          "ruleset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ruleset Version"
+          },
+          "team_a_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team A Id"
+          },
+          "team_b_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team B Id"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          },
+          "tournament_name": {
+            "title": "Tournament Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "match_id",
+          "tournament_id",
+          "tournament_name",
+          "division_id",
+          "division_name",
+          "lifecycle",
+          "court_id",
+          "court_name",
+          "team_a_id",
+          "team_b_id",
+          "players_a",
+          "players_b",
+          "rule_profile_id",
+          "ruleset_version"
+        ],
+        "title": "MatchPreparation",
         "type": "object"
       },
       "MatchState": {
@@ -2571,6 +3166,94 @@
           "decision_ids"
         ],
         "title": "PolicyDetails",
+        "type": "object"
+      },
+      "PreparationPlayer": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "short_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Short Name"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "short_name"
+        ],
+        "title": "PreparationPlayer",
+        "type": "object"
+      },
+      "PresenceCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "recovery_generation",
+          "grant_id",
+          "writer_epoch"
+        ],
+        "title": "PresenceCommand",
+        "type": "object"
+      },
+      "PresenceView": {
+        "additionalProperties": false,
+        "properties": {
+          "last_seen_at": {
+            "format": "date-time",
+            "title": "Last Seen At",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "presence_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Presence Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "match_id",
+          "presence_revision",
+          "last_seen_at"
+        ],
+        "title": "PresenceView",
         "type": "object"
       },
       "ProcessingStatus": {
@@ -5939,6 +6622,148 @@
         ]
       }
     },
+    "/api/v1/matches/{match_id}/preparation": {
+      "get": {
+        "operationId": "get_match_preparation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchPreparation"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preparation",
+        "tags": [
+          "matches"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/presence": {
+      "post": {
+        "operationId": "record_match_presence",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresenceCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresenceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Presence",
+        "tags": [
+          "realtime"
+        ]
+      }
+    },
     "/api/v1/rule-profiles": {
       "get": {
         "operationId": "list_rule_profiles",
@@ -7512,6 +8337,202 @@
         "summary": "Update Court",
         "tags": [
           "tournaments"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/dashboard/journal": {
+      "get": {
+        "operationId": "get_dashboard_journal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stream_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Stream Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": true,
+            "schema": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalReplay"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Journal",
+        "tags": [
+          "realtime"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/dashboard/matches/{match_id}/history": {
+      "get": {
+        "operationId": "get_dashboard_match_history",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchHistory"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "History",
+        "tags": [
+          "realtime"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/dashboard/snapshot": {
+      "get": {
+        "operationId": "get_dashboard_snapshot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Snapshot",
+        "tags": [
+          "realtime"
         ]
       }
     },

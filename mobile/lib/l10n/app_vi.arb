@@ -37,5 +37,457 @@
         "example": "4c549dc2-0e32-4cbb-8a74-54b9d35c67d7"
       }
     }
+  },
+  "prepTitle": "Chuẩn bị trận",
+  "@prepTitle": {
+    "description": "T28 preparation: prepTitle"
+  },
+  "prepServer": "Địa chỉ Backend",
+  "@prepServer": {
+    "description": "T28 preparation: prepServer"
+  },
+  "prepUsername": "Tên đăng nhập",
+  "@prepUsername": {
+    "description": "T28 preparation: prepUsername"
+  },
+  "prepPassword": "Mật khẩu",
+  "@prepPassword": {
+    "description": "T28 preparation: prepPassword"
+  },
+  "prepLogin": "Đăng nhập",
+  "@prepLogin": {
+    "description": "T28 preparation: prepLogin"
+  },
+  "prepLogout": "Đăng xuất",
+  "@prepLogout": {
+    "description": "T28 preparation: prepLogout"
+  },
+  "prepReload": "Tải nhiệm vụ",
+  "@prepReload": {
+    "description": "T28 preparation: prepReload"
+  },
+  "prepReloaded": "Đã tải danh sách nhiệm vụ từ server.",
+  "@prepReloaded": {
+    "description": "T28 preparation: prepReloaded"
+  },
+  "prepSessionNote": "Dữ liệu trên máy thuộc tài khoản và thiết bị này. Phiên API và quyền offline là hai điều kiện riêng.",
+  "@prepSessionNote": {
+    "description": "T28 preparation: prepSessionNote"
+  },
+  "prepLogoutWarning": "Đăng xuất và giữ nguyên dữ liệu chưa gửi trên máy? Đăng nhập mới tạo device binding mới; dữ liệu cũ cần được đối soát trước khi tiếp tục.",
+  "@prepLogoutWarning": {
+    "description": "T28 preparation: prepLogoutWarning"
+  },
+  "prepForget": "Xóa thông tin đăng nhập cục bộ",
+  "@prepForget": {
+    "description": "T28 preparation: prepForget"
+  },
+  "prepForgetWarning": "Chỉ xóa thông tin đăng nhập trên máy khi không thể đăng xuất qua server? Phiên server chưa bị thu hồi. Dữ liệu chấm được giữ nguyên; đăng nhập mới không tự chuyển quyền từ thiết bị cũ.",
+  "@prepForgetWarning": {
+    "description": "T28 preparation: prepForgetWarning"
+  },
+  "prepCancel": "Hủy",
+  "@prepCancel": {
+    "description": "T28 preparation: prepCancel"
+  },
+  "prepConfirm": "Xác nhận",
+  "@prepConfirm": {
+    "description": "T28 preparation: prepConfirm"
+  },
+  "prepEmpty": "Chưa có nhiệm vụ đã tải. Kết nối và tải nhiệm vụ.",
+  "@prepEmpty": {
+    "description": "T28 preparation: prepEmpty"
+  },
+  "prepDownloaded": "Có gói trên máy",
+  "@prepDownloaded": {
+    "description": "T28 preparation: prepDownloaded"
+  },
+  "prepNotDownloaded": "Chưa đủ dữ liệu offline — cần tải gói trận.",
+  "@prepNotDownloaded": {
+    "description": "T28 preparation: prepNotDownloaded"
+  },
+  "prepBack": "Danh sách nhiệm vụ",
+  "@prepBack": {
+    "description": "T28 preparation: prepBack"
+  },
+  "prepMatch": "Mã trận",
+  "@prepMatch": {
+    "description": "T28 preparation: prepMatch"
+  },
+  "prepCourt": "Sân",
+  "@prepCourt": {
+    "description": "T28 preparation: prepCourt"
+  },
+  "prepRound": "Vòng",
+  "@prepRound": {
+    "description": "T28 preparation: prepRound"
+  },
+  "prepPlanned": "Giờ dự kiến",
+  "@prepPlanned": {
+    "description": "T28 preparation: prepPlanned"
+  },
+  "prepRules": "Cấu hình luật",
+  "@prepRules": {
+    "description": "T28 preparation: prepRules"
+  },
+  "prepState": "Trạng thái",
+  "@prepState": {
+    "description": "T28 preparation: prepState"
+  },
+  "prepUnspecified": "Chưa xác định",
+  "@prepUnspecified": {
+    "description": "T28 preparation: prepUnspecified"
+  },
+  "prepTeamA": "Đội A",
+  "@prepTeamA": {
+    "description": "T28 preparation: prepTeamA"
+  },
+  "prepTeamB": "Đội B",
+  "@prepTeamB": {
+    "description": "T28 preparation: prepTeamB"
+  },
+  "prepAccept": "Nhận nhiệm vụ",
+  "@prepAccept": {
+    "description": "T28 preparation: prepAccept"
+  },
+  "prepDownload": "Tải gói offline",
+  "@prepDownload": {
+    "description": "T28 preparation: prepDownload"
+  },
+  "prepCheckPackage": "Kiểm tra gói với server",
+  "@prepCheckPackage": {
+    "description": "T28 preparation: prepCheckPackage"
+  },
+  "prepPermission": "Quyền",
+  "@prepPermission": {
+    "description": "T28 preparation: prepPermission"
+  },
+  "prepExpires": "Hết hạn UTC",
+  "@prepExpires": {
+    "description": "T28 preparation: prepExpires"
+  },
+  "prepOfflineNote": "SETUP_ONLY chỉ cho chuẩn bị; cần EXECUTE_MATCH để bắt đầu. Có cache không đồng nghĩa quyền còn hiệu lực. Điểm chưa gửi không phải kết quả chính thức.",
+  "@prepOfflineNote": {
+    "description": "T28 preparation: prepOfflineNote"
+  },
+  "prepSavedPending": "Đã lưu setup trên máy; chưa xác nhận server đã nhận. Kết nối rồi đồng bộ trước khi xin quyền chấm.",
+  "@prepSavedPending": {
+    "description": "T28 preparation: prepSavedPending"
+  },
+  "prepSetupAccepted": "Đã có setup được server chấp nhận. Kiểm tra trạng thái trên máy trước khi tiếp tục.",
+  "@prepSetupAccepted": {
+    "description": "T28 preparation: prepSetupAccepted"
+  },
+  "prepSync": "Đồng bộ",
+  "@prepSync": {
+    "description": "T28 preparation: prepSync"
+  },
+  "prepPending": "Còn thao tác chờ hoặc chưa rõ kết quả. Thử lại đúng thao tác cũ; không đổi dữ liệu.",
+  "@prepPending": {
+    "description": "T28 preparation: prepPending"
+  },
+  "prepInspectLocal": "Kiểm tra dữ liệu trên máy",
+  "@prepInspectLocal": {
+    "description": "T28 preparation: prepInspectLocal"
+  },
+  "prepLocalState": "Trạng thái local",
+  "@prepLocalState": {
+    "description": "T28 preparation: prepLocalState"
+  },
+  "prepAcquire": "Xin quyền chấm trên sân",
+  "@prepAcquire": {
+    "description": "T28 preparation: prepAcquire"
+  },
+  "prepAcquireConfirm": "Đã kiểm tra đúng sân, đủ bốn VĐV và setup đúng thực tế? Yêu cầu online này sẽ giữ sân và tài nguyên theo quyền server.",
+  "@prepAcquireConfirm": {
+    "description": "T28 preparation: prepAcquireConfirm"
+  },
+  "prepStart": "Bắt đầu trận",
+  "@prepStart": {
+    "description": "T28 preparation: prepStart"
+  },
+  "prepStartConfirm": "Bắt đầu trận với setup đã xác nhận và câu hô 0–0–2? Chỉ báo đã lưu sau khi transaction thành công.",
+  "@prepStartConfirm": {
+    "description": "T28 preparation: prepStartConfirm"
+  },
+  "prepStarted": "Đã lưu sự kiện bắt đầu trên máy, điểm 0–0–2. Có thể mở màn chấm trận.",
+  "@prepStarted": {
+    "description": "T28 preparation: prepStarted"
+  },
+  "prepConfirmMatch": "Đã kiểm tra đúng trận, sân và điều lệ",
+  "@prepConfirmMatch": {
+    "description": "T28 preparation: prepConfirmMatch"
+  },
+  "prepPresent": "Có mặt",
+  "@prepPresent": {
+    "description": "T28 preparation: prepPresent"
+  },
+  "prepTossWinner": "Đội thắng tung xu / phương thức công bằng",
+  "@prepTossWinner": {
+    "description": "T28 preparation: prepTossWinner"
+  },
+  "prepTossChoice": "Quyền đội thắng chọn",
+  "@prepTossChoice": {
+    "description": "T28 preparation: prepTossChoice"
+  },
+  "prepServe": "Giao trước",
+  "@prepServe": {
+    "description": "T28 preparation: prepServe"
+  },
+  "prepReceive": "Đỡ trước",
+  "@prepReceive": {
+    "description": "T28 preparation: prepReceive"
+  },
+  "prepEndA": "Nửa sân END_A",
+  "@prepEndA": {
+    "description": "T28 preparation: prepEndA"
+  },
+  "prepEndB": "Nửa sân END_B",
+  "@prepEndB": {
+    "description": "T28 preparation: prepEndB"
+  },
+  "prepDefer": "Nhường quyền chọn",
+  "@prepDefer": {
+    "description": "T28 preparation: prepDefer"
+  },
+  "prepStartingA": "VĐV starting server đội A",
+  "@prepStartingA": {
+    "description": "T28 preparation: prepStartingA"
+  },
+  "prepStartingB": "VĐV starting server đội B",
+  "@prepStartingB": {
+    "description": "T28 preparation: prepStartingB"
+  },
+  "prepFirstServe": "Đội thực tế giao trước",
+  "@prepFirstServe": {
+    "description": "T28 preparation: prepFirstServe"
+  },
+  "prepTeamAEnd": "Nửa sân thực tế của đội A",
+  "@prepTeamAEnd": {
+    "description": "T28 preparation: prepTeamAEnd"
+  },
+  "prepPreview": "Preview sân",
+  "@prepPreview": {
+    "description": "T28 preparation: prepPreview"
+  },
+  "prepFlip": "Xoay góc nhìn",
+  "@prepFlip": {
+    "description": "T28 preparation: prepFlip"
+  },
+  "prepLeft": "Ô trái",
+  "@prepLeft": {
+    "description": "T28 preparation: prepLeft"
+  },
+  "prepRight": "Ô phải",
+  "@prepRight": {
+    "description": "T28 preparation: prepRight"
+  },
+  "prepServerPlayer": "PHÁT",
+  "@prepServerPlayer": {
+    "description": "T28 preparation: prepServerPlayer"
+  },
+  "prepReceiverPlayer": "ĐỠ",
+  "@prepReceiverPlayer": {
+    "description": "T28 preparation: prepReceiverPlayer"
+  },
+  "prepPositionNote": "Trái/phải theo hướng từng đội nhìn về lưới. Hai thẻ biểu diễn hai nửa sân; xoay góc nhìn không thay quyền giao hoặc dữ liệu setup.",
+  "@prepPositionNote": {
+    "description": "T28 preparation: prepPositionNote"
+  },
+  "prepConfirmPreview": "Đã đối chiếu đủ bốn VĐV, người phát/đỡ và hai nửa sân thực tế",
+  "@prepConfirmPreview": {
+    "description": "T28 preparation: prepConfirmPreview"
+  },
+  "prepSaveSetup": "Lưu setup trên máy",
+  "@prepSaveSetup": {
+    "description": "T28 preparation: prepSaveSetup"
+  },
+  "prepAuthRequired": "Phiên API cần đăng nhập lại; dữ liệu chấm trên máy vẫn được giữ.",
+  "@prepAuthRequired": {
+    "description": "T28 preparation: prepAuthRequired"
+  },
+  "prepGrantInvalid": "Quyền không còn hợp lệ, hết hạn hoặc sai binding. Không tự cấp lại quyền.",
+  "@prepGrantInvalid": {
+    "description": "T28 preparation: prepGrantInvalid"
+  },
+  "prepIncomplete": "Chưa đủ dữ liệu trận, bốn VĐV, luật hoặc sân để tiếp tục.",
+  "@prepIncomplete": {
+    "description": "T28 preparation: prepIncomplete"
+  },
+  "prepRevisionConflict": "Dữ liệu server đã đổi. Cần đối soát thao tác đang chờ trước khi làm lại.",
+  "@prepRevisionConflict": {
+    "description": "T28 preparation: prepRevisionConflict"
+  },
+  "prepForbidden": "Tài khoản hoặc thiết bị không có quyền với trận này.",
+  "@prepForbidden": {
+    "description": "T28 preparation: prepForbidden"
+  },
+  "prepInvalidSetup": "Cần xác nhận trận, đủ bốn VĐV, chọn quyền/tung xu và preview nhất quán.",
+  "@prepInvalidSetup": {
+    "description": "T28 preparation: prepInvalidSetup"
+  },
+  "prepStorageError": "Không lưu được thông tin đăng nhập an toàn. Dừng thao tác và đăng nhập lại.",
+  "@prepStorageError": {
+    "description": "T28 preparation: prepStorageError"
+  },
+  "prepFailure": "Không thể hoàn thành. Kiểm tra kết nối hoặc bộ nhớ; dữ liệu chưa gửi được giữ nguyên.",
+  "@prepFailure": {
+    "description": "T28 preparation: prepFailure"
+  },
+  "prepPendingCount": "Sự kiện chờ gửi",
+  "@prepPendingCount": {
+    "description": "T28 count of local events pending upload"
+  },
+  "scoreTitle": "Chấm trận",
+  "@scoreTitle": {
+    "description": "T29 court: scoreTitle"
+  },
+  "scoreOpen": "Mở màn chấm trận",
+  "@scoreOpen": {
+    "description": "T29 court: scoreOpen"
+  },
+  "scoreCall": "Câu hô điểm",
+  "@scoreCall": {
+    "description": "T29 court: scoreCall"
+  },
+  "scoreRallyA": "Đội A thắng pha",
+  "@scoreRallyA": {
+    "description": "T29 court: scoreRallyA"
+  },
+  "scoreRallyB": "Đội B thắng pha",
+  "@scoreRallyB": {
+    "description": "T29 court: scoreRallyB"
+  },
+  "scoreSaving": "Đang lưu trên máy…",
+  "@scoreSaving": {
+    "description": "T29 court: scoreSaving"
+  },
+  "scoreNotSaved": "Chưa lưu — dừng thao tác và thử lại",
+  "@scoreNotSaved": {
+    "description": "T29 court: scoreNotSaved"
+  },
+  "scoreReconcile": "Cần đối soát — giữ nguyên dữ liệu",
+  "@scoreReconcile": {
+    "description": "T29 court: scoreReconcile"
+  },
+  "scorePending": "Sự kiện chờ đồng bộ",
+  "@scorePending": {
+    "description": "T29 court: scorePending"
+  },
+  "scoreSynced": "Đã đồng bộ",
+  "@scoreSynced": {
+    "description": "T29 court: scoreSynced"
+  },
+  "scoreRetry": "Thử lại",
+  "@scoreRetry": {
+    "description": "T29 court: scoreRetry"
+  },
+  "scoreLoadFailed": "Không khôi phục được trận; dữ liệu được giữ nguyên",
+  "@scoreLoadFailed": {
+    "description": "T29 court: scoreLoadFailed"
+  },
+  "scoreFinished": "Kết thúc trên máy",
+  "@scoreFinished": {
+    "description": "T29 court: scoreFinished"
+  },
+  "scorePlaying": "Đang chấm",
+  "@scorePlaying": {
+    "description": "T29 court: scorePlaying"
+  },
+  "scoreChangePending": "Chờ xác nhận đổi sân",
+  "@scoreChangePending": {
+    "description": "T29 court: scoreChangePending"
+  },
+  "scoreTimeout": "Time-out",
+  "@scoreTimeout": {
+    "description": "T29 court: scoreTimeout"
+  },
+  "scorePaused": "Tạm dừng",
+  "@scorePaused": {
+    "description": "T29 court: scorePaused"
+  },
+  "scoreWinner": "Đội thắng",
+  "@scoreWinner": {
+    "description": "T29 court: scoreWinner"
+  },
+  "scoreLocalOnly": "Chưa là kết quả chính thức",
+  "@scoreLocalOnly": {
+    "description": "T29 court: scoreLocalOnly"
+  },
+  "courtLegalPositions": "Ô hợp lệ để phát / đỡ",
+  "@courtLegalPositions": {
+    "description": "T29 court: courtLegalPositions"
+  },
+  "scoreCourtHelp": "Tên và ô hiển thị là vị trí hợp lệ để phát/đỡ, không theo dõi di chuyển thực tế hoặc tự suy vị trí stacking. Mũi tên chỉ tuyến phát chéo tới người đỡ. Xoay góc nhìn không đổi sân vật lý, điểm hoặc quyền giao. Chỉ hai nút thắng pha ghi điểm qua engine; trạng thái mới xuất hiện sau khi lưu bền vững.",
+  "@scoreCourtHelp": {
+    "description": "T29 court: scoreCourtHelp"
+  },
+  "scoreOffline": "Offline — sự kiện chờ",
+  "@scoreOffline": {
+    "description": "T29 known network-unavailable status with event count"
+  },
+  "controlTimeoutA": "Time-out A",
+  "@controlTimeoutA": {
+    "description": "T30 controls: controlTimeoutA"
+  },
+  "controlTimeoutB": "Time-out B",
+  "@controlTimeoutB": {
+    "description": "T30 controls: controlTimeoutB"
+  },
+  "controlTimeoutConfirmA": "Đội A yêu cầu time-out tiêu chuẩn? Chỉ trừ lượt sau khi lưu thành công.",
+  "@controlTimeoutConfirmA": {
+    "description": "T30 controls: controlTimeoutConfirmA"
+  },
+  "controlTimeoutConfirmB": "Đội B yêu cầu time-out tiêu chuẩn? Chỉ trừ lượt sau khi lưu thành công.",
+  "@controlTimeoutConfirmB": {
+    "description": "T30 controls: controlTimeoutConfirmB"
+  },
+  "controlPause": "Tạm dừng",
+  "@controlPause": {
+    "description": "T30 controls: controlPause"
+  },
+  "controlReason": "Lý do (ít nhất 3 ký tự)",
+  "@controlReason": {
+    "description": "T30 controls: controlReason"
+  },
+  "controlResume": "Xác nhận tiếp tục",
+  "@controlResume": {
+    "description": "T30 controls: controlResume"
+  },
+  "controlResumeConfirm": "Đã đối chiếu thời gian và tình trạng thực tế để tiếp tục? Khi đồng hồ chưa xác thực sau khởi động lại, cần đối chiếu thời gian bên ngoài. Hết giờ không tự tiếp tục trận.",
+  "@controlResumeConfirm": {
+    "description": "T30 controls: controlResumeConfirm"
+  },
+  "controlConfirmEnds": "Đã đổi sân thực tế",
+  "@controlConfirmEnds": {
+    "description": "T30 controls: controlConfirmEnds"
+  },
+  "controlEndsConfirm": "Cả hai đội đã thực sự đổi đầu sân? Chỉ đổi vị trí hai nửa sân sau khi lưu xác nhận; điểm, người phát và quyền giao giữ nguyên.",
+  "@controlEndsConfirm": {
+    "description": "T30 controls: controlEndsConfirm"
+  },
+  "controlClockUnknown": "Chưa xác thực đồng hồ — đối chiếu thời gian trước khi tiếp tục",
+  "@controlClockUnknown": {
+    "description": "T30 controls: controlClockUnknown"
+  },
+  "controlPauseNoQuota": "Tạm dừng riêng — không trừ time-out tiêu chuẩn",
+  "@controlPauseNoQuota": {
+    "description": "T30 controls: controlPauseNoQuota"
+  },
+  "controlExpired": "Hết giờ — cần xác nhận",
+  "@controlExpired": {
+    "description": "T30 controls: controlExpired"
+  },
+  "controlLast15": "15 giây cuối — trọng tài chủ động tiếp tục",
+  "@controlLast15": {
+    "description": "T30 controls: controlLast15"
+  },
+  "controlQuotaNote": "Lượt còn lại theo ván; tạm dừng/đổi sân không trừ lượt",
+  "@controlQuotaNote": {
+    "description": "T30 controls: controlQuotaNote"
+  },
+  "controlSingleGameDone": "Profile một ván đã hoàn tất; không có ván tiếp theo. Chưa xác nhận kết quả chính thức.",
+  "@controlSingleGameDone": {
+    "description": "T30 controls: controlSingleGameDone"
   }
 }
