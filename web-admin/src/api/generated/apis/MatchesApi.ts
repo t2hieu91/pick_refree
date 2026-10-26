@@ -34,6 +34,11 @@ import {
     CheckoutPreviewToJSON,
 } from '../models/CheckoutPreview.js';
 import {
+    type MatchPreparation,
+    MatchPreparationFromJSON,
+    MatchPreparationToJSON,
+} from '../models/MatchPreparation.js';
+import {
     type OfflinePackage,
     OfflinePackageFromJSON,
     OfflinePackageToJSON,
@@ -64,6 +69,13 @@ export interface CheckoutOfflineMatchRequest {
      * 
      */
     checkoutCommand: CheckoutCommand;
+}
+
+export interface GetMatchPreparationRequest {
+    /**
+     * 
+     */
+    matchId: string;
 }
 
 export interface GetOfflinePackageRequest {
@@ -219,6 +231,59 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async checkoutOfflineMatch(requestParameters: CheckoutOfflineMatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
         const response = await this.checkoutOfflineMatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMatchPreparation without sending the request
+     */
+    async getMatchPreparationRequestOpts(requestParameters: GetMatchPreparationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling getMatchPreparation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/preparation`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Preparation
+     */
+    async getMatchPreparationRaw(requestParameters: GetMatchPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MatchPreparation>> {
+        const requestOptions = await this.getMatchPreparationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MatchPreparationFromJSON(jsonValue));
+    }
+
+    /**
+     * Preparation
+     */
+    async getMatchPreparation(requestParameters: GetMatchPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MatchPreparation> {
+        const response = await this.getMatchPreparationRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

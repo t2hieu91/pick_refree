@@ -46,6 +46,31 @@ class CheckoutPreview(WireModel):
     source: dict[str, Any]
 
 
+class PreparationPlayer(WireModel):
+    id: UUID4
+    display_name: str
+    short_name: str | None
+
+
+class MatchPreparation(WireModel):
+    match_id: UUID4
+    tournament_id: UUID4
+    tournament_name: str
+    division_id: UUID4
+    division_name: str
+    lifecycle: str
+    round_name: str | None = None
+    planned_start: AwareDatetime | None = None
+    court_id: UUID4 | None
+    court_name: str | None
+    team_a_id: UUID4 | None
+    team_b_id: UUID4 | None
+    players_a: tuple[PreparationPlayer, ...]
+    players_b: tuple[PreparationPlayer, ...]
+    rule_profile_id: str | None
+    ruleset_version: str | None
+
+
 class OfflineGrantView(WireModel):
     id: UUID4
     recovery_generation: UUID4

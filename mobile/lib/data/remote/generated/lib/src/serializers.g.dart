@@ -44,6 +44,12 @@ Serializers _$serializers =
           ..add(CourtUpdate.serializer)
           ..add(CourtView.serializer)
           ..add(CourtViewAvailabilityEnum.serializer)
+          ..add(DashboardMatch.serializer)
+          ..add(DashboardMatchLifecycleEnum.serializer)
+          ..add(DashboardMatchOfficialStatusEnum.serializer)
+          ..add(DashboardMatchSourceStatusEnum.serializer)
+          ..add(DashboardSnapshot.serializer)
+          ..add(DashboardSnapshotContractVersionEnum.serializer)
           ..add(DivisionCreate.serializer)
           ..add(DivisionUpdate.serializer)
           ..add(DivisionView.serializer)
@@ -63,6 +69,9 @@ Serializers _$serializers =
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
           ..add(HealthResponseStatusEnum.serializer)
+          ..add(JournalChange.serializer)
+          ..add(JournalEnvelope.serializer)
+          ..add(JournalReplay.serializer)
           ..add(LifecycleCommand.serializer)
           ..add(LifecycleCommandLifecycleEnum.serializer)
           ..add(LocationInner.serializer)
@@ -70,6 +79,8 @@ Serializers _$serializers =
           ..add(LoginCommandClientEnum.serializer)
           ..add(LoginResponse.serializer)
           ..add(LogoutResponse.serializer)
+          ..add(MatchHistory.serializer)
+          ..add(MatchPreparation.serializer)
           ..add(MatchState.serializer)
           ..add(MatchStateGamePhaseEnum.serializer)
           ..add(MatchStateInterruptionEnum.serializer)
@@ -91,6 +102,9 @@ Serializers _$serializers =
           ..add(PlayerView.serializer)
           ..add(PolicyDetails.serializer)
           ..add(PolicyDetailsKindEnum.serializer)
+          ..add(PreparationPlayer.serializer)
+          ..add(PresenceCommand.serializer)
+          ..add(PresenceView.serializer)
           ..add(ProcessingStatus.serializer)
           ..add(RallyCandidate.serializer)
           ..add(RallyCandidateEventTypeEnum.serializer)
@@ -173,20 +187,70 @@ Serializers _$serializers =
             () => ListBuilder<AssignmentWarning>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType(int),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, int>>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(CandidatesInner)]),
             () => ListBuilder<CandidatesInner>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(DashboardMatch)]),
+            () => ListBuilder<DashboardMatch>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(GameScore)]),
             () => ListBuilder<GameScore>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(GameScore)]),
             () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(JournalChange)]),
+            () => ListBuilder<JournalChange>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(JournalEnvelope)]),
+            () => ListBuilder<JournalEnvelope>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(LocationInner)]),
             () => ListBuilder<LocationInner>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(PreparationPlayer),
+            ]),
+            () => ListBuilder<PreparationPlayer>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(PreparationPlayer),
+            ]),
+            () => ListBuilder<PreparationPlayer>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [

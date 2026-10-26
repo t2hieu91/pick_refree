@@ -19,6 +19,8 @@ dependencies:
   drift: 2.35.3
   sqlite3: 3.8.0
   crypto: 3.0.7
+  flutter_secure_storage: 11.2.0
+  path_provider: 2.1.6
 
 dev_dependencies:
   drift_dev: 2.35.2

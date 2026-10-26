@@ -1,5 +1,9 @@
 # Backend
 
+M4 adds scoped Dashboard snapshot/history/journal and cookie-authenticated WebSocket transport; see [realtime contract](../contracts/api/realtime.md). `wsproto==1.3.2` is pinned with its official wheel hash; it reuses the already pinned h11. The dispatcher belongs to Backend and reads the existing PostgreSQL journal/outbox, with no broker or extra product app.
+
+User-approved M4 development contact: set process `DASHBOARD_DEV_PRESENCE=true` with `APP_ENV=dev` or `test`, and apply forward revision0010_presence to the explicitly selected database. The active owning Mobile may POST its generation/grant/epoch to `/api/v1/matches/{id}/presence`; this updates a separate presence revision and the existing journal, never scoring head/receipts/ownership/grant expiry/resources. Snapshot exposes contact and a 15-second stale threshold. Without this explicit dev flag, source freshness is UNKNOWN and heartbeat is disabled (503). This is not a production SLA/configuration.
+
 Thứ tự bàn giao hiện hành và cách mở bản tích hợp: [mốc sản phẩm, R-API](../docs/product-milestones.md#r-api--chạy-backend-cho-bản-tích-hợp). API/DB đã có không có nghĩa Web/Mobile đã nối màn hình; state và báo cáo task là nguồn trạng thái, các phần T-* bên dưới giữ ngữ cảnh của từng lần triển khai.
 
 Application entrypoint: `src/pickle_referee/main.py`. `/health` reports process liveness only. T-10 supplies persistence primitives; T-11 adds local authentication/scoped guards and T-14 implements tournament/division/court management APIs. Health does not claim database or authentication readiness.

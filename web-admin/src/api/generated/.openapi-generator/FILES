@@ -1,5 +1,6 @@
 apis/AuthApi.ts
 apis/MatchesApi.ts
+apis/RealtimeApi.ts
 apis/RefereesApi.ts
 apis/RegistrationsApi.ts
 apis/SyncApi.ts
@@ -30,6 +31,8 @@ models/CourtCreate.ts
 models/CourtMetadataView.ts
 models/CourtUpdate.ts
 models/CourtView.ts
+models/DashboardMatch.ts
+models/DashboardSnapshot.ts
 models/DivisionCreate.ts
 models/DivisionUpdate.ts
 models/DivisionView.ts
@@ -41,11 +44,16 @@ models/GameScore.ts
 models/GameSetup.ts
 models/HTTPValidationError.ts
 models/HealthResponse.ts
+models/JournalChange.ts
+models/JournalEnvelope.ts
+models/JournalReplay.ts
 models/LifecycleCommand.ts
 models/LocationInner.ts
 models/LoginCommand.ts
 models/LoginResponse.ts
 models/LogoutResponse.ts
+models/MatchHistory.ts
+models/MatchPreparation.ts
 models/MatchState.ts
 models/OfflineGrantView.ts
 models/OfflinePackage.ts
@@ -55,6 +63,9 @@ models/PlayerCreate.ts
 models/PlayerUpdate.ts
 models/PlayerView.ts
 models/PolicyDetails.ts
+models/PreparationPlayer.ts
+models/PresenceCommand.ts
+models/PresenceView.ts
 models/ProcessingStatus.ts
 models/RallyCandidate.ts
 models/RallyPayload.ts

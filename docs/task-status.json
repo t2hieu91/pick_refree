@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 256,
-  "updated_at_utc": "2026-10-25T14:08:19.282948+00:00",
+  "state_revision": 282,
+  "updated_at_utc": "2026-10-26T12:32:15.806018+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "Documentation only:product milestones/run instructions/limits"
+      "M4 only:T34preview→T33→T34integration→T35;approved minimal wsproto dependency and Mobile/Backend presence5s/15s dev;no unit tests/other milestones"
     ],
-    "authorization_ref": "User:đổi tài liệu sang các mốc sản phẩm có thể mở và dùng thử",
+    "authorization_ref": "User:execute M4 in approved product/dependency order",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -37,14 +37,15 @@
       "OPEN-16"
     ],
     "active_task_id": null,
-    "next_candidate_task_id": "T-50",
-    "run_id": "DOC-PRODUCT-MILESTONES-20261025",
-    "stop_latch": false,
+    "next_candidate_task_id": null,
+    "run_id": "M4-DASHBOARD-20261026",
+    "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [],
-    "stop_reason": null,
-    "run_state": "COMPLETED",
-    "resume_condition": null
+    "stop_reason": "M4 complete:T33/T34/T35 VERIFIED;do not start another milestone",
+    "run_state": "STOPPED_SCOPE_COMPLETE",
+    "resume_condition": "New explicit user assignment",
+    "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -1725,7 +1726,7 @@
       ]
     },
     "T-28": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "cd85cecf7da887c40d99255838dd31c6b0cf956e1aa3db58bb4342a142157893",
       "depends_on": [
@@ -1734,26 +1735,316 @@
         "T-16",
         "T-23",
         "T-25"
-      ]
+      ],
+      "updated_at_utc": "2026-10-26T06:32:43.523092+00:00",
+      "approved_scope": [
+        "Group2 only:T-28 then T-29 then T-30;no other group",
+        "M2/T28 minimal Backend Matches/API/contracts/generated clients approved explicitly by user"
+      ],
+      "allowlist": [
+        "mobile/lib/app/app.dart",
+        "mobile/lib/main.dart",
+        "mobile/lib/application/**",
+        "mobile/lib/data/local/**",
+        "mobile/lib/data/remote/** (excluding generated)",
+        "mobile/lib/features/**",
+        "mobile/lib/core/**",
+        "mobile/lib/l10n/**",
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/android/app/src/main/AndroidManifest.xml",
+        "mobile/android/app/src/debug/AndroidManifest.xml",
+        "mobile/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "mobile/android/gradle.properties",
+        "backend/src/pickle_referee/modules/matches/**",
+        "contracts/api/matches.md",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**"
+      ],
+      "risk": "Auth/secure credential persistence,offline binding and durable setup require deep focused integration verification",
+      "acceptance_criteria": [
+        "MOB-01..11/AC-07 per plan T28",
+        "Honor contracts/api/auth.md OS secure storage and matches.md setup/execution boundaries",
+        "Four-player check-in,explicit toss/server/end selection,valid preview and durable setup;no implicit execution grant",
+        "Existing analyzer/build and focused integration;no unit tests"
+      ],
+      "blockers": [],
+      "dependency_evidence_refs": [
+        "docs/verification/T-13.md",
+        "docs/verification/T-15.md",
+        "docs/verification/T-16.md",
+        "docs/verification/T-23.md",
+        "docs/verification/T-25.md"
+      ],
+      "verification_state": "PASSED",
+      "implementation_state": "IMPLEMENTED",
+      "last_completed_step": "M2 native execution acquisition and offline GAME_STARTED,cold restart and automatic authenticated reconnect/upload passed with0pending and0-0-2 unchanged",
+      "next_safe_action": "M2 complete;user may inspect installed app and isolated Backend56138;do not start M3 without assignment",
+      "changed_files": [
+        "mobile/pubspec.yaml",
+        "mobile/pubspec.lock",
+        "mobile/android/gradle.properties",
+        "mobile/README.md",
+        "backend/src/pickle_referee/modules/matches/api.py",
+        "backend/src/pickle_referee/modules/matches/models.py",
+        "backend/src/pickle_referee/modules/matches/application.py",
+        "contracts/api/matches.md",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "mobile/lib/app/app.dart",
+        "mobile/lib/application/mobile_session.dart",
+        "mobile/lib/application/preparation_store.dart",
+        "mobile/lib/features/preparation/preparation_screen.dart",
+        "mobile/lib/l10n/app_vi.arb",
+        "mobile/lib/l10n/app_en.arb",
+        "mobile/lib/l10n/generated/**",
+        "mobile/android/app/src/main/AndroidManifest.xml",
+        "mobile/android/app/src/debug/AndroidManifest.xml"
+      ],
+      "command_in_flight": null,
+      "resource_notes": [
+        "Official metadata:https://pub.dev/packages/flutter_secure_storage/versions/11.2.0 and /changelog;stable11.2.0;existing Flutter minSdk24/compileSdk36 align with documented11.1+ Android defaults;actual solver/native compatibility pending",
+        "path_provider2.1.6 already cached,requires Dart^3.10/Flutter>=3.38;installed Dart3.13.1/Flutter3.47.1 satisfy;lock not changed by agent",
+        "No download,restore,SDK upgrade,build or product-dependent code performed"
+      ],
+      "decision_refs": [
+        "User permission:official metadata lookup and existing emulator baseline/fixed landscape approved after clarification",
+        "User:Hãy làm theo đề xuất;approved exactly kotlin.incremental=false and kotlin.compiler.execution.strategy=in-process in project gradle.properties",
+        "User approved minimal Backend Matches/API,contract and generated clients for T28",
+        "User requested finishing M2 after explicit synthetic EXECUTE_MATCH/GAME_STARTED approval question;continue those acceptance checks in isolated T28 DB"
+      ],
+      "layout_target": {
+        "emulator": "Pixel_4",
+        "physical_pixels_portrait": [
+          1080,
+          2280
+        ],
+        "density_dpi": 440,
+        "landscape_dp_approx": [
+          829.09,
+          392.73
+        ],
+        "orientation": "LANDSCAPE",
+        "source": "Existing AVD config.ini plus user authorization",
+        "limits": "Actual insets/font scaling/layout must be measured at T29;existing system image android-37.2-beta3 is a development emulator,not evidence of stable Android production compatibility"
+      },
+      "verification_notes": [
+        "PASS dart pub get --no-example using installed Dart/FLUTTER_ROOT;downloads explicitly authorized by user request to run supplied commands",
+        "PASS lock diff:15 additions;no existing package version upgraded or removed",
+        "FAIL Flutter --suppress-analytics --no-version-check build apk --debug --no-pub:Gradle loopback IOException,exit1;Java native-access warnings also emitted;root cause not yet diagnosed",
+        "No repair/retry,clean,upgrade,unit test,build scan or product code changes;T29/T30 NOT_STARTED",
+        "User explicitly allowed focused local Gradle loopback diagnosis/repair;no system security changes",
+        "Read-only Gradle --offline --no-daemon --stacktrace help reproduced JDK25 PipeImpl/UnixDomainSockets Invalid argument:connect;local javap confirmed TEMP socket path source;process TEMP length97",
+        "Single authorized repair attempt:process-only TEMP/TMP=D:/Projects/pick_refree/.tools/tmp;Flutter debug build passed previous loopback point but exit1 after82.4seconds at Kotlin incremental caches",
+        "Underlying Kotlin error:different roots C:/Users/Trung Hieu/AppData/Local/Pub/Cache and D:/Projects/pick_refree/mobile/android;no additional repair,cache clean,upgrade or project build configuration change attempted",
+        "FAIL authorized repair attempt:process-only ORG_GRADLE_PROJECT_kotlin.incremental=false with short TEMP/TMP;Flutter debug build exit1 in31.2s,same cross-drive Kotlin incremental-cache failure;no project config,SDK,dependency,security or cache deletion change",
+        "PASS Flutter --suppress-analytics --no-version-check build apk --debug --no-pub,exit0,50.5s;process TEMP/TMP=.tools/tmp;Java native-access warning nonfatal;no system change,clean,upgrade,new unit test or second group/task",
+        "Read-only evidence:AssignmentView has IDs/status/warnings only;MatchService._source participants contain team_id/player_ids/membership_revision,without names;Registrations get_player/list_players explicitly authorize capability MANAGE. MOB02 requires human-readable tournament/division/court/four players;cannot satisfy using Admin credentials or fabricated labels",
+        "PASS production OpenAPI export;local OpenAPI Generator7.26 TS/Dart regeneration;Dart built_value serializers generated;no unit tests or downloads",
+        "PASS scoped Mobile Dart analyzer after final auth/error/queue-label refinements;generated Dart analyzer no-fatal-warnings has20 upstream generator warnings,not a warning-free claim",
+        "PASS TypeScript check and Vite production build after generated-client expansion",
+        "PASS final Flutter debug APK --no-pub exit0,23.2s;process TEMP/TMP=.tools/tmp;nonfatal Java native-access warning;APK installed on existing emulator-5554",
+        "PASS real HTTP isolated Backend56138:Mobile login,own assignments,Unicode four-player preparation,no-store,null unscheduled fields,foreign match403,player directory403,WAITING checkout409,logout",
+        "PASS native vi/en login,accept assignment,download SETUP_ONLY,individual four-player check-in,explicit toss winner A choosing receive and team B serving,starting servers,ends,0-0-2 preview with server/receiver labels",
+        "PASS native with Backend stopped:durable initial setup+outbox/request;force-stop/cold restart restores secure identity/cache/pending setup without network;restart Backend,refresh session,upload exact saved setup,receipt/package validation,local accepted anchor/recovery with0pending",
+        "PASS isolated current player rename through real API leaves manifest frozen names unchanged;synthetic name restored;new Mobile device package GET403;no historical manifest rewrites",
+        "PASS native logout:server revokes session,login screen returns,SQLite retained;server read-only final state NOT_STARTED,event_seq1,SETUP_ONLY,0execution reservations,0active referee sessions",
+        "Initial tool friction resolved:SDK lock/ADB daemon needed approved local access;Android stylus onboarding dismissed;wrong initial launch package corrected. No product source changes to conceal these environment/UI issues",
+        "Partial verification:automatic approval review rejected confirm of EXECUTE_MATCH before execution;no acquisition,resource reservation,GAME_STARTED or0-0-2 started snapshot verified. Do not mark T28/M2 VERIFIED",
+        "Focused diff inspection:handwritten changes checked;upstream generated methods add trailing whitespace in Dart/TS. Retained generator output rather than hand-editing generated files",
+        "Final small refinements built/analyzed:worker receives AUTH_REQUIRED rather than STORAGE_ERROR for missing auth;explicit sync resumes auth-paused worker;start blocks reconciliation-required local recovery;pending-count label corrected. Native core smoke precedes these last refinements;repeat affected auth/start flow when unblocked",
+        "No T29/T30/M3 work,unit tests,package upgrades,cloud services,golden or applied-migration changes. Existing M1 database/backend preserved;fresh pick_refree_test_t28_m2 migrated unchanged0001..0009 and seeded with synthetic fixture only",
+        "Owned Backend56138 terminal stopped after verification;PostgreSQL left running;test app signed out;old synthetic owner SQLite/evidence retained and must not be rebound to a new device",
+        "PASS user-requested completion after explicit synthetic execution/start approval question;new match b6de1f49-c15c-4e73-838a-3061a68fe778 on Sân nghiệm thu M2 in isolated pick_refree_test_t28_m2;old owner/history unchanged",
+        "PASS final native accept/download,individual4-player check-in,explicit toss/servers/ends,flip-view preview,setup save+ACK;acquire returned EXECUTE_MATCH epoch2 with6fixture resource reservations",
+        "PASS native GAME_STARTED while owned Backend56138 stopped;commit persisted before saved notice;server remained NOT_STARTED/seq2 until reconnect",
+        "Diagnosed native stale lifecycle display and missing worker restart after grant change;fixed view to read current SQLite snapshot,hide repeat start,and restart/wake T25 worker after acquire/durable start. One transient Dart conditional parsing error corrected;subsequent analyzer PASS",
+        "Fixed offline refresh boundary:retain refresh credential when connection fails before request can be sent;consume atomically before body/send when connection established;lost-response no-reuse behavior retained",
+        "PASS final APK reinstall/cold restart with Backend still stopped:secure identity and local IN_PROGRESS restored,repeat-start action absent,recovery reports1pending;no fake server acceptance",
+        "PASS restart Backend without pressing sync or logging in:foreground worker performed auth refresh,official package check and events upload automatically;native recovery reports IN_PROGRESS with0pending",
+        "PASS PostgreSQL read-only final match state IN_PROGRESS,writer_epoch2,head_event_seq3,match_revision4;exact events GAME_SETUP_RECORDED1/EXECUTION_GRANTED2/GAME_STARTED3;score_call0-0-2 and team scores0/0",
+        "PASS final changed-scope Dart analyzer:No issues found;Flutter debug APK --no-pub exit0,22.2s;final APK installed. Earlier valid TS/Vite/generated-Dart/API/frozen-name/logout evidence reused;no redundant full suite or unit tests",
+        "No remaining M2 blocker.20upstream generated Dart warnings and nonfatal Java native-access warning remain as previously recorded;generated whitespace was retained from generator. No generator policy,engine,golden,applied migration or business decision changed",
+        "Native acceptance uses existing development emulator/system image,not production Android/device/load/event acceptance. M3/rallies,results,forced handover and physical resource release remain out of scope",
+        "For user review:Backend56138 health200 confirmed,session49901/PID20244 from startup;emulator app signed in on synthetic started fixture,SQLite/receipts preserved.6synthetic reservations intentionally retained for the started test match;no finish/reset/release fabricated. M1 backend/database untouched"
+      ],
+      "android_setup_build": {
+        "result": "PASSED",
+        "artifact": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+        "bytes": 200544067,
+        "sha256": "619e1fd6cf51a26fbd696d95ad45ab09f07733c2a61ed1a366cb2a15101a1ead",
+        "scope": "Dependency/native compilation only;not T28 functionality/device acceptance"
+      },
+      "product_handoff": {
+        "open": "Installed app vn.pickreferee.mobile on existing emulator;open Sân nghiệm thu M2;local IN_PROGRESS,0pending. Other fresh assignments use Mobile README login→accept→download→setup→sync→acquire→start",
+        "data": "Real API with isolated synthetic pick_refree_test_t28_m2 verification;no credentials saved to repository",
+        "limits": "M2 VERIFIED in development emulator/local API scope;M3 scoring screen not implemented;no official results or event deployment claim",
+        "apk": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+        "apk_sha256": "ca7ebf45551e44edcd465b4c5d4fd945af50cfcf00b7ed4bda513a3b33c2a7ab",
+        "apk_bytes": 214546209,
+        "backend": "Isolated Backend http://127.0.0.1:56138;emulator origin http://10.0.2.2:56138;left running for user review",
+        "test_database": "pick_refree_test_t28_m2",
+        "test_match_id": "b6de1f49-c15c-4e73-838a-3061a68fe778"
+      },
+      "owned_process_status": "RUNNING_FOR_USER_REVIEW",
+      "verified_revision": 1
     },
     "T-29": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "4be1a710d0b2f9032f20b84a94af276895a61f25d2a1a0fef3d90931dd30e696",
       "depends_on": [
         "T-19",
         "T-21",
         "T-28"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-26T06:38:46.963697+00:00",
+      "updated_at_utc": "2026-10-26T06:52:10.704532+00:00",
+      "approved_scope": [
+        "M3/T29 court renderer,two rally-win buttons,score call/server/receiver,fixed landscape on approved Pixel4 baseline,vi/en,durable writes/recovery"
+      ],
+      "allowlist": [
+        "mobile/lib/features/scoring/**",
+        "mobile/lib/features/preparation/preparation_screen.dart",
+        "mobile/lib/application/match_controller.dart",
+        "mobile/lib/application/preparation_store.dart",
+        "mobile/lib/main.dart",
+        "mobile/lib/l10n/**",
+        "mobile/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "blockers": [],
+      "dependency_evidence_refs": [
+        "docs/verification/T-19.md",
+        "docs/verification/T-21.md",
+        "docs/task-status.json:T-28"
+      ],
+      "next_safe_action": "M3 complete;await user assignment;do not start another milestone",
+      "verified_revision": 1,
+      "verification_notes": [
+        "PASS scoped Dart analyzer and Flutter debug APK --no-pub,23.5s,final T29 APK installed;no unit tests or downloads",
+        "PASS native Pixel4 landscape2280x1080,density440,about829x393dp before insets;vi/en all4names,legalcells,server/receiver labels+icons,diagonal direction,score/call and2rally buttons visible without scrolling;no RenderFlex overflow in native logs",
+        "PASS5real native rallies on isolated M2 fixture:opening-S2 immediate side-out,B scoring,S1→S2 without score,S2 side-out,A scoring;server seq8,call1-1-1,serverAn and receiverChi match durable UI",
+        "PASS Flip View changed physical drawing only:server contains exactly5rallies after originalseq3,no extra event/domain swap;English layout also fits",
+        "PASS final APK reinstall/cold restart retains identity,language,1-1-1/positions/server/receiver and synced queue;T19/T21 engine/storage failure evidence reused",
+        "OPEN09 production device/minimum-screen decision remains open;existing user-approved dev emulator baseline used. End-change confirmation/timers follow T30;Undo/Replay/correction remain their assigned tasks"
+      ],
+      "changed_files": [
+        "mobile/lib/application/match_controller.dart",
+        "mobile/lib/application/preparation_store.dart",
+        "mobile/lib/features/scoring/court_view.dart",
+        "mobile/lib/features/scoring/scoring_screen.dart",
+        "mobile/lib/features/preparation/preparation_screen.dart",
+        "mobile/lib/main.dart",
+        "mobile/lib/l10n/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "layout_target": {
+        "emulator": "Pixel_4/emulator-5554",
+        "landscape_pixels": [
+          2280,
+          1080
+        ],
+        "density_dpi": 440,
+        "font_scale": 1.0,
+        "status_bar_px": 66,
+        "navigation_bar_px": 66,
+        "logical_dp_before_insets": [
+          829.09,
+          392.73
+        ],
+        "logical_safe_dp_approx": [
+          829.09,
+          344.73
+        ],
+        "limits": "Existing user-approved dev baseline only;does not close OPEN09 or assert other text scales/production devices"
+      }
     },
     "T-30": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "f555cf5a010938549baf07d667533b2a80ace075b8d3760c6bc4ad6d793b69ef",
       "depends_on": [
         "T-22",
         "T-29"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-26T06:52:10.704532+00:00",
+      "updated_at_utc": "2026-10-26T07:16:26.305835+00:00",
+      "approved_scope": [
+        "M3/T30 timeout quota/countdown,reasoned pause,explicit physical end confirmation,approved single-game finish/between-game capability gating;reuse T22 clock and current T19engine"
+      ],
+      "allowlist": [
+        "mobile/lib/application/match_controller.dart",
+        "mobile/lib/features/scoring/**",
+        "mobile/lib/l10n/**",
+        "mobile/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "blockers": [],
+      "next_safe_action": "M3 complete;user can inspect installed app and isolated Backend56138;do not start another milestone",
+      "verified_revision": 1,
+      "last_completed_step": "Timeout/pause/quota,read-only clock/restart,physical ends and approved single-game finish passed on native Mobile/API;final vi/en layout and cold recovery11-1 passed",
+      "command_in_flight": null,
+      "owned_process_status": "RUNNING_FOR_USER_REVIEW",
+      "dependency_evidence_refs": [
+        "docs/verification/T-19.md",
+        "docs/verification/T-22.md",
+        "docs/task-status.json:T-29"
+      ],
+      "changed_files": [
+        "mobile/lib/application/match_controller.dart",
+        "mobile/lib/features/scoring/match_controls.dart",
+        "mobile/lib/features/scoring/scoring_screen.dart",
+        "mobile/lib/features/scoring/court_view.dart",
+        "mobile/lib/l10n/app_vi.arb",
+        "mobile/lib/l10n/app_en.arb",
+        "mobile/lib/l10n/generated/**",
+        "mobile/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "verification_notes": [
+        "PASS scoped installed Dart analyzer No issues found;final Flutter debug APK --no-pub exit0,28.8s;final APK installed on emulator-5554;no unit tests,downloads or upgrades",
+        "PASS native reasoned PAUSE_STARTED/PAUSE_ENDED keeps scores/server and standard quota;primary rally buttons disabled while paused;explicit confirmation resumes",
+        "PASS native timeoutA60s,countdown58s observed,last15warning captured at00:15,expiry00:00 still TIMEOUT/rally buttons disabled/serverseq11 unchanged until manual resume",
+        "PASS cold restart during second timeout:clock UNVERIFIED_RESTART instead of reset60,usedA2/B0 retained,server remains TIMEOUT/seq13 until explicit external-time/readiness confirmation",
+        "PASS A remaining0 disables third standard timeout;tap creates no event (seq14 unchanged);B still has2and can independently use1;pause and physical end confirmation do not consume standard quota",
+        "PASS threshold6 reached atcall6-1-1,serverAn,END_A,CHANGE_ENDS_PENDING;no physical swap until confirm. After confirm:END_B,6-1-1,same server/receiver,usedA2/B1 unchanged;only1END_CHANGE_CONFIRMED despite view flips",
+        "PASS finish approved11point first-to-cap profile at11-1:local+server FINISHED,primary buttons disabled,winnerA,one game only,no next-game or official confirmation fabricated",
+        "PASS final server fixture b6de1f49-c15c-4e73-838a-3061a68fe778:writer_epoch2,headseq27,match_revision21;15RALLY_WON,3TIMEOUT_STARTED/3ENDED,1PAUSE_STARTED/1ENDED,1END_CHANGE_CONFIRMED plus original setup/grant/start;0SUBMIT_RESULT",
+        "PASS final APK cold recovery:11-1,physical ends and positions retained,queue synced;English and Vietnamese screenshots show all4players and primary buttons without scrolling or overflow",
+        "Native finish inspection found0.636px-equivalent layout overflow from inherited text leading;fixed explicit player-text line height while preserving18/12font sizes;final two-language screenshot verification passed. Pause now locks/commits immediately on confirm before delayed input disposal",
+        "Timer observation uses unchanged T22 RecoveryTimerClock with explicit1second display sampling tolerance,device UTC/Stopwatch and per-controller clock domain;never changes game/grant expiry,duration,quota or auto-resume. Unknown/restarted/anomalous clocks require explicit referee check",
+        "Reused unchanged T19 ACTIVE golden/runtime evidence for11/15/21profiles,thresholds,quotas for both teams and invalid state/clock cases;reused T22 recovery/anomaly evidence. New native flow exercised11point profile;no new native15/21or full production/device/load claims",
+        "Approved format is one-game first-to-cap11/15/21 only (T19 report section limits). Between-game120s/next-game controls are not applicable to these profiles;unsupported multi-game/win-by2 is not enabled and OPEN decisions stay unchanged",
+        "No engine/contract/golden/applied migration/backend business source changes. Existing generated-client20warnings and nonfatal Java native-access warning remain from prior evidence;no error-level analyzer/build failures remain",
+        "User-review environment remains synthetic pick_refree_test_t28_m2/laptop56138/emulator10.0.2.2:56138. Fixture finished11-1,0pending;6fixture execution reservations retained per explicit physical-release policy,not reset/released. M1 database/backend and prior histories preserved;no M4/Undo/Replay/correction/result workflow work"
+      ],
+      "product_handoff": {
+        "open": "Installed vn.pickreferee.mobile on existing emulator;Assignments→Sân nghiệm thu M2→Open scoring court (or Mở màn chấm trận);synthetic finished11-1 synced view currently open",
+        "backend": "http://127.0.0.1:56138;emulator http://10.0.2.2:56138;left running for user review",
+        "data": "Isolated pick_refree_test_t28_m2;match b6de1f49-c15c-4e73-838a-3061a68fe778",
+        "limits": "Approved single-game profiles only;no official results,next game,Undo/Replay/correction;production device/minimum size OPEN09 remains open",
+        "apk": "mobile/build/app/outputs/flutter-apk/app-debug.apk",
+        "apk_sha256": "4e2b7a669edad678f6516f772609eabd1008500dd92978a3bc2e495e45a5ffe6",
+        "apk_bytes": 214592174
+      }
     },
     "T-31": {
       "status": "NOT_STARTED",
@@ -1776,17 +2067,49 @@
       ]
     },
     "T-33": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "ef4811e5469b111f405d033aabec48322f9e37637864564a7fa5adc0ba4d00a9",
       "depends_on": [
         "T-10",
         "T-11",
         "T-24"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASS",
+      "updated_at_utc": "2026-10-26T07:59:04.778197+00:00",
+      "approved_scope": [
+        "M4/T33 dispatcher/scoped WS/replay with existing T10journal+outbox and T11auth"
+      ],
+      "blockers": [],
+      "last_completed_step": "RR snapshot, scoped cookie WS continuous durable journal dispatcher/replay and accepted history; pinned wsproto",
+      "next_safe_action": "M4 complete;stop at milestone boundary and wait for user assignment",
+      "allowlist": [
+        "backend/src/pickle_referee/modules/realtime/**",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/src/pickle_referee/modules/auth/application.py",
+        "backend/requirements.in",
+        "backend/requirements.lock",
+        "backend/pyproject.toml",
+        "backend/README.md",
+        "contracts/api/realtime.md",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "verification_notes": [
+        "HTTP/WS real PostgreSQL PASS: snapshot cursor31 / accepted finish11-1 unofficial; history27events; replay31 contiguous entries",
+        "PASS missing session, foreign scope/match, referee full-scope denial, bad Origin, URL token, stream mismatch/future cursor; repeat replay ignores outbox delivery flags",
+        "PASS owned Backend restart stable stream903bbef2-a5c1-42eb-91b9-df7fdf4b1c9e and full retained replay; reuse T10 commit-order/rollback evidence",
+        "PASS Python syntax/OpenAPI export/TS typecheck/Dart serializer generation+analyzer;22 generated warnings,0errors;no Unit Tests;Ruff not installed,not downloaded"
+      ],
+      "verified_revision": 1
     },
     "T-34": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "ef8e89dbe9eb5657850cd5fd5d478cf057eb4bc37d25e8195464b8502dc20ebf",
       "depends_on": [
@@ -1794,17 +2117,133 @@
         "T-14",
         "T-16",
         "T-33"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASS",
+      "started_at_utc": "2026-10-26T07:32:03.276852+00:00",
+      "updated_at_utc": "2026-10-26T08:45:28.508633+00:00",
+      "approved_scope": [
+        "M4 Dashboard real API/history/freshness after T33;user approved minimum Mobile+Backend heartbeat5s/stale15s dev"
+      ],
+      "allowlist": [
+        "web-admin/src/features/dashboard/**",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "backend/src/pickle_referee/modules/realtime/**",
+        "backend/src/pickle_referee/modules/matches/**",
+        "backend/migrations/versions/0010_presence.py",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "contracts/api/realtime.md",
+        "contracts/api/openapi.json",
+        "mobile/lib/application/preparation_store.dart",
+        "mobile/README.md",
+        "backend/README.md",
+        "web-admin/vite.config.mjs",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**"
+      ],
+      "blockers": [],
+      "next_safe_action": "M4 complete;stop at milestone boundary and wait for user assignment",
+      "last_completed_step": "Real scoped Dashboard aggregates/cards/filters/accepted history/freshness, minimal approved dev Mobile+Backend heartbeat",
+      "changed_files": [
+        "web-admin/src/features/dashboard/Dashboard.tsx",
+        "web-admin/src/features/dashboard/model.ts",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "verification_notes": [
+        "PASS TS/Vite final366ms;Mobile focused analyzer/APK debug33.9s;generated Dart analyzer22warnings,0errors;no Unit Tests",
+        "PASS browser vi/en real2matches,filters,details/history27events;finished11-1 stays NOT_SUBMITTED,unknown source stays UNKNOWN",
+        "PASS migration0009->0010 on isolated pick_refree_test_t28_m2 preserving27events and6reservations",
+        "PASS actual installed Mobile current owner refresh/contact every~5seconds,14contacts throughcursor45;foreground RECENT->background STALE15s,score11-1/revision21/headseq27 untouched",
+        "PASS Web Admin cannot impersonate Mobile heartbeat;dev-only flags documented,not production SLA"
+      ],
+      "product_handoff": {
+        "open": "Web5174 -> Admin -> Dashboard dieu hanh -> Giai kiem chung M2 -> filter/details;real server data by default,explicit sample toggle",
+        "limits": "M4 Dashboard observation only;official result actions/brackets and next milestones not implemented here;5s/15s dev only",
+        "preview_image": ".tools/tmp/t34-preview.png",
+        "current_image": ".tools/tmp/m4-dashboard.png"
+      },
+      "decision_refs": [
+        "User approved Mobile/Backend heartbeat5seconds/stale15seconds for dev,not production SLA"
+      ],
+      "verified_revision": 1
     },
     "T-35": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "e6a62914725efdef8d00a6bf829e009226caa9979fd9252ac7d9fc58d85cdc2d",
       "depends_on": [
         "T-25",
         "T-33",
         "T-34"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASS",
+      "started_at_utc": "2026-10-26T08:45:28.508633+00:00",
+      "updated_at_utc": "2026-10-26T12:32:15.806018+00:00",
+      "approved_scope": [
+        "M4 reconnect/catchup/snapshot+revision and monotonic shared observation adapter;no next milestone"
+      ],
+      "allowlist": [
+        "web-admin/src/features/dashboard/**",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/README.md",
+        "backend/src/pickle_referee/modules/realtime/**",
+        "contracts/api/realtime.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**"
+      ],
+      "blockers": [],
+      "next_safe_action": "M4 complete;stop at milestone boundary and wait for user assignment",
+      "verified_revision": 1,
+      "last_completed_step": "Scoped monotonic Dashboard adapter/cache,WS reconnect/catch-up,snapshot/generation fencing and accepted-history guards verified against real transport",
+      "verification_notes": [
+        "PASS production ScopeObservation adapter with real PostgreSQL HTTP/journal and actual Mobile heartbeat:held snapshot cursor45 rejected before/after newer cursor48,duplicate notifications ignored,gap/out-of-order detected and recovered by contiguous replay;no Unit Test/mocks/checker files",
+        "PASS actual WS commit between snapshot and subscribe replayed contiguously;stream903bbef2-a5c1-42eb-91b9-df7fdf4b1c9e stable after restart;logout of separate test session terminates socket before next batch",
+        "PASS actual browser WebSocket proxy:CONNECTING/RECONCILING then caught-up;forced owned Backend stop retains11-1 and marks Web OFFLINE/source stale;restart auto reconnects/catches up and receives actual Mobile contact again",
+        "PASS final TS typecheck/Vite build1.21s,Python syntax/OpenAPI export,TS/Dart client generation+serializers,Dart analyzer0errors/22generatorwarnings;no Unit Tests or new tool downloads",
+        "PASS scoped handwritten diff whitespace with CR-at-EOL;unscoped cached diff also reports pre-existing/generated whitespace,not hand-edited generated outputs",
+        "Scope/generation fences,match revision coherence,tombstone floor and equal-version conflict branches inspected in product adapter;no destructive restore or fabricated match deletion performed. No physical-device/capacity/production SLA claim;outside M4"
+      ],
+      "changed_files": [
+        "web-admin/src/features/dashboard/observation.ts",
+        "web-admin/src/features/dashboard/useObservation.ts",
+        "web-admin/src/features/dashboard/LiveDashboard.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "backend/src/pickle_referee/modules/realtime/api.py",
+        "backend/src/pickle_referee/modules/realtime/application.py",
+        "backend/src/pickle_referee/modules/realtime/models.py",
+        "contracts/api/realtime.md",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/models/JournalReplay.ts",
+        "mobile/lib/data/remote/generated/lib/src/model/journal_replay.dart",
+        "mobile/lib/data/remote/generated/lib/src/model/journal_replay.g.dart",
+        "web-admin/README.md"
+      ],
+      "product_handoff": {
+        "open": "http://127.0.0.1:5174/ -> Dashboard;Backend56138 uses isolated pick_refree_test_t28_m2 at PostgreSQL56130",
+        "runtime": "Owned Backend actualPID2744/launcher21156;WebPID14008;Mobile emulator existing current-owner session;source heartbeat dev opt-in",
+        "limits": "Dev services,not event deployment or production SLA;M4 only,stop here"
+      }
     },
     "T-36": {
       "status": "NOT_STARTED",
@@ -1951,7 +2390,7 @@
       ]
     },
     "T-50": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 2,
       "definition_sha256": "382495aa4d7f3b2afc41ae0c28a750c90c2b59bc934bc2d12b75cc37021f7525",
       "depends_on": [
@@ -1968,7 +2407,82 @@
         }
       ],
       "definition_text": "| T-50 | T-12, T-14, T-15 | Web giải/nội dung/VĐV/đội/sân forms; phạm vi từng tính năng rõ, gom chỉnh sửa cùng mục tiêu | Scope, Unicode, vi/en, validation server, no silent snapshot mutate | ADM, TEAM, AC-01/30/32 |",
-      "required_verification_revision": 2
+      "required_verification_revision": 2,
+      "started_at_utc": "2026-10-25T17:11:29.090610+00:00",
+      "owner_run_id": null,
+      "approved_scope": [
+        "Web tournament/division/player/team/court management using T11/T14/T15 APIs"
+      ],
+      "allowlist": [
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/features/management/**",
+        "web-admin/src/api/adapters/management.ts",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/vite.config.mjs",
+        "web-admin/.env.example",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "risk": "Ordinary UI; deep focused verification of auth/CSRF, revisions, preview/apply and scope isolation",
+      "acceptance_criteria": [
+        "Real login/session restore/logout and scoped management forms",
+        "Unicode vi/en, server validation, revision conflict and duplicate warnings",
+        "Config/roster preview before apply; preserve frozen inputs",
+        "Existing typecheck/build and real integration smoke; no unit tests"
+      ],
+      "dependency_evidence_refs": [
+        "docs/verification/T-11.md",
+        "docs/verification/T-12.md",
+        "docs/verification/T-14.md",
+        "docs/verification/T-15.md"
+      ],
+      "next_safe_action": "Group1 complete;await user assignment;do not start group2/T28 automatically",
+      "blockers": [],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "verified_revision": 2,
+      "updated_at_utc": "2026-10-25T17:30:20.985337+00:00",
+      "changed_files": [
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/api/adapters/management.ts",
+        "web-admin/src/features/management/Forms.tsx",
+        "web-admin/src/features/management/Management.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/vite.config.mjs",
+        "web-admin/.env.example",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "verification_notes": [
+        "PASS installed Node24.19.0 TypeScript CLI --project web-admin/tsconfig.json and Vite production build; bundled vi/en keys and interpolation compile",
+        "PASS real browser through same-origin Vite5173/backend8000:login,cookie/CSRF,me restore,Unicode players,two isolated divisions,team/config preview+apply,courts create/update/archive,new tournament with refreshed grants,vi/en,localized revision conflict and exact-revision retry,logout",
+        "PASS focused HTTP through proxy:CSRF403,foreign scope403,mismatched division403,invalid doubles422,duplicate command201 same result/revision,stale revision409,stale config preview409,logout401",
+        "Verification correction:initial HTTP smoke expected200 for create-court;actual201 matches contract;prior created row reconciled and corrected smoke passed. No product fix for that assertion",
+        "Isolated pick_refree_test_t50 on user-owned .tools/t23/pgdata:56130;existing immutable migrations0001..0009 applied unchanged;synthetic admin/data only;other test/event DBs untouched",
+        "Reused T11/T14/T15 backend permission/transaction/frozen-history evidence;no backend/standard contract/golden/applied migration/dependency changes",
+        "Skipped unit tests by policy;no LAN/HTTPS/event deployment,Android,real-device/full-system/load suite,real network lost-ACK injection or exhaustive every CRUD permutation;outside T50 changed scope",
+        "Owned HTTP8000 PID18416 and Vite5173 PID16236 verified and stopped after browser logout;PostgreSQL left running;no download/upgrade/commit/push"
+      ],
+      "last_completed_step": "M1 real scoped Web management integrated and focused browser/HTTP/typecheck/build passed",
+      "evidence_refs": [
+        "web-admin/README.md",
+        "docs/task-history.jsonl"
+      ],
+      "owned_process_status": "STOPPED",
+      "command_in_flight": null,
+      "product_handoff": {
+        "open": "R-WEB + explicit dev backend per web-admin/README.md; / -> Admin login -> tournament -> Divisions & teams / Players / Courts",
+        "data": "Real API/PostgreSQL;verification used synthetic T50 database only",
+        "limits": "No groups/brackets/schedule/live scoring/results/handover/correction/event deployment;archived rows hidden from active lists"
+      }
     },
     "T-51": {
       "status": "NOT_STARTED",
@@ -3994,115 +4508,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "event_id": "EVT-T14-20261025-222",
-    "event_type": "TASK_FINISH",
-    "previous_state_revision": 221,
-    "state_revision": 222,
-    "occurred_at_utc": "2026-10-25T02:03:35.976244Z",
-    "actor": "implementer",
-    "task_id": "T-14",
-    "attempt_id": "T-14-A01",
-    "run_id": "RUN-T13-T14-20261025",
-    "reason": "Required scoped backend/PG/HTTP/permission/config/race/rollback/client evidence passed,immutable source/history preserved,owned cluster stopped;T13/T14 scope complete",
-    "changes": {
-      "tasks": {
-        "T-14": {
-          "status": "VERIFIED",
-          "definition_revision": 1,
-          "definition_sha256": "9932ca596526352d488c8acd8efb8e35d6a9aedaa39896c2643ee73749f0592c",
-          "depends_on": [
-            "T-10",
-            "T-11"
-          ],
-          "implementation_state": "IMPLEMENTED",
-          "verification_state": "PASSED",
-          "attempts": 1,
-          "attempt_id": "T-14-A01",
-          "started_at_utc": "2026-10-25T01:20:47.989208Z",
-          "updated_at_utc": "2026-10-25T02:03:35.976244Z",
-          "owner_run_id": null,
-          "manifest_ref": "contracts/task-manifests/T-14.json",
-          "approved_scope": [
-            "backend/src/pickle_referee/modules/tournaments/**",
-            "backend/src/pickle_referee/modules/auth/application.py",
-            "backend/src/pickle_referee/bootstrap/__init__.py",
-            "backend/migrations/versions/0005_tournaments.py",
-            "backend/README.md",
-            "contracts/api/openapi.json",
-            "contracts/api/tournaments.md",
-            "contracts/task-manifests/T-14.json",
-            "web-admin/src/api/generated/**",
-            "mobile/lib/data/remote/generated/**",
-            "docs/verification/T-14.md",
-            "docs/task-status.json",
-            "docs/task-history.jsonl",
-            "docs/handoff.md",
-            "docs/task-list-pending.md",
-            ".tools/t14/**",
-            "contracts/api/README.md"
-          ],
-          "blockers": [],
-          "last_completed_step": "Scoped CRUD/config/lifecycle/auth/real PG clean+upgrade/races/commit rollback/snapshot invariants and generated TS/Dart checks passed;owned cluster stopped",
-          "next_safe_action": "T-13/T-14 authorized scope completed;await user before publication or T-15",
-          "verified_revision": 1,
-          "required_verification_revision": 1,
-          "command_in_flight": null,
-          "evidence_refs": [
-            "docs/verification/T-14.md",
-            "contracts/api/tournaments.md",
-            "backend/README.md",
-            "backend/migrations/versions/0005_tournaments.py"
-          ],
-          "checkpoint_ref": "docs/verification/T-14.md",
-          "owned_process_ref": ".tools/t14/runtime.json",
-          "owned_process_status": "STOPPED",
-          "verification_notes": [
-            "Backend/API management scope only;no Web management UI or Android/LAN/business integration claim",
-            "Court metadata row revisions and allocation stream/cursor are separate;current GET/list uses single SQL snapshot",
-            "Applied0001..0005/golden/event/OPEN/user data unchanged;live DB untouched",
-            "Dart generated analyzer0errors/11warnings;explicit native and synthetic-stream limitations",
-            "No unit tests/checker/reviewer/download/upgrade;T-13/T-14 completion local,prior6d17337 already pushed"
-          ]
-        }
-      },
-      "run_control": {
-        "autorun_authorized": false,
-        "authorized_scope": [
-          "T-13 then T-14 only; stop on required download/decision/failed issue handling; no further task/commit/shutdown"
-        ],
-        "authorization_ref": "contracts/task-manifests/T-14.json",
-        "unresolved_project_decision_ids": [
-          "OPEN-01",
-          "OPEN-04",
-          "OPEN-05",
-          "OPEN-06",
-          "OPEN-07",
-          "OPEN-08",
-          "OPEN-09",
-          "OPEN-11",
-          "OPEN-12",
-          "OPEN-13",
-          "OPEN-14",
-          "OPEN-15",
-          "OPEN-16"
-        ],
-        "active_task_id": null,
-        "next_candidate_task_id": null,
-        "run_id": "RUN-T13-T14-20261025",
-        "stop_latch": false,
-        "owner_run_id": null,
-        "pending_questions": [],
-        "stop_reason": null,
-        "run_state": "COMPLETED",
-        "resume_condition": null
-      }
-    },
-    "evidence_refs": [
-      "docs/verification/T-14.md",
-      "contracts/api/tournaments.md",
-      "backend/README.md",
-      "backend/migrations/versions/0005_tournaments.py"
-    ]
+    "state_revision": 282,
+    "event_type": "M4_COMPLETE_T35_VERIFIED",
+    "occurred_at_utc": "2026-10-26T12:32:15.806018+00:00",
+    "task_id": "T-35"
   },
   "execution_policy": {
     "version": "1.3",

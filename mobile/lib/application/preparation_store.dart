@@ -1,0 +1,726 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../data/local/local_command_writer.dart';
+import '../data/local/local_database.dart';
+import '../data/local/local_match_recovery.dart';
+import '../data/remote/upload_transport.dart';
+import '../scoring/scoring_engine.dart';
+import 'mobile_session.dart';
+import 'sync_worker.dart';
+
+String newId() {
+  final r = Random.secure();
+  final b = List.generate(16, (_) => r.nextInt(256));
+  b[6] = b[6] & 15 | 64;
+  b[8] = b[8] & 63 | 128;
+  final h = b.map((v) => v.toRadixString(16).padLeft(2, '0')).join();
+  return '${h.substring(0, 8)}-${h.substring(8, 12)}-${h.substring(12, 16)}-${h.substring(16, 20)}-${h.substring(20)}';
+}
+
+/// T28 onboarding owns no second scoring database. Cache versions and uncertain
+/// commands are append-only in T20's store; T21/T22/T25 own the active stream.
+final class PreparationStore {
+  PreparationStore(this.session, this.db);
+  final MobileSession session;
+  final LocalDatabase db;
+  final workers = <String, SyncWorker>{};
+  final progress = <String, SyncProgress>{};
+  void Function()? onProgress;
+  bool closed = false;
+  Timer? _presenceTimer;
+  Future<void>? _presenceWork;
+  String? presenceFailure;
+  static const _devPresence =
+      !kReleaseMode && bool.fromEnvironment('M4_DEV_PRESENCE');
+
+  static Future<PreparationStore> open(MobileSession session) async {
+    final root = await getApplicationSupportDirectory();
+    final origin = sha256
+        .convert(utf8.encode(session.origin!.origin))
+        .toString();
+    final dir = Directory(
+      '${root.path}/matches/$origin/${session.actorId}/${session.deviceId}',
+    );
+    await dir.create(recursive: true);
+    return PreparationStore(
+      session,
+      await LocalDatabase.open(
+        file: File('${dir.path}/matches.sqlite'),
+        actorId: session.actorId!,
+        deviceId: session.deviceId!,
+      ),
+    );
+  }
+
+  Future<void> close() async {
+    closed = true;
+    await pauseWorkers();
+    await db.close();
+  }
+
+  Future<void> pauseWorkers() async {
+    _presenceTimer?.cancel();
+    _presenceTimer = null;
+    await _presenceWork;
+    for (final worker in workers.values) {
+      await worker.close();
+    }
+    workers.clear();
+  }
+
+  SyncWorker worker(String id, JsonMap p) => workers.putIfAbsent(id, () {
+    final w = SyncWorker(
+      db,
+      MobileUploadTransport(
+        baseUri: session.origin!,
+        deviceId: db.deviceId,
+        accessToken: session.uploadToken,
+      ),
+      engine(p),
+      binding(p),
+    );
+    w.changes.listen((value) {
+      progress[id] = value;
+      onProgress?.call();
+    });
+    return w;
+  });
+
+  Future<void> resumeWorkers() async {
+    if (closed) return;
+    for (final c in await list()) {
+      if (c['package'] == null || c['initial_request'] != null) continue;
+      final p = object(c['package']);
+      if (p['full_state'] != null)
+        worker(object(p['head'])['match_id'] as String, p).start();
+    }
+    if (_devPresence && !closed && _presenceTimer == null) {
+      _presenceTimer = Timer.periodic(
+        const Duration(seconds: 5),
+        (_) => _sendPresence(),
+      );
+      _sendPresence();
+    }
+  }
+
+  void _sendPresence() {
+    if (closed || _presenceWork != null) return;
+    final work = _heartbeat();
+    _presenceWork = work;
+    unawaited(work.whenComplete(() => _presenceWork = null));
+  }
+
+  Future<void> _heartbeat() async {
+    try {
+      for (final c in await list()) {
+        if (closed || _presenceTimer == null) return;
+        if (c['package'] == null || c['initial_request'] != null) continue;
+        final p = object(c['package']), grant = object(p['grant']);
+        if (grant['capability'] != 'EXECUTE_MATCH') continue;
+        requireGrant(p, execute: true);
+        final h = object(p['head']);
+        await session.request(
+          'POST',
+          '/api/v1/matches/${h['match_id']}/presence',
+          body: {
+            'recovery_generation': h['recovery_generation'],
+            'grant_id': grant['id'],
+            'writer_epoch': h['writer_epoch'],
+          },
+        );
+      }
+      presenceFailure = null;
+    } on MobileApiFailure catch (error) {
+      presenceFailure = error.code;
+    } on SocketException {
+      presenceFailure = 'NETWORK_UNAVAILABLE';
+    } on TimeoutException {
+      presenceFailure = 'NETWORK_UNAVAILABLE';
+    } on HttpException {
+      presenceFailure = 'NETWORK_UNAVAILABLE';
+    } finally {
+      // Contact is best effort: never acknowledge outbox events, renew a grant,
+      // or change the last accepted score when the network is unavailable.
+      if (!closed) onProgress?.call();
+    }
+  }
+
+  Future<JsonMap?> cached(String id) async {
+    final row = await db
+        .customSelect(
+          'SELECT document FROM match_cache WHERE match_id=? ORDER BY cache_revision DESC LIMIT 1',
+          variables: [Variable(id)],
+        )
+        .getSingleOrNull();
+    return row == null
+        ? null
+        : object(jsonDecode(row.read<String>('document')));
+  }
+
+  Future<void> save(String id, JsonMap document) => db.transaction(() async {
+    final previous = await cached(id);
+    final next = {...?previous, ...document};
+    final assignment = object(next['assignment']);
+    await db.customStatement(
+      'INSERT INTO match_cache(match_id,cache_revision,tournament_id,division_id,document) '
+      'SELECT ?,coalesce(max(cache_revision),0)+1,?,?,? FROM match_cache WHERE match_id=?',
+      [
+        id,
+        assignment['tournament_id'],
+        assignment['division_id'],
+        LocalDatabase.encodeDocument(next),
+        id,
+      ],
+    );
+  });
+
+  Future<List<JsonMap>> list() async =>
+      (await db
+              .customSelect(
+                'SELECT c.document,s.state_json AS local_state FROM match_cache c '
+                'JOIN (SELECT match_id,max(cache_revision) AS r FROM match_cache GROUP BY match_id) v '
+                'ON c.match_id=v.match_id AND c.cache_revision=v.r '
+                'LEFT JOIN local_heads h ON h.match_id=c.match_id '
+                'LEFT JOIN state_snapshots s ON s.snapshot_id=h.snapshot_id ORDER BY c.rowid',
+              )
+              .get())
+          .map(
+            (r) => <String, Object?>{
+              ...object(jsonDecode(r.read<String>('document'))),
+              if (r.readNullable<String>('local_state') case final String state)
+                'local_state': object(jsonDecode(state)),
+            },
+          )
+          .toList();
+
+  Future<void> refreshAssignments() async {
+    final scopes = (session.view!['grants'] as List)
+        .map((g) => object(g)['tournament_id'] as String)
+        .toSet();
+    for (final scope in scopes) {
+      String? after;
+      while (true) {
+        final rows = await session.request(
+          'GET',
+          '/api/v1/tournaments/$scope/my-assignments?limit=100${after == null ? '' : '&after=$after'}',
+        ) as List;
+        for (final raw in rows) {
+          final a = object(raw), id = object(raw)['match_id'] as String;
+          await save(id, {'assignment': a});
+          if (a['status'] != 'CANCELLED') {
+            final presentation = await session.request(
+              'GET',
+              '/api/v1/matches/$id/preparation',
+            );
+            await save(id, {'presentation': presentation});
+          }
+        }
+        if (rows.length < 100) break;
+        after = object(rows.last)['id'] as String;
+      }
+    }
+  }
+
+  Future<void> accept(String id) async {
+    final a = object((await cached(id))!['assignment']);
+    final result = await command(
+      id,
+      'accept',
+      '/api/v1/tournaments/${a['tournament_id']}/assignments/${a['id']}/transition',
+      {
+        'expected_revision': a['row_revision'],
+        'status': 'ACCEPTED',
+        'reason': 'Referee accepts assigned match',
+      },
+    );
+    await save(id, {'assignment': result});
+  }
+
+  Future<JsonMap> command(
+    String id,
+    String operation,
+    String path,
+    JsonMap body,
+  ) async {
+    final existing = (await cached(id))!['pending_command'];
+    final pending = existing == null
+        ? <String, Object?>{
+            'operation': operation,
+            'path': path,
+            'body': {'command_id': newId(), ...body},
+          }
+        : object(existing);
+    if (pending['operation'] != operation)
+      throw const MobileApiFailure('PENDING_COMMAND');
+    // Persist the original UUID,revision,payload before network I/O.
+    await save(id, {'pending_command': pending});
+    final response = object(
+      await session.request(
+        'POST',
+        pending['path'] as String,
+        body: object(pending['body']),
+      ),
+    );
+    await save(id, {'pending_command': null});
+    return response;
+  }
+
+  Future<void> checkout(String id) async {
+    final cachedMatch = (await cached(id))!;
+    JsonMap package;
+    if (cachedMatch['pending_command'] != null) {
+      package = await command(id, 'checkout', '', {});
+    } else if (cachedMatch['package'] != null) {
+      package = object(
+        await session.request('GET', '/api/v1/matches/$id/offline-package'),
+      );
+    } else {
+      // Recover a lost checkout response without issuing a second checkout.
+      try {
+        package = object(
+          await session.request('GET', '/api/v1/matches/$id/offline-package'),
+        );
+      } on MobileApiFailure catch (e) {
+        if (!{'FORBIDDEN', 'MATCH_NOT_OFFLINE_READY'}.contains(e.code)) rethrow;
+        final preview = object(
+          await session.request('GET', '/api/v1/matches/$id/offline-preview'),
+        );
+        package = await command(
+          id,
+          'checkout',
+          '/api/v1/matches/$id/offline-package',
+          {
+            'expected_revision': preview['match_revision'],
+            'source_fingerprint': preview['source_fingerprint'],
+            'reason': 'Referee downloads assigned match',
+          },
+        );
+      }
+    }
+    validatePackage(id, package);
+    await save(id, {'package': package});
+    if (package['full_state'] != null) await install(id, package);
+  }
+
+  JsonMap source(JsonMap package) =>
+      object(object(package['manifest'])['frozen_input']);
+  ScoringEngine engine(JsonMap package) =>
+      ScoringEngine(ScoringContext.fromJson(source(package)['context']));
+  LocalCommandBinding binding(JsonMap package) {
+    final grant = object(package['grant']);
+    return LocalCommandBinding(
+      matchId: grant['match_id'] as String,
+      generation: grant['recovery_generation'] as String,
+      writerEpoch: grant['writer_epoch'] as int,
+      manifestId: grant['manifest_id'] as String,
+      manifestRevision: grant['manifest_revision'] as int,
+      grantId: grant['id'] as String,
+      rulesetVersion: source(package)['ruleset_version'] as String,
+    );
+  }
+
+  void validatePackage(String id, JsonMap p) {
+    final g = object(p['grant']), h = object(p['head']);
+    if (p['contract_version'] != '1' || p['state_version'] != '2')
+      throw const MobileApiFailure('UNSUPPORTED_VERSION');
+    if (g['match_id'] != id ||
+        h['match_id'] != id ||
+        g['actor_id'] != db.actorId ||
+        g['device_id'] != db.deviceId ||
+        g['recovery_generation'] != h['recovery_generation'] ||
+        g['writer_epoch'] != h['writer_epoch']) {
+      throw const MobileApiFailure('OWNERSHIP_REVOKED');
+    }
+    engine(p);
+    if (source(p)['presentation'] == null)
+      throw const MobileApiFailure('MATCH_NOT_OFFLINE_READY');
+  }
+
+  void requireGrant(JsonMap p, {bool execute = false}) {
+    validatePackage(object(p['head'])['match_id'] as String, p);
+    final grant = object(p['grant']);
+    final now = DateTime.now().toUtc();
+    if (grant['revoked_at'] != null ||
+        now.isBefore(DateTime.parse(grant['issued_at'] as String)) ||
+        !now.isBefore(DateTime.parse(grant['expires_at'] as String)) ||
+        (execute && grant['capability'] != 'EXECUTE_MATCH'))
+      throw const MobileApiFailure('OWNERSHIP_REVOKED');
+  }
+
+  /// First setup has no server state yet. Persist its candidate,outbox,snapshot
+  /// and exact request atomically,without inventing an accepted state/anchor.
+  Future<void> saveSetup(
+    String id,
+    JsonMap setup,
+    JsonMap confirmations,
+  ) async {
+    final cachedMatch = (await cached(id))!;
+    if (cachedMatch['initial_request'] != null)
+      throw const MobileApiFailure('PENDING_COMMAND');
+    final p = object(cachedMatch['package']);
+    requireGrant(p);
+    if (p['full_state'] != null)
+      throw const MobileApiFailure('INVALID_TRANSITION');
+    final state = engine(p).ready(setup),
+        g = object(p['grant']),
+        h = object(p['head']);
+    final b = binding(p), event = newId();
+    final stamp =
+        DateTime.now().toUtc().toIso8601String().split('.').first + 'Z';
+    final candidate = <String, Object?>{
+      'event_id': event,
+      'event_type': 'GAME_SETUP_RECORDED',
+      'payload': {'setup': setup},
+      'client_created_at': stamp,
+      'payload_version': '1',
+      'recovery_generation_at_creation': b.generation,
+      'match_id': id,
+      'manifest_id': b.manifestId,
+      'manifest_revision': b.manifestRevision,
+      'grant_id': b.grantId,
+      'writer_epoch': b.writerEpoch,
+      'actor_id': db.actorId,
+      'device_id': db.deviceId,
+      'event_seq': (h['event_seq'] as int) + 1,
+      'base_match_revision_at_creation': h['match_revision'],
+      'anchor_event_seq_at_creation': h['event_seq'],
+    };
+    final fingerprint = sha256
+        .convert(utf8.encode(LocalDatabase.encodeDocument(candidate)))
+        .toString();
+    final request = <String, Object?>{
+      'request_id': newId(),
+      'contract_version': '1',
+      'recovery_generation': b.generation,
+      'match_id': id,
+      'manifest_id': b.manifestId,
+      'manifest_revision': b.manifestRevision,
+      'grant_id': g['id'],
+      'writer_epoch': b.writerEpoch,
+      'device_id': db.deviceId,
+      'base_match_revision': h['match_revision'],
+      'anchor_event_seq': h['event_seq'],
+      'anchor_receipt_or_snapshot_id': p['snapshot_id'],
+      'candidates': [candidate],
+    };
+    await db.transaction(() async {
+      await db.customStatement(
+        'INSERT OR IGNORE INTO local_matches(match_id) VALUES(?)',
+        [id],
+      );
+      await db.appendCandidate(candidate, fingerprint: fingerprint);
+      await snapshot(
+        event,
+        id,
+        p,
+        state,
+        candidate['event_seq'] as int,
+        h['match_revision'] as int,
+        'LOCAL',
+      );
+      await db.customStatement(
+        'INSERT INTO outbox(event_id,status,attempt_count) VALUES(?,?,0)',
+        [event, 'PENDING'],
+      );
+      await db.customStatement(
+        'INSERT INTO upload_attempts(request_id,match_id,document) VALUES(?,?,?)',
+        [
+          request['request_id'],
+          id,
+          LocalDatabase.encodeDocument({
+            'kind': 'REQUEST',
+            'request_id': request['request_id'],
+            'body': request,
+          }),
+        ],
+      );
+      await save(id, {
+        'initial_request': request,
+        'confirmations': confirmations,
+        'draft': setup,
+      });
+    });
+  }
+
+  Future<void> syncInitial(String id) async {
+    final c = (await cached(id))!, request = object(c['initial_request']);
+    final p = object(c['package']);
+    final transport = MobileUploadTransport(
+      baseUri: session.origin!,
+      deviceId: db.deviceId,
+      accessToken: session.uploadToken,
+    );
+    final reply = await transport.upload(id, request);
+    if (reply.status != 200)
+      throw MobileApiFailure(reply.document['code'] as String? ?? 'HTTP_ERROR');
+    final response = reply.document;
+    if (!{'ACCEPTED', 'DUPLICATE'}.contains(response['processing_status']) ||
+        response['error'] != null) {
+      throw MobileApiFailure(
+        response['error'] is Map
+            ? object(response['error'])['code'] as String
+            : 'RECOVERY_RECONCILIATION_REQUIRED',
+      );
+    }
+    final receipts = response['accepted_receipts'] as List;
+    if (receipts.length != 1)
+      throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+    final r = object(receipts.single),
+        candidate = object((request['candidates'] as List).single);
+    final expected = sha256
+        .convert(utf8.encode(LocalDatabase.encodeDocument(candidate)))
+        .toString();
+    if (r['event_id'] != candidate['event_id'] ||
+        r['fingerprint'] != expected ||
+        r['match_id'] != id ||
+        r['event_seq'] != candidate['event_seq'] ||
+        r['accepted_recovery_generation'] != request['recovery_generation'] ||
+        r['writer_epoch_at_acceptance'] != request['writer_epoch'])
+      throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+    final current = object(
+      await session.request('GET', '/api/v1/matches/$id/offline-package'),
+    );
+    validatePackage(id, current);
+    final currentHead = object(current['head']);
+    final ready = engine(p).ready(object(candidate['payload'])['setup']);
+    if (currentHead['event_seq'] != r['event_seq'] ||
+        currentHead['match_revision'] != r['accepted_match_revision'] ||
+        LocalDatabase.encodeDocument(ready.toJson()) !=
+            LocalDatabase.encodeDocument(object(current['full_state']))) {
+      throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+    }
+    await db.transaction(() async {
+      await db.customStatement(
+        'INSERT INTO accepted_receipts(event_id,accepted_recovery_generation,match_id,event_seq,writer_epoch_at_acceptance,accepted_match_revision,fingerprint,document) VALUES(?,?,?,?,?,?,?,?)',
+        [
+          r['event_id'],
+          r['accepted_recovery_generation'],
+          id,
+          r['event_seq'],
+          r['writer_epoch_at_acceptance'],
+          r['accepted_match_revision'],
+          r['fingerprint'],
+          LocalDatabase.encodeDocument(r),
+        ],
+      );
+      await db.customStatement(
+        "UPDATE outbox SET status='ACKED',accepted_recovery_generation=? WHERE event_id=?",
+        [r['accepted_recovery_generation'], r['event_id']],
+      );
+      await db.customStatement(
+        'INSERT INTO upload_attempts(request_id,match_id,document) VALUES(?,?,?)',
+        [
+          newId(),
+          id,
+          LocalDatabase.encodeDocument({
+            'kind': 'DONE',
+            'request_id': request['request_id'],
+            'body': response,
+          }),
+        ],
+      );
+      await install(id, current);
+      await save(id, {'package': current, 'initial_request': null});
+    });
+  }
+
+  Future<void> snapshot(
+    String snapshotId,
+    String id,
+    JsonMap p,
+    EngineState state,
+    int seq,
+    int revision,
+    String origin,
+  ) async {
+    final b = binding(p);
+    await db.customStatement(
+      'INSERT INTO state_snapshots(snapshot_id,match_id,recovery_generation,writer_epoch,event_seq,match_revision,manifest_id,manifest_revision,grant_id,ruleset_version,engine_spec_version,origin,state_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [
+        snapshotId,
+        id,
+        b.generation,
+        b.writerEpoch,
+        seq,
+        revision,
+        b.manifestId,
+        b.manifestRevision,
+        b.grantId,
+        b.rulesetVersion,
+        engineSpecVersion,
+        origin,
+        LocalDatabase.encodeDocument(state.toJson()),
+      ],
+    );
+  }
+
+  Future<void> install(String id, JsonMap p) => db.transaction(() async {
+    validatePackage(id, p);
+    final currentHead = await db
+        .customSelect(
+          'SELECT * FROM local_heads WHERE match_id=?',
+          variables: [Variable(id)],
+        )
+        .getSingleOrNull();
+    final h = object(p['head']), b = binding(p);
+    if (currentHead != null) {
+      if (currentHead.read<String>('recovery_generation') != b.generation)
+        throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+      if (currentHead.read<int>('writer_epoch') == b.writerEpoch)
+        return; // Never overwrite a working stream.
+      final pending = await db
+          .customSelect(
+            "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED'",
+            variables: [Variable(id)],
+          )
+          .get();
+      if (pending.isNotEmpty) throw const MobileApiFailure('PENDING_COMMAND');
+    }
+    final full = engine(p).validateState(p['full_state']);
+    final sid = newId();
+    await db.customStatement(
+      'INSERT OR IGNORE INTO local_matches(match_id) VALUES(?)',
+      [id],
+    );
+    await snapshot(
+      sid,
+      id,
+      p,
+      full,
+      h['event_seq'] as int,
+      h['match_revision'] as int,
+      'ACCEPTED',
+    );
+    await db.customStatement(
+      'INSERT INTO accepted_anchors(snapshot_id,anchor_id,match_id,recovery_generation,writer_epoch,event_seq,match_revision,manifest_id,manifest_revision,grant_id,ruleset_version,engine_spec_version,document) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      [
+        sid,
+        p['snapshot_id'],
+        id,
+        b.generation,
+        b.writerEpoch,
+        h['event_seq'],
+        h['match_revision'],
+        b.manifestId,
+        b.manifestRevision,
+        b.grantId,
+        b.rulesetVersion,
+        engineSpecVersion,
+        LocalDatabase.encodeDocument({
+          'anchor_receipt_or_snapshot_id': p['snapshot_id'],
+          'head': h,
+        }),
+      ],
+    );
+    await db.customStatement(
+      'INSERT INTO local_heads(match_id,recovery_generation,writer_epoch,last_candidate_seq,snapshot_id,anchor_id) VALUES(?,?,?,?,?,?) ON CONFLICT(match_id) DO UPDATE SET recovery_generation=excluded.recovery_generation,writer_epoch=excluded.writer_epoch,last_candidate_seq=excluded.last_candidate_seq,snapshot_id=excluded.snapshot_id,anchor_id=excluded.anchor_id',
+      [id, b.generation, b.writerEpoch, h['event_seq'], sid, p['snapshot_id']],
+    );
+  });
+
+  Future<void> acquire(String id) async {
+    await workers.remove(id)?.close();
+    final c = (await cached(id))!, p = object(c['package']);
+    final g = object(p['grant']), h = object(p['head']);
+    final pending = await db
+        .customSelect(
+          "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED'",
+          variables: [Variable(id)],
+        )
+        .get();
+    if (pending.isNotEmpty || c['initial_request'] != null)
+      throw const MobileApiFailure('PENDING_COMMAND');
+    final court = source(p)['planned_court_id'];
+    if (court == null) throw const MobileApiFailure('MATCH_NOT_OFFLINE_READY');
+    final next = await command(
+      id,
+      'acquire',
+      '/api/v1/matches/$id/execution:acquire',
+      {
+        'expected_revision': h['match_revision'],
+        'reason': 'Referee confirms physical court and prepared players',
+        'recovery_generation': h['recovery_generation'],
+        'manifest_id': g['manifest_id'],
+        'manifest_revision': g['manifest_revision'],
+        'grant_id': g['id'],
+        'writer_epoch': g['writer_epoch'],
+        'anchor_event_seq': h['event_seq'],
+        'pending_count': 0,
+        'court_id': court,
+      },
+    );
+    await install(id, next);
+    await save(id, {'package': next});
+    progress.remove(id);
+    worker(id, next).start();
+  }
+
+  Future<JsonMap> restoreState(String id) async {
+    final p = object((await cached(id))!['package']);
+    return (await LocalMatchRecovery(
+      db,
+      engine(p),
+      binding(p),
+    ).restore()).toJson();
+  }
+
+  Future<SyncProgress> synchronize(String id) async {
+    final c = (await cached(id))!;
+    if (c['initial_request'] != null) await syncInitial(id);
+    final p = object((await cached(id))!['package']);
+    final w = worker(id, p);
+    await session.token();
+    await w.resumeAfterAuthentication();
+    final result = await w.runOnce();
+    w.start();
+    return result;
+  }
+
+  Future<void> start(String id) async {
+    final p = object((await cached(id))!['package']);
+    requireGrant(p, execute: true);
+    final restored = await restoreState(id);
+    if (restored['requires_reconciliation'] == true ||
+        restored['persisted_head_matches'] != true) {
+      throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+    }
+    final state = object(restored['state']);
+    final setup = object(object(state['execution'])['game_setup']);
+    await LocalCommandWriter(db, engine(p), binding(p)).dispatch({
+      'event_id': newId(),
+      'event_type': 'GAME_STARTED',
+      'payload': {'setup': setup},
+      'client_created_at': DateTime.now().toUtc().toIso8601String(),
+    });
+    worker(id, p).start();
+    worker(id, p).notifyCommitted();
+  }
+
+  Future<LocalCommitResult> commitMatchAction(String id, JsonMap action) async {
+    final p = object((await cached(id))!['package']);
+    requireGrant(p, execute: true);
+    final current = progress[id];
+    if (current != null &&
+        {'CONFLICT', 'STORAGE_ERROR'}.contains(current.status)) {
+      throw MobileApiFailure(
+        current.code ?? 'RECOVERY_RECONCILIATION_REQUIRED',
+      );
+    }
+    final result = await LocalCommandWriter(
+      db,
+      engine(p),
+      binding(p),
+    ).dispatch(action);
+    worker(id, p).start();
+    worker(id, p).notifyCommitted();
+    return result;
+  }
+}

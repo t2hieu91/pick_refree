@@ -22,6 +22,8 @@ def create_app(*, auth_service=None, auth_transport=None) -> FastAPI:
     install_matches(app)
     from pickle_referee.modules.sync.api import install as install_sync
     install_sync(app)
+    from pickle_referee.modules.realtime.api import install as install_realtime
+    install_realtime(app)
 
     @app.get("/health", tags=["system"], response_model=HealthResponse,
              operation_id="get_health")

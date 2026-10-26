@@ -72,9 +72,14 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
 [*MatchesApi*](doc/MatchesApi.md) | [**acquireMatchExecution**](doc/MatchesApi.md#acquirematchexecution) | **POST** /api/v1/matches/{match_id}/execution:acquire | Acquire
 [*MatchesApi*](doc/MatchesApi.md) | [**checkoutOfflineMatch**](doc/MatchesApi.md#checkoutofflinematch) | **POST** /api/v1/matches/{match_id}/offline-package | Checkout
+[*MatchesApi*](doc/MatchesApi.md) | [**getMatchPreparation**](doc/MatchesApi.md#getmatchpreparation) | **GET** /api/v1/matches/{match_id}/preparation | Preparation
 [*MatchesApi*](doc/MatchesApi.md) | [**getOfflinePackage**](doc/MatchesApi.md#getofflinepackage) | **GET** /api/v1/matches/{match_id}/offline-package | Package
 [*MatchesApi*](doc/MatchesApi.md) | [**previewOfflineCheckout**](doc/MatchesApi.md#previewofflinecheckout) | **GET** /api/v1/matches/{match_id}/offline-preview | Preview
 [*MatchesApi*](doc/MatchesApi.md) | [**releaseMatchExecution**](doc/MatchesApi.md#releasematchexecution) | **POST** /api/v1/matches/{match_id}/execution:release | Release
+[*RealtimeApi*](doc/RealtimeApi.md) | [**getDashboardJournal**](doc/RealtimeApi.md#getdashboardjournal) | **GET** /api/v1/tournaments/{tournament_id}/dashboard/journal | Journal
+[*RealtimeApi*](doc/RealtimeApi.md) | [**getDashboardMatchHistory**](doc/RealtimeApi.md#getdashboardmatchhistory) | **GET** /api/v1/tournaments/{tournament_id}/dashboard/matches/{match_id}/history | History
+[*RealtimeApi*](doc/RealtimeApi.md) | [**getDashboardSnapshot**](doc/RealtimeApi.md#getdashboardsnapshot) | **GET** /api/v1/tournaments/{tournament_id}/dashboard/snapshot | Snapshot
+[*RealtimeApi*](doc/RealtimeApi.md) | [**recordMatchPresence**](doc/RealtimeApi.md#recordmatchpresence) | **POST** /api/v1/matches/{match_id}/presence | Presence
 [*RefereesApi*](doc/RefereesApi.md) | [**assignmentHistory**](doc/RefereesApi.md#assignmenthistory) | **GET** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id}/history | Assignment History
 [*RefereesApi*](doc/RefereesApi.md) | [**createAssignment**](doc/RefereesApi.md#createassignment) | **POST** /api/v1/tournaments/{tournament_id}/assignments | Create Assignment
 [*RefereesApi*](doc/RefereesApi.md) | [**createReferee**](doc/RefereesApi.md#createreferee) | **POST** /api/v1/tournaments/{tournament_id}/referees | Create Referee
@@ -145,6 +150,8 @@ Class | Method | HTTP request | Description
  - [CourtMetadataView](doc/CourtMetadataView.md)
  - [CourtUpdate](doc/CourtUpdate.md)
  - [CourtView](doc/CourtView.md)
+ - [DashboardMatch](doc/DashboardMatch.md)
+ - [DashboardSnapshot](doc/DashboardSnapshot.md)
  - [DivisionCreate](doc/DivisionCreate.md)
  - [DivisionUpdate](doc/DivisionUpdate.md)
  - [DivisionView](doc/DivisionView.md)
@@ -156,11 +163,16 @@ Class | Method | HTTP request | Description
  - [GameSetup](doc/GameSetup.md)
  - [HTTPValidationError](doc/HTTPValidationError.md)
  - [HealthResponse](doc/HealthResponse.md)
+ - [JournalChange](doc/JournalChange.md)
+ - [JournalEnvelope](doc/JournalEnvelope.md)
+ - [JournalReplay](doc/JournalReplay.md)
  - [LifecycleCommand](doc/LifecycleCommand.md)
  - [LocationInner](doc/LocationInner.md)
  - [LoginCommand](doc/LoginCommand.md)
  - [LoginResponse](doc/LoginResponse.md)
  - [LogoutResponse](doc/LogoutResponse.md)
+ - [MatchHistory](doc/MatchHistory.md)
+ - [MatchPreparation](doc/MatchPreparation.md)
  - [MatchState](doc/MatchState.md)
  - [OfflineGrantView](doc/OfflineGrantView.md)
  - [OfflinePackage](doc/OfflinePackage.md)
@@ -170,6 +182,9 @@ Class | Method | HTTP request | Description
  - [PlayerUpdate](doc/PlayerUpdate.md)
  - [PlayerView](doc/PlayerView.md)
  - [PolicyDetails](doc/PolicyDetails.md)
+ - [PreparationPlayer](doc/PreparationPlayer.md)
+ - [PresenceCommand](doc/PresenceCommand.md)
+ - [PresenceView](doc/PresenceView.md)
  - [ProcessingStatus](doc/ProcessingStatus.md)
  - [RallyCandidate](doc/RallyCandidate.md)
  - [RallyPayload](doc/RallyPayload.md)

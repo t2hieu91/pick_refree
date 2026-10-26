@@ -37,6 +37,8 @@ import 'package:pickle_referee_api/src/model/court_create.dart';
 import 'package:pickle_referee_api/src/model/court_metadata_view.dart';
 import 'package:pickle_referee_api/src/model/court_update.dart';
 import 'package:pickle_referee_api/src/model/court_view.dart';
+import 'package:pickle_referee_api/src/model/dashboard_match.dart';
+import 'package:pickle_referee_api/src/model/dashboard_snapshot.dart';
 import 'package:pickle_referee_api/src/model/division_create.dart';
 import 'package:pickle_referee_api/src/model/division_update.dart';
 import 'package:pickle_referee_api/src/model/division_view.dart';
@@ -48,11 +50,16 @@ import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
 import 'package:pickle_referee_api/src/model/http_validation_error.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
+import 'package:pickle_referee_api/src/model/journal_change.dart';
+import 'package:pickle_referee_api/src/model/journal_envelope.dart';
+import 'package:pickle_referee_api/src/model/journal_replay.dart';
 import 'package:pickle_referee_api/src/model/lifecycle_command.dart';
 import 'package:pickle_referee_api/src/model/location_inner.dart';
 import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
+import 'package:pickle_referee_api/src/model/match_history.dart';
+import 'package:pickle_referee_api/src/model/match_preparation.dart';
 import 'package:pickle_referee_api/src/model/match_state.dart';
 import 'package:pickle_referee_api/src/model/offline_grant_view.dart';
 import 'package:pickle_referee_api/src/model/offline_package.dart';
@@ -62,6 +69,9 @@ import 'package:pickle_referee_api/src/model/player_create.dart';
 import 'package:pickle_referee_api/src/model/player_update.dart';
 import 'package:pickle_referee_api/src/model/player_view.dart';
 import 'package:pickle_referee_api/src/model/policy_details.dart';
+import 'package:pickle_referee_api/src/model/preparation_player.dart';
+import 'package:pickle_referee_api/src/model/presence_command.dart';
+import 'package:pickle_referee_api/src/model/presence_view.dart';
 import 'package:pickle_referee_api/src/model/processing_status.dart';
 import 'package:pickle_referee_api/src/model/rally_candidate.dart';
 import 'package:pickle_referee_api/src/model/rally_payload.dart';
@@ -132,6 +142,8 @@ part 'serializers.g.dart';
   CourtMetadataView,
   CourtUpdate,
   CourtView,
+  DashboardMatch,
+  DashboardSnapshot,
   DivisionCreate,
   DivisionUpdate,
   DivisionView,
@@ -143,11 +155,16 @@ part 'serializers.g.dart';
   GameSetup,
   HTTPValidationError,
   HealthResponse,
+  JournalChange,
+  JournalEnvelope,
+  JournalReplay,
   LifecycleCommand,
   LocationInner,
   LoginCommand,
   LoginResponse,
   LogoutResponse,
+  MatchHistory,
+  MatchPreparation,
   MatchState,
   OfflineGrantView,
   OfflinePackage,
@@ -157,6 +174,9 @@ part 'serializers.g.dart';
   PlayerUpdate,
   PlayerView,
   PolicyDetails,
+  PreparationPlayer,
+  PresenceCommand,
+  PresenceView,
   ProcessingStatus,
   RallyCandidate,
   RallyPayload,
@@ -207,20 +227,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(PlayerView)]),
-        () => ListBuilder<PlayerView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AssignmentView)]),
-        () => ListBuilder<AssignmentView>(),
+        const FullType(BuiltList, [FullType(PreparationPlayer)]),
+        () => ListBuilder<PreparationPlayer>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentWarning)]),
         () => ListBuilder<AssignmentWarning>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(TournamentView)]),
-        () => ListBuilder<TournamentView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuleProfileView)]),
@@ -231,12 +243,48 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<AssignmentHistoryView>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DivisionView)]),
-        () => ListBuilder<DivisionView>(),
+        const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(JsonObject)])]),
+        () => ListBuilder<BuiltMap<String, JsonObject>>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(GameScore)]),
         () => ListBuilder<GameScore>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LocationInner)]),
+        () => ListBuilder<LocationInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(int)]),
+        () => MapBuilder<String, int>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(int)])]),
+        () => ListBuilder<BuiltMap<String, int>>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CourtView)]),
+        () => ListBuilder<CourtView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(PlayerView)]),
+        () => ListBuilder<PlayerView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(JournalEnvelope)]),
+        () => ListBuilder<JournalEnvelope>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AssignmentView)]),
+        () => ListBuilder<AssignmentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TournamentView)]),
+        () => ListBuilder<TournamentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DivisionView)]),
+        () => ListBuilder<DivisionView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RegistrationWarning)]),
@@ -245,6 +293,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ValidationIssue)]),
         () => ListBuilder<ValidationIssue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(JournalChange)]),
+        () => ListBuilder<JournalChange>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RefereeView)]),
@@ -259,10 +311,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ScopeGrant>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(LocationInner)]),
-        () => ListBuilder<LocationInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TeamView)]),
         () => ListBuilder<TeamView>(),
       )
@@ -271,16 +319,16 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DashboardMatch)]),
+        () => ListBuilder<DashboardMatch>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ValidationError)]),
         () => ListBuilder<ValidationError>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CandidatesInner)]),
         () => ListBuilder<CandidatesInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CourtView)]),
-        () => ListBuilder<CourtView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),

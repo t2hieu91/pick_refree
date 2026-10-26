@@ -2,6 +2,7 @@
 /* eslint-disable */
 export * from './AuthApi.js';
 export * from './MatchesApi.js';
+export * from './RealtimeApi.js';
 export * from './RefereesApi.js';
 export * from './RegistrationsApi.js';
 export * from './SyncApi.js';

@@ -37,5 +37,457 @@
         "example": "4c549dc2-0e32-4cbb-8a74-54b9d35c67d7"
       }
     }
+  },
+  "prepTitle": "Match preparation",
+  "@prepTitle": {
+    "description": "T28 preparation: prepTitle"
+  },
+  "prepServer": "Backend address",
+  "@prepServer": {
+    "description": "T28 preparation: prepServer"
+  },
+  "prepUsername": "Username",
+  "@prepUsername": {
+    "description": "T28 preparation: prepUsername"
+  },
+  "prepPassword": "Password",
+  "@prepPassword": {
+    "description": "T28 preparation: prepPassword"
+  },
+  "prepLogin": "Sign in",
+  "@prepLogin": {
+    "description": "T28 preparation: prepLogin"
+  },
+  "prepLogout": "Sign out",
+  "@prepLogout": {
+    "description": "T28 preparation: prepLogout"
+  },
+  "prepReload": "Refresh assignments",
+  "@prepReload": {
+    "description": "T28 preparation: prepReload"
+  },
+  "prepReloaded": "Assignments refreshed from server.",
+  "@prepReloaded": {
+    "description": "T28 preparation: prepReloaded"
+  },
+  "prepSessionNote": "Local data belongs to this account and device. API session and offline authority are separate.",
+  "@prepSessionNote": {
+    "description": "T28 preparation: prepSessionNote"
+  },
+  "prepLogoutWarning": "Sign out and retain pending local data? A new login creates a new device binding; old data requires reconciliation before continuation.",
+  "@prepLogoutWarning": {
+    "description": "T28 preparation: prepLogoutWarning"
+  },
+  "prepForget": "Forget local credentials",
+  "@prepForget": {
+    "description": "T28 preparation: prepForget"
+  },
+  "prepForgetWarning": "Forget only local credentials when server logout is unavailable? The server session remains unrevoked. Scoring data is retained; a new login does not transfer the old device authority.",
+  "@prepForgetWarning": {
+    "description": "T28 preparation: prepForgetWarning"
+  },
+  "prepCancel": "Cancel",
+  "@prepCancel": {
+    "description": "T28 preparation: prepCancel"
+  },
+  "prepConfirm": "Confirm",
+  "@prepConfirm": {
+    "description": "T28 preparation: prepConfirm"
+  },
+  "prepEmpty": "No downloaded assignments. Connect and refresh assignments.",
+  "@prepEmpty": {
+    "description": "T28 preparation: prepEmpty"
+  },
+  "prepDownloaded": "Package on device",
+  "@prepDownloaded": {
+    "description": "T28 preparation: prepDownloaded"
+  },
+  "prepNotDownloaded": "Not offline ready — download the match package.",
+  "@prepNotDownloaded": {
+    "description": "T28 preparation: prepNotDownloaded"
+  },
+  "prepBack": "Assignments",
+  "@prepBack": {
+    "description": "T28 preparation: prepBack"
+  },
+  "prepMatch": "Match ID",
+  "@prepMatch": {
+    "description": "T28 preparation: prepMatch"
+  },
+  "prepCourt": "Court",
+  "@prepCourt": {
+    "description": "T28 preparation: prepCourt"
+  },
+  "prepRound": "Round",
+  "@prepRound": {
+    "description": "T28 preparation: prepRound"
+  },
+  "prepPlanned": "Planned time",
+  "@prepPlanned": {
+    "description": "T28 preparation: prepPlanned"
+  },
+  "prepRules": "Rules",
+  "@prepRules": {
+    "description": "T28 preparation: prepRules"
+  },
+  "prepState": "State",
+  "@prepState": {
+    "description": "T28 preparation: prepState"
+  },
+  "prepUnspecified": "Unspecified",
+  "@prepUnspecified": {
+    "description": "T28 preparation: prepUnspecified"
+  },
+  "prepTeamA": "Team A",
+  "@prepTeamA": {
+    "description": "T28 preparation: prepTeamA"
+  },
+  "prepTeamB": "Team B",
+  "@prepTeamB": {
+    "description": "T28 preparation: prepTeamB"
+  },
+  "prepAccept": "Accept assignment",
+  "@prepAccept": {
+    "description": "T28 preparation: prepAccept"
+  },
+  "prepDownload": "Download offline package",
+  "@prepDownload": {
+    "description": "T28 preparation: prepDownload"
+  },
+  "prepCheckPackage": "Check package with server",
+  "@prepCheckPackage": {
+    "description": "T28 preparation: prepCheckPackage"
+  },
+  "prepPermission": "Capability",
+  "@prepPermission": {
+    "description": "T28 preparation: prepPermission"
+  },
+  "prepExpires": "Expires UTC",
+  "@prepExpires": {
+    "description": "T28 preparation: prepExpires"
+  },
+  "prepOfflineNote": "SETUP_ONLY permits preparation; EXECUTE_MATCH is needed to start. Cached data does not prove current authority. Unsent progress is not an official result.",
+  "@prepOfflineNote": {
+    "description": "T28 preparation: prepOfflineNote"
+  },
+  "prepSavedPending": "Setup saved locally; server acceptance is not confirmed. Connect and sync before acquiring execution authority.",
+  "@prepSavedPending": {
+    "description": "T28 preparation: prepSavedPending"
+  },
+  "prepSetupAccepted": "A server-accepted setup is available. Inspect local state before continuing.",
+  "@prepSetupAccepted": {
+    "description": "T28 preparation: prepSetupAccepted"
+  },
+  "prepSync": "Sync",
+  "@prepSync": {
+    "description": "T28 preparation: prepSync"
+  },
+  "prepPending": "An operation is pending or uncertain. Retry the original operation without editing its data.",
+  "@prepPending": {
+    "description": "T28 preparation: prepPending"
+  },
+  "prepInspectLocal": "Inspect local data",
+  "@prepInspectLocal": {
+    "description": "T28 preparation: prepInspectLocal"
+  },
+  "prepLocalState": "Local state",
+  "@prepLocalState": {
+    "description": "T28 preparation: prepLocalState"
+  },
+  "prepAcquire": "Acquire execution authority",
+  "@prepAcquire": {
+    "description": "T28 preparation: prepAcquire"
+  },
+  "prepAcquireConfirm": "Correct court, all four players present, and setup matches the physical court? This online request reserves court and resources under server authority.",
+  "@prepAcquireConfirm": {
+    "description": "T28 preparation: prepAcquireConfirm"
+  },
+  "prepStart": "Start match",
+  "@prepStart": {
+    "description": "T28 preparation: prepStart"
+  },
+  "prepStartConfirm": "Start with the confirmed setup and score call 0–0–2? Saved status is shown only after the transaction commits.",
+  "@prepStartConfirm": {
+    "description": "T28 preparation: prepStartConfirm"
+  },
+  "prepStarted": "Start event saved locally at 0–0–2. You can open the scoring court.",
+  "@prepStarted": {
+    "description": "T28 preparation: prepStarted"
+  },
+  "prepConfirmMatch": "Correct match, court and rules confirmed",
+  "@prepConfirmMatch": {
+    "description": "T28 preparation: prepConfirmMatch"
+  },
+  "prepPresent": "Present",
+  "@prepPresent": {
+    "description": "T28 preparation: prepPresent"
+  },
+  "prepTossWinner": "Coin toss / fair-method winner",
+  "@prepTossWinner": {
+    "description": "T28 preparation: prepTossWinner"
+  },
+  "prepTossChoice": "Winner’s choice",
+  "@prepTossChoice": {
+    "description": "T28 preparation: prepTossChoice"
+  },
+  "prepServe": "Serve first",
+  "@prepServe": {
+    "description": "T28 preparation: prepServe"
+  },
+  "prepReceive": "Receive first",
+  "@prepReceive": {
+    "description": "T28 preparation: prepReceive"
+  },
+  "prepEndA": "Physical end END_A",
+  "@prepEndA": {
+    "description": "T28 preparation: prepEndA"
+  },
+  "prepEndB": "Physical end END_B",
+  "@prepEndB": {
+    "description": "T28 preparation: prepEndB"
+  },
+  "prepDefer": "Defer choice",
+  "@prepDefer": {
+    "description": "T28 preparation: prepDefer"
+  },
+  "prepStartingA": "Team A starting server",
+  "@prepStartingA": {
+    "description": "T28 preparation: prepStartingA"
+  },
+  "prepStartingB": "Team B starting server",
+  "@prepStartingB": {
+    "description": "T28 preparation: prepStartingB"
+  },
+  "prepFirstServe": "Actual first serving team",
+  "@prepFirstServe": {
+    "description": "T28 preparation: prepFirstServe"
+  },
+  "prepTeamAEnd": "Team A physical end",
+  "@prepTeamAEnd": {
+    "description": "T28 preparation: prepTeamAEnd"
+  },
+  "prepPreview": "Court preview",
+  "@prepPreview": {
+    "description": "T28 preparation: prepPreview"
+  },
+  "prepFlip": "Flip view",
+  "@prepFlip": {
+    "description": "T28 preparation: prepFlip"
+  },
+  "prepLeft": "Left cell",
+  "@prepLeft": {
+    "description": "T28 preparation: prepLeft"
+  },
+  "prepRight": "Right cell",
+  "@prepRight": {
+    "description": "T28 preparation: prepRight"
+  },
+  "prepServerPlayer": "SERVER",
+  "@prepServerPlayer": {
+    "description": "T28 preparation: prepServerPlayer"
+  },
+  "prepReceiverPlayer": "RECEIVER",
+  "@prepReceiverPlayer": {
+    "description": "T28 preparation: prepReceiverPlayer"
+  },
+  "prepPositionNote": "Left/right are from each team facing the net. The two cards represent physical ends; flipping the view does not change serving rights or setup data.",
+  "@prepPositionNote": {
+    "description": "T28 preparation: prepPositionNote"
+  },
+  "prepConfirmPreview": "All four players, server/receiver and physical ends checked",
+  "@prepConfirmPreview": {
+    "description": "T28 preparation: prepConfirmPreview"
+  },
+  "prepSaveSetup": "Save setup locally",
+  "@prepSaveSetup": {
+    "description": "T28 preparation: prepSaveSetup"
+  },
+  "prepAuthRequired": "API authentication is required; local scoring data is retained.",
+  "@prepAuthRequired": {
+    "description": "T28 preparation: prepAuthRequired"
+  },
+  "prepGrantInvalid": "Authority is invalid, expired or has a different binding. Authority is not automatically renewed.",
+  "@prepGrantInvalid": {
+    "description": "T28 preparation: prepGrantInvalid"
+  },
+  "prepIncomplete": "Match data, four players, rules or court are incomplete.",
+  "@prepIncomplete": {
+    "description": "T28 preparation: prepIncomplete"
+  },
+  "prepRevisionConflict": "Server data changed. Reconcile the pending operation before starting another.",
+  "@prepRevisionConflict": {
+    "description": "T28 preparation: prepRevisionConflict"
+  },
+  "prepForbidden": "This account or device is not authorized for this match.",
+  "@prepForbidden": {
+    "description": "T28 preparation: prepForbidden"
+  },
+  "prepInvalidSetup": "Confirm the match, all four players, consistent toss/choices and preview.",
+  "@prepInvalidSetup": {
+    "description": "T28 preparation: prepInvalidSetup"
+  },
+  "prepStorageError": "Secure credential storage failed. Stop and sign in again.",
+  "@prepStorageError": {
+    "description": "T28 preparation: prepStorageError"
+  },
+  "prepFailure": "Unable to complete. Check connectivity or storage; pending data is retained.",
+  "@prepFailure": {
+    "description": "T28 preparation: prepFailure"
+  },
+  "prepPendingCount": "Pending events",
+  "@prepPendingCount": {
+    "description": "T28 count of local events pending upload"
+  },
+  "scoreTitle": "Score match",
+  "@scoreTitle": {
+    "description": "T29 court: scoreTitle"
+  },
+  "scoreOpen": "Open scoring court",
+  "@scoreOpen": {
+    "description": "T29 court: scoreOpen"
+  },
+  "scoreCall": "Score call",
+  "@scoreCall": {
+    "description": "T29 court: scoreCall"
+  },
+  "scoreRallyA": "Team A wins rally",
+  "@scoreRallyA": {
+    "description": "T29 court: scoreRallyA"
+  },
+  "scoreRallyB": "Team B wins rally",
+  "@scoreRallyB": {
+    "description": "T29 court: scoreRallyB"
+  },
+  "scoreSaving": "Saving on device…",
+  "@scoreSaving": {
+    "description": "T29 court: scoreSaving"
+  },
+  "scoreNotSaved": "Not saved — stop and retry",
+  "@scoreNotSaved": {
+    "description": "T29 court: scoreNotSaved"
+  },
+  "scoreReconcile": "Reconciliation required — data retained",
+  "@scoreReconcile": {
+    "description": "T29 court: scoreReconcile"
+  },
+  "scorePending": "Events awaiting sync",
+  "@scorePending": {
+    "description": "T29 court: scorePending"
+  },
+  "scoreSynced": "Synced",
+  "@scoreSynced": {
+    "description": "T29 court: scoreSynced"
+  },
+  "scoreRetry": "Retry",
+  "@scoreRetry": {
+    "description": "T29 court: scoreRetry"
+  },
+  "scoreLoadFailed": "Cannot recover match; data retained",
+  "@scoreLoadFailed": {
+    "description": "T29 court: scoreLoadFailed"
+  },
+  "scoreFinished": "Finished locally",
+  "@scoreFinished": {
+    "description": "T29 court: scoreFinished"
+  },
+  "scorePlaying": "Playing",
+  "@scorePlaying": {
+    "description": "T29 court: scorePlaying"
+  },
+  "scoreChangePending": "Confirm physical end change",
+  "@scoreChangePending": {
+    "description": "T29 court: scoreChangePending"
+  },
+  "scoreTimeout": "Time-out",
+  "@scoreTimeout": {
+    "description": "T29 court: scoreTimeout"
+  },
+  "scorePaused": "Paused",
+  "@scorePaused": {
+    "description": "T29 court: scorePaused"
+  },
+  "scoreWinner": "Winner",
+  "@scoreWinner": {
+    "description": "T29 court: scoreWinner"
+  },
+  "scoreLocalOnly": "Not an official result",
+  "@scoreLocalOnly": {
+    "description": "T29 court: scoreLocalOnly"
+  },
+  "courtLegalPositions": "Legal serving / receiving cells",
+  "@courtLegalPositions": {
+    "description": "T29 court: courtLegalPositions"
+  },
+  "scoreCourtHelp": "Names and cells show legal serve/receive positions, not tracked movement or inferred stacking. The arrow indicates the diagonal serve to the receiver. Flipping the view does not change physical ends, scores or serving rights. The two rally-win buttons use the engine; state changes appear only after durable storage.",
+  "@scoreCourtHelp": {
+    "description": "T29 court: scoreCourtHelp"
+  },
+  "scoreOffline": "Offline — pending events",
+  "@scoreOffline": {
+    "description": "T29 known network-unavailable status with event count"
+  },
+  "controlTimeoutA": "Time-out A",
+  "@controlTimeoutA": {
+    "description": "T30 controls: controlTimeoutA"
+  },
+  "controlTimeoutB": "Time-out B",
+  "@controlTimeoutB": {
+    "description": "T30 controls: controlTimeoutB"
+  },
+  "controlTimeoutConfirmA": "Team A requests a standard time-out? Quota is consumed only after durable storage.",
+  "@controlTimeoutConfirmA": {
+    "description": "T30 controls: controlTimeoutConfirmA"
+  },
+  "controlTimeoutConfirmB": "Team B requests a standard time-out? Quota is consumed only after durable storage.",
+  "@controlTimeoutConfirmB": {
+    "description": "T30 controls: controlTimeoutConfirmB"
+  },
+  "controlPause": "Pause",
+  "@controlPause": {
+    "description": "T30 controls: controlPause"
+  },
+  "controlReason": "Reason (at least 3 characters)",
+  "@controlReason": {
+    "description": "T30 controls: controlReason"
+  },
+  "controlResume": "Confirm resume",
+  "@controlResume": {
+    "description": "T30 controls: controlResume"
+  },
+  "controlResumeConfirm": "Have you checked elapsed time and physical readiness to resume? If the clock is unverified after restart, check an external time source. Timer expiry never resumes play automatically.",
+  "@controlResumeConfirm": {
+    "description": "T30 controls: controlResumeConfirm"
+  },
+  "controlConfirmEnds": "Physical ends changed",
+  "@controlConfirmEnds": {
+    "description": "T30 controls: controlConfirmEnds"
+  },
+  "controlEndsConfirm": "Have both teams physically changed ends? Physical ends change only after this confirmation is saved; scores, server and serving rights stay unchanged.",
+  "@controlEndsConfirm": {
+    "description": "T30 controls: controlEndsConfirm"
+  },
+  "controlClockUnknown": "Clock unverified — check elapsed time before resuming",
+  "@controlClockUnknown": {
+    "description": "T30 controls: controlClockUnknown"
+  },
+  "controlPauseNoQuota": "Separate pause — no standard time-out charged",
+  "@controlPauseNoQuota": {
+    "description": "T30 controls: controlPauseNoQuota"
+  },
+  "controlExpired": "Expired — confirmation required",
+  "@controlExpired": {
+    "description": "T30 controls: controlExpired"
+  },
+  "controlLast15": "Last 15 seconds — referee confirms resume",
+  "@controlLast15": {
+    "description": "T30 controls: controlLast15"
+  },
+  "controlQuotaNote": "Remaining per game; pause/end change uses no quota",
+  "@controlQuotaNote": {
+    "description": "T30 controls: controlQuotaNote"
+  },
+  "controlSingleGameDone": "Single-game profile completed; there is no next game. Official result is not confirmed.",
+  "@controlSingleGameDone": {
+    "description": "T30 controls: controlSingleGameDone"
   }
 }

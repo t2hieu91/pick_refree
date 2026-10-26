@@ -9,7 +9,7 @@ from pydantic import UUID4
 from pickle_referee.modules.auth.api import current_principal, get_auth_service
 from pickle_referee.shared.contracts.models import ApiError, ErrorCode
 from .application import MatchFailure, MatchService
-from .models import AcquireExecutionCommand, CheckoutCommand, CheckoutPreview, OfflinePackage, ReleaseExecutionCommand
+from .models import AcquireExecutionCommand, CheckoutCommand, CheckoutPreview, OfflinePackage, ReleaseExecutionCommand, MatchPreparation
 
 
 def service(auth=Depends(get_auth_service)):
@@ -35,6 +35,10 @@ def install(app):
     @router.get("/offline-preview",response_model=CheckoutPreview,operation_id="preview_offline_checkout")
     def preview(match_id: UUID4, principal=Depends(current_principal), app_service=Depends(service)):
         return app_service.preview(principal, match_id)
+
+    @router.get("/preparation",response_model=MatchPreparation,operation_id="get_match_preparation")
+    def preparation(match_id: UUID4, principal=Depends(current_principal), app_service=Depends(service)):
+        return app_service.preparation(principal, match_id)
 
     @router.post("/offline-package",response_model=OfflinePackage,operation_id="checkout_offline_match")
     def checkout(match_id: UUID4, command: CheckoutCommand, principal=Depends(current_principal), app_service=Depends(service)):
