@@ -22,6 +22,29 @@ Serializers _$serializers =
           ..add(AssignmentViewStatusEnum.serializer)
           ..add(AssignmentWarning.serializer)
           ..add(AssignmentWarningCodeEnum.serializer)
+          ..add(BracketCreateCommand.serializer)
+          ..add(BracketCreateCommandTemplateVersionEnum.serializer)
+          ..add(BracketDiagnostic.serializer)
+          ..add(BracketDiagnosticSeverityEnum.serializer)
+          ..add(BracketMatchDraft.serializer)
+          ..add(BracketMatchView.serializer)
+          ..add(BracketMatchViewLifecycleEnum.serializer)
+          ..add(BracketSlot.serializer)
+          ..add(BracketSlotView.serializer)
+          ..add(BracketSlotViewResolutionStateEnum.serializer)
+          ..add(BracketSourceDependency.serializer)
+          ..add(BracketSourceDependencyEntityTypeEnum.serializer)
+          ..add(BracketStructureCommand.serializer)
+          ..add(BracketStructurePreview.serializer)
+          ..add(BracketStructurePreviewPublicationStatusEnum.serializer)
+          ..add(BracketStructurePreviewStructuralStatusEnum.serializer)
+          ..add(BracketTemplateCommand.serializer)
+          ..add(BracketTemplateCommandTemplateVersionEnum.serializer)
+          ..add(BracketTemplatePreview.serializer)
+          ..add(BracketView.serializer)
+          ..add(ByePayload.serializer)
+          ..add(ByeSource.serializer)
+          ..add(ByeSourceTypeEnum.serializer)
           ..add(CandidatesInner.serializer)
           ..add(CheckoutCommand.serializer)
           ..add(CheckoutPreview.serializer)
@@ -50,6 +73,9 @@ Serializers _$serializers =
           ..add(DashboardMatchSourceStatusEnum.serializer)
           ..add(DashboardSnapshot.serializer)
           ..add(DashboardSnapshotContractVersionEnum.serializer)
+          ..add(DirectTeamPayload.serializer)
+          ..add(DirectTeamSource.serializer)
+          ..add(DirectTeamSourceTypeEnum.serializer)
           ..add(DivisionCreate.serializer)
           ..add(DivisionUpdate.serializer)
           ..add(DivisionView.serializer)
@@ -65,6 +91,27 @@ Serializers _$serializers =
           ..add(GameScore.serializer)
           ..add(GameSetup.serializer)
           ..add(GameSetupTeamAEndEnum.serializer)
+          ..add(GroupCreate.serializer)
+          ..add(GroupCreateAllocationModeEnum.serializer)
+          ..add(GroupGenerationCommand.serializer)
+          ..add(GroupGenerationPreview.serializer)
+          ..add(GroupGenerationPreviewCommand.serializer)
+          ..add(GroupMembershipCommand.serializer)
+          ..add(GroupMembershipCommandAllocationModeEnum.serializer)
+          ..add(GroupOrderApplyCommand.serializer)
+          ..add(GroupOrderPreview.serializer)
+          ..add(GroupOrderPreviewStatusEnum.serializer)
+          ..add(GroupOrderSearchCommand.serializer)
+          ..add(GroupPairView.serializer)
+          ..add(GroupRankPayload.serializer)
+          ..add(GroupRankSource.serializer)
+          ..add(GroupRankSourceTypeEnum.serializer)
+          ..add(GroupResultSource.serializer)
+          ..add(GroupStandingRow.serializer)
+          ..add(GroupStandingsView.serializer)
+          ..add(GroupStandingsViewCompletenessEnum.serializer)
+          ..add(GroupStandingsViewRankStatusEnum.serializer)
+          ..add(GroupView.serializer)
           ..add(HTTPValidationError.serializer)
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
@@ -79,13 +126,17 @@ Serializers _$serializers =
           ..add(LoginCommandClientEnum.serializer)
           ..add(LoginResponse.serializer)
           ..add(LogoutResponse.serializer)
+          ..add(LoserSource.serializer)
+          ..add(LoserSourceTypeEnum.serializer)
           ..add(MatchHistory.serializer)
           ..add(MatchPreparation.serializer)
+          ..add(MatchSourcePayload.serializer)
           ..add(MatchState.serializer)
           ..add(MatchStateGamePhaseEnum.serializer)
           ..add(MatchStateInterruptionEnum.serializer)
           ..add(MatchStateLifecycleEnum.serializer)
           ..add(MatchStateTeamAEndEnum.serializer)
+          ..add(ModelSource.serializer)
           ..add(OfflineGrantView.serializer)
           ..add(OfflineGrantViewCapabilityEnum.serializer)
           ..add(OfflinePackage.serializer)
@@ -102,6 +153,9 @@ Serializers _$serializers =
           ..add(PlayerView.serializer)
           ..add(PolicyDetails.serializer)
           ..add(PolicyDetailsKindEnum.serializer)
+          ..add(PolicySelectionPayload.serializer)
+          ..add(PolicySelectionSource.serializer)
+          ..add(PolicySelectionSourceTypeEnum.serializer)
           ..add(PreparationPlayer.serializer)
           ..add(PresenceCommand.serializer)
           ..add(PresenceView.serializer)
@@ -138,6 +192,10 @@ Serializers _$serializers =
           ..add(SetupCandidateEventTypeEnum.serializer)
           ..add(SetupCandidatePayloadVersionEnum.serializer)
           ..add(SetupPayload.serializer)
+          ..add(StandingDecisionCommand.serializer)
+          ..add(StandingDecisionView.serializer)
+          ..add(StandingDecisionViewStatusEnum.serializer)
+          ..add(StandingRefreshCommand.serializer)
           ..add(StartCandidate.serializer)
           ..add(StartCandidateEventTypeEnum.serializer)
           ..add(StartCandidatePayloadVersionEnum.serializer)
@@ -176,6 +234,8 @@ Serializers _$serializers =
           ..add(ValidationDetailsKindEnum.serializer)
           ..add(ValidationError.serializer)
           ..add(ValidationIssue.serializer)
+          ..add(WinnerSource.serializer)
+          ..add(WinnerSourceTypeEnum.serializer)
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(AcceptedReceipt)]),
             () => ListBuilder<AcceptedReceipt>(),
@@ -185,6 +245,74 @@ Serializers _$serializers =
               const FullType(AssignmentWarning),
             ]),
             () => ListBuilder<AssignmentWarning>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketDiagnostic),
+            ]),
+            () => ListBuilder<BracketDiagnostic>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketMatchDraft),
+            ]),
+            () => ListBuilder<BracketMatchDraft>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketDiagnostic),
+            ]),
+            () => ListBuilder<BracketDiagnostic>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketMatchDraft),
+            ]),
+            () => ListBuilder<BracketMatchDraft>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(BracketMatchView)]),
+            () => ListBuilder<BracketMatchView>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [
@@ -229,6 +357,20 @@ Serializers _$serializers =
             () => ListBuilder<GameScore>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(GroupResultSource),
+            ]),
+            () => ListBuilder<GroupResultSource>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GroupStandingRow)]),
+            () => ListBuilder<GroupStandingRow>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(JournalChange)]),
             () => ListBuilder<JournalChange>(),
           )
@@ -271,6 +413,62 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),
             () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GroupPairView)]),
+            () => ListBuilder<GroupPairView>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GroupPairView)]),
+            () => ListBuilder<GroupPairView>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),

@@ -265,6 +265,8 @@ class RegistrationService:
             _expected(row, command)
             if row["archived_at"] or locked or (archive and matches):
                 raise RegistrationFailure("DEPENDENCY_LOCKED", params={"workflow": "APPROVAL_REQUIRED"})
+            if archive and db.execute(text('SELECT 1 FROM group_memberships WHERE team_id=:id'), {'id': id}).first():
+                raise RegistrationFailure("DEPENDENCY_LOCKED")
             if archive:
                 db.execute(text("UPDATE team_registrations SET archived_at=clock_timestamp(),row_revision=row_revision+1 WHERE id=:id"), {"id": id})
             else:

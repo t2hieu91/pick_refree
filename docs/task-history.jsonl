@@ -280,3 +280,31 @@
 {"state_revision": 280, "event_type": "M4_T33_VERIFIED_T34_INTEGRATION_STARTED", "occurred_at_utc": "2026-10-26T07:59:04.778197+00:00", "task_id": "T-33", "unit_tests_run": false}
 {"state_revision": 281, "event_type": "M4_T34_VERIFIED_T35_STARTED", "occurred_at_utc": "2026-10-26T08:45:37.268205+00:00", "task_id": "T-34", "unit_tests_run": false}
 {"state_revision": 282, "event_type": "M4_COMPLETE_T35_VERIFIED", "occurred_at_utc": "2026-10-26T12:32:15.806018+00:00", "task_id": "T-35", "verified_task_ids": ["T-33", "T-34", "T-35"], "remaining_task_ids": [], "unit_tests_run": false, "stop_at_milestone": true}
+{"state_revision": 283, "event_type": "M5_EARLY_T36_STARTED", "occurred_at_utc": "2026-10-26T12:40:13.700023+00:00", "task_id": "T-36"}
+{"state_revision": 284, "event_type": "M5_DEV_FIXTURE_READY", "occurred_at_utc": "2026-10-26T12:42:00.304195+00:00", "task_id": "T-36"}
+{"state_revision": 285, "event_type": "M5_WAITING_MANUAL_MOBILE_LOGIN", "occurred_at_utc": "2026-10-26T12:46:15.360385+00:00", "task_id": "T-36"}
+{"state_revision": 286, "event_type": "M5_USER_LOGIN_CONFIRMED_RESUMED", "occurred_at_utc": "2026-10-26T12:46:47.404937+00:00", "task_id": "T-36"}
+{"state_revision": 287, "event_type": "M5_USER_STOPPED_COMPUTER_USE", "occurred_at_utc": "2026-10-26T12:47:33.076542+00:00", "task_id": "T-36"}
+{"state_revision": 288, "event_type": "M5_EXPLICIT_USER_RESUME", "occurred_at_utc": "2026-10-26T12:50:37.458435+00:00", "task_id": "T-36"}
+{"state_revision": 289, "event_type": "M5_LOGIN_NOT_YET_COMPLETED_WAITING_USER", "occurred_at_utc": "2026-10-26T12:53:53.738402+00:00", "task_id": "T-36"}
+{"state_revision": 290, "event_type": "M5_USER_CONFIRMED_TASK_LIST_RESUME", "occurred_at_utc": "2026-10-26T12:54:21.069488+00:00", "task_id": "T-36"}
+{"state_revision": 291, "event_type": "M5_NATIVE_CHECKOUT_VERIFIED", "occurred_at_utc": "2026-10-26T13:04:25.005394+00:00", "task_id": "T-36"}
+{"state_revision": 292, "event_type": "M5_WAITING_USER_ASSISTED_PREVIEW", "occurred_at_utc": "2026-10-26T13:06:48.536788+00:00", "task_id": "T-36"}
+{"state_revision": 293, "event_type": "M5_PREVIEW_READY_USER_CONFIRMED", "occurred_at_utc": "2026-10-26T13:14:07.450754+00:00", "task_id": "T-36"}
+{"state_revision": 294, "event_type": "M5_ACTUAL_PREVIEW_ABSENT_WAITING_STARTING_A", "occurred_at_utc": "2026-10-26T13:18:23.047054+00:00", "task_id": "T-36"}
+{"state_revision": 295, "event_type": "M5_USER_PREVIEW_DISPLAYED_RESUME", "occurred_at_utc": "2026-10-26T14:15:00.952605+00:00", "task_id": "T-36"}
+{"state_revision": 296, "event_type": "M5_OFFLINE_COLD_RECOVERY_VERIFIED", "occurred_at_utc": "2026-10-26T14:25:09.646056+00:00", "task_id": "T-36"}
+{"state_revision": 297, "event_type": "M5_BLOCKED_EMULATOR_APP_DATA_UNAVAILABLE", "occurred_at_utc": "2026-10-27T06:01:19.288483+00:00", "task_id": "T-36"}
+{"state_revision": 298, "event_type": "M5_USER_ACCEPTED_M6_GROUPS_PREVIEW_STARTED", "occurred_at_utc": "2026-10-27T06:05:09.730285+00:00", "task_id": "T-51"}
+{"state_revision": 299, "event_type": "M6_T51_PREVIEW_CHECKED_T37_STARTED", "occurred_at_utc": "2026-10-27T06:07:05.743179+00:00", "task_id": "T-37"}
+{"state_revision": 300, "event_type": "M6_T37_VERIFIED_T38_STARTED", "occurred_at_utc": "2026-10-27T06:16:10.151508+00:00", "task_id": "T-38"}
+{"state_revision": 301, "event_type": "M6_T38_VERIFIED_T39_STARTED", "occurred_at_utc": "2026-10-27T06:23:02.020157+00:00", "task_id": "T-39"}
+{"state_revision": 302, "event_type": "M6_T39_PARTIAL_BLOCKED_OPEN05", "occurred_at_utc": "2026-10-27T06:30:57.447688+00:00", "task_id": "T-39"}
+{"state_revision": 303, "event_type": "M6_T39_RANKING_POLICY_APPROVED_RESUMED", "occurred_at_utc": "2026-10-27T06:37:22.197757+00:00", "task_id": "T-39"}
+{"state_revision": 304, "event_type": "M6_T39_VERIFIED_T51_RANKING_UI_RESUMED", "occurred_at_utc": "2026-10-27T06:48:49.414246+00:00", "task_id": "T-51"}
+{"state_revision": 305, "event_type": "M6_T51_VERIFIED_T52_PREVIEW_STARTED", "occurred_at_utc": "2026-10-27T07:02:30.532732+00:00", "task_id": "T-52"}
+{"state_revision": 306, "event_type": "M6_T52_PREVIEW_CHECKED_T40_STRUCTURAL_PREVIEW_STARTED", "occurred_at_utc": "2026-10-27T07:07:29.094432+00:00", "task_id": "T-40"}
+{"state_revision": 307, "event_type": "M6_T40_STRUCTURAL_PREVIEW_BLOCKED_TEMPLATE", "occurred_at_utc": "2026-10-27T07:15:53.950377+00:00", "task_id": "T-40"}
+{"state_revision": 308, "event_type": "M6_BRACKET_TEMPLATE_AND_SOFT_GROUP_POLICY_APPROVED", "occurred_at_utc": "2026-10-27T07:26:19.266247+00:00", "task_id": "T-40"}
+{"state_revision": 309, "event_type": "M6_T40_VERIFIED_T41_STARTED", "occurred_at_utc": "2026-10-27T07:38:25.384809+00:00", "task_id": "T-41"}
+{"state_revision": 310, "event_type": "M6_T41_BLOCKED_MAPPED_DART_RUNTIME_FILE", "occurred_at_utc": "2026-10-27T07:51:17.047593+00:00", "task_id": "T-41"}

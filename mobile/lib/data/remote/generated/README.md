@@ -70,6 +70,23 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authMe**](doc/AuthApi.md#authme) | **GET** /api/v1/auth/me | Me
 [*AuthApi*](doc/AuthApi.md) | [**authRefresh**](doc/AuthApi.md#authrefresh) | **POST** /api/v1/auth/refresh | Refresh
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**applyGroupGeneration**](doc/CompetitionsApi.md#applygroupgeneration) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generations | Generate
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**applyGroupOrder**](doc/CompetitionsApi.md#applygrouporder) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/orders | Order Apply
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**createBracket**](doc/CompetitionsApi.md#createbracket) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets | Create Bracket
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**createGroup**](doc/CompetitionsApi.md#creategroup) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups | Create Group
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**decideGroupStandings**](doc/CompetitionsApi.md#decidegroupstandings) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standing-decisions | Decide Standings
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**getBracket**](doc/CompetitionsApi.md#getbracket) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id} | Get Bracket
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**getGroup**](doc/CompetitionsApi.md#getgroup) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id} | Get Group
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**getGroupStandings**](doc/CompetitionsApi.md#getgroupstandings) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings | Standings
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**groupStandingDecisions**](doc/CompetitionsApi.md#groupstandingdecisions) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standing-decisions | Decisions
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**listBrackets**](doc/CompetitionsApi.md#listbrackets) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets | List Brackets
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**listGroups**](doc/CompetitionsApi.md#listgroups) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups | List Groups
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewBracketStructure**](doc/CompetitionsApi.md#previewbracketstructure) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/structure-preview | Bracket Preview
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewBracketTemplate**](doc/CompetitionsApi.md#previewbrackettemplate) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/template-preview | Preview Template
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewGroupGeneration**](doc/CompetitionsApi.md#previewgroupgeneration) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generation-preview | Preview
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewGroupOrder**](doc/CompetitionsApi.md#previewgrouporder) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/order-preview | Order Preview
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**refreshGroupStandings**](doc/CompetitionsApi.md#refreshgroupstandings) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings-refresh | Refresh Standings
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**updateGroupMembership**](doc/CompetitionsApi.md#updategroupmembership) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id} | Membership
 [*MatchesApi*](doc/MatchesApi.md) | [**acquireMatchExecution**](doc/MatchesApi.md#acquirematchexecution) | **POST** /api/v1/matches/{match_id}/execution:acquire | Acquire
 [*MatchesApi*](doc/MatchesApi.md) | [**checkoutOfflineMatch**](doc/MatchesApi.md#checkoutofflinematch) | **POST** /api/v1/matches/{match_id}/offline-package | Checkout
 [*MatchesApi*](doc/MatchesApi.md) | [**getMatchPreparation**](doc/MatchesApi.md#getmatchpreparation) | **GET** /api/v1/matches/{match_id}/preparation | Preparation
@@ -136,6 +153,20 @@ Class | Method | HTTP request | Description
  - [AssignmentTransition](doc/AssignmentTransition.md)
  - [AssignmentView](doc/AssignmentView.md)
  - [AssignmentWarning](doc/AssignmentWarning.md)
+ - [BracketCreateCommand](doc/BracketCreateCommand.md)
+ - [BracketDiagnostic](doc/BracketDiagnostic.md)
+ - [BracketMatchDraft](doc/BracketMatchDraft.md)
+ - [BracketMatchView](doc/BracketMatchView.md)
+ - [BracketSlot](doc/BracketSlot.md)
+ - [BracketSlotView](doc/BracketSlotView.md)
+ - [BracketSourceDependency](doc/BracketSourceDependency.md)
+ - [BracketStructureCommand](doc/BracketStructureCommand.md)
+ - [BracketStructurePreview](doc/BracketStructurePreview.md)
+ - [BracketTemplateCommand](doc/BracketTemplateCommand.md)
+ - [BracketTemplatePreview](doc/BracketTemplatePreview.md)
+ - [BracketView](doc/BracketView.md)
+ - [ByePayload](doc/ByePayload.md)
+ - [ByeSource](doc/ByeSource.md)
  - [CandidatesInner](doc/CandidatesInner.md)
  - [CheckoutCommand](doc/CheckoutCommand.md)
  - [CheckoutPreview](doc/CheckoutPreview.md)
@@ -152,6 +183,8 @@ Class | Method | HTTP request | Description
  - [CourtView](doc/CourtView.md)
  - [DashboardMatch](doc/DashboardMatch.md)
  - [DashboardSnapshot](doc/DashboardSnapshot.md)
+ - [DirectTeamPayload](doc/DirectTeamPayload.md)
+ - [DirectTeamSource](doc/DirectTeamSource.md)
  - [DivisionCreate](doc/DivisionCreate.md)
  - [DivisionUpdate](doc/DivisionUpdate.md)
  - [DivisionView](doc/DivisionView.md)
@@ -161,6 +194,21 @@ Class | Method | HTTP request | Description
  - [ExecutionHead](doc/ExecutionHead.md)
  - [GameScore](doc/GameScore.md)
  - [GameSetup](doc/GameSetup.md)
+ - [GroupCreate](doc/GroupCreate.md)
+ - [GroupGenerationCommand](doc/GroupGenerationCommand.md)
+ - [GroupGenerationPreview](doc/GroupGenerationPreview.md)
+ - [GroupGenerationPreviewCommand](doc/GroupGenerationPreviewCommand.md)
+ - [GroupMembershipCommand](doc/GroupMembershipCommand.md)
+ - [GroupOrderApplyCommand](doc/GroupOrderApplyCommand.md)
+ - [GroupOrderPreview](doc/GroupOrderPreview.md)
+ - [GroupOrderSearchCommand](doc/GroupOrderSearchCommand.md)
+ - [GroupPairView](doc/GroupPairView.md)
+ - [GroupRankPayload](doc/GroupRankPayload.md)
+ - [GroupRankSource](doc/GroupRankSource.md)
+ - [GroupResultSource](doc/GroupResultSource.md)
+ - [GroupStandingRow](doc/GroupStandingRow.md)
+ - [GroupStandingsView](doc/GroupStandingsView.md)
+ - [GroupView](doc/GroupView.md)
  - [HTTPValidationError](doc/HTTPValidationError.md)
  - [HealthResponse](doc/HealthResponse.md)
  - [JournalChange](doc/JournalChange.md)
@@ -171,9 +219,12 @@ Class | Method | HTTP request | Description
  - [LoginCommand](doc/LoginCommand.md)
  - [LoginResponse](doc/LoginResponse.md)
  - [LogoutResponse](doc/LogoutResponse.md)
+ - [LoserSource](doc/LoserSource.md)
  - [MatchHistory](doc/MatchHistory.md)
  - [MatchPreparation](doc/MatchPreparation.md)
+ - [MatchSourcePayload](doc/MatchSourcePayload.md)
  - [MatchState](doc/MatchState.md)
+ - [ModelSource](doc/ModelSource.md)
  - [OfflineGrantView](doc/OfflineGrantView.md)
  - [OfflinePackage](doc/OfflinePackage.md)
  - [PauseEndCandidate](doc/PauseEndCandidate.md)
@@ -182,6 +233,8 @@ Class | Method | HTTP request | Description
  - [PlayerUpdate](doc/PlayerUpdate.md)
  - [PlayerView](doc/PlayerView.md)
  - [PolicyDetails](doc/PolicyDetails.md)
+ - [PolicySelectionPayload](doc/PolicySelectionPayload.md)
+ - [PolicySelectionSource](doc/PolicySelectionSource.md)
  - [PreparationPlayer](doc/PreparationPlayer.md)
  - [PresenceCommand](doc/PresenceCommand.md)
  - [PresenceView](doc/PresenceView.md)
@@ -205,6 +258,9 @@ Class | Method | HTTP request | Description
  - [SessionView](doc/SessionView.md)
  - [SetupCandidate](doc/SetupCandidate.md)
  - [SetupPayload](doc/SetupPayload.md)
+ - [StandingDecisionCommand](doc/StandingDecisionCommand.md)
+ - [StandingDecisionView](doc/StandingDecisionView.md)
+ - [StandingRefreshCommand](doc/StandingRefreshCommand.md)
  - [StartCandidate](doc/StartCandidate.md)
  - [SubmitCandidate](doc/SubmitCandidate.md)
  - [SubmitPayload](doc/SubmitPayload.md)
@@ -228,6 +284,7 @@ Class | Method | HTTP request | Description
  - [ValidationDetails](doc/ValidationDetails.md)
  - [ValidationError](doc/ValidationError.md)
  - [ValidationIssue](doc/ValidationIssue.md)
+ - [WinnerSource](doc/WinnerSource.md)
 
 
 ## Documentation For Authorization

@@ -16,6 +16,8 @@ def create_app(*, auth_service=None, auth_transport=None) -> FastAPI:
     install_tournaments(app)
     from pickle_referee.modules.registrations.api import install as install_registrations
     install_registrations(app)
+    from pickle_referee.modules.competitions.api import install as install_competitions
+    install_competitions(app)
     from pickle_referee.modules.referees.api import install as install_referees
     install_referees(app)
     from pickle_referee.modules.matches.api import install as install_matches

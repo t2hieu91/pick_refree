@@ -1,5 +1,76 @@
 # Handoff
 
+- generated_from_state_revision:310
+- M6 T40 VERIFIED with approved4team crossSF/final + soft same-group warning/reason. Actual Web bracket8fe42e95-48e1-4677-8b68-51d10d700dfc saved3matches6sources/allteamsnull;T52 create/read integrated,not fullVERIFIED. T41 source/immutable-resolution/protected-target/new-checkout guard coded;0015 onlyM6DB applied,read-only unresolved-source guard/Python/OpenAPI/TS PASS. BLOCKED Windows user-mapped file locks:normalDart generator failed README.md;diagnosed runtime-only recovery failed lib/pickle_referee_api.dart. No further workaround per17.3;asked user close SourceTree/VSCode/AndroidStudio diff/preview apps after saving. Partial generated APIs/models,supporting runtime incomplete;do not analyze/markVERIFIED yet. Logs .tools/tmp/m6-codegen-dart{,-runtime}.log retained. Resume fullnormal Dart generation+serializer/analyzer then T41 affected flows/UI;T42notstarted. Backend56138 launcher18020(actualPID inruntime log) remainsT40code;Web5174 user-authenticated. M6DB0015,oldM5DB0014(all44events preserved). No source-fixture writes/resolutions/newgrants/UnitTests. Ranking/template decisions already approved,no newpolicy question.
+
+
+- generated_from_state_revision:309
+- M6 human approved4team2group crossSF/final and same-group WARN+Admin reason;ledger updated. T40 VERIFIED actual Web persisted bracket8fe42e95-48e1-4677-8b68-51d10d700dfc(3matches6immutable sources,allteamsnull,no grants) on originalM6 groupsA/B. Source roles/factory/DAG/422samegroup and DB audit/receipt checks PASS;0014 bothDBs(old44events intact),TS/Vite/generatedDart27warnings0errors. Initial0014 JSONliteral parser failure rolled back then unapplied migration fixed/retryPASS. T41 IN_PROGRESS exact-source resolver/protected target guards next,thenT42/T52 and schedule. No UnitTests/othermilestone. Web manually authenticated browser2/tab1;no HTTPAdminlogin attempts. Runtime PID inT51.dev_runtime;M6DB separate.
+
+
+- generated_from_state_revision:307
+- M6:T39/T51 VERIFIED after human wins-desc+Admin reason/audit approval and manual Web login;realUI pair/order/refresh/ranks/history/vi-en/timezone PASS. T40 PARTIAL/BLOCKED on approved bracket template/config;two questions pending(initial4team2group crossSF,OPEN06 hard vs warning). Typed6source/DAG scoped read-only preview/domain PostgreSQL checks and unauth401 PASS,no persisted bracket/matches/resolution. T52 sample preview verified but tasknotVERIFIED;T41/42/43/44/53 not started. TS/Vite/generatedDart PASS,27warnings0errors,noUnitTests. Schema0013 on both isolatedDBs;old44events/matches unchanged. RuntimeM6 details inT51.dev_runtime;browser2/tab1 manually authenticated,currentlyNhánh đấu preview,markedhandoff. Images .tools/tmp/m6-ranking-web.png and m6-bracket-preview.png. Auto-review denied additional5team fixture command(HTTP Admin login while manual auth pending/persistent fixtures);never ran/retried,no newfixture. Continued existing fixtures via human-authenticated UI. Pending policy before dependent work;M6only,fullT36/M7 unchanged.
+
+
+- generated_from_state_revision:304
+- M6:T39 VERIFIED after human approved WINS_DESC_ADMIN_TIES_V1(reason+audit). Immutable machine standings/manual decisions,exact source/CAS/replay/RBAC,NEEDS_REVIEW/rebase/history and wins2>1>0 verified via realDB/HTTP;generated TS/Dart PASS(24warnings0errors),no UnitTests. T51 ranking/refresh/manual decision/history UI next,then authenticated walkthrough. Only ranking part of OPEN05 approved;qualification count/templates/BYE/Lucky Loser/OPEN06/14 unchanged. Ranking fixture IDs inT39;explicit synthetic sources,not M7 acceptance. Backend56138 restarted launcher3896;actual PID in .tools/tmp/m6-backend.err.log;Web5174 still existing. M6only,fullT36 remainsM7.
+
+
+- generated_from_state_revision:302
+- M6 stopped at T39 OPEN05 ranking/tie decision(question pending);T37/T38 VERIFIED. T39 provisional official-only stats PASS but versioned ranking/manual decisions/NEEDS_REVIEW incomplete;all ranks remain null. T51 real groups/pairs/order/stats UI TS/build/transport PASS,authenticated UI walkthrough pending;not VERIFIED. T40..44/T52/53 not started. Backend56138 PID19336(launcher17072),Web5174 PID17136 use isolated pick_refree_test_m6/Admin m6.admin(credentials only in chat);browser tab1 login ready. Schema0012 also applied to old isolated M5DB;match rows/44accepted events preserved at0011 upgrade. M6 three-team group has explicitly synthetic projection result sources,not approval-flow acceptance. GeneratedDart0errors24warnings. No UnitTests/downloads/reports/othermilestone. User accepted M5 manual check;fullT36 stillM7.
+
+
+- generated_from_state_revision:300
+- M6:T51 sample preview TypeScript/build PASS;T37 VERIFIED realHTTP/PostgreSQL groups/manual+seeded draw/pairing/replay/concurrency/locks/history,clean+upgrade0011,TS/build/generatedDart0errors24warnings. Isolated M6 DB and IDs inT37.dev_fixture;M5 database schema upgraded0011 with44events/allmatchrows unchanged. T38 adjacency search IN_PROGRESS next;T39 then T51 integration. M6only/no UnitTests;OPEN05/06/14 preserved. No runtime Backend/Web started this turn.
+
+
+- generated_from_state_revision:298
+- User accepted manual M5 check and authorized next milestone M6;full T36/G-VERTICAL remains M7 and final8ACK not agent-verified. M6 RUNNING:T51 groups preview first,then T37/38/39 integration,then bracket/schedule functions by original dependencies. Preserve OPEN05/06/14;no UnitTests/othermilestone. T51 IN_PROGRESS until complete original integration acceptance.
+
+
+- generated_from_state_revision:297
+- M5 BLOCKED:current Pixel_4 emulator5554 has no vn.pickreferee.mobile package (run-as/pm confirmed);original final8offline events17..24 SQLite unavailable. First5offline events12..16 synced with original IDs/fingerprints/receipts/full-state equality PASS;DB still4-1/IN_PROGRESS/rev13/seq16/0official results. Prior local11-1 screenshot exists but final ACK/Dashboard unverified. User must choose restore original emulator app/data snapshot or authorize cached APK reinstall and repeat unfinished trial from server4-1;do not fabricate8events/resetoldfixture. Backend56138/Web5174 stopped;PG56130 available;oldM3 rev21/seq27 preserved. No source changes/UnitTests/fullT36 closure/othermilestone.
+
+
+- generated_from_state_revision:296
+- M5offline/coldrestore PASS:preserved user progression2-1/rev11/seq11/EXECUTEepoch2;agent stopped only Backend56138(oldPID2744),5native offline events12..16 ->4-1/call4-1-2/serverBinh/receiverChi. Recent-dismiss killed app(PID absent);closedSQLite integrity ok and5pending;native cold reopen exactstate. Web real remains2-1/seq11/OFFLINE+STALE,unofficial. Runtimeevidence paths inT36.early_trial_evidence. Backend still stopped;next restart56138sameDB,verify5originalIDs/fingerprints/receipts and convergence;then finish ordinary match offline and sync. No source changes/UnitTests/fullT36 closure/othermilestone.
+
+- generated_from_state_revision:294
+- User said preview ready,but actual Mobile twice shows bottomform BChi/Aserve/END_A + Save setup only,no preview. StartingA is missing under complete4fields logic;asked user manually select M5 An in startingA just above startingB and report actual value/preview. User chose manual scrolling,notADB UI. No invalid-save/acquire/start attempted. M5T36early BLOCKED_DEPENDENCY waiting actual preview;server checkpoint291 still no accepted scoring. Preserve fixture/binding;do not recreate or markVERIFIED.
+
+- generated_from_state_revision:293
+- User confirms remaining M5 preparation complete and preview0-0-2 visible;earlyT36 resumed. Reobserve then save/acquire/native offline-restart-sync on existing fixture only. User chose manual scroll,notADB UI.
+
+- generated_from_state_revision:292
+- M5 awaiting user-assisted remaining setup/preview0-0-2;user chose manual scrolling,notADB UI. Native checkout checkpoint291 valid:NOT_STARTED/rev1/seq0/epoch1/SETUP_ONLY;no scoring/execution grant. Pending question lists Dung attendance,tossA/SERVE,startingAAn;BChi/Aserve/END_A already selected. Do not assume remaining choices done or re-checkout/recreate. On confirmation reobserve and continue M5 ordinary trial only. T36 notVERIFIED/no UnitTests/source changes.
+
+- generated_from_state_revision:291
+- M5native accept+checkout PASS:fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 nowACCEPTED/NOT_STARTED/rev1/seq0/epoch1/SETUP_ONLY;device/grant/manifest inT36.dev_fixture. No accepted scoring or EXECUTE grant yet. User declined ADB UI and chose manual scrolling;CUA click works but scrolling did not. User helping Dung attendance,tossA/SERVE,startingAAn then preview0-0-2;BChi/Afirst/END_A already selected. Await confirmation,reobserve;then preview/save/acquire/offline-restart-sync trial M5only,no fullT36 closure.
+
+- generated_from_state_revision:290
+- User now confirms tasklist San dung thu M5 visible;T36early IN_PROGRESS/runRUNNING. Reobserve then continue existing fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 native trial only;no recreate/fullT36 closure.
+
+- generated_from_state_revision:289
+- M5 resume reobserved:Mobile still blank login screen;DB has0sessions for t36.referee;fixture unchanged NOT_STARTED/rev0/seq0. T36early BLOCKED_DEPENDENCY awaiting actual manual login in Android Emulator Pixel4,then San dung thu M5 tasklist;question pending,user credentials in chat only. No recreated data/native scoring/source changes/UnitTests. Resume only existing M5 fixture after actual login,not fullT36 or othermilestone.
+
+- generated_from_state_revision:288
+- User explicitly resumed M5;run RUNNING,T36 early trial IN_PROGRESS. Reobserve Mobile/server first;reuse fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 and existing account,do not recreate. No other milestone or fullT36 closure.
+
+- generated_from_state_revision:287
+- M5 stopped by user physical Escape in Computer Use immediately after manual-login confirmation;no further UI actions permitted this turn. T36 early phase IN_PROGRESS/PARTIAL,notVERIFIED;fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 already prepared,Dashboard baseline rev0/seq0/emptyhistory verified. Native accept/setup/acquire/scoring/offline/restart/sync not yet performed by agent. Do not recreate fixture/account or alter oldM3 resources. Wait explicit user resume,reobserve Mobile actual state,then continue M5 only. No source changes/UnitTests/new reports.
+
+- generated_from_state_revision:286
+- User confirmed M5 Mobile login;earlyT36 resumed IN_PROGRESS. Continue only fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 ordinary native trial;manual-login blocker resolved.
+
+- generated_from_state_revision:285
+- M5 earlyT36 BLOCKED_DEPENDENCY awaiting user manual Mobile login(account t36.referee,origin10.0.2.2:56138,credentials in chat only);computer-use guidance forbids automating authentication dialogs. App logged out old t28 session with cache retained;login screen ready. Fixture5b3b83f4-1242-40e1-80f0-5e3f71309143 WAITING/NOT_STARTED/rev0/seq0/0accepted events/noowner/noresources;realDashboard5174 filterSan dung thu M5 verified emptyhistory. OldM3 11-1+6reservations preserved. Next on user confirmation:accept/checkout/setup/acquire then native offline/restart/sync trial only. M5 unfinished,T36 notVERIFIED;no source changes/newbuilds/UnitTests/downloads/newreports;reuse M4 builds.
+
+- generated_from_state_revision:284
+- M5 earlyT36 IN_PROGRESS:separate fixture match5b3b83f4-1242-40e1-80f0-5e3f71309143,assignment71930b53-8415-4a38-9d0b-304f34afbc33,court dadf7a25-a3ed-41f5-bd65-9e32c612cf18(San dung thu M5),referee t36.referee prepared via APIs;NOT_STARTED/rev0/seq0/WAITING,no owner/resources. Details in T36.dev_fixture,no secrets in repo. Existing M3 finished11-1+6reservations untouched. Runtime56138/5174 and emulator5554 confirmed. Next native login/accept/setup,then authorized ordinary offline/restart/sync trial only;do not VERIFIED fullT36.
+
+- generated_from_state_revision:283
+- User assigned M5 only:early ordinary-match phase T36 IN_PROGRESS;T28/29/30/33/34/35 VERIFIED. Full T26/27/31/32 and physical Android/full gate remain later per plan9.0,do not mark T36 VERIFIED. Next inspect runtime/device and prepare independent dev fixture;preserve previous11-1/rev21/seq27 and6held reservations. No Unit Tests/new reports/helpers/other milestones.
+
 - generated_from_state_revision:282
 - M4 COMPLETE:T33/T34/T35 VERIFIED;run stopped at M4 boundary,no next milestone/Unit Tests. Real Dashboard cards/filters/history + Mobile5s/stale15s dev + scoped WS replay/reconnect/monotonic cache complete. Actual held GET45->48,duplicate/gap/replay,snapshot-subscribe gap,session logout and browser forced Backend restart PASS. Web/TS/Python/OpenAPI/generated clients PASS;22generated Dart warnings,0errors. Generator/baseline whitespace remains;scoped handwritten diffcheck PASS.
 - Open http://127.0.0.1:5174/ -> Admin -> Dashboard;real isolated M2/M3 fixture11-1 stays unofficial/rev21/seq27/6reservations. Backend56138 actualPID2744(launcher21156),Web5174 PID14008,PostgreSQL56130/pick_refree_test_t28_m2;M4 logs .tools/tmp/m4-{backend,web}.*,no secrets. Normal restart keeps stream903bbef2-a5c1-42eb-91b9-df7fdf4b1c9e. Mobile current owner on emulator sends only dev contact;no scoring edits. Migration0010_presence applied only isolated test DB. Source UNKNOWN without opt-in;5s/15s not production SLA. M1 services/data not changed. Existing entries below are historical handoffs.

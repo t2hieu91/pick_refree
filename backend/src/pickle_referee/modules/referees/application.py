@@ -47,6 +47,9 @@ def _match(db, scope, id):
     row = db.execute(text("SELECT * FROM matches WHERE tournament_id=:t AND id=:id"), {"t": scope, "id": id}).mappings().one_or_none()
     if row is None:
         raise RefereeFailure("FORBIDDEN", 403)
+    from pickle_referee.modules.competitions.application import retired_match
+    if retired_match(db, id):
+        raise RefereeFailure("DEPENDENCY_LOCKED")
     return row
 
 
@@ -299,5 +302,7 @@ class RefereeService:
             self.auth.authorize(db, principal, scope, division=division, capability="MANAGE")
             return tuple(db.execute(text("""SELECT m.id FROM matches m WHERE m.tournament_id=:t AND m.division_id=:d
                 AND m.lifecycle='NOT_STARTED' AND (CAST(:a AS uuid) IS NULL OR m.id>:a)
+                AND NOT EXISTS(SELECT 1 FROM group_pairs p JOIN competition_groups g ON g.id=p.group_id
+                    WHERE p.match_id=m.id AND p.generation_id IS DISTINCT FROM g.current_generation_id)
                 AND NOT EXISTS(SELECT 1 FROM referee_assignments a WHERE a.match_id=m.id AND a.status<>'CANCELLED')
                 ORDER BY m.id LIMIT :n"""), {"t": scope, "d": division, "a": after, "n": limit}).scalars())

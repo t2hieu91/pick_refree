@@ -56,6 +56,9 @@ class MatchService:
         if row is None:
             raise MatchFailure("FORBIDDEN", 403)
         self.auth.authorize(db, principal, row["tournament_id"], division=row["division_id"], match=match_id)
+        from pickle_referee.modules.competitions.application import retired_match
+        if retired_match(db, match_id):
+            raise MatchFailure("DEPENDENCY_LOCKED")
         return row
 
     def _mobile(self, principal):
@@ -90,6 +93,8 @@ class MatchService:
             return self._presentation(db, match)
 
     def _source(self, db, principal, match):
+        from pickle_referee.modules.competitions.resolution import require_match_sources
+        require_match_sources(db, match['id'])
         self._mobile(principal)
         scope, division = match["tournament_id"], match["division_id"]
         parent = db.execute(text("SELECT * FROM tournaments WHERE id=:t FOR SHARE"), {"t": scope}).mappings().one()

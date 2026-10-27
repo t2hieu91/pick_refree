@@ -105,6 +105,8 @@ def _record(unit: Mutation, principal: Principal, scope: UUID, kind: str, id: UU
 
 def _assert_finished(db: Session, scope: UUID, division: UUID | None = None) -> None:
     pending = db.execute(text("""SELECT m.id FROM matches m WHERE m.tournament_id=:scope
+        AND NOT EXISTS(SELECT 1 FROM group_pairs p JOIN competition_groups g ON g.id=p.group_id
+          WHERE p.match_id=m.id AND p.generation_id IS DISTINCT FROM g.current_generation_id)
         AND (CAST(:division AS uuid) IS NULL OR m.division_id=:division)
         AND (m.lifecycle<>'FINISHED' OR NOT EXISTS(SELECT 1 FROM match_result_versions r
           WHERE r.match_id=m.id AND r.is_current AND r.status='CONFIRMED')) LIMIT 1"""),

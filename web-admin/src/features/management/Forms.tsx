@@ -27,9 +27,10 @@ export type Field = {name: string; label: string; value?: string; type?: string;
 type Values = Record<string, string>;
 
 /** Capture payload/revision once. An ambiguous failure retries the exact command, never a new ID. */
-export function CommandForm({title, fields = [], revision = 0, onRun, destructive = false, children}: {
+export function CommandForm({title, fields = [], revision = 0, onRun, destructive = false, children, successMessage}: {
   title: string; fields?: Field[]; revision?: number; destructive?: boolean; children?: ReactNode;
   onRun: (values: Values, command: Command, newId: string) => Promise<void>;
+  successMessage?: string;
 }) {
   const {t} = useTranslation();
   const form = useRef<HTMLFormElement>(null);
@@ -70,7 +71,7 @@ export function CommandForm({title, fields = [], revision = 0, onRun, destructiv
     </fieldset>
     {children}
     <Problem error={error} uncertain />
-    {done ? <div><p role="status">{t('management.saved')}</p><button type="button" onClick={() => {
+    {done ? <div><p role="status">{successMessage ?? t('management.saved')}</p><button type="button" onClick={() => {
       form.current?.reset(); setDone(false); setLocked(false); setError(null);
     }}>{t('management.newCommand')}</button></div> : <div className="actions">
       <button type="submit" disabled={busy}>{t(busy ? 'management.loading' : locked ? 'management.retry' : 'management.submit')}</button>

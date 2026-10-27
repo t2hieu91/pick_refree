@@ -23,6 +23,20 @@ import 'package:pickle_referee_api/src/model/assignment_history_view.dart';
 import 'package:pickle_referee_api/src/model/assignment_transition.dart';
 import 'package:pickle_referee_api/src/model/assignment_view.dart';
 import 'package:pickle_referee_api/src/model/assignment_warning.dart';
+import 'package:pickle_referee_api/src/model/bracket_create_command.dart';
+import 'package:pickle_referee_api/src/model/bracket_diagnostic.dart';
+import 'package:pickle_referee_api/src/model/bracket_match_draft.dart';
+import 'package:pickle_referee_api/src/model/bracket_match_view.dart';
+import 'package:pickle_referee_api/src/model/bracket_slot.dart';
+import 'package:pickle_referee_api/src/model/bracket_slot_view.dart';
+import 'package:pickle_referee_api/src/model/bracket_source_dependency.dart';
+import 'package:pickle_referee_api/src/model/bracket_structure_command.dart';
+import 'package:pickle_referee_api/src/model/bracket_structure_preview.dart';
+import 'package:pickle_referee_api/src/model/bracket_template_command.dart';
+import 'package:pickle_referee_api/src/model/bracket_template_preview.dart';
+import 'package:pickle_referee_api/src/model/bracket_view.dart';
+import 'package:pickle_referee_api/src/model/bye_payload.dart';
+import 'package:pickle_referee_api/src/model/bye_source.dart';
 import 'package:pickle_referee_api/src/model/candidates_inner.dart';
 import 'package:pickle_referee_api/src/model/checkout_command.dart';
 import 'package:pickle_referee_api/src/model/checkout_preview.dart';
@@ -39,6 +53,8 @@ import 'package:pickle_referee_api/src/model/court_update.dart';
 import 'package:pickle_referee_api/src/model/court_view.dart';
 import 'package:pickle_referee_api/src/model/dashboard_match.dart';
 import 'package:pickle_referee_api/src/model/dashboard_snapshot.dart';
+import 'package:pickle_referee_api/src/model/direct_team_payload.dart';
+import 'package:pickle_referee_api/src/model/direct_team_source.dart';
 import 'package:pickle_referee_api/src/model/division_create.dart';
 import 'package:pickle_referee_api/src/model/division_update.dart';
 import 'package:pickle_referee_api/src/model/division_view.dart';
@@ -48,6 +64,21 @@ import 'package:pickle_referee_api/src/model/error_code.dart';
 import 'package:pickle_referee_api/src/model/execution_head.dart';
 import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
+import 'package:pickle_referee_api/src/model/group_create.dart';
+import 'package:pickle_referee_api/src/model/group_generation_command.dart';
+import 'package:pickle_referee_api/src/model/group_generation_preview.dart';
+import 'package:pickle_referee_api/src/model/group_generation_preview_command.dart';
+import 'package:pickle_referee_api/src/model/group_membership_command.dart';
+import 'package:pickle_referee_api/src/model/group_order_apply_command.dart';
+import 'package:pickle_referee_api/src/model/group_order_preview.dart';
+import 'package:pickle_referee_api/src/model/group_order_search_command.dart';
+import 'package:pickle_referee_api/src/model/group_pair_view.dart';
+import 'package:pickle_referee_api/src/model/group_rank_payload.dart';
+import 'package:pickle_referee_api/src/model/group_rank_source.dart';
+import 'package:pickle_referee_api/src/model/group_result_source.dart';
+import 'package:pickle_referee_api/src/model/group_standing_row.dart';
+import 'package:pickle_referee_api/src/model/group_standings_view.dart';
+import 'package:pickle_referee_api/src/model/group_view.dart';
 import 'package:pickle_referee_api/src/model/http_validation_error.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
 import 'package:pickle_referee_api/src/model/journal_change.dart';
@@ -58,9 +89,12 @@ import 'package:pickle_referee_api/src/model/location_inner.dart';
 import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
+import 'package:pickle_referee_api/src/model/loser_source.dart';
 import 'package:pickle_referee_api/src/model/match_history.dart';
 import 'package:pickle_referee_api/src/model/match_preparation.dart';
+import 'package:pickle_referee_api/src/model/match_source_payload.dart';
 import 'package:pickle_referee_api/src/model/match_state.dart';
+import 'package:pickle_referee_api/src/model/model_source.dart';
 import 'package:pickle_referee_api/src/model/offline_grant_view.dart';
 import 'package:pickle_referee_api/src/model/offline_package.dart';
 import 'package:pickle_referee_api/src/model/pause_end_candidate.dart';
@@ -69,6 +103,8 @@ import 'package:pickle_referee_api/src/model/player_create.dart';
 import 'package:pickle_referee_api/src/model/player_update.dart';
 import 'package:pickle_referee_api/src/model/player_view.dart';
 import 'package:pickle_referee_api/src/model/policy_details.dart';
+import 'package:pickle_referee_api/src/model/policy_selection_payload.dart';
+import 'package:pickle_referee_api/src/model/policy_selection_source.dart';
 import 'package:pickle_referee_api/src/model/preparation_player.dart';
 import 'package:pickle_referee_api/src/model/presence_command.dart';
 import 'package:pickle_referee_api/src/model/presence_view.dart';
@@ -92,6 +128,9 @@ import 'package:pickle_referee_api/src/model/sequence_details.dart';
 import 'package:pickle_referee_api/src/model/session_view.dart';
 import 'package:pickle_referee_api/src/model/setup_candidate.dart';
 import 'package:pickle_referee_api/src/model/setup_payload.dart';
+import 'package:pickle_referee_api/src/model/standing_decision_command.dart';
+import 'package:pickle_referee_api/src/model/standing_decision_view.dart';
+import 'package:pickle_referee_api/src/model/standing_refresh_command.dart';
 import 'package:pickle_referee_api/src/model/start_candidate.dart';
 import 'package:pickle_referee_api/src/model/submit_candidate.dart';
 import 'package:pickle_referee_api/src/model/submit_payload.dart';
@@ -115,6 +154,7 @@ import 'package:pickle_referee_api/src/model/upload_response.dart';
 import 'package:pickle_referee_api/src/model/validation_details.dart';
 import 'package:pickle_referee_api/src/model/validation_error.dart';
 import 'package:pickle_referee_api/src/model/validation_issue.dart';
+import 'package:pickle_referee_api/src/model/winner_source.dart';
 
 part 'serializers.g.dart';
 
@@ -128,6 +168,20 @@ part 'serializers.g.dart';
   AssignmentTransition,
   AssignmentView,
   AssignmentWarning,
+  BracketCreateCommand,
+  BracketDiagnostic,
+  BracketMatchDraft,
+  BracketMatchView,
+  BracketSlot,
+  BracketSlotView,
+  BracketSourceDependency,
+  BracketStructureCommand,
+  BracketStructurePreview,
+  BracketTemplateCommand,
+  BracketTemplatePreview,
+  BracketView,
+  ByePayload,
+  ByeSource,
   CandidatesInner,
   CheckoutCommand,
   CheckoutPreview,
@@ -144,6 +198,8 @@ part 'serializers.g.dart';
   CourtView,
   DashboardMatch,
   DashboardSnapshot,
+  DirectTeamPayload,
+  DirectTeamSource,
   DivisionCreate,
   DivisionUpdate,
   DivisionView,
@@ -153,6 +209,21 @@ part 'serializers.g.dart';
   ExecutionHead,
   GameScore,
   GameSetup,
+  GroupCreate,
+  GroupGenerationCommand,
+  GroupGenerationPreview,
+  GroupGenerationPreviewCommand,
+  GroupMembershipCommand,
+  GroupOrderApplyCommand,
+  GroupOrderPreview,
+  GroupOrderSearchCommand,
+  GroupPairView,
+  GroupRankPayload,
+  GroupRankSource,
+  GroupResultSource,
+  GroupStandingRow,
+  GroupStandingsView,
+  GroupView,
   HTTPValidationError,
   HealthResponse,
   JournalChange,
@@ -163,9 +234,12 @@ part 'serializers.g.dart';
   LoginCommand,
   LoginResponse,
   LogoutResponse,
+  LoserSource,
   MatchHistory,
   MatchPreparation,
+  MatchSourcePayload,
   MatchState,
+  ModelSource,
   OfflineGrantView,
   OfflinePackage,
   PauseEndCandidate,
@@ -174,6 +248,8 @@ part 'serializers.g.dart';
   PlayerUpdate,
   PlayerView,
   PolicyDetails,
+  PolicySelectionPayload,
+  PolicySelectionSource,
   PreparationPlayer,
   PresenceCommand,
   PresenceView,
@@ -197,6 +273,9 @@ part 'serializers.g.dart';
   SessionView,
   SetupCandidate,
   SetupPayload,
+  StandingDecisionCommand,
+  StandingDecisionView,
+  StandingRefreshCommand,
   StartCandidate,
   SubmitCandidate,
   SubmitPayload,
@@ -220,6 +299,7 @@ part 'serializers.g.dart';
   ValidationDetails,
   ValidationError,
   ValidationIssue,
+  WinnerSource,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
@@ -227,12 +307,24 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(StandingDecisionView)]),
+        () => ListBuilder<StandingDecisionView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PreparationPlayer)]),
         () => ListBuilder<PreparationPlayer>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketDiagnostic)]),
+        () => ListBuilder<BracketDiagnostic>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentWarning)]),
         () => ListBuilder<AssignmentWarning>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupStandingRow)]),
+        () => ListBuilder<GroupStandingRow>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuleProfileView)]),
@@ -279,8 +371,24 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<AssignmentView>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupPairView)]),
+        () => ListBuilder<GroupPairView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketSourceDependency)]),
+        () => ListBuilder<BracketSourceDependency>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TournamentView)]),
         () => ListBuilder<TournamentView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketMatchView)]),
+        () => ListBuilder<BracketMatchView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketView)]),
+        () => ListBuilder<BracketView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DivisionView)]),
@@ -311,6 +419,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ScopeGrant>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupView)]),
+        () => ListBuilder<GroupView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TeamView)]),
         () => ListBuilder<TeamView>(),
       )
@@ -327,12 +439,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ValidationError>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketMatchDraft)]),
+        () => ListBuilder<BracketMatchDraft>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CandidatesInner)]),
         () => ListBuilder<CandidatesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
         () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupResultSource)]),
+        () => ListBuilder<GroupResultSource>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ConfigVersionView)]),

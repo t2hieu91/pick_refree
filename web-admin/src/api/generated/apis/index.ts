@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './AuthApi.js';
+export * from './CompetitionsApi.js';
 export * from './MatchesApi.js';
 export * from './RealtimeApi.js';
 export * from './RefereesApi.js';

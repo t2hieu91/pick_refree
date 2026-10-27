@@ -6,7 +6,7 @@
     "sha256": "e808886df8c598a36dbb4be115ca6961fdc9db3a27efde1cf5038d32c655d08a"
   },
   "authority_ref": "docs/decisions/AUTH-20261022-P0-01.md",
-  "source_status_rules": "Current decisions: OPEN-10 stack; OPEN-02/03 latest human first-to selected cap11/15/21, win_by1, superseding prior win-by2/no-cap. Other OPEN unresolved; original source text and prior decision remain historical.",
+  "source_status_rules": "Current decisions: OPEN-10 stack; OPEN-02/03 latest human first-to selected cap11/15/21, win_by1, superseding prior win-by2/no-cap. Other OPEN unresolved; original source text and prior decision remain historical. T39 wins-descending with reasoned audited Admin tie decisions approved2026-10-27;remaining OPEN05 parts unchanged. M6 initial4team crossSF/final and same-group warning with Admin reason approved;other template/selection policies unchanged.",
   "clarifications": [
     "OPEN-15 includes physical end change, timeout, game/match end and official result Undo boundaries",
     "OPEN-04/15 stay open despite manual correction requirement",
@@ -326,6 +326,45 @@
         "automatic_resource_release": false
       },
       "remaining_open": "Forced handover/correction/intervention authority remains OPEN16/OPEN15"
+    },
+    {
+      "decision_id": "T39-WINS-ADMIN-TIES-20261027",
+      "status": "APPROVED",
+      "source": "Direct human reply 2026-10-27 in current task",
+      "approved_at_utc": "2026-10-27T06:37:22.197757+00:00",
+      "approved_value": {
+        "version": "WINS_DESC_ADMIN_TIES_V1",
+        "criteria": [
+          "MATCH_WINS_DESC"
+        ],
+        "ties": "ADMIN_DECISION_WITH_REASON_AND_AUDIT",
+        "approved_at_utc": "2026-10-27T06:37:22.197757+00:00",
+        "authority": "Direct human reply: Xep theo so tran thang;bang so tran thang thi Admin quyet dinh co ly do va audit",
+        "remaining_open": "Qualification count/templates/Lucky Loser/BYE/OPEN06 unchanged"
+      },
+      "remaining_open": "OPEN05 qualification count/Lucky Loser/playoff/BYE/template and OPEN06/14 unchanged"
+    },
+    {
+      "decision_id": "M6-FOUR-TEAM-CROSS-SF-SOFT-GROUP-20261027",
+      "status": "APPROVED",
+      "source": "Direct human reply in current task",
+      "approved_value": {
+        "template_version": "TWO_GROUPS_TOP2_CROSS_SF_FINAL_V1",
+        "groups": 2,
+        "qualifiers_per_group": 2,
+        "semifinals": [
+          "A1 vs B2",
+          "B1 vs A2"
+        ],
+        "final": "Winner SF1 vs Winner SF2",
+        "bye": false,
+        "lucky_loser": false,
+        "playoff": false,
+        "same_group_before_final": "WARNING_WITH_ADMIN_REASON",
+        "approved_at_utc": "2026-10-27T07:26:19.266247+00:00",
+        "authority": "Direct human reply:approve4team template;same group warning Admin may continue with reason"
+      },
+      "remaining_open": "Other bracket sizes/templates/BYE/LuckyLoser/playoff and scheduling duration/rest remain unapproved"
     }
   ]
 }

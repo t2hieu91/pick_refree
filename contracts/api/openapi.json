@@ -502,6 +502,836 @@
         "title": "AssignmentWarning",
         "type": "object"
       },
+      "BracketCreateCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_group_a_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Group A Revision",
+            "type": "integer"
+          },
+          "expected_group_b_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Group B Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "group_a_id": {
+            "format": "uuid4",
+            "title": "Group A Id",
+            "type": "string"
+          },
+          "group_b_id": {
+            "format": "uuid4",
+            "title": "Group B Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "template_version": {
+            "const": "TWO_GROUPS_TOP2_CROSS_SF_FINAL_V1",
+            "title": "Template Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "bracket_id",
+          "template_version",
+          "group_a_id",
+          "group_b_id",
+          "expected_group_a_revision",
+          "expected_group_b_revision",
+          "source_fingerprint"
+        ],
+        "title": "BracketCreateCommand",
+        "type": "object"
+      },
+      "BracketDiagnostic": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "match_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Id"
+          },
+          "severity": {
+            "enum": [
+              "ERROR",
+              "WARNING",
+              "UNRESOLVED"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "slot_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Id"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "match_id",
+          "slot_id"
+        ],
+        "title": "BracketDiagnostic",
+        "type": "object"
+      },
+      "BracketMatchDraft": {
+        "additionalProperties": false,
+        "properties": {
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "round_key": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Round Key",
+            "type": "string"
+          },
+          "slot_a": {
+            "$ref": "#/components/schemas/BracketSlot"
+          },
+          "slot_b": {
+            "$ref": "#/components/schemas/BracketSlot"
+          }
+        },
+        "required": [
+          "match_id",
+          "round_key",
+          "slot_a",
+          "slot_b"
+        ],
+        "title": "BracketMatchDraft",
+        "type": "object"
+      },
+      "BracketMatchView": {
+        "additionalProperties": false,
+        "properties": {
+          "lifecycle": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "FINISHED"
+            ],
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Match Revision",
+            "type": "integer"
+          },
+          "round_key": {
+            "title": "Round Key",
+            "type": "string"
+          },
+          "slot_a": {
+            "$ref": "#/components/schemas/BracketSlotView"
+          },
+          "slot_b": {
+            "$ref": "#/components/schemas/BracketSlotView"
+          }
+        },
+        "required": [
+          "match_id",
+          "round_key",
+          "lifecycle",
+          "match_revision",
+          "slot_a",
+          "slot_b"
+        ],
+        "title": "BracketMatchView",
+        "type": "object"
+      },
+      "BracketResolveCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "source_fingerprint"
+        ],
+        "title": "BracketResolveCommand",
+        "type": "object"
+      },
+      "BracketSlot": {
+        "additionalProperties": false,
+        "properties": {
+          "slot_id": {
+            "format": "uuid4",
+            "title": "Slot Id",
+            "type": "string"
+          },
+          "source": {
+            "discriminator": {
+              "mapping": {
+                "BYE": "#/components/schemas/ByeSource",
+                "DIRECT_TEAM": "#/components/schemas/DirectTeamSource",
+                "GROUP_RANK": "#/components/schemas/GroupRankSource",
+                "LOSER_OF_MATCH": "#/components/schemas/LoserSource",
+                "POLICY_SELECTION": "#/components/schemas/PolicySelectionSource",
+                "WINNER_OF_MATCH": "#/components/schemas/WinnerSource"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectTeamSource"
+              },
+              {
+                "$ref": "#/components/schemas/GroupRankSource"
+              },
+              {
+                "$ref": "#/components/schemas/WinnerSource"
+              },
+              {
+                "$ref": "#/components/schemas/LoserSource"
+              },
+              {
+                "$ref": "#/components/schemas/ByeSource"
+              },
+              {
+                "$ref": "#/components/schemas/PolicySelectionSource"
+              }
+            ],
+            "title": "Source"
+          }
+        },
+        "required": [
+          "slot_id",
+          "source"
+        ],
+        "title": "BracketSlot",
+        "type": "object"
+      },
+      "BracketSlotView": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_team_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Team Id"
+          },
+          "effective_team_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Team Id"
+          },
+          "observed_source_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Source Fingerprint"
+          },
+          "resolution_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Reason"
+          },
+          "resolution_revision": {
+            "default": 0,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Resolution Revision",
+            "type": "integer"
+          },
+          "resolution_state": {
+            "default": "UNRESOLVED",
+            "enum": [
+              "UNRESOLVED",
+              "CURRENT",
+              "NEEDS_REVIEW",
+              "BLOCKED"
+            ],
+            "title": "Resolution State",
+            "type": "string"
+          },
+          "resolved_source_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Source Fingerprint"
+          },
+          "slot_id": {
+            "format": "uuid4",
+            "title": "Slot Id",
+            "type": "string"
+          },
+          "source": {
+            "discriminator": {
+              "mapping": {
+                "BYE": "#/components/schemas/ByeSource",
+                "DIRECT_TEAM": "#/components/schemas/DirectTeamSource",
+                "GROUP_RANK": "#/components/schemas/GroupRankSource",
+                "LOSER_OF_MATCH": "#/components/schemas/LoserSource",
+                "POLICY_SELECTION": "#/components/schemas/PolicySelectionSource",
+                "WINNER_OF_MATCH": "#/components/schemas/WinnerSource"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectTeamSource"
+              },
+              {
+                "$ref": "#/components/schemas/GroupRankSource"
+              },
+              {
+                "$ref": "#/components/schemas/WinnerSource"
+              },
+              {
+                "$ref": "#/components/schemas/LoserSource"
+              },
+              {
+                "$ref": "#/components/schemas/ByeSource"
+              },
+              {
+                "$ref": "#/components/schemas/PolicySelectionSource"
+              }
+            ],
+            "title": "Source"
+          },
+          "source_dependencies": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "title": "Source Dependencies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "slot_id",
+          "source"
+        ],
+        "title": "BracketSlotView",
+        "type": "object"
+      },
+      "BracketSourceDependency": {
+        "additionalProperties": false,
+        "properties": {
+          "entity_id": {
+            "format": "uuid4",
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "entity_type": {
+            "enum": [
+              "TEAM_REGISTRATION",
+              "GROUP_STANDING",
+              "MATCH_RESULT",
+              "STANDING_DECISION"
+            ],
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "entity_type",
+          "entity_id",
+          "revision"
+        ],
+        "title": "BracketSourceDependency",
+        "type": "object"
+      },
+      "BracketStructureCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/BracketMatchDraft"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Matches",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "template_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Version"
+          }
+        },
+        "required": [
+          "name",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "bracket_id",
+          "template_version",
+          "matches"
+        ],
+        "title": "BracketStructureCommand",
+        "type": "object"
+      },
+      "BracketStructurePreview": {
+        "additionalProperties": false,
+        "properties": {
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/BracketDiagnostic"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "persisted": {
+            "const": false,
+            "default": false,
+            "title": "Persisted",
+            "type": "boolean"
+          },
+          "publication_status": {
+            "const": "POLICY_NOT_CONFIGURED",
+            "default": "POLICY_NOT_CONFIGURED",
+            "title": "Publication Status",
+            "type": "string"
+          },
+          "structural_status": {
+            "enum": [
+              "VALID",
+              "INVALID"
+            ],
+            "title": "Structural Status",
+            "type": "string"
+          },
+          "topological_order": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Topological Order",
+            "type": "array"
+          }
+        },
+        "required": [
+          "bracket_id",
+          "structural_status",
+          "topological_order",
+          "diagnostics"
+        ],
+        "title": "BracketStructurePreview",
+        "type": "object"
+      },
+      "BracketTemplateCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_group_a_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Group A Revision",
+            "type": "integer"
+          },
+          "expected_group_b_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Group B Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "group_a_id": {
+            "format": "uuid4",
+            "title": "Group A Id",
+            "type": "string"
+          },
+          "group_b_id": {
+            "format": "uuid4",
+            "title": "Group B Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "template_version": {
+            "const": "TWO_GROUPS_TOP2_CROSS_SF_FINAL_V1",
+            "title": "Template Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "bracket_id",
+          "template_version",
+          "group_a_id",
+          "group_b_id",
+          "expected_group_a_revision",
+          "expected_group_b_revision"
+        ],
+        "title": "BracketTemplateCommand",
+        "type": "object"
+      },
+      "BracketTemplatePreview": {
+        "additionalProperties": false,
+        "properties": {
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/BracketDiagnostic"
+            },
+            "title": "Diagnostics",
+            "type": "array"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/BracketMatchDraft"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "source_fingerprint": {
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "template_version": {
+            "title": "Template Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bracket_id",
+          "source_fingerprint",
+          "template_version",
+          "matches",
+          "diagnostics"
+        ],
+        "title": "BracketTemplatePreview",
+        "type": "object"
+      },
+      "BracketView": {
+        "additionalProperties": false,
+        "properties": {
+          "division_id": {
+            "format": "uuid4",
+            "title": "Division Id",
+            "type": "string"
+          },
+          "group_a_id": {
+            "format": "uuid4",
+            "title": "Group A Id",
+            "type": "string"
+          },
+          "group_b_id": {
+            "format": "uuid4",
+            "title": "Group B Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/BracketMatchView"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "resolution_revision": {
+            "default": 0,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Resolution Revision",
+            "type": "integer"
+          },
+          "row_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Row Revision",
+            "type": "integer"
+          },
+          "source_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Fingerprint"
+          },
+          "template_version": {
+            "title": "Template Version",
+            "type": "string"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tournament_id",
+          "division_id",
+          "name",
+          "row_revision",
+          "template_version",
+          "group_a_id",
+          "group_b_id",
+          "matches"
+        ],
+        "title": "BracketView",
+        "type": "object"
+      },
+      "ByePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation_ref": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Allocation Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "allocation_ref"
+        ],
+        "title": "ByePayload",
+        "type": "object"
+      },
+      "ByeSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/ByePayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "BYE",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "ByeSource",
+        "type": "object"
+      },
       "CheckoutCommand": {
         "additionalProperties": false,
         "properties": {
@@ -1484,6 +2314,63 @@
         "title": "DashboardSnapshot",
         "type": "object"
       },
+      "DirectTeamPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "team_id": {
+            "format": "uuid4",
+            "title": "Team Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "team_id"
+        ],
+        "title": "DirectTeamPayload",
+        "type": "object"
+      },
+      "DirectTeamSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/DirectTeamPayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "DIRECT_TEAM",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "DirectTeamSource",
+        "type": "object"
+      },
       "DivisionCreate": {
         "additionalProperties": false,
         "properties": {
@@ -1933,6 +2820,1015 @@
         "title": "GameSetup",
         "type": "object"
       },
+      "GroupCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation_mode": {
+            "enum": [
+              "MANUAL",
+              "RANDOM"
+            ],
+            "title": "Allocation Mode",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "group_id": {
+            "format": "uuid4",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "member_count": {
+            "maximum": 128.0,
+            "minimum": 0.0,
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "maximum": 2147483647.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "team_ids",
+          "allocation_mode",
+          "member_count",
+          "seed",
+          "group_id"
+        ],
+        "title": "GroupCreate",
+        "type": "object"
+      },
+      "GroupGenerationCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Generation Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_generation_revision",
+          "source_fingerprint"
+        ],
+        "title": "GroupGenerationCommand",
+        "type": "object"
+      },
+      "GroupGenerationPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Generation Revision",
+            "type": "integer"
+          },
+          "group_id": {
+            "format": "uuid4",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "group_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Group Revision",
+            "type": "integer"
+          },
+          "locked_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Locked Match Ids",
+            "type": "array"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/GroupPairView"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "source_fingerprint": {
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "group_id",
+          "group_revision",
+          "generation_revision",
+          "source_fingerprint",
+          "team_ids",
+          "pairs",
+          "locked_match_ids"
+        ],
+        "title": "GroupGenerationPreview",
+        "type": "object"
+      },
+      "GroupGenerationPreviewCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Generation Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_generation_revision"
+        ],
+        "title": "GroupGenerationPreviewCommand",
+        "type": "object"
+      },
+      "GroupMembershipCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "allocation_mode": {
+            "enum": [
+              "MANUAL",
+              "RANDOM"
+            ],
+            "title": "Allocation Mode",
+            "type": "string"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "member_count": {
+            "maximum": 128.0,
+            "minimum": 0.0,
+            "title": "Member Count",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "maximum": 2147483647.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "team_ids",
+          "allocation_mode",
+          "member_count",
+          "seed"
+        ],
+        "title": "GroupMembershipCommand",
+        "type": "object"
+      },
+      "GroupOrderApplyCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Generation Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "ordered_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "maxItems": 8128,
+            "title": "Ordered Match Ids",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "search_budget": {
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Search Budget",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_generation_revision",
+          "seed",
+          "search_budget",
+          "source_fingerprint",
+          "ordered_match_ids"
+        ],
+        "title": "GroupOrderApplyCommand",
+        "type": "object"
+      },
+      "GroupOrderPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "exhausted_states": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Exhausted States",
+            "type": "integer"
+          },
+          "generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Generation Revision",
+            "type": "integer"
+          },
+          "group_id": {
+            "format": "uuid4",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "group_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Group Revision",
+            "type": "integer"
+          },
+          "locked_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Locked Match Ids",
+            "type": "array"
+          },
+          "ordered_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Ordered Match Ids",
+            "type": "array"
+          },
+          "search_budget": {
+            "title": "Search Budget",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "source_fingerprint": {
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "FOUND",
+              "PROVEN_UNSAT",
+              "SEARCH_LIMIT"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_id",
+          "group_revision",
+          "generation_revision",
+          "source_fingerprint",
+          "status",
+          "ordered_match_ids",
+          "steps",
+          "exhausted_states",
+          "seed",
+          "search_budget",
+          "locked_match_ids"
+        ],
+        "title": "GroupOrderPreview",
+        "type": "object"
+      },
+      "GroupOrderSearchCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Generation Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "search_budget": {
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Search Budget",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_generation_revision",
+          "seed",
+          "search_budget"
+        ],
+        "title": "GroupOrderSearchCommand",
+        "type": "object"
+      },
+      "GroupPairView": {
+        "additionalProperties": false,
+        "properties": {
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "team_a_id": {
+            "format": "uuid4",
+            "title": "Team A Id",
+            "type": "string"
+          },
+          "team_b_id": {
+            "format": "uuid4",
+            "title": "Team B Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "match_id",
+          "team_a_id",
+          "team_b_id"
+        ],
+        "title": "GroupPairView",
+        "type": "object"
+      },
+      "GroupRankPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "group_id": {
+            "format": "uuid4",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "rank": {
+            "maximum": 128.0,
+            "minimum": 1.0,
+            "title": "Rank",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_id",
+          "rank"
+        ],
+        "title": "GroupRankPayload",
+        "type": "object"
+      },
+      "GroupRankSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/GroupRankPayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "GROUP_RANK",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "GroupRankSource",
+        "type": "object"
+      },
+      "GroupResultSource": {
+        "additionalProperties": false,
+        "properties": {
+          "current_result_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Result Id"
+          },
+          "current_result_version": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Result Version"
+          },
+          "latest_result_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Result Id"
+          },
+          "latest_result_version": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Result Version"
+          },
+          "latest_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Status"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "match_id",
+          "current_result_id",
+          "current_result_version",
+          "latest_result_id",
+          "latest_result_version",
+          "latest_status"
+        ],
+        "title": "GroupResultSource",
+        "type": "object"
+      },
+      "GroupStandingRow": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_matches": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Confirmed Matches",
+            "type": "integer"
+          },
+          "losses": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Losses",
+            "type": "integer"
+          },
+          "points_against": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Points Against",
+            "type": "integer"
+          },
+          "points_for": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Points For",
+            "type": "integer"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "rank_range_end": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Range End"
+          },
+          "rank_range_start": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Range Start"
+          },
+          "team_id": {
+            "format": "uuid4",
+            "title": "Team Id",
+            "type": "string"
+          },
+          "tie_group_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tie Group Id"
+          },
+          "wins": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "team_id",
+          "confirmed_matches",
+          "wins",
+          "losses",
+          "points_for",
+          "points_against"
+        ],
+        "title": "GroupStandingRow",
+        "type": "object"
+      },
+      "GroupStandingsView": {
+        "additionalProperties": false,
+        "properties": {
+          "completeness": {
+            "enum": [
+              "INCOMPLETE",
+              "COMPLETE"
+            ],
+            "title": "Completeness",
+            "type": "string"
+          },
+          "confirmed_matches": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Confirmed Matches",
+            "type": "integer"
+          },
+          "expected_matches": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Matches",
+            "type": "integer"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "group_id": {
+            "format": "uuid4",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "group_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Group Revision",
+            "type": "integer"
+          },
+          "manual_decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StandingDecisionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "qualification_ready": {
+            "default": false,
+            "title": "Qualification Ready",
+            "type": "boolean"
+          },
+          "rank_status": {
+            "default": "POLICY_NOT_CONFIGURED",
+            "enum": [
+              "POLICY_NOT_CONFIGURED",
+              "INCOMPLETE",
+              "TIE_UNRESOLVED",
+              "CURRENT",
+              "NEEDS_REVIEW"
+            ],
+            "title": "Rank Status",
+            "type": "string"
+          },
+          "result_sources": {
+            "items": {
+              "$ref": "#/components/schemas/GroupResultSource"
+            },
+            "title": "Result Sources",
+            "type": "array"
+          },
+          "review_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Review Match Ids",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/GroupStandingRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "source_fingerprint": {
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "standing_revision": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standing Revision"
+          },
+          "stored_standing_revision": {
+            "default": 0,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Stored Standing Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_id",
+          "group_revision",
+          "generation_id",
+          "source_fingerprint",
+          "completeness",
+          "expected_matches",
+          "confirmed_matches",
+          "review_match_ids",
+          "result_sources",
+          "rows"
+        ],
+        "title": "GroupStandingsView",
+        "type": "object"
+      },
+      "GroupView": {
+        "additionalProperties": false,
+        "properties": {
+          "current_generation_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Generation Id"
+          },
+          "division_id": {
+            "format": "uuid4",
+            "title": "Division Id",
+            "type": "string"
+          },
+          "generation_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Generation Revision",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ordered_match_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Ordered Match Ids",
+            "type": "array"
+          },
+          "ordering_revision": {
+            "default": 0,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Ordering Revision",
+            "type": "integer"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/GroupPairView"
+            },
+            "title": "Pairs",
+            "type": "array"
+          },
+          "row_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Row Revision",
+            "type": "integer"
+          },
+          "team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Team Ids",
+            "type": "array"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tournament_id",
+          "division_id",
+          "name",
+          "row_revision",
+          "generation_revision",
+          "current_generation_id",
+          "team_ids",
+          "pairs"
+        ],
+        "title": "GroupView",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2217,6 +4113,48 @@
         "title": "LogoutResponse",
         "type": "object"
       },
+      "LoserSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/MatchSourcePayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "LOSER_OF_MATCH",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "LoserSource",
+        "type": "object"
+      },
       "MatchHistory": {
         "additionalProperties": false,
         "properties": {
@@ -2428,6 +4366,21 @@
           "ruleset_version"
         ],
         "title": "MatchPreparation",
+        "type": "object"
+      },
+      "MatchSourcePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "source_match_id": {
+            "format": "uuid4",
+            "title": "Source Match Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_match_id"
+        ],
+        "title": "MatchSourcePayload",
         "type": "object"
       },
       "MatchState": {
@@ -3166,6 +5119,74 @@
           "decision_ids"
         ],
         "title": "PolicyDetails",
+        "type": "object"
+      },
+      "PolicySelectionPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "input_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "maxItems": 128,
+            "title": "Input Ids",
+            "type": "array"
+          },
+          "policy_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Policy Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_id",
+          "input_ids"
+        ],
+        "title": "PolicySelectionPayload",
+        "type": "object"
+      },
+      "PolicySelectionSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/PolicySelectionPayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "POLICY_SELECTION",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "PolicySelectionSource",
         "type": "object"
       },
       "PreparationPlayer": {
@@ -4174,6 +6195,183 @@
           "setup"
         ],
         "title": "SetupPayload",
+        "type": "object"
+      },
+      "StandingDecisionCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_decision_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Decision Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "expected_standing_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Standing Revision",
+            "type": "integer"
+          },
+          "ordered_team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Ordered Team Ids",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_standing_revision",
+          "source_fingerprint",
+          "expected_decision_revision",
+          "ordered_team_ids"
+        ],
+        "title": "StandingDecisionCommand",
+        "type": "object"
+      },
+      "StandingDecisionView": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "decision_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Decision Revision",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "ordered_team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Ordered Team Ids",
+            "type": "array"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "source_standing_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Source Standing Revision",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "CURRENT",
+              "NEEDS_REVIEW",
+              "SUPERSEDED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "decision_revision",
+          "source_standing_revision",
+          "source_fingerprint",
+          "policy_version",
+          "ordered_team_ids",
+          "actor_id",
+          "reason",
+          "recorded_at",
+          "status"
+        ],
+        "title": "StandingDecisionView",
+        "type": "object"
+      },
+      "StandingRefreshCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "expected_standing_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Standing Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_standing_revision",
+          "source_fingerprint"
+        ],
+        "title": "StandingRefreshCommand",
         "type": "object"
       },
       "StartCandidate": {
@@ -5656,6 +7854,48 @@
           "code"
         ],
         "title": "ValidationIssue",
+        "type": "object"
+      },
+      "WinnerSource": {
+        "additionalProperties": false,
+        "properties": {
+          "payload": {
+            "$ref": "#/components/schemas/MatchSourcePayload"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "source_dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "maxItems": 32,
+            "title": "Source Dependencies",
+            "type": "array"
+          },
+          "type": {
+            "const": "WINNER_OF_MATCH",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_version",
+          "source_dependencies",
+          "type",
+          "payload"
+        ],
+        "title": "WinnerSource",
         "type": "object"
       }
     },
@@ -9222,6 +11462,703 @@
         ]
       }
     },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets": {
+      "get": {
+        "operationId": "list_brackets",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid4",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BracketView"
+                  },
+                  "title": "Response List Brackets",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Brackets",
+        "tags": [
+          "competitions"
+        ]
+      },
+      "post": {
+        "operationId": "create_bracket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketCreateCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Bracket",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/structure-preview": {
+      "post": {
+        "operationId": "preview_bracket_structure",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketStructureCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketStructurePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Bracket Preview",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/template-preview": {
+      "post": {
+        "operationId": "preview_bracket_template",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketTemplateCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketTemplatePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview Template",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}": {
+      "get": {
+        "operationId": "get_bracket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "bracket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Bracket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Bracket",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/resolve": {
+      "post": {
+        "operationId": "resolve_bracket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "bracket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Bracket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketResolveCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Resolve",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
     "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/config": {
       "post": {
         "operationId": "apply_division_config",
@@ -9570,6 +12507,1453 @@
         "summary": "Config Versions",
         "tags": [
           "tournaments"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups": {
+      "get": {
+        "operationId": "list_groups",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid4",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GroupView"
+                  },
+                  "title": "Response List Groups",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Groups",
+        "tags": [
+          "competitions"
+        ]
+      },
+      "post": {
+        "operationId": "create_group",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Group",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}": {
+      "get": {
+        "operationId": "get_group",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Group",
+        "tags": [
+          "competitions"
+        ]
+      },
+      "put": {
+        "operationId": "update_group_membership",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupMembershipCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Membership",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generation-preview": {
+      "post": {
+        "operationId": "preview_group_generation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupGenerationPreviewCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupGenerationPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generations": {
+      "post": {
+        "operationId": "apply_group_generation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupGenerationCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Generate",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/order-preview": {
+      "post": {
+        "operationId": "preview_group_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupOrderSearchCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupOrderPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Order Preview",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/orders": {
+      "post": {
+        "operationId": "apply_group_order",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupOrderApplyCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Order Apply",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standing-decisions": {
+      "get": {
+        "operationId": "group_standing_decisions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StandingDecisionView"
+                  },
+                  "title": "Response Group Standing Decisions",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decisions",
+        "tags": [
+          "competitions"
+        ]
+      },
+      "post": {
+        "operationId": "decide_group_standings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandingDecisionCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupStandingsView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decide Standings",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings": {
+      "get": {
+        "operationId": "get_group_standings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupStandingsView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Standings",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings-refresh": {
+      "post": {
+        "operationId": "refresh_group_standings",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandingRefreshCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupStandingsView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Refresh Standings",
+        "tags": [
+          "competitions"
         ]
       }
     },

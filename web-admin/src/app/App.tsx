@@ -5,6 +5,8 @@ import type {SessionView} from '../api/generated/models';
 import {managementClient} from '../api/adapters/management';
 import {Management} from '../features/management/Management';
 import {Dashboard} from '../features/dashboard/Dashboard';
+import {Groups} from '../features/competitions/Groups';
+import {Brackets} from '../features/competitions/Brackets';
 import {Problem} from '../features/management/Forms';
 import {LanguageSelector} from '../i18n/LanguageSelector';
 
@@ -16,7 +18,7 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
-  const [workspace, setWorkspace] = useState<'management'|'dashboard'>('management');
+  const [workspace, setWorkspace] = useState<'management'|'dashboard'|'groups'|'brackets'>('management');
   const sessionRef = useRef(session);
   sessionRef.current = session;
   const api = useMemo(() => managementClient(session, () => {
@@ -73,7 +75,9 @@ export function App() {
       </main> : <><nav className="tabs management">
         <button aria-pressed={workspace==='management'} onClick={()=>setWorkspace('management')}>{t('dashboard.management')}</button>
         <button aria-pressed={workspace==='dashboard'} onClick={()=>setWorkspace('dashboard')}>{t('dashboard.title')}</button>
-      </nav><Problem error={error} />{workspace==='management'?<Management api={api} session={session} />:<Dashboard api={api} session={session} />}</>}
+        <button aria-pressed={workspace==='groups'} onClick={()=>setWorkspace('groups')}>{t('groups.title')}</button>
+        <button aria-pressed={workspace==='brackets'} onClick={()=>setWorkspace('brackets')}>{t('brackets.title')}</button>
+      </nav><Problem error={error} />{workspace==='management'?<Management api={api} session={session} />:workspace==='dashboard'?<Dashboard api={api} session={session} />:workspace==='groups'?<Groups api={api} session={session} />:<Brackets api={api} session={session} />}</>}
     </div>
   );
 }

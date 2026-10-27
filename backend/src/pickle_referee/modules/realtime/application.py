@@ -51,7 +51,10 @@ class RealtimeService:
                     AND p.recovery_generation=(SELECT recovery_generation FROM server_state WHERE singleton=1)
                     AND EXISTS(SELECT 1 FROM writer_ownership w WHERE w.match_id=m.id AND w.state='OWNED'
                         AND w.actor_id=p.actor_id AND w.device_id=p.device_id AND w.writer_epoch=p.writer_epoch)
-                WHERE m.tournament_id=:t ORDER BY m.id'''),{'t':scope}).mappings().all()
+                WHERE m.tournament_id=:t AND NOT EXISTS(SELECT 1 FROM group_pairs gp
+                    JOIN competition_groups cg ON cg.id=gp.group_id WHERE gp.match_id=m.id
+                    AND gp.generation_id IS DISTINCT FROM cg.current_generation_id)
+                ORDER BY m.id'''),{'t':scope}).mappings().all()
             matches=[]
             for row in rows:
                 state=(row['snapshot'] or {}).get('full_state') or {}

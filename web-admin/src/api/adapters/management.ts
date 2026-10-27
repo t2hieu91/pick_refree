@@ -1,4 +1,4 @@
-import {AuthApi, RegistrationsApi, TournamentsApi} from '../generated/apis';
+import {AuthApi, CompetitionsApi, RegistrationsApi, TournamentsApi} from '../generated/apis';
 import {Configuration} from '../generated/runtime';
 import type {SessionView} from '../generated/models';
 
@@ -27,7 +27,7 @@ export function managementClient(session: SessionView | null, onExpired: () => v
     },
   });
   return {auth: new AuthApi(configuration), tournaments: new TournamentsApi(configuration),
-    registrations: new RegistrationsApi(configuration)};
+    registrations: new RegistrationsApi(configuration), competitions: new CompetitionsApi(configuration)};
 }
 export type ManagementClient = ReturnType<typeof managementClient>;
 

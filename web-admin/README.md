@@ -1,5 +1,13 @@
 # Web Admin and Dashboard
 
+M6/T-52 preview: **Nhánh đấu** mở ví dụ nguồn động có nhãn dữ liệu mẫu. Chọn vị trí và loại nguồn để xem giới hạn; chưa lưu nhánh, resolve đội hoặc tạo trận thật. UNKNOWN không trở thành BYE; Lucky Loser/BYE và mẫu nhánh vẫn chờ quyết định riêng. T-40 mới có validator cấu trúc đọc nguồn theo scope; chưa nối preview mẫu với API hoặc nghiệm thu toàn T-40/T-52.
+
+M6/T-51: đăng nhập Admin → **Bảng đấu** → chọn giải/nội dung → tạo hoặc chọn bảng → chọn đội thủ công/bốc ngẫu nhiên có mã → xem trước và lưu toàn bộ cặp → tìm và lưu thứ tự tránh đánh liên tiếp. Tải lại lấy dữ liệu server. Trận đã phân công/checkout/bắt đầu chặn thay thế generation/thứ tự; generation cũ vẫn giữ lịch sử. FOUND, PROVEN_UNSAT và SEARCH_LIMIT được hiển thị riêng; thứ tự chưa là lịch theo giờ/sân.
+
+Chính sách đã duyệt: số trận thắng giảm dần; cùng số trận thắng thì Admin quyết định với lý do và audit. Chỉ đếm kết quả CONFIRMED hiện hành không cần review; chưa đủ kết quả thì chưa chốt hạng. Ở **Xếp hạng**, **Cập nhật phiên bản xếp hạng** lưu nguồn hiện hành; sau đó mở **Quyết định thứ hạng đồng hạng**, chọn mỗi đội một lần trong cùng nhóm số thắng và ghi lý do. Lịch sử giữ người thực hiện, lý do, thời gian theo múi giờ giải và phiên bản nguồn. Nguồn đổi thì quyết định cũ **Cần xem xét lại**; cập nhật phiên bản rồi **Xem xét và quyết định lại**, không tự áp lại quyết định cũ. Web lấy GET hiện hành sau ghi/retry, không dùng receipt cũ làm nguồn mới. Chưa tự chọn số suất đi tiếp, Lucky Loser, BYE hoặc mẫu nhánh; các phần đó của OPEN-05/06 vẫn giữ nguyên.
+
+Nút **Xem dữ liệu mẫu** mở preview riêng: chọn 5 đội cho 10 cặp; thay membership hủy preview cũ. Mẫu chỉ nằm trong bộ nhớ và tải lại sẽ đặt lại, không ghi giải thật. Fixture tích hợp M6 nằm trong database riêng `pick_refree_test_m6`; bảng `M6 three teams` có nguồn kết quả giả chuyên biệt để kiểm thống kê, không phải bằng chứng đã hoàn tất luồng duyệt kết quả M7.
+
 T-50/M1 nối đăng nhập và quản lý giải/nội dung/VĐV/đội/sân với API thật. Mở `/` → đăng nhập Admin → chọn giải → Nội dung & đội / Vận động viên / Sân. Có tạo/sửa/lưu trữ, chuyển trạng thái giải, preview/apply cấu hình và đội hình, lịch sử cấu hình, cảnh báo trùng và lỗi revision. Dữ liệu được lưu trên PostgreSQL của backend, không phải dữ liệu mẫu trong Web.
 
 M4 Dashboard: đăng nhập Admin toàn giải → **Dashboard điều hành** → chọn giải,lọc nội dung/sân/trọng tài/trạng thái → **Chi tiết trận** để đọc lịch sử accepted. Mặc định dùng dữ liệu server; nút **Xem dữ liệu mẫu** mở preview có nhãn riêng. Hoàn thành chấm khác kết quả chính thức; nguồn Mobile UNKNOWN/RECENT/STALE tách khỏi kết nối Web. Heartbeat dev cần cấu hình Backend/Mobile trong README tương ứng.

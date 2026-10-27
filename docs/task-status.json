@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 282,
-  "updated_at_utc": "2026-10-26T12:32:15.806018+00:00",
+  "state_revision": 310,
+  "updated_at_utc": "2026-10-27T07:51:17.047593+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,11 +16,11 @@
     }
   },
   "run_control": {
-    "autorun_authorized": false,
+    "autorun_authorized": true,
     "authorized_scope": [
-      "M4 only:T34preview→T33→T34integration→T35;approved minimal wsproto dependency and Mobile/Backend presence5s/15s dev;no unit tests/other milestones"
+      "M6 only:T37..44 and T51..53 per approved plan9.0/product milestones;preview then integration in dependency order;preserve OPEN05/06/14;no Unit Tests or other milestone"
     ],
-    "authorization_ref": "User:execute M4 in approved product/dependency order",
+    "authorization_ref": "User approves4team2group crossSF/final and same-group warning+reason;continue M6 only",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -36,15 +36,17 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": null,
-    "next_candidate_task_id": null,
-    "run_id": "M4-DASHBOARD-20261026",
+    "active_task_id": "T-41",
+    "next_candidate_task_id": "T-42",
+    "run_id": "M6-20261027",
     "stop_latch": true,
     "owner_run_id": null,
-    "pending_questions": [],
-    "stop_reason": "M4 complete:T33/T34/T35 VERIFIED;do not start another milestone",
-    "run_state": "STOPPED_SCOPE_COMPLETE",
-    "resume_condition": "New explicit user assignment",
+    "pending_questions": [
+      "User closes mapped generated-file diff/preview/editor apps and confirms files released."
+    ],
+    "stop_reason": "Windows mapped-file lock;Dart generation recovery failed;AGENTS/plan17.3 stop",
+    "run_state": "BLOCKED_DEPENDENCY",
+    "resume_condition": "User confirms mapped-file locks released;resume T41 checks before T42;M6 only. No policy decisions pending for approved template/soft same-group rule.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -2246,7 +2248,7 @@
       }
     },
     "T-36": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "2d1b60438409aa8659f1842d2574aecff0d532f5af6c99086193226798df0938",
       "depends_on": [
@@ -2260,51 +2262,321 @@
         "T-33",
         "T-34",
         "T-35"
-      ]
+      ],
+      "implementation_state": "IN_PROGRESS",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-10-26T12:40:13.700023+00:00",
+      "updated_at_utc": "2026-10-27T06:05:09.730285+00:00",
+      "milestone_phase": "M5_EARLY_TRIAL_USER_ACCEPTED",
+      "approved_scope": [
+        "Early ordinary-match trial on explicit dev fixture/emulator after T28/29/30/33/34/35;not full T36 verification;preserve existing M2/M3 fixture and held resources"
+      ],
+      "allowlist": [
+        "mobile/lib/application/**",
+        "mobile/lib/features/**",
+        "web-admin/src/features/dashboard/**",
+        "backend/src/pickle_referee/modules/matches/**",
+        "backend/src/pickle_referee/modules/sync/**",
+        "backend/src/pickle_referee/modules/realtime/**",
+        "mobile/README.md",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "risk": "HIGH:scoring/offline recovery/ACK convergence;real synthetic integration and immutable history comparison,no Unit Tests",
+      "blockers": [],
+      "last_completed_step": "First offline/cold recovery and reconnect PASS: original5events seq12..16 accepted with IDs/fingerprints/receipts and full-state equality;server4-1/rev13/seq16. Native second offline finish11-1/seq24/8pending and change ends at6-1 observed previously;final sync not verified. Current DB confirms IN_PROGRESS/rev13/seq16,0official results;old M3 FINISHED/rev21/seq27 preserved.",
+      "next_safe_action": "Full T36 acceptance remains M7;M5 early trial accepted by user manual check,do not replay missing final8events.",
+      "dev_fixture": {
+        "database": "pick_refree_test_t28_m2",
+        "tournament_id": "2c174575-252d-4f22-8cb8-6f8ff2450ade",
+        "division_id": "d43fe0c3-8dbe-4a93-ba62-301daf1a45be",
+        "match_id": "5b3b83f4-1242-40e1-80f0-5e3f71309143",
+        "assignment_id": "71930b53-8415-4a38-9d0b-304f34afbc33",
+        "court_id": "dadf7a25-a3ed-41f5-bd65-9e32c612cf18",
+        "referee_id": "be9e2dd9-807b-4fa9-955a-1bfed24ec090",
+        "username": "t36.referee",
+        "device": "emulator-5554/sdk_gphone16k_x86_64",
+        "state": "Server IN_PROGRESS/epoch2/rev13/head16/score4-1;original final offline11-1/seq24 queue unavailable because current emulator app absent;Backend56138 and Web5174 stopped,PG56130 available.",
+        "device_id": "b2d22ac4-f842-4a44-8afb-64fe8dc9b850",
+        "manifest_id": "da502b80-d0d9-472c-8c66-0d9f5c0f9b0f",
+        "grant_id": "a784a41e-c118-4598-a80c-d0f79d22aeaf"
+      },
+      "verification_notes": [
+        "PASS early-phase dependencies T28/29/30/33/34/35;full T26/27/31/32 not started and deferred by approved M5 exception,not silently waived for full T36",
+        "PASS installed emulator5554 and owned Backend56138/Web5174;fixture created through real scoped APIs plus only authorized NOT_STARTED match seed via journal mutation;no accepted events/receipts/permissions fabricated",
+        "PASS real browser Dashboard3matches,filtered San dung thu M5,revision0/headseq0/empty accepted history/sourceUNKNOWN;M3 old11-1 preserved",
+        "No source changes needed yet;reuse M4 build/analyzer evidence,not rerun product builds for fixture-only preparation;no Unit Tests,new helpers,reports,downloads or other milestones",
+        "PASS first5offline event IDs/fingerprints/receipts and whole-state convergence at seq16/rev13 (prior session).",
+        "NOT VERIFIED final8offline events17..24 ACK/Dashboard:current emulator app absent;do not infer from screenshot or fabricate replacement IDs.",
+        "No source changes or Unit Tests;existing M4 builds reused.",
+        "User reports manual M5 check works and explicitly requests next part;M5 early trial accepted by user,not agent-verified final8ACK evidence or full T36/G-VERTICAL closure."
+      ],
+      "ui_control_preference": "User selected manual scrolling instead of ADB UI;use CUA only,do not switch to ADB UI",
+      "early_trial_evidence": {
+        "offline_sqlite": ".tools/tmp/m5-offline.sqlite",
+        "offline_mobile_image": ".tools/tmp/m5-offline-4-1.png",
+        "offline_web_image": ".tools/tmp/m5-web-offline.png",
+        "checks": [
+          "Actual server baseline seq11/2-1 preserved",
+          "5native offline events seq12..16;S1->S2->sideout and points correct",
+          "App PID absent after recent dismissal;closed SQLite integrity ok;5pending retained",
+          "Native cold reopen retains4-1/call4-1-2/serverM5Binh/receiverM5Chi",
+          "Actual Web stays2-1/call1-2-1/rev11/seq11,OFFLINE/sourceSTALE,unofficial",
+          "First5events accepted with original IDs/fingerprints,all receipts and full-state equality;server head16/rev13. Final local11-1 observed but final sync blocked by missing current app/data."
+        ],
+        "finished_offline_mobile_image": ".tools/tmp/m5-finished-offline.png"
+      }
     },
     "T-37": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "d7bb52072233187f3265bb72579169b989899b29d672592ee670138996de6ee9",
       "depends_on": [
         "T-10",
         "T-14",
         "T-15"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-27T06:07:05.743179+00:00",
+      "updated_at_utc": "2026-10-27T06:16:10.151508+00:00",
+      "approved_scope": [
+        "Group membership and deterministic single-round-robin preview/apply;scoped RBAC,expected revision,atomic generation,immutable history,locked-match regeneration guard."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "backend/src/pickle_referee/bootstrap/__init__.py",
+        "backend/migrations/versions/0011_groups.py",
+        "backend/src/pickle_referee/modules/registrations/application.py",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "backend/src/pickle_referee/modules/matches/application.py",
+        "backend/src/pickle_referee/modules/referees/application.py",
+        "backend/src/pickle_referee/modules/realtime/application.py",
+        "backend/src/pickle_referee/modules/tournaments/application.py"
+      ],
+      "blockers": [],
+      "verified_revision": 1,
+      "completed_at_utc": "2026-10-27T06:16:10.151508+00:00",
+      "verification_notes": [
+        "PASS Python syntax/import/OpenAPI;clean PostgreSQL migration and upgrade0010->0011 preserves existing match rows/44accepted events.",
+        "PASS real HTTP manual5teams10unique pairs/even4teams6pairs,stable preview IDs,random seeded draw,atomic apply/replay/stale revision/duplicate/occupied/crossscope/CSRF denials.",
+        "PASS concurrent membership200+409;active assignment blocks membership/regeneration;retired pairs preserved and excluded from unassigned/Dashboard/preparation. Web preparation is Mobile-only403 as existing contract;retired assignment409.",
+        "PASS OpenAPI export/both generated clients;TypeScript/Vite;Dart serializers/analyzer0errors24warnings. No UnitTests.",
+        "Initial integration invocation lacked runtime UTC setting;corrected invocation to use UTC without product change. Later preparation expectation corrected from409 to existing Web403,confirmed."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_m6",
+        "tournament_id": "23b7dd76-0516-43d8-8d70-eef23a3e4c61",
+        "division_id": "1a0c583e-c4c4-450b-a037-778336075d4a",
+        "group_a_id": "95334a82-5580-4607-bb57-144537a168e5",
+        "group_b_id": "63cb5f43-eb6d-4408-881e-73745bf4bd01",
+        "username": "m6.admin"
+      }
     },
     "T-38": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "227e7a9891396c1d005692ed76e5cba397ce8b5b6a3f6d8841eebdd918eb2428",
       "depends_on": [
         "T-37"
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-27T06:16:10.151508+00:00",
+      "updated_at_utc": "2026-10-27T06:23:02.020157+00:00",
+      "approved_scope": [
+        "Deterministic bounded exact adjacency search;distinct FOUND/PROVEN_UNSAT/SEARCH_LIMIT,verify solution before explicit apply;no scheduling promise or OPEN14 policy."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "backend/migrations/versions/0012_group_orders.py",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "verified_revision": 1,
+      "completed_at_utc": "2026-10-27T06:23:02.020157+00:00",
+      "verification_notes": [
+        "PASS realHTTP/PostgreSQL five-team FOUND22steps and independently checked whole permutation/adjacency;three-team exhaustive PROVEN_UNSAT9steps;budget1 SEARCH_LIMIT with no fabricated impossibility.",
+        "PASS deterministic repeat,invalid permutation422,no partial order writes,apply/replay/reload,stale revision409. Iterative search bounded by examined candidates,exhausted states only memoized after complete traversal.",
+        "PASS migration0012 on both isolated DBs;Python/OpenAPI/both client regeneration;TS/Vite and generatedDart serializer/analyzer0errors24warnings. No UnitTests."
       ]
     },
     "T-39": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "e61ed7dbf9cbdadb236c1ac8657aaaa10df065904089a9aaea6913cb306b8962",
       "depends_on": [
         "T-08",
         "T-37"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-27T06:23:02.020157+00:00",
+      "updated_at_utc": "2026-10-27T06:48:49.414246+00:00",
+      "approved_scope": [
+        "Official-result-only provisional statistics with stable source versions;policy absent => rank null/unresolved,no auto advance. Full policy version/manual decision acceptance gated by OPEN05.",
+        "Human approved wins descending;equal wins resolved only by scoped Admin with reason and audit. No approval inferred for qualification count/BYE/templates/OPEN06/14."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "backend/migrations/versions/0013_standings.py",
+        "docs/decisions/ledger.json"
+      ],
+      "blockers": [],
+      "last_completed_step": "WINS_DESC_ADMIN_TIES_V1 official-source projection,immutable standing revisions,source-bound reasoned Admin tie/review decisions,history/CAS/replay/RBAC and source-change NEEDS_REVIEW verified.",
+      "next_safe_action": "Finish T51 ranking/manual decision UI and authenticated walkthrough;later T41 must use current complete materialized standing and approved qualification/template,not historical command receipts.",
+      "verification_notes": [
+        "PASS real PostgreSQL/HTTP:incomplete ranks withheld,3team cyclic wins unresolved with rank range1..3,versioned refresh and equal-win Admin decisions;reason/actor/source revisions retained;exact retry/stale/invalid/CSRF/crossscope/REFEREE guards.",
+        "PASS source changes -> NEEDS_REVIEW,old decision retained,no auto qualification;explicit rebase append history. Different wins2>1>0 ranked correctly;manual reversal422;concurrent decision200+409.",
+        "PASS immutable projection/decision DB guards55000;short padded reason422. Synthetic new ranking source transitions only,not M7 result approval/correction workflow verification.",
+        "PASS migration0013 upgrade preserves oldM5 match rows/44accepted events;Python/OpenAPI export consistent,both generated clients,TS/Vite,Dart serializers/analyze0errors24warnings;real generatedTS HTTP typed ranking/history/refresh/replay. No UnitTests.",
+        "Full OPEN05 not closed:qualification count,playoff/Lucky Loser/BYE/template and OPEN06 remain unapproved. GET computes live facts;explicit refresh materializes a revision;qualification_ready requires current complete projection and resolved/reviewed ranking."
+      ],
+      "ranking_policy_approval": {
+        "version": "WINS_DESC_ADMIN_TIES_V1",
+        "criteria": [
+          "MATCH_WINS_DESC"
+        ],
+        "ties": "ADMIN_DECISION_WITH_REASON_AND_AUDIT",
+        "approved_at_utc": "2026-10-27T06:37:22.197757+00:00",
+        "authority": "Direct human reply: Xep theo so tran thang;bang so tran thang thi Admin quyet dinh co ly do va audit",
+        "remaining_open": "Qualification count/templates/Lucky Loser/BYE/OPEN06 unchanged"
+      },
+      "verified_revision": 1,
+      "completed_at_utc": "2026-10-27T06:48:49.414246+00:00",
+      "ranking_fixture": {
+        "division_id": "ca337b31-5d8d-434a-b99f-ece8c8c4eece",
+        "group_id": "2b1ba812-5bf6-4bfe-9b6c-0b0fa443bea7",
+        "standing_revision": 5,
+        "decision_revision": 3,
+        "sources": "explicitly synthetic projection source fixture,not M7 workflow"
+      }
     },
     "T-40": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "4746b4bca7b443b263ff8032d99e0586bb2405e0336f5f81f12eafceaf9f20bb",
       "depends_on": [
         "T-08",
         "T-37"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "milestone_phase": "M6_BRACKET_INTEGRATION",
+      "started_at_utc": "2026-10-27T07:07:29.094432+00:00",
+      "updated_at_utc": "2026-10-27T07:38:25.384809+00:00",
+      "approved_scope": [
+        "Typed-source structural/DAG validator and scoped preview without generated matches or qualification;await approved template/config before persisted usable bracket.",
+        "User approves TWO_GROUPS_TOP2_CROSS_SF_FINAL_V1 with same-group warning+Admin reason;no BYE/LuckyLoser/playoff."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "backend/migrations/versions/0014_brackets.py",
+        "docs/decisions/ledger.json"
+      ],
+      "blockers": [],
+      "last_completed_step": "Approved template preview/create/list/read persisted3matches6immutable automatic sources;actual human-authenticated UI created bracket8fe42e95-48e1-4677-8b68-51d10d700dfc,all teams unresolved,no grants/manifests;scope/DAG checks retained.",
+      "next_safe_action": "T41 resolve from fresh complete official standings/results only;keep protected targets/provenance,then T42 overrides and T52 integration.",
+      "verification_notes": [
+        "PASS Python/FastAPI typed OpenAPI and generated TS/Dart clients;TS/Vite and Dart serializer/analyzer0errors27warnings.",
+        "PASS actual PostgreSQL scoped source reads:forward-reference topological order,cycles/self-reference,duplicate competing source,cross-division source rejection,explicit BYE policy gate,UNKNOWN source rejected;match count unchanged. Domain integration only,not authenticated transport acceptance.",
+        "PASS running Backend health/new route OpenAPI;unauthenticated request401. Authenticated structural transport not exercised;no fake VERIFIED claim.",
+        "T40 incomplete:approved template/persisted structure/full validation+integration still pending. No UnitTests/downloads/new helper/report files.",
+        "PASS0014 migration after diagnosing SQLAlchemy literalJSON :false parsing;confirmed failed attempt rolled back0013/no newtable,added whitespace in unapplied0014 and retry PASS. Applied earlier migrations untouched.",
+        "PASS actual authenticated Web generatedclient:identical groupA/B rejected422;valid preview explicitly unsaved;atomic create3matches/6slots/revision1;server1audit1receipt1immutableversion,no teams/writer/manifests fabricated. DB source-mutation guard55000.",
+        "PASS oldDB0014 upgrade preserves all match rows/44accepted events;Python/OpenAPI/TS/Vite/generatedDart0errors27warnings;no UnitTests.",
+        "Generic arbitrary structure preview remains unpublished;only approved fixed template has persisted factory. Other sizes/BYE/LuckyLoser/playoff remain gated."
+      ],
+      "bracket_approval": {
+        "template_version": "TWO_GROUPS_TOP2_CROSS_SF_FINAL_V1",
+        "groups": 2,
+        "qualifiers_per_group": 2,
+        "semifinals": [
+          "A1 vs B2",
+          "B1 vs A2"
+        ],
+        "final": "Winner SF1 vs Winner SF2",
+        "bye": false,
+        "lucky_loser": false,
+        "playoff": false,
+        "same_group_before_final": "WARNING_WITH_ADMIN_REASON",
+        "approved_at_utc": "2026-10-27T07:26:19.266247+00:00",
+        "authority": "Direct human reply:approve4team template;same group warning Admin may continue with reason"
+      },
+      "verified_revision": 1,
+      "completed_at_utc": "2026-10-27T07:38:25.384809+00:00",
+      "dev_fixture": {
+        "bracket_id": "8fe42e95-48e1-4677-8b68-51d10d700dfc",
+        "database": "pick_refree_test_m6",
+        "division_id": "1a0c583e-c4c4-450b-a037-778336075d4a",
+        "group_a_id": "95334a82-5580-4607-bb57-144537a168e5",
+        "group_b_id": "63cb5f43-eb6d-4408-881e-73745bf4bd01"
+      }
     },
     "T-41": {
-      "status": "NOT_STARTED",
+      "status": "BLOCKED_DEPENDENCY",
       "definition_revision": 1,
       "definition_sha256": "d0ea0b2460ff16298d558f243837f9c07d47bf06f65f69e20f43b16b043b3946",
       "depends_on": [
         "T-39",
         "T-40"
+      ],
+      "implementation_state": "IN_PROGRESS",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-10-27T07:38:25.384809+00:00",
+      "updated_at_utc": "2026-10-27T07:51:17.047593+00:00",
+      "approved_scope": [
+        "Resolve approved4team template from current complete official standings and official match winners;immutable exact provenance/current source checks;unknown distinct from BYE;protected targets cannot auto-change."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "backend/src/pickle_referee/modules/matches/application.py",
+        "backend/migrations/versions/0015_bracket_resolutions.py",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "blockers": [
+        "Windows user-mapped file lock prevents Dart generation. Initial full generation failed at generated/README.md;diagnosed and attempted runtime-only supporting-file generation,which failed at generated/lib/pickle_referee_api.dart. Stop rule applies;await user closing diff/editor apps;no third workaround."
+      ],
+      "last_completed_step": "Implemented immutable resolution schema0015 and source/coherence/provenance/protected-target resolver plus new-checkout source guard;actualDB read proves unfinished groups supply no teams and checkout denied. Python/OpenAPI/TS checks pass. Full Dart generation,serializer/analyzer and affected resolution flows not complete.",
+      "next_safe_action": "After user releases mapped files,regenerate complete Dart client using normal command,run serializers/analyzer;then continue T41 source-current/protected-target integration and UI resolve. Do not mark VERIFIED or proceed T42.",
+      "verification_notes": [
+        "PASS0015 migration on isolatedM6DB;oldM5DB still0014. No resolution snapshots/team assignments have been applied.",
+        "PASS current Python syntax/import/OpenAPI export and TypeScript/scoped handwritten diff.",
+        "PASS read-only actualDB unresolved sources yield no teams and require_match_sources raisesDEPENDENCY_LOCKED for new checkout.",
+        "FAILED full Dart generator at README.md (user-mapped section);runtime-only recovery attempt failed at lib/pickle_referee_api.dart with sameWindows error. Logs retained .tools/tmp/m6-codegen-dart.log and m6-codegen-dart-runtime.log. APIs/models partly regenerated;supporting runtime incomplete;serializer/analyzer deliberately not run on incomplete client.",
+        "No UnitTests,no fake official sources/grants/results or new fixtures. Backend running process stillT40 version;not restarted for T41 after failed required check."
+      ],
+      "resource_blocker_files": [
+        "mobile/lib/data/remote/generated/README.md",
+        "mobile/lib/data/remote/generated/lib/pickle_referee_api.dart"
       ]
     },
     "T-42": {
@@ -2485,7 +2757,7 @@
       }
     },
     "T-51": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "eb3f301894a31c50b71fa55f2fbffead3159e9a7219c3acd467a87113fd2003a",
       "depends_on": [
@@ -2493,10 +2765,54 @@
         "T-37",
         "T-38",
         "T-39"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "milestone_phase": "M6_GROUPS_PARTIAL_INTEGRATION",
+      "started_at_utc": "2026-10-27T06:05:09.730285+00:00",
+      "updated_at_utc": "2026-10-27T07:02:30.532732+00:00",
+      "approved_scope": [
+        "Clearly labeled sample groups/pairing/standing preview first;then integrate T37/38/39 before full completion. No OPEN05 policy inferred from sample."
+      ],
+      "allowlist": [
+        "web-admin/src/features/competitions/**",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "web-admin/src/api/adapters/management.ts",
+        "web-admin/src/features/management/Forms.tsx"
+      ],
+      "blockers": [],
+      "next_safe_action": "M6 bracket function:T52 sample preview then T40 structure/DAG;T41 qualification/BYE gates need remaining policies.",
+      "last_completed_step": "Actual human-authenticated Web:5team10pair preview/apply,new generation rev5/order search SEARCH_LIMIT then FOUND50steps/save rev6,source reload;ranking3/3 version5 ranks2>1>0,refresh/history and vi/en/tournament-timezone UI verified. Admin tie writes/source-review verified by T39 realHTTP;no fabricated UI tie-write claim.",
+      "verification_notes": [
+        "PASS actual browser after user manual login:pair preview explicitly unsaved;apply updates real server revision;bounded search statuses distinct;order saves and survives reload.",
+        "PASS actual ranking table3official results/version5/ranks1..3 by wins2/1/0;refresh reconciles GET;history preserves actor/reason/source versions/superseded/current;vi/en and Asia/Ho_Chi_Minh timestamps.",
+        "PASS T39 realHTTP manual tie input/audit/source-change/rebase/race/RBAC and generated transport;UI decision form typechecked,actual UI write on equal-win fixture not exercised. Appropriate combined backend/consumer/UI evidence;no claim of M7 approval flow.",
+        "PASS final TypeScript/Vite/scoped handwritten diff;Dart client0errors24warnings reused. No UnitTests.",
+        "Auto-review rejected additional5team fixture preparation because it attempted Admin HTTP authentication while manual sign-in pending and persistent fixtures;command never ran. User then manually signed in;continued authorized UI on existing fixtures. No workaround/retry of rejected fixture command."
+      ],
+      "dev_runtime": {
+        "url": "http://127.0.0.1:5174/",
+        "backend_url": "http://127.0.0.1:56138",
+        "database": "pick_refree_test_m6",
+        "backend_pid": 7912,
+        "backend_launcher_pid": 18020,
+        "web_pid": 17136,
+        "username": "m6.admin",
+        "logs": ".tools/tmp/m6-{backend,web}.*.log"
+      },
+      "verified_revision": 1,
+      "completed_at_utc": "2026-10-27T07:02:30.532732+00:00",
+      "ui_evidence": ".tools/tmp/m6-ranking-web.png"
     },
     "T-52": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "a8e1f7e4c16a57fcaba57b41d1d28e066192ecaa113adfba91107a65a62900c4",
       "depends_on": [
@@ -2504,7 +2820,30 @@
         "T-40",
         "T-41",
         "T-42"
-      ]
+      ],
+      "implementation_state": "IN_PROGRESS",
+      "verification_state": "PARTIAL",
+      "milestone_phase": "M6_PARTIAL_BRACKET_INTEGRATION",
+      "started_at_utc": "2026-10-27T07:02:30.532732+00:00",
+      "updated_at_utc": "2026-10-27T07:15:53.950377+00:00",
+      "approved_scope": [
+        "Clearly labeled sample typed-source bracket preview before T40/41/42 integration. No invented qualifier/BYE policy or fake successful writes."
+      ],
+      "allowlist": [
+        "web-admin/src/features/competitions/**",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/src/style.css",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "blockers": [],
+      "last_completed_step": "Real source selectors/approved template preview/create/read integrated and exercised via manual-authenticated Web;T41/T42 remaining.",
+      "next_safe_action": "Await T41 resource recovery/verification,then resolver/manual override integration;existing T40 create/read UI works.",
+      "ui_evidence": ".tools/tmp/m6-bracket-preview.png"
     },
     "T-53": {
       "status": "NOT_STARTED",
@@ -4508,10 +4847,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 282,
-    "event_type": "M4_COMPLETE_T35_VERIFIED",
-    "occurred_at_utc": "2026-10-26T12:32:15.806018+00:00",
-    "task_id": "T-35"
+    "state_revision": 310,
+    "event_type": "M6_T41_BLOCKED_MAPPED_DART_RUNTIME_FILE",
+    "occurred_at_utc": "2026-10-27T07:51:17.047593+00:00",
+    "task_id": "T-41"
   },
   "execution_policy": {
     "version": "1.3",
