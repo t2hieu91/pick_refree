@@ -406,4 +406,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get controlSingleGameDone =>
       'Single-game profile completed; there is no next game. Official result is not confirmed.';
+
+  @override
+  String get courtMoveTitle => 'Confirm court move';
+
+  @override
+  String get courtMoveRetry => 'Retry court move confirmation';
+
+  @override
+  String get courtMoveNone => 'No valid court move request is waiting.';
+
+  @override
+  String get courtMovePending =>
+      'Finish court move confirmation;scoring actions are locked.';
+
+  @override
+  String get courtMoveHelp =>
+      'Confirm only after reaching the requested court. Connectivity and a fully synchronized queue are required. Scores,teams and history are preserved. The target court is checked again at confirmation.';
+
+  @override
+  String get courtMovePhysical =>
+      'I checked the requested court and confirm its physical availability.';
+
+  @override
+  String get courtMoveDone => 'Court moved and new execution grant received';
 }

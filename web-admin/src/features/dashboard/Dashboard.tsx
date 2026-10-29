@@ -45,6 +45,9 @@ export function DashboardView({observation, preview, details}: {observation: Das
     <div className="dashboard-cards">
       {filtered.map(m=><article className="panel" key={m.id}>
         <h2>{m.court_name??t('dashboard.noCourt')}</h2><p>{m.division_name} · {m.referee_name??t('dashboard.unknown')}</p>
+        <p>{t('dashboard.plannedCourt')}: {m.planned_court_name??t('dashboard.noCourt')} · {date(m.planned_start??null)} → {date(m.planned_end??null)}</p>
+        <p>{t('dashboard.actualCourt')}: {m.actual_court_name??t('dashboard.noCourt')} · {t(m.court_held?'dashboard.courtHeld':'dashboard.noCourtHolding')}</p>
+        {m.court_held&&m.planned_end&&Date.parse(observation.observed_at)>Date.parse(m.planned_end)&&<p className="warning">{t('dashboard.plannedEndExceeded')}</p>}
         <div className="dashboard-score"><span>{m.team_a.join(' / ')||t('dashboard.unknown')}</span>
           <strong>{m.game_scores.at(-1)?.team_a_score??'—'} : {m.game_scores.at(-1)?.team_b_score??'—'}</strong>
           <span>{m.team_b.join(' / ')||t('dashboard.unknown')}</span></div>

@@ -2261,6 +2261,228 @@
         "title": "CourtMetadataView",
         "type": "object"
       },
+      "CourtMoveConfirm": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor_event_seq": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Anchor Event Seq",
+            "type": "integer"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "grant_id": {
+            "format": "uuid4",
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "manifest_id": {
+            "format": "uuid4",
+            "title": "Manifest Id",
+            "type": "string"
+          },
+          "manifest_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Manifest Revision",
+            "type": "integer"
+          },
+          "pending_count": {
+            "minimum": 0.0,
+            "title": "Pending Count",
+            "type": "integer"
+          },
+          "physical_move_confirmed": {
+            "title": "Physical Move Confirmed",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "recovery_generation": {
+            "format": "uuid4",
+            "title": "Recovery Generation",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "format": "uuid4",
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "request_id",
+          "recovery_generation",
+          "manifest_id",
+          "manifest_revision",
+          "grant_id",
+          "writer_epoch",
+          "anchor_event_seq",
+          "snapshot_id",
+          "pending_count",
+          "physical_move_confirmed"
+        ],
+        "title": "CourtMoveConfirm",
+        "type": "object"
+      },
+      "CourtMoveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "target_court_id": {
+            "format": "uuid4",
+            "title": "Target Court Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "target_court_id"
+        ],
+        "title": "CourtMoveRequest",
+        "type": "object"
+      },
+      "CourtMoveView": {
+        "additionalProperties": false,
+        "properties": {
+          "from_court_id": {
+            "format": "uuid4",
+            "title": "From Court Id",
+            "type": "string"
+          },
+          "from_court_name": {
+            "title": "From Court Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid4",
+            "title": "Id",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "match_revision_at_request": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Match Revision At Request",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Request Revision",
+            "type": "integer"
+          },
+          "requested_at": {
+            "format": "date-time",
+            "title": "Requested At",
+            "type": "string"
+          },
+          "requested_by": {
+            "format": "uuid4",
+            "title": "Requested By",
+            "type": "string"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "WAITING",
+              "CANCELLED",
+              "CONFIRMED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_court_id": {
+            "format": "uuid4",
+            "title": "Target Court Id",
+            "type": "string"
+          },
+          "target_court_name": {
+            "title": "Target Court Name",
+            "type": "string"
+          },
+          "writer_epoch": {
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Writer Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "match_id",
+          "from_court_id",
+          "from_court_name",
+          "target_court_id",
+          "target_court_name",
+          "writer_epoch",
+          "match_revision_at_request",
+          "request_revision",
+          "requested_by",
+          "reason",
+          "requested_at",
+          "status",
+          "stale"
+        ],
+        "title": "CourtMoveView",
+        "type": "object"
+      },
       "CourtUpdate": {
         "additionalProperties": false,
         "properties": {
@@ -2386,6 +2608,34 @@
       "DashboardMatch": {
         "additionalProperties": false,
         "properties": {
+          "actual_court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Court Id"
+          },
+          "actual_court_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Court Name"
+          },
+          "court_held": {
+            "default": false,
+            "title": "Court Held",
+            "type": "boolean"
+          },
           "court_id": {
             "anyOf": [
               {
@@ -2491,6 +2741,53 @@
             "title": "Official Status",
             "type": "string"
           },
+          "planned_court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Court Id"
+          },
+          "planned_court_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Court Name"
+          },
+          "planned_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned End"
+          },
+          "planned_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Start"
+          },
           "referee_id": {
             "anyOf": [
               {
@@ -2517,6 +2814,13 @@
           "review_warning": {
             "title": "Review Warning",
             "type": "boolean"
+          },
+          "schedule_revision": {
+            "default": 0,
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Schedule Revision",
+            "type": "integer"
           },
           "score_call": {
             "anyOf": [
@@ -4496,6 +4800,35 @@
         "title": "LoserSource",
         "type": "object"
       },
+      "MatchCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason"
+        ],
+        "title": "MatchCommand",
+        "type": "object"
+      },
       "MatchHistory": {
         "additionalProperties": false,
         "properties": {
@@ -6267,6 +6600,466 @@
           "change_ends_at"
         ],
         "title": "RuleProfileView",
+        "type": "object"
+      },
+      "ScheduleApplyCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Id"
+          },
+          "expected_match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Match Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "planned_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned End"
+          },
+          "planned_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Start"
+          },
+          "playing_order": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Playing Order",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "court_id",
+          "planned_start",
+          "planned_end",
+          "playing_order",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_match_revision",
+          "source_fingerprint"
+        ],
+        "title": "ScheduleApplyCommand",
+        "type": "object"
+      },
+      "ScheduleConflict": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "COURT",
+              "TEAM",
+              "PLAYER",
+              "REFEREE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "related_match_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Related Match Id"
+          },
+          "status": {
+            "enum": [
+              "CHECKED_CLEAR",
+              "CONFIRMED_CONFLICT",
+              "POTENTIAL_CONFLICT",
+              "UNKNOWN"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "related_match_id"
+        ],
+        "title": "ScheduleConflict",
+        "type": "object"
+      },
+      "ScheduleEntryView": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment_revision": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignment Revision"
+          },
+          "check_status": {
+            "enum": [
+              "CHECKED_CLEAR",
+              "CONFIRMED_CONFLICT",
+              "POTENTIAL_CONFLICT",
+              "UNKNOWN"
+            ],
+            "title": "Check Status",
+            "type": "string"
+          },
+          "completeness": {
+            "enum": [
+              "TIME_WINDOW_KNOWN",
+              "TIME_WINDOW_UNKNOWN"
+            ],
+            "title": "Completeness",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleConflict"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Id"
+          },
+          "division_id": {
+            "format": "uuid4",
+            "title": "Division Id",
+            "type": "string"
+          },
+          "execution_protected": {
+            "title": "Execution Protected",
+            "type": "boolean"
+          },
+          "lifecycle": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "FINISHED"
+            ],
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Match Revision",
+            "type": "integer"
+          },
+          "participants": {
+            "$ref": "#/components/schemas/ScheduleParticipants"
+          },
+          "planned_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned End"
+          },
+          "planned_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Start"
+          },
+          "playing_order": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Playing Order",
+            "type": "integer"
+          },
+          "referee_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referee Id"
+          },
+          "schedule_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Schedule Revision",
+            "type": "integer"
+          },
+          "tournament_id": {
+            "format": "uuid4",
+            "title": "Tournament Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "court_id",
+          "planned_start",
+          "planned_end",
+          "playing_order",
+          "match_id",
+          "tournament_id",
+          "division_id",
+          "schedule_revision",
+          "match_revision",
+          "lifecycle",
+          "execution_protected",
+          "referee_id",
+          "assignment_revision",
+          "completeness",
+          "participants",
+          "check_status",
+          "conflicts"
+        ],
+        "title": "ScheduleEntryView",
+        "type": "object"
+      },
+      "ScheduleParticipants": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_player_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Candidate Player Ids",
+            "type": "array"
+          },
+          "candidate_team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Candidate Team Ids",
+            "type": "array"
+          },
+          "completeness": {
+            "enum": [
+              "KNOWN",
+              "CANDIDATES",
+              "UNKNOWN"
+            ],
+            "title": "Completeness",
+            "type": "string"
+          },
+          "player_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Player Ids",
+            "type": "array"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "team_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Team Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "team_ids",
+          "player_ids",
+          "candidate_team_ids",
+          "candidate_player_ids",
+          "completeness",
+          "source_fingerprint"
+        ],
+        "title": "ScheduleParticipants",
+        "type": "object"
+      },
+      "SchedulePlanCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "court_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Court Id"
+          },
+          "expected_match_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Match Revision",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "planned_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned End"
+          },
+          "planned_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned Start"
+          },
+          "playing_order": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Playing Order",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "court_id",
+          "planned_start",
+          "planned_end",
+          "playing_order",
+          "command_id",
+          "expected_revision",
+          "reason",
+          "expected_match_revision"
+        ],
+        "title": "SchedulePlanCommand",
+        "type": "object"
+      },
+      "SchedulePreview": {
+        "additionalProperties": false,
+        "properties": {
+          "can_apply": {
+            "title": "Can Apply",
+            "type": "boolean"
+          },
+          "proposed": {
+            "$ref": "#/components/schemas/ScheduleEntryView"
+          },
+          "source_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_fingerprint",
+          "can_apply",
+          "proposed"
+        ],
+        "title": "SchedulePreview",
         "type": "object"
       },
       "ScopeGrant": {
@@ -8666,6 +9459,382 @@
         "summary": "Refresh",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/court-moves": {
+      "get": {
+        "operationId": "list_court_moves",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CourtMoveView"
+                  },
+                  "title": "Response List Court Moves",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Moves",
+        "tags": [
+          "matches"
+        ]
+      },
+      "post": {
+        "operationId": "request_court_move",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourtMoveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourtMoveView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Request Move",
+        "tags": [
+          "matches"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/court-moves/{request_id}/cancel": {
+      "post": {
+        "operationId": "cancel_court_move",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourtMoveView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel Move",
+        "tags": [
+          "matches"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/court-moves/{request_id}/confirm": {
+      "post": {
+        "operationId": "confirm_court_move",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourtMoveConfirm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflinePackage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Confirm Move",
+        "tags": [
+          "matches"
         ]
       }
     },
@@ -14535,6 +15704,382 @@
           }
         ],
         "summary": "Refresh Standings",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule": {
+      "get": {
+        "operationId": "list_schedule_matches",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid4",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScheduleEntryView"
+                  },
+                  "title": "Response List Schedule Matches",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rows",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}": {
+      "post": {
+        "operationId": "plan_match_schedule",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleApplyCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleEntryView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}/preview": {
+      "post": {
+        "operationId": "preview_match_schedule",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchedulePlanCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchedulePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview",
         "tags": [
           "competitions"
         ]

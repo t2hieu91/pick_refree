@@ -49,6 +49,9 @@ models/CorrectionCandidate.ts
 models/CorrectionPayload.ts
 models/CourtCreate.ts
 models/CourtMetadataView.ts
+models/CourtMoveConfirm.ts
+models/CourtMoveRequest.ts
+models/CourtMoveView.ts
 models/CourtUpdate.ts
 models/CourtView.ts
 models/DashboardMatch.ts
@@ -90,6 +93,7 @@ models/LoginCommand.ts
 models/LoginResponse.ts
 models/LogoutResponse.ts
 models/LoserSource.ts
+models/MatchCommand.ts
 models/MatchHistory.ts
 models/MatchPreparation.ts
 models/MatchSourcePayload.ts
@@ -122,6 +126,12 @@ models/ReleaseExecutionCommand.ts
 models/ReplayCandidate.ts
 models/RevisionDetails.ts
 models/RuleProfileView.ts
+models/ScheduleApplyCommand.ts
+models/ScheduleConflict.ts
+models/ScheduleEntryView.ts
+models/ScheduleParticipants.ts
+models/SchedulePlanCommand.ts
+models/SchedulePreview.ts
 models/ScopeGrant.ts
 models/SequenceDetails.ts
 models/SessionView.ts

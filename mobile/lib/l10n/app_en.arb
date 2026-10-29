@@ -489,5 +489,33 @@
   "controlSingleGameDone": "Single-game profile completed; there is no next game. Official result is not confirmed.",
   "@controlSingleGameDone": {
     "description": "T30 controls: controlSingleGameDone"
+  },
+  "courtMoveTitle": "Confirm court move",
+  "@courtMoveTitle": {
+    "description": "T44 owner-confirmed court relocation: courtMoveTitle"
+  },
+  "courtMoveRetry": "Retry court move confirmation",
+  "@courtMoveRetry": {
+    "description": "T44 owner-confirmed court relocation: courtMoveRetry"
+  },
+  "courtMoveNone": "No valid court move request is waiting.",
+  "@courtMoveNone": {
+    "description": "T44 owner-confirmed court relocation: courtMoveNone"
+  },
+  "courtMovePending": "Finish court move confirmation;scoring actions are locked.",
+  "@courtMovePending": {
+    "description": "T44 owner-confirmed court relocation: courtMovePending"
+  },
+  "courtMoveHelp": "Confirm only after reaching the requested court. Connectivity and a fully synchronized queue are required. Scores,teams and history are preserved. The target court is checked again at confirmation.",
+  "@courtMoveHelp": {
+    "description": "T44 owner-confirmed court relocation: courtMoveHelp"
+  },
+  "courtMovePhysical": "I checked the requested court and confirm its physical availability.",
+  "@courtMovePhysical": {
+    "description": "T44 owner-confirmed court relocation: courtMovePhysical"
+  },
+  "courtMoveDone": "Court moved and new execution grant received",
+  "@courtMoveDone": {
+    "description": "T44 owner-confirmed court relocation: courtMoveDone"
   }
 }

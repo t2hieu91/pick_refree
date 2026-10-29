@@ -25,6 +25,14 @@ class DashboardMatch(WireModel):
     source_status: Literal['UNKNOWN','RECENT','STALE']
     official_status: Literal['NOT_SUBMITTED','PENDING','CONFIRMED']
     review_warning: bool
+    planned_court_id: UUID4 | None = None
+    planned_court_name: str | None = None
+    actual_court_id: UUID4 | None = None
+    actual_court_name: str | None = None
+    court_held: bool = False
+    planned_start: AwareDatetime | None = None
+    planned_end: AwareDatetime | None = None
+    schedule_revision: Counter = 0
 
 
 class DashboardSnapshot(WireModel):

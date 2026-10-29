@@ -22,6 +22,18 @@ export interface DashboardMatch {
     /**
      * 
      */
+    actualCourtId?: string | null;
+    /**
+     * 
+     */
+    actualCourtName?: string | null;
+    /**
+     * 
+     */
+    courtHeld?: boolean;
+    /**
+     * 
+     */
     courtId: string | null;
     /**
      * 
@@ -74,6 +86,22 @@ export interface DashboardMatch {
     /**
      * 
      */
+    plannedCourtId?: string | null;
+    /**
+     * 
+     */
+    plannedCourtName?: string | null;
+    /**
+     * 
+     */
+    plannedEnd?: string | null;
+    /**
+     * 
+     */
+    plannedStart?: string | null;
+    /**
+     * 
+     */
     refereeId: string | null;
     /**
      * 
@@ -83,6 +111,10 @@ export interface DashboardMatch {
      * 
      */
     reviewWarning: boolean;
+    /**
+     * 
+     */
+    scheduleRevision?: number;
     /**
      * 
      */
@@ -175,6 +207,9 @@ export function DashboardMatchFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'actualCourtId': json['actual_court_id'] === undefined ? undefined : json['actual_court_id'] === null ? null : json['actual_court_id'],
+        'actualCourtName': json['actual_court_name'] === undefined ? undefined : json['actual_court_name'] === null ? null : json['actual_court_name'],
+        'courtHeld': json['court_held'] == null ? undefined : json['court_held'],
         'courtId': json['court_id'],
         'courtName': json['court_name'],
         'divisionId': json['division_id'],
@@ -188,9 +223,14 @@ export function DashboardMatchFromJSONTyped(json: any, ignoreDiscriminator: bool
         'lifecycle': json['lifecycle'],
         'matchRevision': json['match_revision'],
         'officialStatus': json['official_status'],
+        'plannedCourtId': json['planned_court_id'] === undefined ? undefined : json['planned_court_id'] === null ? null : json['planned_court_id'],
+        'plannedCourtName': json['planned_court_name'] === undefined ? undefined : json['planned_court_name'] === null ? null : json['planned_court_name'],
+        'plannedEnd': json['planned_end'] === undefined ? undefined : json['planned_end'] === null ? null : json['planned_end'],
+        'plannedStart': json['planned_start'] === undefined ? undefined : json['planned_start'] === null ? null : json['planned_start'],
         'refereeId': json['referee_id'],
         'refereeName': json['referee_name'],
         'reviewWarning': json['review_warning'],
+        'scheduleRevision': json['schedule_revision'] == null ? undefined : json['schedule_revision'],
         'scoreCall': json['score_call'],
         'sourceStatus': json['source_status'],
         'teamA': json['team_a'],
@@ -210,6 +250,9 @@ export function DashboardMatchToJSONTyped(value?: DashboardMatch | null, ignoreD
 
     return {
         
+        'actual_court_id': value['actualCourtId'],
+        'actual_court_name': value['actualCourtName'],
+        'court_held': value['courtHeld'],
         'court_id': value['courtId'],
         'court_name': value['courtName'],
         'division_id': value['divisionId'],
@@ -223,9 +266,14 @@ export function DashboardMatchToJSONTyped(value?: DashboardMatch | null, ignoreD
         'lifecycle': value['lifecycle'],
         'match_revision': value['matchRevision'],
         'official_status': value['officialStatus'],
+        'planned_court_id': value['plannedCourtId'],
+        'planned_court_name': value['plannedCourtName'],
+        'planned_end': value['plannedEnd'],
+        'planned_start': value['plannedStart'],
         'referee_id': value['refereeId'],
         'referee_name': value['refereeName'],
         'review_warning': value['reviewWarning'],
+        'schedule_revision': value['scheduleRevision'],
         'score_call': value['scoreCall'],
         'source_status': value['sourceStatus'],
         'team_a': value['teamA'],

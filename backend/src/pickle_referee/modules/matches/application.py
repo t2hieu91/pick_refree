@@ -69,10 +69,11 @@ class MatchService:
         # Called only after read_match's scoped guard. This is a match projection,
         # never a player directory or a new registration-management capability.
         row = db.execute(text("""SELECT t.name AS tournament_name,d.name AS division_name,
-            d.rule_profile_id,d.ruleset_version,c.id AS court_id,c.name AS court_name
+            d.rule_profile_id,d.ruleset_version,c.id AS court_id,c.name AS court_name,s.planned_start
             FROM tournaments t JOIN divisions d ON d.tournament_id=t.id
             LEFT JOIN referee_assignments a ON a.match_id=:m AND a.status<>'CANCELLED'
-            LEFT JOIN courts c ON c.id=a.planned_court_id AND c.tournament_id=t.id
+            LEFT JOIN schedule_entries s ON s.match_id=:m
+            LEFT JOIN courts c ON c.id=CASE WHEN s.match_id IS NOT NULL THEN s.court_id ELSE a.planned_court_id END AND c.tournament_id=t.id
             WHERE t.id=:t AND d.id=:d"""),
             dict(m=match['id'],t=match['tournament_id'],d=match['division_id'])).mappings().one()
         players = {}
@@ -139,6 +140,10 @@ class MatchService:
                     presentation=self._presentation(db, match).model_dump(mode="json"))
         if bracket_source is not None:
             source['bracket_source'] = bracket_source
+        scheduled = db.execute(text('SELECT * FROM schedule_entries WHERE match_id=:m'), {'m': match['id']}).mappings().one_or_none()
+        if scheduled:
+            source['planned_court_id'] = str(scheduled['court_id']) if scheduled['court_id'] else None
+            source['schedule_source'] = dict(scheduled)
         return source
 
     def preview(self, principal, match_id):

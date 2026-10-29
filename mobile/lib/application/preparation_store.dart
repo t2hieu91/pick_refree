@@ -97,7 +97,11 @@ final class PreparationStore {
   Future<void> resumeWorkers() async {
     if (closed) return;
     for (final c in await list()) {
-      if (c['package'] == null || c['initial_request'] != null) continue;
+      if (c['package'] == null ||
+          c['initial_request'] != null ||
+          (c['pending_command'] is Map &&
+              object(c['pending_command'])['operation'] == 'court_move'))
+        continue;
       final p = object(c['package']);
       if (p['full_state'] != null)
         worker(object(p['head'])['match_id'] as String, p).start();
@@ -718,9 +722,136 @@ final class PreparationStore {
       db,
       engine(p),
       binding(p),
+      beforeCommit: () async {
+        final intent = (await cached(id))?['pending_command'];
+        if (intent is Map && object(intent)['operation'] == 'court_move') {
+          throw const MobileApiFailure('PENDING_COMMAND');
+        }
+      },
     ).dispatch(action);
     worker(id, p).start();
     worker(id, p).notifyCommitted();
     return result;
+  }
+
+  Future<List<JsonMap>> courtMoves(String id) async {
+    final result = await session.request(
+      'GET',
+      '/api/v1/matches/$id/court-moves',
+    );
+    if (result is! List) throw const MobileApiFailure('VALIDATION_FAILED');
+    return result.map(object).toList();
+  }
+
+  Future<String?> pendingCourtMove(String id) async {
+    final pending = (await cached(id))?['pending_command'];
+    return pending is Map && object(pending)['operation'] == 'court_move'
+        ? object(pending)['request_id'] as String?
+        : null;
+  }
+
+  Future<void> confirmCourtMove(String id, JsonMap request) async {
+    var cachedMatch = (await cached(id))!;
+    var intent = cachedMatch['pending_command'];
+    if (intent != null && object(intent)['operation'] != 'court_move') {
+      throw const MobileApiFailure('PENDING_COMMAND');
+    }
+    if (intent == null) {
+      final result = await synchronize(id);
+      if (result.status != 'SYNCED')
+        throw MobileApiFailure(result.code ?? result.status);
+    }
+    await workers.remove(id)?.close();
+    try {
+      if (intent == null) {
+        final current = object(
+          await session.request('GET', '/api/v1/matches/$id/offline-package'),
+        );
+        validatePackage(id, current);
+        requireGrant(current, execute: true);
+        final h = object(current['head']), g = object(current['grant']);
+        if (request['writer_epoch'] != g['writer_epoch'] ||
+            request['stale'] == true ||
+            request['status'] != 'WAITING') {
+          throw const MobileApiFailure('OWNERSHIP_REVOKED');
+        }
+        intent = <String, Object?>{
+          'operation': 'court_move',
+          'request_id': request['id'],
+          'path': '/api/v1/matches/$id/court-moves/${request['id']}/confirm',
+          'body': {
+            'command_id': newId(),
+            'request_id': request['id'],
+            'expected_revision': h['match_revision'],
+            'reason': 'Current referee confirms synchronized physical court relocation',
+            'recovery_generation': h['recovery_generation'],
+            'manifest_id': g['manifest_id'],
+            'manifest_revision': g['manifest_revision'],
+            'grant_id': g['id'],
+            'writer_epoch': g['writer_epoch'],
+            'anchor_event_seq': h['event_seq'],
+            'snapshot_id': current['snapshot_id'],
+            'pending_count': 0,
+            'physical_move_confirmed': true,
+          },
+        };
+        await db.transaction(() async {
+          await db.customStatement(
+            'UPDATE local_heads SET last_candidate_seq=last_candidate_seq WHERE match_id=?',
+            [id],
+          );
+          final queued = await db
+              .customSelect(
+                "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED' LIMIT 1",
+                variables: [Variable(id)],
+              )
+              .get();
+          final row = await db
+              .customSelect(
+                'SELECT a.*,h.last_candidate_seq FROM accepted_anchors a JOIN local_heads h ON h.anchor_id=a.anchor_id WHERE h.match_id=?',
+                variables: [Variable(id)],
+              )
+              .getSingle();
+          cachedMatch = (await cached(id))!;
+          if (queued.isNotEmpty ||
+              cachedMatch['initial_request'] != null ||
+              cachedMatch['pending_command'] != null ||
+              row.read<int>('event_seq') != h['event_seq'] ||
+              row.read<int>('last_candidate_seq') != h['event_seq'] ||
+              row.read<int>('match_revision') != h['match_revision'] ||
+              row.read<int>('writer_epoch') != h['writer_epoch'] ||
+              row.read<String>('recovery_generation') !=
+                  h['recovery_generation'] ||
+              row.read<String>('grant_id') != g['id']) {
+            throw const MobileApiFailure('PENDING_COMMAND');
+          }
+          await save(id, {'pending_command': intent});
+        });
+      }
+      final frozen = object(intent);
+      final next = object(
+        await session.request(
+          'POST',
+          frozen['path'] as String,
+          body: object(frozen['body']),
+        ),
+      );
+      validatePackage(id, next);
+      requireGrant(next, execute: true);
+      // The original request remains durable until both the new anchor and cache
+      // commit. Lost ACK/crash retries that exact command; old queue is retained.
+      await db.transaction(() async {
+        await install(id, next);
+        await save(id, {'package': next, 'pending_command': null});
+      });
+      progress.remove(id);
+    } finally {
+      final latest = (await cached(id))!;
+      if (latest['pending_command'] == null &&
+          latest['package'] != null &&
+          !closed) {
+        worker(id, object(latest['package'])).start();
+      }
+    }
   }
 }

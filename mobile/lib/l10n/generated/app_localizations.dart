@@ -823,6 +823,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Profile một ván đã hoàn tất; không có ván tiếp theo. Chưa xác nhận kết quả chính thức.'**
   String get controlSingleGameDone;
+
+  /// T44 owner-confirmed court relocation: courtMoveTitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận chuyển sân'**
+  String get courtMoveTitle;
+
+  /// T44 owner-confirmed court relocation: courtMoveRetry
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại xác nhận chuyển sân'**
+  String get courtMoveRetry;
+
+  /// T44 owner-confirmed court relocation: courtMoveNone
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có yêu cầu chuyển sân hợp lệ.'**
+  String get courtMoveNone;
+
+  /// T44 owner-confirmed court relocation: courtMovePending
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần hoàn tất xác nhận chuyển sân; đang khóa thao tác chấm.'**
+  String get courtMovePending;
+
+  /// T44 owner-confirmed court relocation: courtMoveHelp
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xác nhận khi đã đến đúng sân đích. Ứng dụng phải có mạng và gửi hết dữ liệu; điểm, đội và lịch sử được giữ nguyên. Sân đích vẫn được kiểm tra lại lúc xác nhận.'**
+  String get courtMoveHelp;
+
+  /// T44 owner-confirmed court relocation: courtMovePhysical
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã kiểm tra đúng sân đích và xác nhận tình trạng sân thực tế.'**
+  String get courtMovePhysical;
+
+  /// T44 owner-confirmed court relocation: courtMoveDone
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển sân và nhận quyền chấm mới'**
+  String get courtMoveDone;
 }
 
 class _AppLocalizationsDelegate

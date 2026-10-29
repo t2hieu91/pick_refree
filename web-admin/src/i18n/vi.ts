@@ -1,4 +1,7 @@
 const vi = {
+  courtMoves: {title:'Chuyển sân thực tế',limits:'Admin chỉ gửi hoặc hủy yêu cầu. Trọng tài đang giữ phiên phải online, đồng bộ sạch và xác nhận sân thực tế trên Mobile. Yêu cầu không giữ trước sân đích hoặc giải phóng sân cũ.',
+    request:'Gửi yêu cầu chuyển sân',target:'Sân đích đang trống',cancel:'Hủy yêu cầu chuyển sân',stale:'Phiên hoặc quyền chấm đã thay đổi/hết hạn; yêu cầu cần được xem lại.',
+    confirmedEvent:'Trọng tài xác nhận chuyển sân',status:{WAITING:'Chờ trọng tài xác nhận',CANCELLED:'Đã hủy yêu cầu',CONFIRMED:'Đã chuyển sân'}},
   brackets: {
     executionProtected:'Đã bảo vệ dữ liệu thực thi/kết quả. Không thể đổi đội hoặc mở khóa bằng thao tác sửa nhánh.',
     resolve:'Cập nhật đội từ nguồn hiện hành',candidate:'Đội nguồn hiện tại',manualDecision:'Quyết định thủ công',actor:'Người quyết định',provenance:'Phiên bản nguồn đã dùng',
@@ -56,6 +59,8 @@ const vi = {
     policyPending:'Bản mẫu chưa có kết quả chính thức hay quyết định của Admin. Không tự phân hạng hoặc chọn đội đi tiếp.',
   },
   dashboard: {
+    plannedCourt:'Sân và giờ dự kiến',actualCourt:'Sân thực tế',courtHeld:'Đang giữ sân',noCourtHolding:'Chưa giữ sân thực tế',
+    plannedEndExceeded:'Đã quá giờ dự kiến nhưng sân vẫn được giữ; không tự giải phóng theo đồng hồ hoặc mất liên lạc.',
     reconcile:'Lấy snapshot mới',connection:{CONNECTING:'Đang kết nối Web',RECONCILING:'Đang đối soát dữ liệu server',
       LIVE:'Web đã kết nối và cập nhật đủ dữ liệu server',OFFLINE:'Web mất kết nối — giữ dữ liệu server cuối',
       FORBIDDEN:'Phiên hoặc quyền quan sát không còn hợp lệ',CONFLICT:'Dữ liệu không nhất quán — cần đối soát lại'},

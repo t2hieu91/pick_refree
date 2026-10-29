@@ -365,6 +365,23 @@
         "authority": "Direct human reply:approve4team template;same group warning Admin may continue with reason"
       },
       "remaining_open": "Other bracket sizes/templates/BYE/LuckyLoser/playoff and scheduling duration/rest remain unapproved"
+    },
+    {
+      "decision_id": "M6-T44-OWNER-CONFIRMED-COURT-MOVE-20261029",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-29: Duyệt luồng xác nhận bởi trọng tài",
+      "approved_value": {
+        "admin_requests": true,
+        "current_owner_confirms_online": true,
+        "pending_count_must_be_zero": true,
+        "physical_court_confirmation": true,
+        "atomic_target_court_reservation": true,
+        "increment_writer_epoch": true,
+        "new_grant_same_actor_device": true,
+        "mobile_confirmation_scope": true,
+        "forced_offline_intervention": false
+      },
+      "remaining_open": "Forced handover/correction authority OPEN16/OPEN15 unchanged;no duration/rest/optimizer policy."
     }
   ]
 }

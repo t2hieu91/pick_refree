@@ -54,6 +54,9 @@ import 'package:pickle_referee_api/src/model/correction_candidate.dart';
 import 'package:pickle_referee_api/src/model/correction_payload.dart';
 import 'package:pickle_referee_api/src/model/court_create.dart';
 import 'package:pickle_referee_api/src/model/court_metadata_view.dart';
+import 'package:pickle_referee_api/src/model/court_move_confirm.dart';
+import 'package:pickle_referee_api/src/model/court_move_request.dart';
+import 'package:pickle_referee_api/src/model/court_move_view.dart';
 import 'package:pickle_referee_api/src/model/court_update.dart';
 import 'package:pickle_referee_api/src/model/court_view.dart';
 import 'package:pickle_referee_api/src/model/dashboard_match.dart';
@@ -95,6 +98,7 @@ import 'package:pickle_referee_api/src/model/login_command.dart';
 import 'package:pickle_referee_api/src/model/login_response.dart';
 import 'package:pickle_referee_api/src/model/logout_response.dart';
 import 'package:pickle_referee_api/src/model/loser_source.dart';
+import 'package:pickle_referee_api/src/model/match_command.dart';
 import 'package:pickle_referee_api/src/model/match_history.dart';
 import 'package:pickle_referee_api/src/model/match_preparation.dart';
 import 'package:pickle_referee_api/src/model/match_source_payload.dart';
@@ -128,6 +132,12 @@ import 'package:pickle_referee_api/src/model/release_execution_command.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
 import 'package:pickle_referee_api/src/model/rule_profile_view.dart';
+import 'package:pickle_referee_api/src/model/schedule_apply_command.dart';
+import 'package:pickle_referee_api/src/model/schedule_conflict.dart';
+import 'package:pickle_referee_api/src/model/schedule_entry_view.dart';
+import 'package:pickle_referee_api/src/model/schedule_participants.dart';
+import 'package:pickle_referee_api/src/model/schedule_plan_command.dart';
+import 'package:pickle_referee_api/src/model/schedule_preview.dart';
 import 'package:pickle_referee_api/src/model/scope_grant.dart';
 import 'package:pickle_referee_api/src/model/sequence_details.dart';
 import 'package:pickle_referee_api/src/model/session_view.dart';
@@ -204,6 +214,9 @@ part 'serializers.g.dart';
   CorrectionPayload,
   CourtCreate,
   CourtMetadataView,
+  CourtMoveConfirm,
+  CourtMoveRequest,
+  CourtMoveView,
   CourtUpdate,
   CourtView,
   DashboardMatch,
@@ -245,6 +258,7 @@ part 'serializers.g.dart';
   LoginResponse,
   LogoutResponse,
   LoserSource,
+  MatchCommand,
   MatchHistory,
   MatchPreparation,
   MatchSourcePayload,
@@ -278,6 +292,12 @@ part 'serializers.g.dart';
   ReplayCandidate,
   RevisionDetails,
   RuleProfileView,
+  ScheduleApplyCommand,
+  ScheduleConflict,
+  ScheduleEntryView,
+  ScheduleParticipants,
+  SchedulePlanCommand,
+  SchedulePreview,
   ScopeGrant,
   SequenceDetails,
   SessionView,
@@ -329,6 +349,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<BracketDiagnostic>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ScheduleEntryView)]),
+        () => ListBuilder<ScheduleEntryView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentWarning)]),
         () => ListBuilder<AssignmentWarning>(),
       )
@@ -353,8 +377,16 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<GameScore>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CourtMoveView)]),
+        () => ListBuilder<CourtMoveView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LocationInner)]),
         () => ListBuilder<LocationInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ScheduleConflict)]),
+        () => ListBuilder<ScheduleConflict>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(int)]),

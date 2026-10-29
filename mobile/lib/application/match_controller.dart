@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
@@ -21,6 +22,7 @@ final class MatchController extends ChangeNotifier {
   JsonMap? pendingAction;
   bool busy = true, reconciliation = false, grantValid = false;
   int pending = 0;
+  bool courtMoveMode = false, courtMovePending = false;
   bool _disposed = false, _polling = false;
   Timer? _poll;
   final _monotonic = Stopwatch()..start();
@@ -43,8 +45,20 @@ final class MatchController extends ChangeNotifier {
       !busy &&
       error == null &&
       pendingAction == null &&
+      !courtMoveMode &&
+      !courtMovePending &&
       grantValid &&
       !blocked;
+  void setCourtMoveMode(bool value) {
+    courtMoveMode = value;
+    _notify();
+  }
+
+  void courtMoveFailure(Object failure) {
+    error = _code(failure);
+    _notify();
+  }
+
   bool get canRally =>
       canAct &&
       execution['lifecycle'] == 'IN_PROGRESS' &&
@@ -95,6 +109,7 @@ final class MatchController extends ChangeNotifier {
           )
           .getSingle();
       pending = rows.read<int>('pending');
+      courtMovePending = await store.pendingCourtMove(matchId) != null;
       reconciliation =
           reconciliation || (rows.readNullable<int>('conflicts') ?? 0) > 0;
       try {
@@ -227,6 +242,8 @@ final class MatchController extends ChangeNotifier {
     LocalCommandFailure e => e.code,
     LocalRecoveryFailure e => e.code,
     ScoringError e => e.code,
+    SocketException _ => 'NETWORK_UNAVAILABLE',
+    TimeoutException _ => 'NETWORK_UNAVAILABLE',
     _ => 'LOCAL_WRITE_FAILED',
   };
   void _notify() {

@@ -80,6 +80,8 @@ class _$BracketMatchViewLifecycleEnumSerializer
 
 class _$BracketMatchView extends BracketMatchView {
   @override
+  final bool? executionProtected;
+  @override
   final BracketMatchViewLifecycleEnum lifecycle;
   @override
   final bool? managementLocked;
@@ -99,6 +101,7 @@ class _$BracketMatchView extends BracketMatchView {
   ]) => (BracketMatchViewBuilder()..update(updates))._build();
 
   _$BracketMatchView._({
+    this.executionProtected,
     required this.lifecycle,
     this.managementLocked,
     required this.matchId,
@@ -119,6 +122,7 @@ class _$BracketMatchView extends BracketMatchView {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is BracketMatchView &&
+        executionProtected == other.executionProtected &&
         lifecycle == other.lifecycle &&
         managementLocked == other.managementLocked &&
         matchId == other.matchId &&
@@ -131,6 +135,7 @@ class _$BracketMatchView extends BracketMatchView {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, executionProtected.hashCode);
     _$hash = $jc(_$hash, lifecycle.hashCode);
     _$hash = $jc(_$hash, managementLocked.hashCode);
     _$hash = $jc(_$hash, matchId.hashCode);
@@ -145,6 +150,7 @@ class _$BracketMatchView extends BracketMatchView {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'BracketMatchView')
+          ..add('executionProtected', executionProtected)
           ..add('lifecycle', lifecycle)
           ..add('managementLocked', managementLocked)
           ..add('matchId', matchId)
@@ -159,6 +165,11 @@ class _$BracketMatchView extends BracketMatchView {
 class BracketMatchViewBuilder
     implements Builder<BracketMatchView, BracketMatchViewBuilder> {
   _$BracketMatchView? _$v;
+
+  bool? _executionProtected;
+  bool? get executionProtected => _$this._executionProtected;
+  set executionProtected(bool? executionProtected) =>
+      _$this._executionProtected = executionProtected;
 
   BracketMatchViewLifecycleEnum? _lifecycle;
   BracketMatchViewLifecycleEnum? get lifecycle => _$this._lifecycle;
@@ -200,6 +211,7 @@ class BracketMatchViewBuilder
   BracketMatchViewBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _executionProtected = $v.executionProtected;
       _lifecycle = $v.lifecycle;
       _managementLocked = $v.managementLocked;
       _matchId = $v.matchId;
@@ -231,6 +243,7 @@ class BracketMatchViewBuilder
       _$result =
           _$v ??
           _$BracketMatchView._(
+            executionProtected: executionProtected,
             lifecycle: BuiltValueNullFieldError.checkNotNull(
               lifecycle,
               r'BracketMatchView',

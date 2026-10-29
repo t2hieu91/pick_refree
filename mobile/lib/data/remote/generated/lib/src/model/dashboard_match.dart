@@ -12,6 +12,9 @@ part 'dashboard_match.g.dart';
 /// DashboardMatch
 ///
 /// Properties:
+/// * [actualCourtId] 
+/// * [actualCourtName] 
+/// * [courtHeld] 
 /// * [courtId] 
 /// * [courtName] 
 /// * [divisionId] 
@@ -25,9 +28,14 @@ part 'dashboard_match.g.dart';
 /// * [lifecycle] 
 /// * [matchRevision] 
 /// * [officialStatus] 
+/// * [plannedCourtId] 
+/// * [plannedCourtName] 
+/// * [plannedEnd] 
+/// * [plannedStart] 
 /// * [refereeId] 
 /// * [refereeName] 
 /// * [reviewWarning] 
+/// * [scheduleRevision] 
 /// * [scoreCall] 
 /// * [sourceStatus] 
 /// * [teamA] 
@@ -35,6 +43,15 @@ part 'dashboard_match.g.dart';
 /// * [writerEpoch] 
 @BuiltValue()
 abstract class DashboardMatch implements Built<DashboardMatch, DashboardMatchBuilder> {
+  @BuiltValueField(wireName: r'actual_court_id')
+  String? get actualCourtId;
+
+  @BuiltValueField(wireName: r'actual_court_name')
+  String? get actualCourtName;
+
+  @BuiltValueField(wireName: r'court_held')
+  bool? get courtHeld;
+
   @BuiltValueField(wireName: r'court_id')
   String? get courtId;
 
@@ -76,6 +93,18 @@ abstract class DashboardMatch implements Built<DashboardMatch, DashboardMatchBui
   DashboardMatchOfficialStatusEnum get officialStatus;
   // enum officialStatusEnum {  NOT_SUBMITTED,  PENDING,  CONFIRMED,  };
 
+  @BuiltValueField(wireName: r'planned_court_id')
+  String? get plannedCourtId;
+
+  @BuiltValueField(wireName: r'planned_court_name')
+  String? get plannedCourtName;
+
+  @BuiltValueField(wireName: r'planned_end')
+  DateTime? get plannedEnd;
+
+  @BuiltValueField(wireName: r'planned_start')
+  DateTime? get plannedStart;
+
   @BuiltValueField(wireName: r'referee_id')
   String? get refereeId;
 
@@ -84,6 +113,9 @@ abstract class DashboardMatch implements Built<DashboardMatch, DashboardMatchBui
 
   @BuiltValueField(wireName: r'review_warning')
   bool get reviewWarning;
+
+  @BuiltValueField(wireName: r'schedule_revision')
+  int? get scheduleRevision;
 
   @BuiltValueField(wireName: r'score_call')
   String? get scoreCall;
@@ -106,7 +138,9 @@ abstract class DashboardMatch implements Built<DashboardMatch, DashboardMatchBui
   factory DashboardMatch([void updates(DashboardMatchBuilder b)]) = _$DashboardMatch;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(DashboardMatchBuilder b) => b;
+  static void _defaults(DashboardMatchBuilder b) => b
+      ..courtHeld = false
+      ..scheduleRevision = 0;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<DashboardMatch> get serializer => _$DashboardMatchSerializer();
@@ -124,6 +158,27 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
     DashboardMatch object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.actualCourtId != null) {
+      yield r'actual_court_id';
+      yield serializers.serialize(
+        object.actualCourtId,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.actualCourtName != null) {
+      yield r'actual_court_name';
+      yield serializers.serialize(
+        object.actualCourtName,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.courtHeld != null) {
+      yield r'court_held';
+      yield serializers.serialize(
+        object.courtHeld,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'court_id';
     yield object.courtId == null ? null : serializers.serialize(
       object.courtId,
@@ -189,6 +244,34 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
       object.officialStatus,
       specifiedType: const FullType(DashboardMatchOfficialStatusEnum),
     );
+    if (object.plannedCourtId != null) {
+      yield r'planned_court_id';
+      yield serializers.serialize(
+        object.plannedCourtId,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.plannedCourtName != null) {
+      yield r'planned_court_name';
+      yield serializers.serialize(
+        object.plannedCourtName,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.plannedEnd != null) {
+      yield r'planned_end';
+      yield serializers.serialize(
+        object.plannedEnd,
+        specifiedType: const FullType.nullable(DateTime),
+      );
+    }
+    if (object.plannedStart != null) {
+      yield r'planned_start';
+      yield serializers.serialize(
+        object.plannedStart,
+        specifiedType: const FullType.nullable(DateTime),
+      );
+    }
     yield r'referee_id';
     yield object.refereeId == null ? null : serializers.serialize(
       object.refereeId,
@@ -204,6 +287,13 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
       object.reviewWarning,
       specifiedType: const FullType(bool),
     );
+    if (object.scheduleRevision != null) {
+      yield r'schedule_revision';
+      yield serializers.serialize(
+        object.scheduleRevision,
+        specifiedType: const FullType(int),
+      );
+    }
     yield r'score_call';
     yield object.scoreCall == null ? null : serializers.serialize(
       object.scoreCall,
@@ -252,6 +342,30 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'actual_court_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.actualCourtId = valueDes;
+          break;
+        case r'actual_court_name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.actualCourtName = valueDes;
+          break;
+        case r'court_held':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.courtHeld = valueDes;
+          break;
         case r'court_id':
           final valueDes = serializers.deserialize(
             value,
@@ -347,6 +461,38 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
           ) as DashboardMatchOfficialStatusEnum;
           result.officialStatus = valueDes;
           break;
+        case r'planned_court_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.plannedCourtId = valueDes;
+          break;
+        case r'planned_court_name':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.plannedCourtName = valueDes;
+          break;
+        case r'planned_end':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
+          result.plannedEnd = valueDes;
+          break;
+        case r'planned_start':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(DateTime),
+          ) as DateTime?;
+          if (valueDes == null) continue;
+          result.plannedStart = valueDes;
+          break;
         case r'referee_id':
           final valueDes = serializers.deserialize(
             value,
@@ -369,6 +515,14 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
             specifiedType: const FullType(bool),
           ) as bool;
           result.reviewWarning = valueDes;
+          break;
+        case r'schedule_revision':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.scheduleRevision = valueDes;
           break;
         case r'score_call':
           final valueDes = serializers.deserialize(
@@ -447,6 +601,8 @@ class _$DashboardMatchSerializer implements PrimitiveSerializer<DashboardMatch> 
 
 
 
+
+
 class DashboardMatchLifecycleEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'NOT_STARTED')
@@ -482,6 +638,11 @@ class DashboardMatchOfficialStatusEnum extends EnumClass {
   static BuiltSet<DashboardMatchOfficialStatusEnum> get values => _$dashboardMatchOfficialStatusEnumValues;
   static DashboardMatchOfficialStatusEnum valueOf(String name) => _$dashboardMatchOfficialStatusEnumValueOf(name);
 }
+
+
+
+
+
 
 
 

@@ -7,6 +7,7 @@ import {DashboardView} from './Dashboard';
 import {formatDateTime} from '../../i18n/format';
 import {observationRead,useObservation} from './useObservation';
 import type {ScopeObservation} from './observation';
+import {CourtMoves} from './CourtMoves';
 
 export function LiveDashboard({session,api}:{session:SessionView;api:ManagementClient}) {
   const {t}=useTranslation();
@@ -17,17 +18,19 @@ export function LiveDashboard({session,api}:{session:SessionView;api:ManagementC
   return <><div className="management"><label>{t('management.tournament')}<select value={active??''} onChange={e=>setSelected(e.target.value)}>
     {scopes.map(id=><option key={id} value={id}>{names.find(r=>r.id===id)?.name??id}</option>)}</select></label><Problem error={error}/>
     {!active&&<p role="alert">{t('dashboard.fullAdminRequired')}</p>}</div>
-    {active&&<ObservedTournament key={`${session.actorId}:${session.accessExpiresAt}:${active}`} tournament={active} identity={`${session.actorId}:${session.accessExpiresAt}`}/>}</>;
+    {active&&<ObservedTournament key={`${session.actorId}:${session.accessExpiresAt}:${active}`} tournament={active} identity={`${session.actorId}:${session.accessExpiresAt}`} api={api}/>}</>;
 }
 
-function ObservedTournament({tournament,identity}:{tournament:string;identity:string}) {
+function ObservedTournament({tournament,identity,api}:{tournament:string;identity:string;api:ManagementClient}) {
   const {t}=useTranslation();
   const [match,setMatch]=useState<string|null>(null);
   const {observation,guard,state,error,retry}=useObservation(tournament,identity);
   return <><div className="management" role="status">{t(`dashboard.connection.${state}`)}<Problem error={error}/>
     {['CONFLICT','FORBIDDEN'].includes(state)&&<button onClick={retry}>{t('dashboard.reconcile')}</button>}</div>
     {observation&&<DashboardView observation={observation} details={m=>setMatch(m?.id??null)}/>}
-    {observation&&match&&<AcceptedHistory match={match} guard={guard}/>}</>;
+    {observation&&match&&<AcceptedHistory match={match} guard={guard}/>}
+    {observation&&match&&observation.matches.some(m=>m.id===match)&&<CourtMoves key={match} api={api} identity={identity} tournament={tournament}
+      timezone={observation.timezone} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
 }
 
 type History={match_id:string;stream_id:string;recovery_generation:string;snapshot_cursor:number;match_revision:number;head_event_seq:number;
@@ -35,7 +38,7 @@ type History={match_id:string;stream_id:string;recovery_generation:string;snapsh
 const eventLabels={GAME_SETUP_RECORDED:'dashboard.events.GAME_SETUP_RECORDED',GAME_STARTED:'dashboard.events.GAME_STARTED',
   RALLY_WON:'dashboard.events.RALLY_WON',PAUSE_STARTED:'dashboard.events.PAUSE_STARTED',PAUSE_ENDED:'dashboard.events.PAUSE_ENDED',
   TIMEOUT_STARTED:'dashboard.events.TIMEOUT_STARTED',TIMEOUT_ENDED:'dashboard.events.TIMEOUT_ENDED',
-  END_CHANGE_CONFIRMED:'dashboard.events.END_CHANGE_CONFIRMED'} as const;
+  END_CHANGE_CONFIRMED:'dashboard.events.END_CHANGE_CONFIRMED',COURT_RELOCATED:'courtMoves.confirmedEvent'} as const;
 function AcceptedHistory({match,guard}:{match:string;guard:ScopeObservation}) {
   const {t}=useTranslation();const [history,setHistory]=useState<History|null>(null),[error,setError]=useState<unknown>(null);
   const observation=guard.current;

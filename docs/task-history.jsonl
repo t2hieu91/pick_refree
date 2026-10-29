@@ -315,3 +315,9 @@
 {"state_revision": 315, "event_type": "M6_T42_VERIFIED_T52_INTEGRATION_STARTED", "occurred_at_utc": "2026-10-29T10:36:48.640334+00:00", "task_id": "T-52"}
 {"state_revision": 316, "event_type": "M6_T52_WEB_PASS_BLOCKED_MAPPED_DART_API", "occurred_at_utc": "2026-10-29T10:45:33.902121+00:00", "task_id": "T-52"}
 {"state_revision": 317, "event_type": "M6_T52_MAPPED_FILE_RETRY_FAILED_AFTER_APP_CLOSURE", "occurred_at_utc": "2026-10-29T10:48:06.423490+00:00", "task_id": "T-52"}
+{"state_revision": 318, "event_type": "M6_T52_VERIFIED_T43_STARTED", "occurred_at_utc": "2026-10-29T13:33:48.055805+00:00", "task_id": "T-43"}
+{"state_revision": 319, "event_type": "M6_T43_VERIFIED_T44_STARTED_OWNER_POLICY_PENDING", "occurred_at_utc": "2026-10-29T13:50:15.534017+00:00", "task_id": "T-44"}
+{"state_revision": 320, "event_type": "M6_T44_OWNER_CONFIRMED_COURT_MOVE_APPROVED", "occurred_at_utc": "2026-10-29T13:52:52.284671+00:00", "task_id": "T-44"}
+{"state_revision": 321, "event_type": "M6_T44_REAL_OWNER_FIXTURE_READY", "occurred_at_utc": "2026-10-29T14:24:26.412307+00:00", "task_id": "T-44"}
+{"state_revision": 322, "event_type": "M6_T44_MOVE_API_PASS_BLOCKED_APPROVAL_SERVICE_CAPACITY", "occurred_at_utc": "2026-10-29T15:20:33.847870+00:00", "task_id": "T-44"}
+{"state_revision":323,"event_type":"M6_T44_OWNER_FINISHED_RELEASED_NATIVE_BLOCKED_APPROVAL_CAPACITY","occurred_at_utc":"2026-10-29T15:44:06.8432854Z","task_id":"T-44"}

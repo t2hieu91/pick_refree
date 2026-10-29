@@ -11,6 +11,9 @@ export type DashboardMatch = {
   source_status: 'UNKNOWN' | 'RECENT' | 'STALE';
   official_status: 'NOT_SUBMITTED' | 'PENDING' | 'CONFIRMED';
   review_warning: boolean;
+  planned_court_id?: string | null; planned_court_name?: string | null;
+  actual_court_id?: string | null; actual_court_name?: string | null; court_held?: boolean;
+  planned_start?: string | null; planned_end?: string | null; schedule_revision?: number;
 };
 export type DashboardObservation = {
   tournament_id: string; stream_id: string; recovery_generation: string;

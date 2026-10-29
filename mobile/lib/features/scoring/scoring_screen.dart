@@ -50,6 +50,8 @@ class _ScoringScreenState extends State<ScoringScreen>
   }
 
   String status() {
+    if (controller.courtMoveMode || controller.courtMovePending)
+      return s.courtMovePending;
     if (controller.busy) return s.scoreSaving;
     if (controller.error != null)
       return '${s.scoreNotSaved} (${controller.error})';
@@ -77,6 +79,90 @@ class _ScoringScreenState extends State<ScoringScreen>
         ],
       ),
     );
+  }
+
+  Future<void> courtMove() async {
+    if (controller.busy ||
+        controller.courtMoveMode ||
+        controller.pendingAction != null)
+      return;
+    controller.setCourtMoveMode(true);
+    try {
+      final pendingId = await widget.store.pendingCourtMove(widget.matchId);
+      final moves = await widget.store.courtMoves(widget.matchId);
+      final available = moves
+          .where(
+            (m) => pendingId != null
+                ? m['id'] == pendingId
+                : m['status'] == 'WAITING' && m['stale'] != true,
+          )
+          .toList();
+      if (!mounted) return;
+      if (available.isEmpty) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.courtMoveNone)));
+        return;
+      }
+      final request = available.first;
+      var physical = false;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, update) => AlertDialog(
+            title: Text(
+              pendingId == null ? s.courtMoveTitle : s.courtMoveRetry,
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${request['from_court_name']} → ${request['target_court_name']}',
+                  ),
+                  Text(request['reason'] as String),
+                  Text(s.courtMoveHelp),
+                  CheckboxListTile(
+                    value: physical,
+                    onChanged: (v) => update(() => physical = v ?? false),
+                    title: Text(s.courtMovePhysical),
+                    controlAffinity: ListTileControlAffinity.leading,
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(s.prepBack),
+              ),
+              FilledButton(
+                onPressed: physical
+                    ? () => Navigator.pop(dialogContext, true)
+                    : null,
+                child: Text(s.prepConfirm),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (confirmed != true) return;
+      await widget.store.confirmCourtMove(widget.matchId, request);
+      await controller.reload();
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${s.courtMoveDone}: ${request['target_court_name']}',
+            ),
+          ),
+        );
+    } catch (e) {
+      controller.courtMoveFailure(e);
+    } finally {
+      controller.setCourtMoveMode(false);
+      await controller.poll();
+    }
   }
 
   @override
@@ -204,6 +290,16 @@ class _ScoringScreenState extends State<ScoringScreen>
                           tooltip: s.courtLegalPositions,
                           onPressed: () => unawaited(explain()),
                           icon: const Icon(Icons.info_outline),
+                        ),
+                        IconButton(
+                          tooltip: s.courtMoveTitle,
+                          onPressed:
+                              controller.busy ||
+                                  controller.courtMoveMode ||
+                                  controller.pendingAction != null
+                              ? null
+                              : () => unawaited(courtMove()),
+                          icon: const Icon(Icons.move_up),
                         ),
                       ],
                     ),

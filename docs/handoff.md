@@ -1,5 +1,29 @@
 # Handoff
 
+- generated_from_state_revision:323
+- T44 PARTIAL/BLOCKED:API owner finished11-0 via valid mandatory end change,epoch3/seq17/rev18;explicit owner release0held/grant revoked/assignment COMPLETED. Native confirmation pending. Prior native fixture seed output unavailable after context resume:verify audit T44_NATIVE_SYNTHETIC_FIXTURE + schedule entry before any reseed. Current normal elevated PostgreSQL read rejected by approval-service modelcapacity,NOT executed;no bypass. Ask service recovery/user guidance perAGENTS17.3. T53notstarted;M6only/noUnitTests. Existing build/analyzer/API move proofs retained.
+
+
+- generated_from_state_revision:322
+- T44 PARTIAL/BLOCKED on automatic approval review modelcapacity failure(not unsafe verdict;owner finish command NOT executed). Actual Admin Web/current-owner API move passed all stated guards/lostACK retry:2-0 preserved,epoch2->3/seq5->6/rev6->7;newscoring now3-0-2/seq7/rev8,6held targetcourt90b5f540-5e23-496a-abb4-a648377b4e35. API owner exec52870 remains RAM-token session;never dump/recreate owner or force release. Synthetic blocker a7935df1-2e74-46c3-9588-d66714e493df released,history retained. Admin second request cancelled without moving resources. Screenshot m6-t44-moved-api.png;APK/analyzer PASS,installed Pixel_4(no native owner confirmation yet). Need normal approval recovery then verify sameowner,finish/release validAPI,nativefixture and T44 before T53. T52/T43VERIFIED;T53notstarted. Backend16840/Web1620/PG8548,schema0018 M6only,no UnitTests/olddata edits.
+
+
+- generated_from_state_revision:321
+- T44 owner-confirmed move Backend/Mobile/Dashboard coded;0018 onlyM6;Mobile analyzer0errors27warnings/offline APK x64debug PASS. Actual API fixture match2ce20b3d-0fc3-4586-a1ec-a4a3d811ec72 is2-0-2/epoch2/seq5/rev6/6held;IDs/device in task record. Keep API owner exec52870 alive(tokens RAM only),no reset/forcedhandover. Human Web logged in browser2/tab1;Admin request+owner confirm/resource/epoch checks next,then separate native fixture if needed. Backend16840 launcher17400/Web1620/PG8548;Pixel_4 emulator5554 nowonline,preserve userdata,no ADB UI. T53notstarted,noUnitTests.
+
+
+- generated_from_state_revision:320
+- Human approved T44 voluntary Admin request + current-owner online/synced/physical Mobile confirmation;atomic court reservation/epoch++/new same-owner grant. Ledger updated;forced offline intervention still unapproved. T44 implementing thenT53,M6only/no UnitTests.
+
+
+- generated_from_state_revision:319
+- T43 VERIFIED:manual UTC planning,hard-court serialized race/half-open checks,warning-only participants/referee,unknown/candidate distinction/crossdivision stableIDs/protection/history PASS;TS/Vite/Python/OpenAPI/API401/generatedDart0errors27warnings,no UnitTests. Synthetic IDs inT43. Schema0017 M6only;PG8548/backend11408 launcher11784/Web1620. T44 IN_PROGRESS planned/actual integration;human question pending voluntary Admin-request/current-owner online synced physical confirmation(+Mobile),no forcedofflineauthority. Only independent projection work until reply;thenT53,M6only.
+
+
+- generated_from_state_revision:318
+- T52 VERIFIED after actual reboot/full Dart generation+serializers/analyzer0errors27warnings;prior TS/Vite/authenticated UI/audit proofs reused. PG8548 already running correctcluster56130(pg_ctl duplicate start diagnosed,no stop/PIDfile edits). T43 IN_PROGRESS manual schedule/conflicts/candidates,thenT44/T53,M6only/no UnitTests. OPEN14 unknown durations/rest/optimizer unchanged. Runtime backend/web must be checked/restarted after reboot if needed.
+
+
 - generated_from_state_revision:317
 - T52 still BLOCKED:human closed apps,but normal full Dart retry now fails generated/README.md(user-mapped section);owner unknown. Recovery ineffective;no further loop per AGENTS17.3. Preserve m6-t52-codegen-dart-resume.log. Ask save work/restart Windows then resume;inspect PG56130/M6 runtime before full generation+serializers/analyzer. T41/T42 VERIFIED,T52 Web passed but current Dart incomplete;T43/44/53notstarted. No source/DB changes/UnitTests this retry. Prior actual Web audit proof4management+1resolve,5receipts,rev14,10manual versions,0realgrants.
 

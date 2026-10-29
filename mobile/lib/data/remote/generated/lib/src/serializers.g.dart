@@ -71,6 +71,10 @@ Serializers _$serializers =
           ..add(CorrectionPayload.serializer)
           ..add(CourtCreate.serializer)
           ..add(CourtMetadataView.serializer)
+          ..add(CourtMoveConfirm.serializer)
+          ..add(CourtMoveRequest.serializer)
+          ..add(CourtMoveView.serializer)
+          ..add(CourtMoveViewStatusEnum.serializer)
           ..add(CourtUpdate.serializer)
           ..add(CourtView.serializer)
           ..add(CourtViewAvailabilityEnum.serializer)
@@ -135,6 +139,7 @@ Serializers _$serializers =
           ..add(LogoutResponse.serializer)
           ..add(LoserSource.serializer)
           ..add(LoserSourceTypeEnum.serializer)
+          ..add(MatchCommand.serializer)
           ..add(MatchHistory.serializer)
           ..add(MatchPreparation.serializer)
           ..add(MatchSourcePayload.serializer)
@@ -189,6 +194,18 @@ Serializers _$serializers =
           ..add(RevisionDetailsKindEnum.serializer)
           ..add(RuleProfileView.serializer)
           ..add(RuleProfileViewRuleProfileIdEnum.serializer)
+          ..add(ScheduleApplyCommand.serializer)
+          ..add(ScheduleConflict.serializer)
+          ..add(ScheduleConflictKindEnum.serializer)
+          ..add(ScheduleConflictStatusEnum.serializer)
+          ..add(ScheduleEntryView.serializer)
+          ..add(ScheduleEntryViewCheckStatusEnum.serializer)
+          ..add(ScheduleEntryViewCompletenessEnum.serializer)
+          ..add(ScheduleEntryViewLifecycleEnum.serializer)
+          ..add(ScheduleParticipants.serializer)
+          ..add(ScheduleParticipantsCompletenessEnum.serializer)
+          ..add(SchedulePlanCommand.serializer)
+          ..add(SchedulePreview.serializer)
           ..add(ScopeGrant.serializer)
           ..add(ScopeGrantRoleEnum.serializer)
           ..add(SequenceDetails.serializer)
@@ -426,6 +443,10 @@ Serializers _$serializers =
             () => ListBuilder<RegistrationWarning>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(ScheduleConflict)]),
+            () => ListBuilder<ScheduleConflict>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ScopeGrant)]),
             () => ListBuilder<ScopeGrant>(),
           )
@@ -522,6 +543,22 @@ Serializers _$serializers =
               const FullType(RegistrationWarning),
             ]),
             () => ListBuilder<RegistrationWarning>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(String)]),

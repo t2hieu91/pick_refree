@@ -31,6 +31,10 @@ import 'package:pickle_referee_api/src/model/group_order_preview.dart';
 import 'package:pickle_referee_api/src/model/group_order_search_command.dart';
 import 'package:pickle_referee_api/src/model/group_standings_view.dart';
 import 'package:pickle_referee_api/src/model/group_view.dart';
+import 'package:pickle_referee_api/src/model/schedule_apply_command.dart';
+import 'package:pickle_referee_api/src/model/schedule_entry_view.dart';
+import 'package:pickle_referee_api/src/model/schedule_plan_command.dart';
+import 'package:pickle_referee_api/src/model/schedule_preview.dart';
 import 'package:pickle_referee_api/src/model/standing_decision_command.dart';
 import 'package:pickle_referee_api/src/model/standing_decision_view.dart';
 import 'package:pickle_referee_api/src/model/standing_refresh_command.dart';
@@ -1277,6 +1281,216 @@ class CompetitionsApi {
     );
   }
 
+  /// Rows
+  /// 
+  ///
+  /// Parameters:
+  /// * [tournamentId] 
+  /// * [divisionId] 
+  /// * [after] 
+  /// * [limit] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BuiltList<ScheduleEntryView>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BuiltList<ScheduleEntryView>>> listScheduleMatches({ 
+    required String tournamentId,
+    required String divisionId,
+    String? after,
+    int? limit = 100,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule'.replaceAll('{' r'tournament_id' '}', encodeQueryParameter(_serializers, tournamentId, const FullType(String)).toString()).replaceAll('{' r'division_id' '}', encodeQueryParameter(_serializers, divisionId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (after != null) r'after': encodeQueryParameter(_serializers, after, const FullType(String)),
+      if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BuiltList<ScheduleEntryView>? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(ScheduleEntryView)]),
+      ) as BuiltList<ScheduleEntryView>;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BuiltList<ScheduleEntryView>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Save
+  /// 
+  ///
+  /// Parameters:
+  /// * [tournamentId] 
+  /// * [divisionId] 
+  /// * [matchId] 
+  /// * [scheduleApplyCommand] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ScheduleEntryView] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ScheduleEntryView>> planMatchSchedule({ 
+    required String tournamentId,
+    required String divisionId,
+    required String matchId,
+    required ScheduleApplyCommand scheduleApplyCommand,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}'.replaceAll('{' r'tournament_id' '}', encodeQueryParameter(_serializers, tournamentId, const FullType(String)).toString()).replaceAll('{' r'division_id' '}', encodeQueryParameter(_serializers, divisionId, const FullType(String)).toString()).replaceAll('{' r'match_id' '}', encodeQueryParameter(_serializers, matchId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(ScheduleApplyCommand);
+      _bodyData = _serializers.serialize(scheduleApplyCommand, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ScheduleEntryView? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ScheduleEntryView),
+      ) as ScheduleEntryView;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ScheduleEntryView>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Change Preview
   /// 
   ///
@@ -1822,6 +2036,118 @@ class CompetitionsApi {
     }
 
     return Response<GroupOrderPreview>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Preview
+  /// 
+  ///
+  /// Parameters:
+  /// * [tournamentId] 
+  /// * [divisionId] 
+  /// * [matchId] 
+  /// * [schedulePlanCommand] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SchedulePreview] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SchedulePreview>> previewMatchSchedule({ 
+    required String tournamentId,
+    required String divisionId,
+    required String matchId,
+    required SchedulePlanCommand schedulePlanCommand,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}/preview'.replaceAll('{' r'tournament_id' '}', encodeQueryParameter(_serializers, tournamentId, const FullType(String)).toString()).replaceAll('{' r'division_id' '}', encodeQueryParameter(_serializers, divisionId, const FullType(String)).toString()).replaceAll('{' r'match_id' '}', encodeQueryParameter(_serializers, matchId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(SchedulePlanCommand);
+      _bodyData = _serializers.serialize(schedulePlanCommand, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SchedulePreview? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(SchedulePreview),
+      ) as SchedulePreview;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SchedulePreview>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

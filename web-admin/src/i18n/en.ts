@@ -1,6 +1,9 @@
 import type vi from './vi';
 import type {TranslationShape} from './resource-types';
 const en = {
+  courtMoves: {title:'Actual court relocation',limits:'Admin may request or cancel a move. The current referee must be online,synchronized and confirm the physical court on Mobile. A request neither reserves the target nor releases the original court.',
+    request:'Request court move',target:'Currently free target court',cancel:'Cancel court move request',stale:'The writer or grant changed/expired;this request needs review.',
+    confirmedEvent:'Referee confirmed court move',status:{WAITING:'Waiting for referee confirmation',CANCELLED:'Request cancelled',CONFIRMED:'Court moved'}},
   brackets: {
     executionProtected:'Execution/result inputs are protected. Bracket editing cannot change teams or release this protection.',
     resolve:'Update teams from current sources',candidate:'Current source team',manualDecision:'Manual decision',actor:'Decision actor',provenance:'Applied source versions',
@@ -58,6 +61,8 @@ const en = {
     policyPending:'This sample has no official results or Admin decision. Ranks and qualifiers are not assigned automatically.',
   },
   dashboard: {
+    plannedCourt:'Planned court and time',actualCourt:'Actual court',courtHeld:'Court held',noCourtHolding:'No actual court holding',
+    plannedEndExceeded:'The planned end has passed but the court remains held; clocks and lost contact do not release it.',
     reconcile:'Get a new snapshot',connection:{CONNECTING:'Connecting Web',RECONCILING:'Reconciling server data',
       LIVE:'Web connected and caught up with server data',OFFLINE:'Web disconnected — retaining last server data',
       FORBIDDEN:'Session or observation access is no longer valid',CONFLICT:'Conflicting data — reconciliation required'},

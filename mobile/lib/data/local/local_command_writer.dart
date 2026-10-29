@@ -60,11 +60,17 @@ final class LocalCommitResult {
 /// One durable effect for one stable action/event ID. Distinct IDs remain
 /// distinct commands; UI adapters must reuse the ID when retrying one intent.
 final class LocalCommandWriter {
-  LocalCommandWriter(this.database, this.engine, this.binding);
+  LocalCommandWriter(
+    this.database,
+    this.engine,
+    this.binding, {
+    this.beforeCommit,
+  });
 
   final LocalDatabase database;
   final ScoringEngine engine;
   final LocalCommandBinding binding;
+  final Future<void> Function()? beforeCommit;
   static final _queues = Expando<Map<String, Future<void>>>();
 
   Future<LocalCommitResult> dispatch(JsonMap action) {
@@ -109,6 +115,7 @@ final class LocalCommandWriter {
           'UPDATE local_heads SET last_candidate_seq=last_candidate_seq WHERE match_id=?',
           [binding.matchId],
         );
+        if (beforeCommit != null) await beforeCommit!();
         final heads = await database
             .customSelect(
               'SELECT * FROM local_heads WHERE match_id=?',

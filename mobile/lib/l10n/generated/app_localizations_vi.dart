@@ -404,4 +404,28 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get controlSingleGameDone =>
       'Profile một ván đã hoàn tất; không có ván tiếp theo. Chưa xác nhận kết quả chính thức.';
+
+  @override
+  String get courtMoveTitle => 'Xác nhận chuyển sân';
+
+  @override
+  String get courtMoveRetry => 'Thử lại xác nhận chuyển sân';
+
+  @override
+  String get courtMoveNone => 'Chưa có yêu cầu chuyển sân hợp lệ.';
+
+  @override
+  String get courtMovePending =>
+      'Cần hoàn tất xác nhận chuyển sân; đang khóa thao tác chấm.';
+
+  @override
+  String get courtMoveHelp =>
+      'Chỉ xác nhận khi đã đến đúng sân đích. Ứng dụng phải có mạng và gửi hết dữ liệu; điểm, đội và lịch sử được giữ nguyên. Sân đích vẫn được kiểm tra lại lúc xác nhận.';
+
+  @override
+  String get courtMovePhysical =>
+      'Tôi đã kiểm tra đúng sân đích và xác nhận tình trạng sân thực tế.';
+
+  @override
+  String get courtMoveDone => 'Đã chuyển sân và nhận quyền chấm mới';
 }

@@ -36,6 +36,8 @@ class RealtimeService:
             pos=self._position(db,principal,scope)
             rows=db.execute(text('''SELECT m.*,d.name AS division_name,c.id AS court_id,c.name AS court_name,
                 r.id AS referee_id,r.display_name AS referee_name,ss.snapshot,
+                pc.id AS planned_court_id,pc.name AS planned_court_name,ac.id AS actual_court_id,ac.name AS actual_court_name,
+                se.planned_start,se.planned_end,se.schedule_revision,er.id AS court_reservation_id,
                 f.frozen_input,p.last_seen_at,
                 (SELECT max(accepted_at) FROM accepted_match_events e WHERE e.match_id=m.id) AS last_accepted_at,
                 EXISTS(SELECT 1 FROM match_result_versions v WHERE v.match_id=m.id AND v.is_current) AS confirmed,
@@ -44,7 +46,10 @@ class RealtimeService:
                 LEFT JOIN referee_assignments a ON a.match_id=m.id AND a.status<>'CANCELLED'
                 LEFT JOIN referees r ON r.id=a.referee_id AND r.tournament_id=m.tournament_id
                 LEFT JOIN execution_reservations er ON er.match_id=m.id AND er.kind='COURT' AND er.released_at IS NULL
-                LEFT JOIN courts c ON c.id=coalesce(er.court_id,a.planned_court_id) AND c.tournament_id=m.tournament_id
+                LEFT JOIN schedule_entries se ON se.match_id=m.id
+                LEFT JOIN courts pc ON pc.id=CASE WHEN se.match_id IS NOT NULL THEN se.court_id ELSE a.planned_court_id END AND pc.tournament_id=m.tournament_id
+                LEFT JOIN courts ac ON ac.id=er.court_id AND ac.tournament_id=m.tournament_id
+                LEFT JOIN courts c ON c.id=coalesce(ac.id,pc.id) AND c.tournament_id=m.tournament_id
                 LEFT JOIN match_state_snapshots ss ON ss.match_id=m.id
                 LEFT JOIN execution_manifests f ON f.id=(SELECT manifest_id FROM writer_ownership WHERE match_id=m.id)
                 LEFT JOIN match_presence p ON p.match_id=m.id AND p.writer_epoch=m.writer_epoch
@@ -78,6 +83,9 @@ class RealtimeService:
                     lifecycle=row['lifecycle'],interruption=execution.get('interruption','NONE'),game_scores=execution.get('game_scores',()),
                     score_call=state.get('score_call'),match_revision=row['match_revision'],head_event_seq=row['head_event_seq'],
                     writer_epoch=row['writer_epoch'],last_accepted_at=row['last_accepted_at'],last_device_seen_at=seen,
+                    planned_court_id=row['planned_court_id'],planned_court_name=row['planned_court_name'],
+                    actual_court_id=row['actual_court_id'],actual_court_name=row['actual_court_name'],court_held=row['court_reservation_id'] is not None,
+                    planned_start=row['planned_start'],planned_end=row['planned_end'],schedule_revision=row['schedule_revision'] or 0,
                     source_status='UNKNOWN' if seen is None else 'STALE' if (pos['observed_at']-seen).total_seconds()>15 else 'RECENT',
                     official_status='CONFIRMED' if row['confirmed'] else 'PENDING' if status in ('SUBMITTED','AWAITING_APPROVAL') else 'NOT_SUBMITTED',
                     review_warning=status=='CORRECTION_REQUIRED',**teams))

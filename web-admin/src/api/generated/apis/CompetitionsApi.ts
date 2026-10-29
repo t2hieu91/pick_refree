@@ -119,6 +119,26 @@ import {
     GroupViewToJSON,
 } from '../models/GroupView.js';
 import {
+    type ScheduleApplyCommand,
+    ScheduleApplyCommandFromJSON,
+    ScheduleApplyCommandToJSON,
+} from '../models/ScheduleApplyCommand.js';
+import {
+    type ScheduleEntryView,
+    ScheduleEntryViewFromJSON,
+    ScheduleEntryViewToJSON,
+} from '../models/ScheduleEntryView.js';
+import {
+    type SchedulePlanCommand,
+    SchedulePlanCommandFromJSON,
+    SchedulePlanCommandToJSON,
+} from '../models/SchedulePlanCommand.js';
+import {
+    type SchedulePreview,
+    SchedulePreviewFromJSON,
+    SchedulePreviewToJSON,
+} from '../models/SchedulePreview.js';
+import {
     type StandingDecisionCommand,
     StandingDecisionCommandFromJSON,
     StandingDecisionCommandToJSON,
@@ -346,6 +366,44 @@ export interface ListGroupsRequest {
     limit?: number;
 }
 
+export interface ListScheduleMatchesRequest {
+    /**
+     * 
+     */
+    tournamentId: string;
+    /**
+     * 
+     */
+    divisionId: string;
+    /**
+     * 
+     */
+    after?: string | null;
+    /**
+     * 
+     */
+    limit?: number;
+}
+
+export interface PlanMatchScheduleRequest {
+    /**
+     * 
+     */
+    tournamentId: string;
+    /**
+     * 
+     */
+    divisionId: string;
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    scheduleApplyCommand: ScheduleApplyCommand;
+}
+
 export interface PreviewBracketChangeRequest {
     /**
      * 
@@ -431,6 +489,25 @@ export interface PreviewGroupOrderRequest {
      * 
      */
     groupOrderSearchCommand: GroupOrderSearchCommand;
+}
+
+export interface PreviewMatchScheduleRequest {
+    /**
+     * 
+     */
+    tournamentId: string;
+    /**
+     * 
+     */
+    divisionId: string;
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    schedulePlanCommand: SchedulePlanCommand;
 }
 
 export interface RefreshGroupStandingsRequest {
@@ -1376,6 +1453,154 @@ export class CompetitionsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for listScheduleMatches without sending the request
+     */
+    async listScheduleMatchesRequestOpts(requestParameters: ListScheduleMatchesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tournamentId'] == null) {
+            throw new runtime.RequiredError(
+                'tournamentId',
+                'Required parameter "tournamentId" was null or undefined when calling listScheduleMatches().'
+            );
+        }
+
+        if (requestParameters['divisionId'] == null) {
+            throw new runtime.RequiredError(
+                'divisionId',
+                'Required parameter "divisionId" was null or undefined when calling listScheduleMatches().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule`;
+        urlPath = urlPath.replace('{tournament_id}', encodeURIComponent(String(requestParameters['tournamentId'])));
+        urlPath = urlPath.replace('{division_id}', encodeURIComponent(String(requestParameters['divisionId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Rows
+     */
+    async listScheduleMatchesRaw(requestParameters: ListScheduleMatchesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ScheduleEntryView>>> {
+        const requestOptions = await this.listScheduleMatchesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ScheduleEntryViewFromJSON));
+    }
+
+    /**
+     * Rows
+     */
+    async listScheduleMatches(requestParameters: ListScheduleMatchesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ScheduleEntryView>> {
+        const response = await this.listScheduleMatchesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for planMatchSchedule without sending the request
+     */
+    async planMatchScheduleRequestOpts(requestParameters: PlanMatchScheduleRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tournamentId'] == null) {
+            throw new runtime.RequiredError(
+                'tournamentId',
+                'Required parameter "tournamentId" was null or undefined when calling planMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['divisionId'] == null) {
+            throw new runtime.RequiredError(
+                'divisionId',
+                'Required parameter "divisionId" was null or undefined when calling planMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling planMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['scheduleApplyCommand'] == null) {
+            throw new runtime.RequiredError(
+                'scheduleApplyCommand',
+                'Required parameter "scheduleApplyCommand" was null or undefined when calling planMatchSchedule().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}`;
+        urlPath = urlPath.replace('{tournament_id}', encodeURIComponent(String(requestParameters['tournamentId'])));
+        urlPath = urlPath.replace('{division_id}', encodeURIComponent(String(requestParameters['divisionId'])));
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ScheduleApplyCommandToJSON(requestParameters['scheduleApplyCommand']),
+        };
+    }
+
+    /**
+     * Save
+     */
+    async planMatchScheduleRaw(requestParameters: PlanMatchScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScheduleEntryView>> {
+        const requestOptions = await this.planMatchScheduleRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScheduleEntryViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Save
+     */
+    async planMatchSchedule(requestParameters: PlanMatchScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScheduleEntryView> {
+        const response = await this.planMatchScheduleRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for previewBracketChange without sending the request
      */
     async previewBracketChangeRequestOpts(requestParameters: PreviewBracketChangeRequest): Promise<runtime.RequestOpts> {
@@ -1751,6 +1976,85 @@ export class CompetitionsApi extends runtime.BaseAPI {
      */
     async previewGroupOrder(requestParameters: PreviewGroupOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupOrderPreview> {
         const response = await this.previewGroupOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewMatchSchedule without sending the request
+     */
+    async previewMatchScheduleRequestOpts(requestParameters: PreviewMatchScheduleRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tournamentId'] == null) {
+            throw new runtime.RequiredError(
+                'tournamentId',
+                'Required parameter "tournamentId" was null or undefined when calling previewMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['divisionId'] == null) {
+            throw new runtime.RequiredError(
+                'divisionId',
+                'Required parameter "divisionId" was null or undefined when calling previewMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling previewMatchSchedule().'
+            );
+        }
+
+        if (requestParameters['schedulePlanCommand'] == null) {
+            throw new runtime.RequiredError(
+                'schedulePlanCommand',
+                'Required parameter "schedulePlanCommand" was null or undefined when calling previewMatchSchedule().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/tournaments/{tournament_id}/divisions/{division_id}/schedule/{match_id}/preview`;
+        urlPath = urlPath.replace('{tournament_id}', encodeURIComponent(String(requestParameters['tournamentId'])));
+        urlPath = urlPath.replace('{division_id}', encodeURIComponent(String(requestParameters['divisionId'])));
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SchedulePlanCommandToJSON(requestParameters['schedulePlanCommand']),
+        };
+    }
+
+    /**
+     * Preview
+     */
+    async previewMatchScheduleRaw(requestParameters: PreviewMatchScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SchedulePreview>> {
+        const requestOptions = await this.previewMatchScheduleRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SchedulePreviewFromJSON(jsonValue));
+    }
+
+    /**
+     * Preview
+     */
+    async previewMatchSchedule(requestParameters: PreviewMatchScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SchedulePreview> {
+        const response = await this.previewMatchScheduleRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

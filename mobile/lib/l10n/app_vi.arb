@@ -489,5 +489,33 @@
   "controlSingleGameDone": "Profile một ván đã hoàn tất; không có ván tiếp theo. Chưa xác nhận kết quả chính thức.",
   "@controlSingleGameDone": {
     "description": "T30 controls: controlSingleGameDone"
+  },
+  "courtMoveTitle": "Xác nhận chuyển sân",
+  "@courtMoveTitle": {
+    "description": "T44 owner-confirmed court relocation: courtMoveTitle"
+  },
+  "courtMoveRetry": "Thử lại xác nhận chuyển sân",
+  "@courtMoveRetry": {
+    "description": "T44 owner-confirmed court relocation: courtMoveRetry"
+  },
+  "courtMoveNone": "Chưa có yêu cầu chuyển sân hợp lệ.",
+  "@courtMoveNone": {
+    "description": "T44 owner-confirmed court relocation: courtMoveNone"
+  },
+  "courtMovePending": "Cần hoàn tất xác nhận chuyển sân; đang khóa thao tác chấm.",
+  "@courtMovePending": {
+    "description": "T44 owner-confirmed court relocation: courtMovePending"
+  },
+  "courtMoveHelp": "Chỉ xác nhận khi đã đến đúng sân đích. Ứng dụng phải có mạng và gửi hết dữ liệu; điểm, đội và lịch sử được giữ nguyên. Sân đích vẫn được kiểm tra lại lúc xác nhận.",
+  "@courtMoveHelp": {
+    "description": "T44 owner-confirmed court relocation: courtMoveHelp"
+  },
+  "courtMovePhysical": "Tôi đã kiểm tra đúng sân đích và xác nhận tình trạng sân thực tế.",
+  "@courtMovePhysical": {
+    "description": "T44 owner-confirmed court relocation: courtMovePhysical"
+  },
+  "courtMoveDone": "Đã chuyển sân và nhận quyền chấm mới",
+  "@courtMoveDone": {
+    "description": "T44 owner-confirmed court relocation: courtMoveDone"
   }
 }

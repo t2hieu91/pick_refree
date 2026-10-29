@@ -34,6 +34,26 @@ import {
     CheckoutPreviewToJSON,
 } from '../models/CheckoutPreview.js';
 import {
+    type CourtMoveConfirm,
+    CourtMoveConfirmFromJSON,
+    CourtMoveConfirmToJSON,
+} from '../models/CourtMoveConfirm.js';
+import {
+    type CourtMoveRequest,
+    CourtMoveRequestFromJSON,
+    CourtMoveRequestToJSON,
+} from '../models/CourtMoveRequest.js';
+import {
+    type CourtMoveView,
+    CourtMoveViewFromJSON,
+    CourtMoveViewToJSON,
+} from '../models/CourtMoveView.js';
+import {
+    type MatchCommand,
+    MatchCommandFromJSON,
+    MatchCommandToJSON,
+} from '../models/MatchCommand.js';
+import {
     type MatchPreparation,
     MatchPreparationFromJSON,
     MatchPreparationToJSON,
@@ -60,6 +80,21 @@ export interface AcquireMatchExecutionRequest {
     acquireExecutionCommand: AcquireExecutionCommand;
 }
 
+export interface CancelCourtMoveRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    matchCommand: MatchCommand;
+}
+
 export interface CheckoutOfflineMatchRequest {
     /**
      * 
@@ -71,6 +106,21 @@ export interface CheckoutOfflineMatchRequest {
     checkoutCommand: CheckoutCommand;
 }
 
+export interface ConfirmCourtMoveRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    courtMoveConfirm: CourtMoveConfirm;
+}
+
 export interface GetMatchPreparationRequest {
     /**
      * 
@@ -79,6 +129,13 @@ export interface GetMatchPreparationRequest {
 }
 
 export interface GetOfflinePackageRequest {
+    /**
+     * 
+     */
+    matchId: string;
+}
+
+export interface ListCourtMovesRequest {
     /**
      * 
      */
@@ -101,6 +158,17 @@ export interface ReleaseMatchExecutionRequest {
      * 
      */
     releaseExecutionCommand: ReleaseExecutionCommand;
+}
+
+export interface RequestCourtMoveRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    courtMoveRequest: CourtMoveRequest;
 }
 
 /**
@@ -172,6 +240,77 @@ export class MatchesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for cancelCourtMove without sending the request
+     */
+    async cancelCourtMoveRequestOpts(requestParameters: CancelCourtMoveRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling cancelCourtMove().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling cancelCourtMove().'
+            );
+        }
+
+        if (requestParameters['matchCommand'] == null) {
+            throw new runtime.RequiredError(
+                'matchCommand',
+                'Required parameter "matchCommand" was null or undefined when calling cancelCourtMove().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/court-moves/{request_id}/cancel`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MatchCommandToJSON(requestParameters['matchCommand']),
+        };
+    }
+
+    /**
+     * Cancel Move
+     */
+    async cancelCourtMoveRaw(requestParameters: CancelCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CourtMoveView>> {
+        const requestOptions = await this.cancelCourtMoveRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CourtMoveViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Cancel Move
+     */
+    async cancelCourtMove(requestParameters: CancelCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CourtMoveView> {
+        const response = await this.cancelCourtMoveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for checkoutOfflineMatch without sending the request
      */
     async checkoutOfflineMatchRequestOpts(requestParameters: CheckoutOfflineMatchRequest): Promise<runtime.RequestOpts> {
@@ -231,6 +370,77 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async checkoutOfflineMatch(requestParameters: CheckoutOfflineMatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
         const response = await this.checkoutOfflineMatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for confirmCourtMove without sending the request
+     */
+    async confirmCourtMoveRequestOpts(requestParameters: ConfirmCourtMoveRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling confirmCourtMove().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling confirmCourtMove().'
+            );
+        }
+
+        if (requestParameters['courtMoveConfirm'] == null) {
+            throw new runtime.RequiredError(
+                'courtMoveConfirm',
+                'Required parameter "courtMoveConfirm" was null or undefined when calling confirmCourtMove().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/court-moves/{request_id}/confirm`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CourtMoveConfirmToJSON(requestParameters['courtMoveConfirm']),
+        };
+    }
+
+    /**
+     * Confirm Move
+     */
+    async confirmCourtMoveRaw(requestParameters: ConfirmCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OfflinePackage>> {
+        const requestOptions = await this.confirmCourtMoveRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OfflinePackageFromJSON(jsonValue));
+    }
+
+    /**
+     * Confirm Move
+     */
+    async confirmCourtMove(requestParameters: ConfirmCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
+        const response = await this.confirmCourtMoveRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -337,6 +547,59 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async getOfflinePackage(requestParameters: GetOfflinePackageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
         const response = await this.getOfflinePackageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listCourtMoves without sending the request
+     */
+    async listCourtMovesRequestOpts(requestParameters: ListCourtMovesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling listCourtMoves().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/court-moves`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List Moves
+     */
+    async listCourtMovesRaw(requestParameters: ListCourtMovesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CourtMoveView>>> {
+        const requestOptions = await this.listCourtMovesRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(CourtMoveViewFromJSON));
+    }
+
+    /**
+     * List Moves
+     */
+    async listCourtMoves(requestParameters: ListCourtMovesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CourtMoveView>> {
+        const response = await this.listCourtMovesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -453,6 +716,69 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async releaseMatchExecution(requestParameters: ReleaseMatchExecutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
         const response = await this.releaseMatchExecutionRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for requestCourtMove without sending the request
+     */
+    async requestCourtMoveRequestOpts(requestParameters: RequestCourtMoveRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling requestCourtMove().'
+            );
+        }
+
+        if (requestParameters['courtMoveRequest'] == null) {
+            throw new runtime.RequiredError(
+                'courtMoveRequest',
+                'Required parameter "courtMoveRequest" was null or undefined when calling requestCourtMove().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/court-moves`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CourtMoveRequestToJSON(requestParameters['courtMoveRequest']),
+        };
+    }
+
+    /**
+     * Request Move
+     */
+    async requestCourtMoveRaw(requestParameters: RequestCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CourtMoveView>> {
+        const requestOptions = await this.requestCourtMoveRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CourtMoveViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Request Move
+     */
+    async requestCourtMove(requestParameters: RequestCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CourtMoveView> {
+        const response = await this.requestCourtMoveRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

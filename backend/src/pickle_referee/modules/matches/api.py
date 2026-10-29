@@ -10,6 +10,9 @@ from pickle_referee.modules.auth.api import current_principal, get_auth_service
 from pickle_referee.shared.contracts.models import ApiError, ErrorCode
 from .application import MatchFailure, MatchService
 from .models import AcquireExecutionCommand, CheckoutCommand, CheckoutPreview, OfflinePackage, ReleaseExecutionCommand, MatchPreparation
+from .models import MatchCommand
+from .court_move_models import CourtMoveRequest, CourtMoveConfirm, CourtMoveView
+from .court_moves import CourtMoveService
 
 
 def service(auth=Depends(get_auth_service)):
@@ -55,5 +58,26 @@ def install(app):
     @router.post("/execution:release",response_model=OfflinePackage,operation_id="release_match_execution")
     def release(match_id: UUID4, command: ReleaseExecutionCommand, principal=Depends(current_principal), app_service=Depends(service)):
         return app_service.release(principal, match_id, command)
+
+    def court_moves(auth=Depends(get_auth_service)):
+        return CourtMoveService(auth)
+
+    @router.get('/court-moves', response_model=tuple[CourtMoveView, ...], operation_id='list_court_moves')
+    def list_moves(match_id: UUID4, principal=Depends(current_principal), app_service=Depends(court_moves)):
+        return app_service.list(principal, match_id)
+
+    @router.post('/court-moves', response_model=CourtMoveView, operation_id='request_court_move')
+    def request_move(match_id: UUID4, command: CourtMoveRequest, principal=Depends(current_principal), app_service=Depends(court_moves)):
+        return app_service.admin(principal, match_id, command)
+
+    @router.post('/court-moves/{request_id}/cancel', response_model=CourtMoveView, operation_id='cancel_court_move')
+    def cancel_move(match_id: UUID4, request_id: UUID4, command: MatchCommand,
+                    principal=Depends(current_principal), app_service=Depends(court_moves)):
+        return app_service.admin(principal, match_id, command, request_id)
+
+    @router.post('/court-moves/{request_id}/confirm', response_model=OfflinePackage, operation_id='confirm_court_move')
+    def confirm_move(match_id: UUID4, request_id: UUID4, command: CourtMoveConfirm,
+                     principal=Depends(current_principal), app_service=Depends(court_moves)):
+        return app_service.confirm(principal, match_id, request_id, command)
 
     app.include_router(router)

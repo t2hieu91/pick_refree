@@ -137,3 +137,5 @@ def install(app):
         return app_service.change(current, tournament_id, division_id, bracket_id, command)
 
     app.include_router(structural)
+    from .schedule_api import install as install_schedule
+    install_schedule(app)
