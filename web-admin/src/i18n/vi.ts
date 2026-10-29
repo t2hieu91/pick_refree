@@ -1,5 +1,15 @@
 const vi = {
   brackets: {
+    executionProtected:'Đã bảo vệ dữ liệu thực thi/kết quả. Không thể đổi đội hoặc mở khóa bằng thao tác sửa nhánh.',
+    resolve:'Cập nhật đội từ nguồn hiện hành',candidate:'Đội nguồn hiện tại',manualDecision:'Quyết định thủ công',actor:'Người quyết định',provenance:'Phiên bản nguồn đã dùng',
+    action:'Thao tác nhánh',previewChange:'Xem trước thay đổi nhánh',targetMatch:'Trận cần thao tác',targetSlot:'Vị trí cần thao tác',otherSlot:'Vị trí hoán đổi',team:'Đội chỉ định',
+    impact:'Ảnh hưởng dự kiến',applyChange:'Xác nhận và áp dụng thay đổi nhánh',confirmImpact:'Kiểm tra các đội và cảnh báo trước khi xác nhận. Lý do đã xem trước được giữ nguyên khi áp dụng.',
+    resolverLimits:'Chỉ tự điền khi nguồn chính thức đủ điều kiện. Trận đã checkout hoặc bắt đầu được bảo vệ; quyết định tay không bị tự ghi đè. Nguồn đổi cần review trước khi cấp quyền mới.',
+    lockState:{LOCKED:'Đã khóa sửa nhánh',OPEN:'Chưa khóa sửa nhánh'},
+    operations:{ASSIGN:'Chỉ định đội trực tiếp',SWAP:'Hoán đổi hai vị trí',REMOVE:'Gỡ quyết định tay',REBASE:'Xác nhận lại quyết định tay theo nguồn hiện tại',LOCK:'Khóa sửa trận nhánh',UNLOCK:'Mở khóa sửa trận nhánh'},
+    resolution:{CURRENT:'Đã xác định theo nguồn hiện hành',UNRESOLVED:'Chưa đủ nguồn',NEEDS_REVIEW:'Nguồn thay đổi — cần review',BLOCKED:'Bị chặn bởi nguồn hoặc ràng buộc'},
+    dependency:{TEAM_REGISTRATION:'Đăng ký đội',GROUP_STANDING:'Thứ hạng bảng',MATCH_RESULT:'Kết quả trận',STANDING_DECISION:'Quyết định thứ hạng',BRACKET_DECISION:'Quyết định nhánh'},
+    warnings:{SAME_GROUP_BEFORE_FINAL:'Hai đội cùng bảng gặp trước chung kết. Admin được tiếp tục với lý do đã nhập.'},otherWarning:'Có cảnh báo chưa nhận diện; tải lại dữ liệu và kiểm tra trước khi áp dụng.',
     realLimits:'Nhánh dùng dữ liệu server, chỉ hỗ trợ mẫu 4 đội đã duyệt. Nguồn chưa đủ kết quả vẫn chưa xác định; không phải BYE.',
     approvedTemplate:'Hai bảng A/B lấy mỗi bảng 2 đội. SF1: nhất A–nhì B; SF2: nhất B–nhì A; chung kết: hai đội thắng. Không BYE/Lucky Loser/play-off. Cùng bảng gặp sớm chỉ cảnh báo và cần lý do của Admin.',
     create:'Tạo nhánh từ hai bảng',previewTemplate:'Xem trước mẫu nhánh',save:'Lưu cấu trúc nhánh',sourceGroup:'Bảng nguồn {{side}}',

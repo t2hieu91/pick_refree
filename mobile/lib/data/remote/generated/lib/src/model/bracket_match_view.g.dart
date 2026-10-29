@@ -82,6 +82,8 @@ class _$BracketMatchView extends BracketMatchView {
   @override
   final BracketMatchViewLifecycleEnum lifecycle;
   @override
+  final bool? managementLocked;
+  @override
   final String matchId;
   @override
   final int matchRevision;
@@ -98,6 +100,7 @@ class _$BracketMatchView extends BracketMatchView {
 
   _$BracketMatchView._({
     required this.lifecycle,
+    this.managementLocked,
     required this.matchId,
     required this.matchRevision,
     required this.roundKey,
@@ -117,6 +120,7 @@ class _$BracketMatchView extends BracketMatchView {
     if (identical(other, this)) return true;
     return other is BracketMatchView &&
         lifecycle == other.lifecycle &&
+        managementLocked == other.managementLocked &&
         matchId == other.matchId &&
         matchRevision == other.matchRevision &&
         roundKey == other.roundKey &&
@@ -128,6 +132,7 @@ class _$BracketMatchView extends BracketMatchView {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, lifecycle.hashCode);
+    _$hash = $jc(_$hash, managementLocked.hashCode);
     _$hash = $jc(_$hash, matchId.hashCode);
     _$hash = $jc(_$hash, matchRevision.hashCode);
     _$hash = $jc(_$hash, roundKey.hashCode);
@@ -141,6 +146,7 @@ class _$BracketMatchView extends BracketMatchView {
   String toString() {
     return (newBuiltValueToStringHelper(r'BracketMatchView')
           ..add('lifecycle', lifecycle)
+          ..add('managementLocked', managementLocked)
           ..add('matchId', matchId)
           ..add('matchRevision', matchRevision)
           ..add('roundKey', roundKey)
@@ -158,6 +164,11 @@ class BracketMatchViewBuilder
   BracketMatchViewLifecycleEnum? get lifecycle => _$this._lifecycle;
   set lifecycle(BracketMatchViewLifecycleEnum? lifecycle) =>
       _$this._lifecycle = lifecycle;
+
+  bool? _managementLocked;
+  bool? get managementLocked => _$this._managementLocked;
+  set managementLocked(bool? managementLocked) =>
+      _$this._managementLocked = managementLocked;
 
   String? _matchId;
   String? get matchId => _$this._matchId;
@@ -190,6 +201,7 @@ class BracketMatchViewBuilder
     final $v = _$v;
     if ($v != null) {
       _lifecycle = $v.lifecycle;
+      _managementLocked = $v.managementLocked;
       _matchId = $v.matchId;
       _matchRevision = $v.matchRevision;
       _roundKey = $v.roundKey;
@@ -224,6 +236,7 @@ class BracketMatchViewBuilder
               r'BracketMatchView',
               'lifecycle',
             ),
+            managementLocked: managementLocked,
             matchId: BuiltValueNullFieldError.checkNotNull(
               matchId,
               r'BracketMatchView',

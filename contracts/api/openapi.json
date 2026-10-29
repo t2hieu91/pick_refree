@@ -502,6 +502,261 @@
         "title": "AssignmentWarning",
         "type": "object"
       },
+      "BracketChangeApply": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "impact_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Impact Fingerprint",
+            "type": "string"
+          },
+          "match_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Id"
+          },
+          "operation": {
+            "enum": [
+              "ASSIGN",
+              "SWAP",
+              "REMOVE",
+              "REBASE",
+              "LOCK",
+              "UNLOCK"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "other_slot_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Slot Id"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "slot_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Id"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "operation",
+          "impact_fingerprint"
+        ],
+        "title": "BracketChangeApply",
+        "type": "object"
+      },
+      "BracketChangeCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "match_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Id"
+          },
+          "operation": {
+            "enum": [
+              "ASSIGN",
+              "SWAP",
+              "REMOVE",
+              "REBASE",
+              "LOCK",
+              "UNLOCK"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "other_slot_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Slot Id"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "slot_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot Id"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "format": "uuid4",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          }
+        },
+        "required": [
+          "command_id",
+          "expected_revision",
+          "reason",
+          "operation"
+        ],
+        "title": "BracketChangeCommand",
+        "type": "object"
+      },
+      "BracketChangePreview": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_match_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Affected Match Ids",
+            "type": "array"
+          },
+          "affected_slot_ids": {
+            "items": {
+              "format": "uuid4",
+              "type": "string"
+            },
+            "title": "Affected Slot Ids",
+            "type": "array"
+          },
+          "bracket_id": {
+            "format": "uuid4",
+            "title": "Bracket Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "impact_fingerprint": {
+            "title": "Impact Fingerprint",
+            "type": "string"
+          },
+          "proposed_team_ids": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "format": "uuid4",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Proposed Team Ids",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "bracket_id",
+          "expected_revision",
+          "impact_fingerprint",
+          "affected_slot_ids",
+          "affected_match_ids",
+          "warnings",
+          "proposed_team_ids"
+        ],
+        "title": "BracketChangePreview",
+        "type": "object"
+      },
       "BracketCreateCommand": {
         "additionalProperties": false,
         "properties": {
@@ -665,6 +920,11 @@
       "BracketMatchView": {
         "additionalProperties": false,
         "properties": {
+          "execution_protected": {
+            "default": false,
+            "title": "Execution Protected",
+            "type": "boolean"
+          },
           "lifecycle": {
             "enum": [
               "NOT_STARTED",
@@ -673,6 +933,11 @@
             ],
             "title": "Lifecycle",
             "type": "string"
+          },
+          "management_locked": {
+            "default": false,
+            "title": "Management Locked",
+            "type": "boolean"
           },
           "match_id": {
             "format": "uuid4",
@@ -705,6 +970,71 @@
           "slot_b"
         ],
         "title": "BracketMatchView",
+        "type": "object"
+      },
+      "BracketOverrideDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid4",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "automatic_source_fingerprint": {
+            "title": "Automatic Source Fingerprint",
+            "type": "string"
+          },
+          "decided_at": {
+            "format": "date-time",
+            "title": "Decided At",
+            "type": "string"
+          },
+          "decision_id": {
+            "format": "uuid4",
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "decision_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Decision Revision",
+            "type": "integer"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/BracketSourceDependency"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "team_id": {
+            "format": "uuid4",
+            "title": "Team Id",
+            "type": "string"
+          },
+          "team_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Team Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "decision_id",
+          "actor_id",
+          "reason",
+          "team_id",
+          "automatic_source_fingerprint",
+          "team_revision",
+          "decision_revision",
+          "dependencies",
+          "decided_at"
+        ],
+        "title": "BracketOverrideDecision",
         "type": "object"
       },
       "BracketResolveCommand": {
@@ -830,6 +1160,16 @@
             ],
             "title": "Observed Source Fingerprint"
           },
+          "override_decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BracketOverrideDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "resolution_reason": {
             "anyOf": [
               {
@@ -938,7 +1278,8 @@
               "TEAM_REGISTRATION",
               "GROUP_STANDING",
               "MATCH_RESULT",
-              "STANDING_DECISION"
+              "STANDING_DECISION",
+              "BRACKET_DECISION"
             ],
             "title": "Entity Type",
             "type": "string"
@@ -12033,6 +12374,248 @@
           }
         ],
         "summary": "Get Bracket",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/change-preview": {
+      "post": {
+        "operationId": "preview_bracket_change",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "bracket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Bracket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketChangeCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketChangePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change Preview",
+        "tags": [
+          "competitions"
+        ]
+      }
+    },
+    "/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/changes": {
+      "post": {
+        "operationId": "change_bracket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tournament_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Tournament Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "division_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Division Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "bracket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Bracket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BracketChangeApply"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BracketView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Change",
         "tags": [
           "competitions"
         ]

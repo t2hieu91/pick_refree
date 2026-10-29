@@ -30,7 +30,15 @@ export interface BracketMatchView {
     /**
      * 
      */
+    executionProtected?: boolean;
+    /**
+     * 
+     */
     lifecycle: BracketMatchViewLifecycleEnum;
+    /**
+     * 
+     */
+    managementLocked?: boolean;
     /**
      * 
      */
@@ -88,7 +96,9 @@ export function BracketMatchViewFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
+        'executionProtected': json['execution_protected'] == null ? undefined : json['execution_protected'],
         'lifecycle': json['lifecycle'],
+        'managementLocked': json['management_locked'] == null ? undefined : json['management_locked'],
         'matchId': json['match_id'],
         'matchRevision': json['match_revision'],
         'roundKey': json['round_key'],
@@ -108,7 +118,9 @@ export function BracketMatchViewToJSONTyped(value?: BracketMatchView | null, ign
 
     return {
         
+        'execution_protected': value['executionProtected'],
         'lifecycle': value['lifecycle'],
+        'management_locked': value['managementLocked'],
         'match_id': value['matchId'],
         'match_revision': value['matchRevision'],
         'round_key': value['roundKey'],

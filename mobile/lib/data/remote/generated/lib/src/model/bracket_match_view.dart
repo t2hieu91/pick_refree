@@ -13,7 +13,9 @@ part 'bracket_match_view.g.dart';
 /// BracketMatchView
 ///
 /// Properties:
+/// * [executionProtected] 
 /// * [lifecycle] 
+/// * [managementLocked] 
 /// * [matchId] 
 /// * [matchRevision] 
 /// * [roundKey] 
@@ -21,9 +23,15 @@ part 'bracket_match_view.g.dart';
 /// * [slotB] 
 @BuiltValue()
 abstract class BracketMatchView implements Built<BracketMatchView, BracketMatchViewBuilder> {
+  @BuiltValueField(wireName: r'execution_protected')
+  bool? get executionProtected;
+
   @BuiltValueField(wireName: r'lifecycle')
   BracketMatchViewLifecycleEnum get lifecycle;
   // enum lifecycleEnum {  NOT_STARTED,  IN_PROGRESS,  FINISHED,  };
+
+  @BuiltValueField(wireName: r'management_locked')
+  bool? get managementLocked;
 
   @BuiltValueField(wireName: r'match_id')
   String get matchId;
@@ -45,7 +53,9 @@ abstract class BracketMatchView implements Built<BracketMatchView, BracketMatchV
   factory BracketMatchView([void updates(BracketMatchViewBuilder b)]) = _$BracketMatchView;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(BracketMatchViewBuilder b) => b;
+  static void _defaults(BracketMatchViewBuilder b) => b
+      ..executionProtected = false
+      ..managementLocked = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<BracketMatchView> get serializer => _$BracketMatchViewSerializer();
@@ -63,11 +73,25 @@ class _$BracketMatchViewSerializer implements PrimitiveSerializer<BracketMatchVi
     BracketMatchView object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.executionProtected != null) {
+      yield r'execution_protected';
+      yield serializers.serialize(
+        object.executionProtected,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'lifecycle';
     yield serializers.serialize(
       object.lifecycle,
       specifiedType: const FullType(BracketMatchViewLifecycleEnum),
     );
+    if (object.managementLocked != null) {
+      yield r'management_locked';
+      yield serializers.serialize(
+        object.managementLocked,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'match_id';
     yield serializers.serialize(
       object.matchId,
@@ -116,12 +140,28 @@ class _$BracketMatchViewSerializer implements PrimitiveSerializer<BracketMatchVi
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'execution_protected':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.executionProtected = valueDes;
+          break;
         case r'lifecycle':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(BracketMatchViewLifecycleEnum),
           ) as BracketMatchViewLifecycleEnum;
           result.lifecycle = valueDes;
+          break;
+        case r'management_locked':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.managementLocked = valueDes;
           break;
         case r'match_id':
           final valueDes = serializers.deserialize(

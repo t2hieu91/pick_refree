@@ -28,10 +28,15 @@ lib/src/model/assignment_history_view.dart
 lib/src/model/assignment_transition.dart
 lib/src/model/assignment_view.dart
 lib/src/model/assignment_warning.dart
+lib/src/model/bracket_change_apply.dart
+lib/src/model/bracket_change_command.dart
+lib/src/model/bracket_change_preview.dart
 lib/src/model/bracket_create_command.dart
 lib/src/model/bracket_diagnostic.dart
 lib/src/model/bracket_match_draft.dart
 lib/src/model/bracket_match_view.dart
+lib/src/model/bracket_override_decision.dart
+lib/src/model/bracket_resolve_command.dart
 lib/src/model/bracket_slot.dart
 lib/src/model/bracket_slot_view.dart
 lib/src/model/bracket_source_dependency.dart

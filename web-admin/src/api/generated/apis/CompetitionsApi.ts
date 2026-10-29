@@ -19,6 +19,21 @@ import {
     ApiErrorToJSON,
 } from '../models/ApiError.js';
 import {
+    type BracketChangeApply,
+    BracketChangeApplyFromJSON,
+    BracketChangeApplyToJSON,
+} from '../models/BracketChangeApply.js';
+import {
+    type BracketChangeCommand,
+    BracketChangeCommandFromJSON,
+    BracketChangeCommandToJSON,
+} from '../models/BracketChangeCommand.js';
+import {
+    type BracketChangePreview,
+    BracketChangePreviewFromJSON,
+    BracketChangePreviewToJSON,
+} from '../models/BracketChangePreview.js';
+import {
     type BracketCreateCommand,
     BracketCreateCommandFromJSON,
     BracketCreateCommandToJSON,
@@ -155,6 +170,25 @@ export interface ApplyGroupOrderRequest {
      * 
      */
     groupOrderApplyCommand: GroupOrderApplyCommand;
+}
+
+export interface ChangeBracketRequest {
+    /**
+     * 
+     */
+    tournamentId: string;
+    /**
+     * 
+     */
+    divisionId: string;
+    /**
+     * 
+     */
+    bracketId: string;
+    /**
+     * 
+     */
+    bracketChangeApply: BracketChangeApply;
 }
 
 export interface CreateBracketRequest {
@@ -310,6 +344,25 @@ export interface ListGroupsRequest {
      * 
      */
     limit?: number;
+}
+
+export interface PreviewBracketChangeRequest {
+    /**
+     * 
+     */
+    tournamentId: string;
+    /**
+     * 
+     */
+    divisionId: string;
+    /**
+     * 
+     */
+    bracketId: string;
+    /**
+     * 
+     */
+    bracketChangeCommand: BracketChangeCommand;
 }
 
 export interface PreviewBracketStructureRequest {
@@ -597,6 +650,85 @@ export class CompetitionsApi extends runtime.BaseAPI {
      */
     async applyGroupOrder(requestParameters: ApplyGroupOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupView> {
         const response = await this.applyGroupOrderRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for changeBracket without sending the request
+     */
+    async changeBracketRequestOpts(requestParameters: ChangeBracketRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tournamentId'] == null) {
+            throw new runtime.RequiredError(
+                'tournamentId',
+                'Required parameter "tournamentId" was null or undefined when calling changeBracket().'
+            );
+        }
+
+        if (requestParameters['divisionId'] == null) {
+            throw new runtime.RequiredError(
+                'divisionId',
+                'Required parameter "divisionId" was null or undefined when calling changeBracket().'
+            );
+        }
+
+        if (requestParameters['bracketId'] == null) {
+            throw new runtime.RequiredError(
+                'bracketId',
+                'Required parameter "bracketId" was null or undefined when calling changeBracket().'
+            );
+        }
+
+        if (requestParameters['bracketChangeApply'] == null) {
+            throw new runtime.RequiredError(
+                'bracketChangeApply',
+                'Required parameter "bracketChangeApply" was null or undefined when calling changeBracket().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/changes`;
+        urlPath = urlPath.replace('{tournament_id}', encodeURIComponent(String(requestParameters['tournamentId'])));
+        urlPath = urlPath.replace('{division_id}', encodeURIComponent(String(requestParameters['divisionId'])));
+        urlPath = urlPath.replace('{bracket_id}', encodeURIComponent(String(requestParameters['bracketId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BracketChangeApplyToJSON(requestParameters['bracketChangeApply']),
+        };
+    }
+
+    /**
+     * Change
+     */
+    async changeBracketRaw(requestParameters: ChangeBracketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BracketView>> {
+        const requestOptions = await this.changeBracketRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BracketViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Change
+     */
+    async changeBracket(requestParameters: ChangeBracketRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BracketView> {
+        const response = await this.changeBracketRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1240,6 +1372,85 @@ export class CompetitionsApi extends runtime.BaseAPI {
      */
     async listGroups(requestParameters: ListGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GroupView>> {
         const response = await this.listGroupsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for previewBracketChange without sending the request
+     */
+    async previewBracketChangeRequestOpts(requestParameters: PreviewBracketChangeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tournamentId'] == null) {
+            throw new runtime.RequiredError(
+                'tournamentId',
+                'Required parameter "tournamentId" was null or undefined when calling previewBracketChange().'
+            );
+        }
+
+        if (requestParameters['divisionId'] == null) {
+            throw new runtime.RequiredError(
+                'divisionId',
+                'Required parameter "divisionId" was null or undefined when calling previewBracketChange().'
+            );
+        }
+
+        if (requestParameters['bracketId'] == null) {
+            throw new runtime.RequiredError(
+                'bracketId',
+                'Required parameter "bracketId" was null or undefined when calling previewBracketChange().'
+            );
+        }
+
+        if (requestParameters['bracketChangeCommand'] == null) {
+            throw new runtime.RequiredError(
+                'bracketChangeCommand',
+                'Required parameter "bracketChangeCommand" was null or undefined when calling previewBracketChange().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/change-preview`;
+        urlPath = urlPath.replace('{tournament_id}', encodeURIComponent(String(requestParameters['tournamentId'])));
+        urlPath = urlPath.replace('{division_id}', encodeURIComponent(String(requestParameters['divisionId'])));
+        urlPath = urlPath.replace('{bracket_id}', encodeURIComponent(String(requestParameters['bracketId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BracketChangeCommandToJSON(requestParameters['bracketChangeCommand']),
+        };
+    }
+
+    /**
+     * Change Preview
+     */
+    async previewBracketChangeRaw(requestParameters: PreviewBracketChangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BracketChangePreview>> {
+        const requestOptions = await this.previewBracketChangeRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BracketChangePreviewFromJSON(jsonValue));
+    }
+
+    /**
+     * Change Preview
+     */
+    async previewBracketChange(requestParameters: PreviewBracketChangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BracketChangePreview> {
+        const response = await this.previewBracketChangeRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -72,6 +72,7 @@ Class | Method | HTTP request | Description
 [*AuthApi*](doc/AuthApi.md) | [**authRevokeDevice**](doc/AuthApi.md#authrevokedevice) | **DELETE** /api/v1/auth/devices/{device_id} | Revoke Device
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**applyGroupGeneration**](doc/CompetitionsApi.md#applygroupgeneration) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generations | Generate
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**applyGroupOrder**](doc/CompetitionsApi.md#applygrouporder) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/orders | Order Apply
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**changeBracket**](doc/CompetitionsApi.md#changebracket) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/changes | Change
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**createBracket**](doc/CompetitionsApi.md#createbracket) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets | Create Bracket
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**createGroup**](doc/CompetitionsApi.md#creategroup) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups | Create Group
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**decideGroupStandings**](doc/CompetitionsApi.md#decidegroupstandings) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standing-decisions | Decide Standings
@@ -81,11 +82,13 @@ Class | Method | HTTP request | Description
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**groupStandingDecisions**](doc/CompetitionsApi.md#groupstandingdecisions) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standing-decisions | Decisions
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**listBrackets**](doc/CompetitionsApi.md#listbrackets) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets | List Brackets
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**listGroups**](doc/CompetitionsApi.md#listgroups) | **GET** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups | List Groups
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewBracketChange**](doc/CompetitionsApi.md#previewbracketchange) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/change-preview | Change Preview
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewBracketStructure**](doc/CompetitionsApi.md#previewbracketstructure) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/structure-preview | Bracket Preview
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewBracketTemplate**](doc/CompetitionsApi.md#previewbrackettemplate) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/template-preview | Preview Template
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewGroupGeneration**](doc/CompetitionsApi.md#previewgroupgeneration) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/generation-preview | Preview
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**previewGroupOrder**](doc/CompetitionsApi.md#previewgrouporder) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/order-preview | Order Preview
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**refreshGroupStandings**](doc/CompetitionsApi.md#refreshgroupstandings) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings-refresh | Refresh Standings
+[*CompetitionsApi*](doc/CompetitionsApi.md) | [**resolveBracket**](doc/CompetitionsApi.md#resolvebracket) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/resolve | Resolve
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**updateGroupMembership**](doc/CompetitionsApi.md#updategroupmembership) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id} | Membership
 [*MatchesApi*](doc/MatchesApi.md) | [**acquireMatchExecution**](doc/MatchesApi.md#acquirematchexecution) | **POST** /api/v1/matches/{match_id}/execution:acquire | Acquire
 [*MatchesApi*](doc/MatchesApi.md) | [**checkoutOfflineMatch**](doc/MatchesApi.md#checkoutofflinematch) | **POST** /api/v1/matches/{match_id}/offline-package | Checkout
@@ -153,10 +156,15 @@ Class | Method | HTTP request | Description
  - [AssignmentTransition](doc/AssignmentTransition.md)
  - [AssignmentView](doc/AssignmentView.md)
  - [AssignmentWarning](doc/AssignmentWarning.md)
+ - [BracketChangeApply](doc/BracketChangeApply.md)
+ - [BracketChangeCommand](doc/BracketChangeCommand.md)
+ - [BracketChangePreview](doc/BracketChangePreview.md)
  - [BracketCreateCommand](doc/BracketCreateCommand.md)
  - [BracketDiagnostic](doc/BracketDiagnostic.md)
  - [BracketMatchDraft](doc/BracketMatchDraft.md)
  - [BracketMatchView](doc/BracketMatchView.md)
+ - [BracketOverrideDecision](doc/BracketOverrideDecision.md)
+ - [BracketResolveCommand](doc/BracketResolveCommand.md)
  - [BracketSlot](doc/BracketSlot.md)
  - [BracketSlotView](doc/BracketSlotView.md)
  - [BracketSourceDependency](doc/BracketSourceDependency.md)

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 310,
-  "updated_at_utc": "2026-10-27T07:51:17.047593+00:00",
+  "state_revision": 317,
+  "updated_at_utc": "2026-10-29T10:48:06.423490+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -36,17 +36,17 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-41",
-    "next_candidate_task_id": "T-42",
+    "active_task_id": "T-52",
+    "next_candidate_task_id": "T-43",
     "run_id": "M6-20261027",
     "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [
-      "User closes mapped generated-file diff/preview/editor apps and confirms files released."
+      "Repeated mapped-file failure after user closed apps;user saves work and restarts Windows,then resumes M6 (or chooses further built-in lock diagnosis)."
     ],
-    "stop_reason": "Windows mapped-file lock;Dart generation recovery failed;AGENTS/plan17.3 stop",
+    "stop_reason": "T52 full Dart regeneration still fails after confirmed app closure;now generated/README.md mapped. Existing recovery ineffective;AGENTS/plan17.3 stop.",
     "run_state": "BLOCKED_DEPENDENCY",
-    "resume_condition": "User confirms mapped-file locks released;resume T41 checks before T42;M6 only. No policy decisions pending for approved template/soft same-group rule.",
+    "resume_condition": "User confirms Windows restart/resource release,then inspect M6 runtime/PG availability and regenerate full Dart client with new log;serializers/analyzer before T52 VERIFIED or T43. No automated repeated workaround.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -2537,19 +2537,20 @@
       }
     },
     "T-41": {
-      "status": "BLOCKED_DEPENDENCY",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "d0ea0b2460ff16298d558f243837f9c07d47bf06f65f69e20f43b16b043b3946",
       "depends_on": [
         "T-39",
         "T-40"
       ],
-      "implementation_state": "IN_PROGRESS",
-      "verification_state": "PARTIAL",
+      "implementation_state": "COMPLETE",
+      "verification_state": "VERIFIED",
       "started_at_utc": "2026-10-27T07:38:25.384809+00:00",
-      "updated_at_utc": "2026-10-27T07:51:17.047593+00:00",
+      "updated_at_utc": "2026-10-29T10:24:10.073434+00:00",
       "approved_scope": [
-        "Resolve approved4team template from current complete official standings and official match winners;immutable exact provenance/current source checks;unknown distinct from BYE;protected targets cannot auto-change."
+        "Resolve approved4team template from current complete official standings and official match winners;immutable exact provenance/current source checks;unknown distinct from BYE;protected targets cannot auto-change.",
+        "Human approves separate synthetic T41 fixture:2groups2teams,crossSF/final,synthetic source result versions;no olddata changes or M7 workflow acceptance."
       ],
       "allowlist": [
         "backend/src/pickle_referee/modules/competitions/**",
@@ -2562,25 +2563,42 @@
         "docs/task-history.jsonl",
         "docs/handoff.md"
       ],
-      "blockers": [
-        "Windows user-mapped file lock prevents Dart generation. Initial full generation failed at generated/README.md;diagnosed and attempted runtime-only supporting-file generation,which failed at generated/lib/pickle_referee_api.dart. Stop rule applies;await user closing diff/editor apps;no third workaround."
-      ],
-      "last_completed_step": "Implemented immutable resolution schema0015 and source/coherence/provenance/protected-target resolver plus new-checkout source guard;actualDB read proves unfinished groups supply no teams and checkout denied. Python/OpenAPI/TS checks pass. Full Dart generation,serializer/analyzer and affected resolution flows not complete.",
-      "next_safe_action": "After user releases mapped files,regenerate complete Dart client using normal command,run serializers/analyzer;then continue T41 source-current/protected-target integration and UI resolve. Do not mark VERIFIED or proceed T42.",
+      "blockers": [],
+      "last_completed_step": "Approved isolated synthetic fixture:rank qualifiers->SF and official winners->final;pending source blocks/clears unprotected target;replacement fills;protected manifest target retains original team/provenance NEEDS_REVIEW;new checkout denied;stale revision/fingerprint and immutable history guards PASS. Normal Dart generation/serializers/analyzer0errors27warnings,TS/Python PASS.",
+      "next_safe_action": "T42 manual override/swap/lock and provenance;M6 only.",
       "verification_notes": [
         "PASS0015 migration on isolatedM6DB;oldM5DB still0014. No resolution snapshots/team assignments have been applied.",
         "PASS current Python syntax/import/OpenAPI export and TypeScript/scoped handwritten diff.",
         "PASS read-only actualDB unresolved sources yield no teams and require_match_sources raisesDEPENDENCY_LOCKED for new checkout.",
         "FAILED full Dart generator at README.md (user-mapped section);runtime-only recovery attempt failed at lib/pickle_referee_api.dart with sameWindows error. Logs retained .tools/tmp/m6-codegen-dart.log and m6-codegen-dart-runtime.log. APIs/models partly regenerated;supporting runtime incomplete;serializer/analyzer deliberately not run on incomplete client.",
-        "No UnitTests,no fake official sources/grants/results or new fixtures. Backend running process stillT40 version;not restarted for T41 after failed required check."
+        "No UnitTests,no fake official sources/grants/results or new fixtures. Backend running process stillT40 version;not restarted for T41 after failed required check.",
+        "User confirmed mapped-file apps closed;normal full Dart generation PASS on resume. Serializer/analyzer running;remaining acceptance checks pending.",
+        "Resume PASS normal Dart generator/build_runner/analyzer(27generatedwarnings,0errors),TypeScript/focusedPythonAST. No UnitTests.",
+        "Actual M6 database read/rollback PASS:bracketrevision1/resolution0,allteamsnull;3checkout guards deny;sourcegroups6+10matches allunfinished/unconfirmed;0resolution snapshots. Read-only transaction mode rejected existing FOR SHARE;used ordinary transaction with queries only and rollback,then PASS;no source/data mutations.",
+        "Approved synthetic fixture integration PASS:5immutable resolution versions;real PostgreSQL mutation locks,provenance/current sources,confirmed versus newer CORRECTION_REQUIRED,protected target preserved;stale409guards and immutable55000. Seed first failed config source/actor constraint,transactionrolledback;diagnosed/corrected COMMAND+actor,retryPASS. No prior fixture/data changes;not M7 confirmation acceptance. Read views now repeatable snapshot;NULL participant mismatch uses IS DISTINCT FROM."
       ],
       "resource_blocker_files": [
         "mobile/lib/data/remote/generated/README.md",
         "mobile/lib/data/remote/generated/lib/pickle_referee_api.dart"
-      ]
+      ],
+      "dev_fixture": {
+        "synthetic": true,
+        "authority": "Human approved separate T41 synthetic fixture;not M7 workflow acceptance",
+        "database": "pick_refree_test_m6",
+        "division_id": "2fbee3ec-43a1-479a-80ec-7c1098847f68",
+        "bracket_id": "1fa98ea2-a42b-4c99-96a4-2e3e67720757",
+        "group_ids": [
+          "e0ea3a86-498f-4802-a7aa-e3e7340b5497",
+          "16da4fb0-1919-4498-b3b8-1d56c5e3b6d0"
+        ],
+        "source_matches": [
+          "bc323890-df57-46cd-81e3-caaa59650d0a",
+          "b959189c-aff2-464e-80ce-df53e138d868"
+        ]
+      }
     },
     "T-42": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "bcfeb142d538bf9619afb69916261cbd6d08bcc9cc682f5e3cfa66d10b59c276",
       "depends_on": [
@@ -2588,6 +2606,40 @@
         "T-23",
         "T-40",
         "T-41"
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "VERIFIED",
+      "started_at_utc": "2026-10-29T10:24:10.073434+00:00",
+      "updated_at_utc": "2026-10-29T10:36:48.640334+00:00",
+      "approved_scope": [
+        "Manual direct assignment/swap/remove/rebase and management lock with exact preview/revision/reason/audit;preserve immutable automatic sources,never overwrite protected checkout/start targets;approved same-group warning+reason only."
+      ],
+      "allowlist": [
+        "backend/src/pickle_referee/modules/competitions/**",
+        "backend/migrations/versions/0016_bracket_management.py",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md",
+        "backend/src/pickle_referee/modules/matches/application.py"
+      ],
+      "risk": "High:participant identity,manual provenance,and offline protection;actual PostgreSQL integration plus affected client builds/analyzers,no UnitTests.",
+      "blockers": [],
+      "last_completed_step": "Manual assign/swap/remove/rebase,immutable decisions/locks,reason/preview/CAS/source review and checkout-protected guards implemented. Approved synthetic PostgreSQL flows PASS;generated clients/Dart analyzer0errors27warnings,TS/Vite/Python and actual unauthenticated API401 PASS.",
+      "next_safe_action": "T52 real resolver/manual management UI and authenticated walkthrough;then schedule tasks M6 only.",
+      "dev_fixture": {
+        "synthetic": true,
+        "division_id": "2fbee3ec-43a1-479a-80ec-7c1098847f68",
+        "bracket_id": "ff130e67-3e61-473c-a1ef-492215dc9569",
+        "database": "pick_refree_test_m6",
+        "scope": "Same human-approved isolated fixture;second bracket preserves protected T41 evidence;no extra teams/groups."
+      },
+      "verification_notes": [
+        "PASS real PostgreSQL SWAP soft same-group warning;automation preserves both current and source-stale manual decisions;explicit REBASE appends current decision;ASSIGN/REMOVE and exact checkout provenance;duplicate same-frontier rejected;LOCK blocks edits/explicit UNLOCK works;manifest protection cannot be unlocked;stale impact denied;immutable history55000;6retained manual versions.",
+        "PASS Python syntax/import,contract export,generated TS/Dart,serializers,Dart analyzer0errors27generatedwarnings,TypeScript/Vite. Actual new preview/change/resolve routes reject unauthenticated requests401. Existing scoped auth/receipt/audit service from T40 reused;authenticated Web action integration belongs T52 next.",
+        "Initial swap transaction rolled back on nonUTC decided_at;diagnosed and converted database clock to UTC,retryPASS. New schema0016 onlyM6;no oldDB/data changes,UnitTests/downloads. M6 backend21840 launcher23140/Web19576 restarted;human reauthenticated Web."
       ]
     },
     "T-43": {
@@ -2801,9 +2853,9 @@
         "url": "http://127.0.0.1:5174/",
         "backend_url": "http://127.0.0.1:56138",
         "database": "pick_refree_test_m6",
-        "backend_pid": 7912,
-        "backend_launcher_pid": 18020,
-        "web_pid": 17136,
+        "backend_pid": 23160,
+        "backend_launcher_pid": 5500,
+        "web_pid": 19576,
         "username": "m6.admin",
         "logs": ".tools/tmp/m6-{backend,web}.*.log"
       },
@@ -2812,7 +2864,7 @@
       "ui_evidence": ".tools/tmp/m6-ranking-web.png"
     },
     "T-52": {
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED_DEPENDENCY",
       "definition_revision": 1,
       "definition_sha256": "a8e1f7e4c16a57fcaba57b41d1d28e066192ecaa113adfba91107a65a62900c4",
       "depends_on": [
@@ -2823,11 +2875,12 @@
       ],
       "implementation_state": "IN_PROGRESS",
       "verification_state": "PARTIAL",
-      "milestone_phase": "M6_PARTIAL_BRACKET_INTEGRATION",
+      "milestone_phase": "M6_FULL_BRACKET_INTEGRATION",
       "started_at_utc": "2026-10-27T07:02:30.532732+00:00",
-      "updated_at_utc": "2026-10-27T07:15:53.950377+00:00",
+      "updated_at_utc": "2026-10-29T10:48:06.423490+00:00",
       "approved_scope": [
-        "Clearly labeled sample typed-source bracket preview before T40/41/42 integration. No invented qualifier/BYE policy or fake successful writes."
+        "Clearly labeled sample typed-source bracket preview before T40/41/42 integration. No invented qualifier/BYE policy or fake successful writes.",
+        "Integrate verified T40/41/42 actual APIs:resolve/current/stale provenance,explicit management preview/apply/swap/assign/remove/rebase/lock,approved same-group warning+reason;no unapproved templates or M7 workflow."
       ],
       "allowlist": [
         "web-admin/src/features/competitions/**",
@@ -2838,12 +2891,34 @@
         "web-admin/README.md",
         "docs/task-status.json",
         "docs/task-history.jsonl",
-        "docs/handoff.md"
+        "docs/handoff.md",
+        "web-admin/src/features/management/Forms.tsx",
+        "backend/src/pickle_referee/modules/competitions/bracket_models.py",
+        "backend/src/pickle_referee/modules/competitions/resolution.py",
+        "contracts/api/openapi.json",
+        "web-admin/src/api/generated/**",
+        "mobile/lib/data/remote/generated/**"
       ],
-      "blockers": [],
-      "last_completed_step": "Real source selectors/approved template preview/create/read integrated and exercised via manual-authenticated Web;T41/T42 remaining.",
-      "next_safe_action": "Await T41 resource recovery/verification,then resolver/manual override integration;existing T40 create/read UI works.",
-      "ui_evidence": ".tools/tmp/m6-bracket-preview.png"
+      "blockers": [
+        "Normal full Dart generation after confirmed app closure failed again at generated/README.md with Windows user-mapped section. Prior competitions_api.dart blocker and new README lock show app closure did not fully release mappings;owner not identified. Stop under AGENTS17.3;await user resource recovery."
+      ],
+      "last_completed_step": "Integrated real bracket source/resolution/provenance/manual controls and protected-input display. Human-authenticated actual Web ASSIGN with soft same-group warning,SWAP,RESOLVE preserving decisions,LOCK/blocked edit/UNLOCK,read reload and vi/en/timezone PASS. TypeScript/Vite PASS. Latest generated Dart check blocked by mapped file.",
+      "next_safe_action": "Ask user save work and restart Windows to release mappings,then report resumed;inspect existing M6/PG runtime before client generation. Preserve failure logs;do not loop closing tabs or skip required generated files.",
+      "ui_evidence": [
+        ".tools/tmp/m6-t52-manual.png",
+        ".tools/tmp/m6-t52-protected.png"
+      ],
+      "resource_blocker_files": [
+        "mobile/lib/data/remote/generated/lib/src/api/competitions_api.dart",
+        "mobile/lib/data/remote/generated/README.md"
+      ],
+      "verification_notes": [
+        "PASS actual human-authenticated Web on approved synthetic fixture:ASSIGN preview displays SAME_GROUP_BEFORE_FINAL and original reason;apply persisted actor/reason/team and bracketrevision9->10. SWAP apply->11,RESOLVE->12 kept decisions,LOCK->13,locked REBASE denied409 localized reference,explicit UNLOCK->14. Fresh GET after writes;no receipt used as current data.",
+        "PASS vi/en names/status/manual provenance and tournament timezone;visual screenshot narrow540px shows wrapped names/controls. Protected T41 fixture shows preserved teams+NEEDS_REVIEW and explicit execution/result protection even NOT_STARTED. Existing template create/read evidence fromT40 reused.",
+        "PASS latest TypeScript/Vite after typed execution_protected projection. FAILED latest full Dart generation at competitions_api.dart,user-mapped section. Earlier T42 complete generated serializers/analyzer PASS0errors27warnings predates this one additional read field;do not count earlier result for current schema. No UnitTests or other milestone.",
+        "T52 first TypeScript check found string UTC date and dynamic warning key types;diagnosed and fixed to existing date formatter and explicit known-warning translation,recheckPASS. No remaining Web build error.",
+        "User confirmed closing relevant apps. Normal full Dart retry FAILED at README.md (user-mapped section);log .tools/tmp/m6-t52-codegen-dart-resume.log retained. No serializer/analyzer on incomplete client,source changes,UnitTests or next task. Earlier actual Web audit read confirmed4MANAGE_BRACKET+1RESOLVE_BRACKET audit rows,5receipts,bracketrev14,10manual-history versions,0real offlinegrants on synthetic division."
+      ]
     },
     "T-53": {
       "status": "NOT_STARTED",
@@ -4847,10 +4922,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 310,
-    "event_type": "M6_T41_BLOCKED_MAPPED_DART_RUNTIME_FILE",
-    "occurred_at_utc": "2026-10-27T07:51:17.047593+00:00",
-    "task_id": "T-41"
+    "state_revision": 317,
+    "event_type": "M6_T52_MAPPED_FILE_RETRY_FAILED_AFTER_APP_CLOSURE",
+    "occurred_at_utc": "2026-10-29T10:48:06.423490+00:00",
+    "task_id": "T-52"
   },
   "execution_policy": {
     "version": "1.3",

@@ -11,6 +11,9 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:pickle_referee_api/src/api_util.dart';
 import 'package:pickle_referee_api/src/model/api_error.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_apply.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_command.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_preview.dart';
 import 'package:pickle_referee_api/src/model/bracket_create_command.dart';
 import 'package:pickle_referee_api/src/model/bracket_resolve_command.dart';
 import 'package:pickle_referee_api/src/model/bracket_structure_command.dart';
@@ -253,6 +256,118 @@ class CompetitionsApi {
     }
 
     return Response<GroupView>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Change
+  /// 
+  ///
+  /// Parameters:
+  /// * [tournamentId] 
+  /// * [divisionId] 
+  /// * [bracketId] 
+  /// * [bracketChangeApply] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BracketView] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BracketView>> changeBracket({ 
+    required String tournamentId,
+    required String divisionId,
+    required String bracketId,
+    required BracketChangeApply bracketChangeApply,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/changes'.replaceAll('{' r'tournament_id' '}', encodeQueryParameter(_serializers, tournamentId, const FullType(String)).toString()).replaceAll('{' r'division_id' '}', encodeQueryParameter(_serializers, divisionId, const FullType(String)).toString()).replaceAll('{' r'bracket_id' '}', encodeQueryParameter(_serializers, bracketId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(BracketChangeApply);
+      _bodyData = _serializers.serialize(bracketChangeApply, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BracketView? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BracketView),
+      ) as BracketView;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BracketView>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1151,6 +1266,118 @@ class CompetitionsApi {
     }
 
     return Response<BuiltList<GroupView>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Change Preview
+  /// 
+  ///
+  /// Parameters:
+  /// * [tournamentId] 
+  /// * [divisionId] 
+  /// * [bracketId] 
+  /// * [bracketChangeCommand] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BracketChangePreview] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BracketChangePreview>> previewBracketChange({ 
+    required String tournamentId,
+    required String divisionId,
+    required String bracketId,
+    required BracketChangeCommand bracketChangeCommand,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/change-preview'.replaceAll('{' r'tournament_id' '}', encodeQueryParameter(_serializers, tournamentId, const FullType(String)).toString()).replaceAll('{' r'division_id' '}', encodeQueryParameter(_serializers, divisionId, const FullType(String)).toString()).replaceAll('{' r'bracket_id' '}', encodeQueryParameter(_serializers, bracketId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'APIKeyCookie',
+            'keyName': 'pickle_session',
+            'where': '',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'HTTPBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(BracketChangeCommand);
+      _bodyData = _serializers.serialize(bracketChangeCommand, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BracketChangePreview? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BracketChangePreview),
+      ) as BracketChangePreview;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BracketChangePreview>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
 import 'package:pickle_referee_api/src/model/bracket_source_dependency.dart';
+import 'package:pickle_referee_api/src/model/bracket_override_decision.dart';
 import 'package:pickle_referee_api/src/model/model_source.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -17,6 +18,7 @@ part 'bracket_slot_view.g.dart';
 /// * [candidateTeamId] 
 /// * [effectiveTeamId] 
 /// * [observedSourceFingerprint] 
+/// * [overrideDecision] 
 /// * [resolutionReason] 
 /// * [resolutionRevision] 
 /// * [resolutionState] 
@@ -34,6 +36,9 @@ abstract class BracketSlotView implements Built<BracketSlotView, BracketSlotView
 
   @BuiltValueField(wireName: r'observed_source_fingerprint')
   String? get observedSourceFingerprint;
+
+  @BuiltValueField(wireName: r'override_decision')
+  BracketOverrideDecision? get overrideDecision;
 
   @BuiltValueField(wireName: r'resolution_reason')
   String? get resolutionReason;
@@ -102,6 +107,13 @@ class _$BracketSlotViewSerializer implements PrimitiveSerializer<BracketSlotView
       yield serializers.serialize(
         object.observedSourceFingerprint,
         specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.overrideDecision != null) {
+      yield r'override_decision';
+      yield serializers.serialize(
+        object.overrideDecision,
+        specifiedType: const FullType.nullable(BracketOverrideDecision),
       );
     }
     if (object.resolutionReason != null) {
@@ -196,6 +208,14 @@ class _$BracketSlotViewSerializer implements PrimitiveSerializer<BracketSlotView
           if (valueDes == null) continue;
           result.observedSourceFingerprint = valueDes;
           break;
+        case r'override_decision':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BracketOverrideDecision),
+          ) as BracketOverrideDecision?;
+          if (valueDes == null) continue;
+          result.overrideDecision.replace(valueDes);
+          break;
         case r'resolution_reason':
           final valueDes = serializers.deserialize(
             value,
@@ -278,6 +298,7 @@ class _$BracketSlotViewSerializer implements PrimitiveSerializer<BracketSlotView
     return result.build();
   }
 }
+
 
 
 

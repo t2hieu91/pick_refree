@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { BracketOverrideDecision } from './BracketOverrideDecision.js';
+import {
+    BracketOverrideDecisionFromJSON,
+    BracketOverrideDecisionFromJSONTyped,
+    BracketOverrideDecisionToJSON,
+    BracketOverrideDecisionToJSONTyped,
+} from './BracketOverrideDecision.js';
 import type { Source } from './Source.js';
 import {
     SourceFromJSON,
@@ -46,6 +53,10 @@ export interface BracketSlotView {
      * 
      */
     observedSourceFingerprint?: string | null;
+    /**
+     * 
+     */
+    overrideDecision?: BracketOverrideDecision | null;
     /**
      * 
      */
@@ -111,6 +122,7 @@ export function BracketSlotViewFromJSONTyped(json: any, ignoreDiscriminator: boo
         'candidateTeamId': json['candidate_team_id'] === undefined ? undefined : json['candidate_team_id'] === null ? null : json['candidate_team_id'],
         'effectiveTeamId': json['effective_team_id'] === undefined ? undefined : json['effective_team_id'] === null ? null : json['effective_team_id'],
         'observedSourceFingerprint': json['observed_source_fingerprint'] === undefined ? undefined : json['observed_source_fingerprint'] === null ? null : json['observed_source_fingerprint'],
+        'overrideDecision': json['override_decision'] === undefined ? undefined : json['override_decision'] === null ? null : BracketOverrideDecisionFromJSON(json['override_decision']),
         'resolutionReason': json['resolution_reason'] === undefined ? undefined : json['resolution_reason'] === null ? null : json['resolution_reason'],
         'resolutionRevision': json['resolution_revision'] == null ? undefined : json['resolution_revision'],
         'resolutionState': json['resolution_state'] == null ? undefined : json['resolution_state'],
@@ -135,6 +147,7 @@ export function BracketSlotViewToJSONTyped(value?: BracketSlotView | null, ignor
         'candidate_team_id': value['candidateTeamId'],
         'effective_team_id': value['effectiveTeamId'],
         'observed_source_fingerprint': value['observedSourceFingerprint'],
+        'override_decision': BracketOverrideDecisionToJSON(value['overrideDecision']),
         'resolution_reason': value['resolutionReason'],
         'resolution_revision': value['resolutionRevision'],
         'resolution_state': value['resolutionState'],

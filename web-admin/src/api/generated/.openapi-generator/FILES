@@ -18,10 +18,14 @@ models/AssignmentHistoryView.ts
 models/AssignmentTransition.ts
 models/AssignmentView.ts
 models/AssignmentWarning.ts
+models/BracketChangeApply.ts
+models/BracketChangeCommand.ts
+models/BracketChangePreview.ts
 models/BracketCreateCommand.ts
 models/BracketDiagnostic.ts
 models/BracketMatchDraft.ts
 models/BracketMatchView.ts
+models/BracketOverrideDecision.ts
 models/BracketResolveCommand.ts
 models/BracketSlot.ts
 models/BracketSlotView.ts

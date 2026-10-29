@@ -308,3 +308,10 @@
 {"state_revision": 308, "event_type": "M6_BRACKET_TEMPLATE_AND_SOFT_GROUP_POLICY_APPROVED", "occurred_at_utc": "2026-10-27T07:26:19.266247+00:00", "task_id": "T-40"}
 {"state_revision": 309, "event_type": "M6_T40_VERIFIED_T41_STARTED", "occurred_at_utc": "2026-10-27T07:38:25.384809+00:00", "task_id": "T-41"}
 {"state_revision": 310, "event_type": "M6_T41_BLOCKED_MAPPED_DART_RUNTIME_FILE", "occurred_at_utc": "2026-10-27T07:51:17.047593+00:00", "task_id": "T-41"}
+{"state_revision": 311, "event_type": "M6_T41_RESUMED_MAPPED_FILES_RELEASED", "occurred_at_utc": "2026-10-29T10:15:58.031365+00:00", "task_id": "T-41"}
+{"state_revision": 312, "event_type": "M6_T41_CLIENT_CHECKS_PASS_AWAIT_SOURCE_FIXTURE", "occurred_at_utc": "2026-10-29T10:18:38.504056+00:00", "task_id": "T-41"}
+{"state_revision": 313, "event_type": "M6_T41_SYNTHETIC_FIXTURE_APPROVED", "occurred_at_utc": "2026-10-29T10:19:32.187351+00:00", "task_id": "T-41"}
+{"state_revision": 314, "event_type": "M6_T41_VERIFIED_T42_STARTED", "occurred_at_utc": "2026-10-29T10:24:10.073434+00:00", "task_id": "T-42"}
+{"state_revision": 315, "event_type": "M6_T42_VERIFIED_T52_INTEGRATION_STARTED", "occurred_at_utc": "2026-10-29T10:36:48.640334+00:00", "task_id": "T-52"}
+{"state_revision": 316, "event_type": "M6_T52_WEB_PASS_BLOCKED_MAPPED_DART_API", "occurred_at_utc": "2026-10-29T10:45:33.902121+00:00", "task_id": "T-52"}
+{"state_revision": 317, "event_type": "M6_T52_MAPPED_FILE_RETRY_FAILED_AFTER_APP_CLOSURE", "occurred_at_utc": "2026-10-29T10:48:06.423490+00:00", "task_id": "T-52"}

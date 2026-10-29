@@ -22,6 +22,11 @@ Serializers _$serializers =
           ..add(AssignmentViewStatusEnum.serializer)
           ..add(AssignmentWarning.serializer)
           ..add(AssignmentWarningCodeEnum.serializer)
+          ..add(BracketChangeApply.serializer)
+          ..add(BracketChangeApplyOperationEnum.serializer)
+          ..add(BracketChangeCommand.serializer)
+          ..add(BracketChangeCommandOperationEnum.serializer)
+          ..add(BracketChangePreview.serializer)
           ..add(BracketCreateCommand.serializer)
           ..add(BracketCreateCommandTemplateVersionEnum.serializer)
           ..add(BracketDiagnostic.serializer)
@@ -29,6 +34,8 @@ Serializers _$serializers =
           ..add(BracketMatchDraft.serializer)
           ..add(BracketMatchView.serializer)
           ..add(BracketMatchViewLifecycleEnum.serializer)
+          ..add(BracketOverrideDecision.serializer)
+          ..add(BracketResolveCommand.serializer)
           ..add(BracketSlot.serializer)
           ..add(BracketSlotView.serializer)
           ..add(BracketSlotViewResolutionStateEnum.serializer)
@@ -316,6 +323,18 @@ Serializers _$serializers =
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BracketSourceDependency),
+            ]),
+            () => ListBuilder<BracketSourceDependency>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
               const FullType(BuiltMap, const [
                 const FullType(String),
                 const FullType(int),
@@ -503,6 +522,25 @@ Serializers _$serializers =
               const FullType(RegistrationWarning),
             ]),
             () => ListBuilder<RegistrationWarning>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(String),
+            ]),
+            () => MapBuilder<String, String?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ValidationError)]),

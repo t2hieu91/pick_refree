@@ -23,10 +23,15 @@ import 'package:pickle_referee_api/src/model/assignment_history_view.dart';
 import 'package:pickle_referee_api/src/model/assignment_transition.dart';
 import 'package:pickle_referee_api/src/model/assignment_view.dart';
 import 'package:pickle_referee_api/src/model/assignment_warning.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_apply.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_command.dart';
+import 'package:pickle_referee_api/src/model/bracket_change_preview.dart';
 import 'package:pickle_referee_api/src/model/bracket_create_command.dart';
 import 'package:pickle_referee_api/src/model/bracket_diagnostic.dart';
 import 'package:pickle_referee_api/src/model/bracket_match_draft.dart';
 import 'package:pickle_referee_api/src/model/bracket_match_view.dart';
+import 'package:pickle_referee_api/src/model/bracket_override_decision.dart';
+import 'package:pickle_referee_api/src/model/bracket_resolve_command.dart';
 import 'package:pickle_referee_api/src/model/bracket_slot.dart';
 import 'package:pickle_referee_api/src/model/bracket_slot_view.dart';
 import 'package:pickle_referee_api/src/model/bracket_source_dependency.dart';
@@ -168,10 +173,15 @@ part 'serializers.g.dart';
   AssignmentTransition,
   AssignmentView,
   AssignmentWarning,
+  BracketChangeApply,
+  BracketChangeCommand,
+  BracketChangePreview,
   BracketCreateCommand,
   BracketDiagnostic,
   BracketMatchDraft,
   BracketMatchView,
+  BracketOverrideDecision,
+  BracketResolveCommand,
   BracketSlot,
   BracketSlotView,
   BracketSourceDependency,
@@ -349,6 +359,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(int)]),
         () => MapBuilder<String, int>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
+        () => MapBuilder<String, String?>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(int)])]),

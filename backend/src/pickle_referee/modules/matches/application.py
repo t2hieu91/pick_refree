@@ -94,7 +94,7 @@ class MatchService:
 
     def _source(self, db, principal, match):
         from pickle_referee.modules.competitions.resolution import require_match_sources
-        require_match_sources(db, match['id'])
+        bracket_source = require_match_sources(db, match['id'])
         self._mobile(principal)
         scope, division = match["tournament_id"], match["division_id"]
         parent = db.execute(text("SELECT * FROM tournaments WHERE id=:t FOR SHARE"), {"t": scope}).mappings().one()
@@ -130,13 +130,16 @@ class MatchService:
         profile["profile_id"] = profiles[0].rule_profile_id
         context = dict(profile=profile, participants=participants)
         ScoringContext.from_dict(context)
-        return dict(tournament_id=str(scope), division_id=str(division), match_id=str(match["id"]),
+        source = dict(tournament_id=str(scope), division_id=str(division), match_id=str(match["id"]),
                     config_version=config["config_version"], ruleset_version=config["ruleset_version"],
                     engine_spec_version=ENGINE_SPEC_VERSION, context=context,
                     assignment_id=str(assignment["id"]), assignment_revision=assignment["row_revision"],
                     referee_id=str(assignment["referee_id"]),
                     planned_court_id=str(assignment["planned_court_id"]) if assignment["planned_court_id"] else None,
                     presentation=self._presentation(db, match).model_dump(mode="json"))
+        if bracket_source is not None:
+            source['bracket_source'] = bracket_source
+        return source
 
     def preview(self, principal, match_id):
         with self.sessions.begin() as db:

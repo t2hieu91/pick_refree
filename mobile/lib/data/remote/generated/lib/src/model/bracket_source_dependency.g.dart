@@ -15,6 +15,12 @@ _$bracketSourceDependencyEntityTypeEnum_GROUP_STANDING =
 const BracketSourceDependencyEntityTypeEnum
 _$bracketSourceDependencyEntityTypeEnum_MATCH_RESULT =
     const BracketSourceDependencyEntityTypeEnum._('MATCH_RESULT');
+const BracketSourceDependencyEntityTypeEnum
+_$bracketSourceDependencyEntityTypeEnum_STANDING_DECISION =
+    const BracketSourceDependencyEntityTypeEnum._('STANDING_DECISION');
+const BracketSourceDependencyEntityTypeEnum
+_$bracketSourceDependencyEntityTypeEnum_BRACKET_DECISION =
+    const BracketSourceDependencyEntityTypeEnum._('BRACKET_DECISION');
 
 BracketSourceDependencyEntityTypeEnum
 _$bracketSourceDependencyEntityTypeEnumValueOf(String name) {
@@ -25,6 +31,10 @@ _$bracketSourceDependencyEntityTypeEnumValueOf(String name) {
       return _$bracketSourceDependencyEntityTypeEnum_GROUP_STANDING;
     case 'MATCH_RESULT':
       return _$bracketSourceDependencyEntityTypeEnum_MATCH_RESULT;
+    case 'STANDING_DECISION':
+      return _$bracketSourceDependencyEntityTypeEnum_STANDING_DECISION;
+    case 'BRACKET_DECISION':
+      return _$bracketSourceDependencyEntityTypeEnum_BRACKET_DECISION;
     default:
       throw ArgumentError(name);
   }
@@ -37,6 +47,8 @@ _$bracketSourceDependencyEntityTypeEnumValues =
         _$bracketSourceDependencyEntityTypeEnum_TEAM_REGISTRATION,
         _$bracketSourceDependencyEntityTypeEnum_GROUP_STANDING,
         _$bracketSourceDependencyEntityTypeEnum_MATCH_RESULT,
+        _$bracketSourceDependencyEntityTypeEnum_STANDING_DECISION,
+        _$bracketSourceDependencyEntityTypeEnum_BRACKET_DECISION,
       ],
     );
 
@@ -50,11 +62,15 @@ class _$BracketSourceDependencyEntityTypeEnumSerializer
     'TEAM_REGISTRATION': 'TEAM_REGISTRATION',
     'GROUP_STANDING': 'GROUP_STANDING',
     'MATCH_RESULT': 'MATCH_RESULT',
+    'STANDING_DECISION': 'STANDING_DECISION',
+    'BRACKET_DECISION': 'BRACKET_DECISION',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'TEAM_REGISTRATION': 'TEAM_REGISTRATION',
     'GROUP_STANDING': 'GROUP_STANDING',
     'MATCH_RESULT': 'MATCH_RESULT',
+    'STANDING_DECISION': 'STANDING_DECISION',
+    'BRACKET_DECISION': 'BRACKET_DECISION',
   };
 
   @override

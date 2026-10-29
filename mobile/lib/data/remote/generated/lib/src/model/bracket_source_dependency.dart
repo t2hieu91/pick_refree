@@ -22,7 +22,7 @@ abstract class BracketSourceDependency implements Built<BracketSourceDependency,
 
   @BuiltValueField(wireName: r'entity_type')
   BracketSourceDependencyEntityTypeEnum get entityType;
-  // enum entityTypeEnum {  TEAM_REGISTRATION,  GROUP_STANDING,  MATCH_RESULT,  STANDING_DECISION,  };
+  // enum entityTypeEnum {  TEAM_REGISTRATION,  GROUP_STANDING,  MATCH_RESULT,  STANDING_DECISION,  BRACKET_DECISION,  };
 
   @BuiltValueField(wireName: r'revision')
   int get revision;
@@ -151,6 +151,8 @@ class BracketSourceDependencyEntityTypeEnum extends EnumClass {
   static const BracketSourceDependencyEntityTypeEnum MATCH_RESULT = _$bracketSourceDependencyEntityTypeEnum_MATCH_RESULT;
   @BuiltValueEnumConst(wireName: r'STANDING_DECISION')
   static const BracketSourceDependencyEntityTypeEnum STANDING_DECISION = _$bracketSourceDependencyEntityTypeEnum_STANDING_DECISION;
+  @BuiltValueEnumConst(wireName: r'BRACKET_DECISION')
+  static const BracketSourceDependencyEntityTypeEnum BRACKET_DECISION = _$bracketSourceDependencyEntityTypeEnum_BRACKET_DECISION;
 
   static Serializer<BracketSourceDependencyEntityTypeEnum> get serializer => _$bracketSourceDependencyEntityTypeEnumSerializer;
 

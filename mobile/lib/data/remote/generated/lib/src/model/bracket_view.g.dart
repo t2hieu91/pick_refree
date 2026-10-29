@@ -20,7 +20,11 @@ class _$BracketView extends BracketView {
   @override
   final String name;
   @override
+  final int? resolutionRevision;
+  @override
   final int rowRevision;
+  @override
+  final String? sourceFingerprint;
   @override
   final String templateVersion;
   @override
@@ -36,7 +40,9 @@ class _$BracketView extends BracketView {
     required this.id,
     required this.matches,
     required this.name,
+    this.resolutionRevision,
     required this.rowRevision,
+    this.sourceFingerprint,
     required this.templateVersion,
     required this.tournamentId,
   }) : super._();
@@ -57,7 +63,9 @@ class _$BracketView extends BracketView {
         id == other.id &&
         matches == other.matches &&
         name == other.name &&
+        resolutionRevision == other.resolutionRevision &&
         rowRevision == other.rowRevision &&
+        sourceFingerprint == other.sourceFingerprint &&
         templateVersion == other.templateVersion &&
         tournamentId == other.tournamentId;
   }
@@ -71,7 +79,9 @@ class _$BracketView extends BracketView {
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, matches.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, resolutionRevision.hashCode);
     _$hash = $jc(_$hash, rowRevision.hashCode);
+    _$hash = $jc(_$hash, sourceFingerprint.hashCode);
     _$hash = $jc(_$hash, templateVersion.hashCode);
     _$hash = $jc(_$hash, tournamentId.hashCode);
     _$hash = $jf(_$hash);
@@ -87,7 +97,9 @@ class _$BracketView extends BracketView {
           ..add('id', id)
           ..add('matches', matches)
           ..add('name', name)
+          ..add('resolutionRevision', resolutionRevision)
           ..add('rowRevision', rowRevision)
+          ..add('sourceFingerprint', sourceFingerprint)
           ..add('templateVersion', templateVersion)
           ..add('tournamentId', tournamentId))
         .toString();
@@ -123,9 +135,19 @@ class BracketViewBuilder implements Builder<BracketView, BracketViewBuilder> {
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
 
+  int? _resolutionRevision;
+  int? get resolutionRevision => _$this._resolutionRevision;
+  set resolutionRevision(int? resolutionRevision) =>
+      _$this._resolutionRevision = resolutionRevision;
+
   int? _rowRevision;
   int? get rowRevision => _$this._rowRevision;
   set rowRevision(int? rowRevision) => _$this._rowRevision = rowRevision;
+
+  String? _sourceFingerprint;
+  String? get sourceFingerprint => _$this._sourceFingerprint;
+  set sourceFingerprint(String? sourceFingerprint) =>
+      _$this._sourceFingerprint = sourceFingerprint;
 
   String? _templateVersion;
   String? get templateVersion => _$this._templateVersion;
@@ -149,7 +171,9 @@ class BracketViewBuilder implements Builder<BracketView, BracketViewBuilder> {
       _id = $v.id;
       _matches = $v.matches.toBuilder();
       _name = $v.name;
+      _resolutionRevision = $v.resolutionRevision;
       _rowRevision = $v.rowRevision;
+      _sourceFingerprint = $v.sourceFingerprint;
       _templateVersion = $v.templateVersion;
       _tournamentId = $v.tournamentId;
       _$v = null;
@@ -198,11 +222,13 @@ class BracketViewBuilder implements Builder<BracketView, BracketViewBuilder> {
               r'BracketView',
               'name',
             ),
+            resolutionRevision: resolutionRevision,
             rowRevision: BuiltValueNullFieldError.checkNotNull(
               rowRevision,
               r'BracketView',
               'rowRevision',
             ),
+            sourceFingerprint: sourceFingerprint,
             templateVersion: BuiltValueNullFieldError.checkNotNull(
               templateVersion,
               r'BracketView',

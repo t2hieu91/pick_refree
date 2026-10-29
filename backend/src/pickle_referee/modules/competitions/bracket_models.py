@@ -1,12 +1,12 @@
 """Typed draft slot sources; unknown participants are never implicit byes."""
 from typing import Annotated, Literal
-from pydantic import Field, UUID4
+from pydantic import AwareDatetime, Field, UUID4, model_validator
 from pickle_referee.shared.contracts.models import Counter, WireModel
 from pickle_referee.modules.tournaments.models import Command, Named
 
 
 class BracketSourceDependency(WireModel):
-    entity_type: Literal['TEAM_REGISTRATION', 'GROUP_STANDING', 'MATCH_RESULT', 'STANDING_DECISION']
+    entity_type: Literal['TEAM_REGISTRATION', 'GROUP_STANDING', 'MATCH_RESULT', 'STANDING_DECISION', 'BRACKET_DECISION']
     entity_id: UUID4
     revision: Counter
 
@@ -127,6 +127,18 @@ class BracketTemplatePreview(WireModel):
     diagnostics: tuple[BracketDiagnostic, ...]
 
 
+class BracketOverrideDecision(WireModel):
+    decision_id: UUID4
+    actor_id: UUID4
+    reason: str
+    team_id: UUID4
+    automatic_source_fingerprint: str
+    team_revision: Counter
+    decision_revision: Counter
+    dependencies: tuple[BracketSourceDependency, ...]
+    decided_at: AwareDatetime
+
+
 class BracketSlotView(BracketSlot):
     effective_team_id: UUID4 | None = None
     resolution_state: Literal['UNRESOLVED', 'CURRENT', 'NEEDS_REVIEW', 'BLOCKED'] = 'UNRESOLVED'
@@ -136,6 +148,7 @@ class BracketSlotView(BracketSlot):
     observed_source_fingerprint: str | None = None
     source_dependencies: tuple[BracketSourceDependency, ...] = ()
     resolution_reason: str | None = None
+    override_decision: BracketOverrideDecision | None = None
 
 
 class BracketMatchView(WireModel):
@@ -145,6 +158,8 @@ class BracketMatchView(WireModel):
     match_revision: Counter
     slot_a: BracketSlotView
     slot_b: BracketSlotView
+    management_locked: bool = False
+    execution_protected: bool = False
 
 
 class BracketView(WireModel):
@@ -163,3 +178,40 @@ class BracketView(WireModel):
 
 class BracketResolveCommand(Command):
     source_fingerprint: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
+
+
+class BracketChangeCommand(Command):
+    operation: Literal['ASSIGN', 'SWAP', 'REMOVE', 'REBASE', 'LOCK', 'UNLOCK']
+    slot_id: UUID4 | None = None
+    other_slot_id: UUID4 | None = None
+    team_id: UUID4 | None = None
+    match_id: UUID4 | None = None
+
+    @model_validator(mode='after')
+    def valid_change(self):
+        if len(self.reason.strip()) < 3:
+            raise ValueError('A meaningful reason is required')
+        if self.operation in ('LOCK', 'UNLOCK'):
+            valid = self.match_id is not None and self.slot_id is None and self.other_slot_id is None and self.team_id is None
+        else:
+            valid = self.slot_id is not None and self.match_id is None
+            valid &= (self.team_id is not None) == (self.operation == 'ASSIGN')
+            valid &= (self.other_slot_id is not None) == (self.operation == 'SWAP')
+            valid &= self.other_slot_id != self.slot_id
+        if not valid:
+            raise ValueError('Operation requires exact target fields')
+        return self
+
+
+class BracketChangeApply(BracketChangeCommand):
+    impact_fingerprint: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
+
+
+class BracketChangePreview(WireModel):
+    bracket_id: UUID4
+    expected_revision: Counter
+    impact_fingerprint: str
+    affected_slot_ids: tuple[UUID4, ...]
+    affected_match_ids: tuple[UUID4, ...]
+    warnings: tuple[str, ...]
+    proposed_team_ids: dict[str, UUID4 | None]

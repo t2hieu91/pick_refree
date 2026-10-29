@@ -42,6 +42,7 @@ export const BracketSourceDependencyEntityTypeEnum = {
     GroupStanding: 'GROUP_STANDING',
     MatchResult: 'MATCH_RESULT',
     StandingDecision: 'STANDING_DECISION',
+    BracketDecision: 'BRACKET_DECISION',
 } as const;
 export type BracketSourceDependencyEntityTypeEnum = typeof BracketSourceDependencyEntityTypeEnum[keyof typeof BracketSourceDependencyEntityTypeEnum];
 

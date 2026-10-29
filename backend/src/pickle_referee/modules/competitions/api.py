@@ -7,7 +7,8 @@ from pickle_referee.modules.auth.application import Principal
 from pickle_referee.shared.contracts.models import ApiError
 from .application import CompetitionService
 from .bracket_models import (BracketStructureCommand, BracketStructurePreview, BracketTemplateCommand,
-                             BracketTemplatePreview, BracketCreateCommand, BracketView, BracketResolveCommand)
+                             BracketTemplatePreview, BracketCreateCommand, BracketView, BracketResolveCommand,
+                             BracketChangeCommand, BracketChangeApply, BracketChangePreview)
 from .bracket_store import BracketService
 from .models import (GroupView, GroupCreate, GroupMembershipCommand, GroupGenerationCommand,
                      GroupGenerationPreview, GroupGenerationPreviewCommand, GroupOrderSearchCommand,
@@ -124,5 +125,15 @@ def install(app):
     def resolve(tournament_id: UUID4, division_id: UUID4, bracket_id: UUID4, command: BracketResolveCommand,
                 current: Principal = Depends(current_principal), app_service=Depends(bracket_service)):
         return app_service.resolve(current, tournament_id, division_id, bracket_id, command)
+
+    @structural.post('/{bracket_id}/change-preview', response_model=BracketChangePreview, operation_id='preview_bracket_change')
+    def change_preview(tournament_id: UUID4, division_id: UUID4, bracket_id: UUID4, command: BracketChangeCommand,
+                       current: Principal = Depends(current_principal), app_service=Depends(bracket_service)):
+        return app_service.change_preview(current, tournament_id, division_id, bracket_id, command)
+
+    @structural.post('/{bracket_id}/changes', response_model=BracketView, operation_id='change_bracket')
+    def change(tournament_id: UUID4, division_id: UUID4, bracket_id: UUID4, command: BracketChangeApply,
+               current: Principal = Depends(current_principal), app_service=Depends(bracket_service)):
+        return app_service.change(current, tournament_id, division_id, bracket_id, command)
 
     app.include_router(structural)

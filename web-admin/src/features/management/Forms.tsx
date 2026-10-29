@@ -27,10 +27,11 @@ export type Field = {name: string; label: string; value?: string; type?: string;
 type Values = Record<string, string>;
 
 /** Capture payload/revision once. An ambiguous failure retries the exact command, never a new ID. */
-export function CommandForm({title, fields = [], revision = 0, onRun, destructive = false, children, successMessage}: {
+export function CommandForm({title, fields = [], revision = 0, onRun, destructive = false, children, successMessage, fixedReason}: {
   title: string; fields?: Field[]; revision?: number; destructive?: boolean; children?: ReactNode;
   onRun: (values: Values, command: Command, newId: string) => Promise<void>;
   successMessage?: string;
+  fixedReason?: string;
 }) {
   const {t} = useTranslation();
   const form = useRef<HTMLFormElement>(null);
@@ -66,7 +67,8 @@ export function CommandForm({title, fields = [], revision = 0, onRun, destructiv
         </select> : <input name={field.name} type={field.type ?? 'text'} defaultValue={field.value ?? ''}
           required={field.required ?? true} maxLength={field.maxLength ?? 200} minLength={field.minLength} />}
       </label>)}
-      <label>{t('management.reason')}<textarea name="reason" required minLength={3} maxLength={1000} /></label>
+      {fixedReason === undefined ? <label>{t('management.reason')}<textarea name="reason" required minLength={3} maxLength={1000} /></label>
+        : <><p>{t('management.reason')}: {fixedReason}</p><input type="hidden" name="reason" value={fixedReason} /></>}
       {destructive && <label className="confirmation"><input type="checkbox" required />{t('management.confirmArchive')}</label>}
     </fieldset>
     {children}

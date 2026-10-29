@@ -1,5 +1,33 @@
 # Handoff
 
+- generated_from_state_revision:317
+- T52 still BLOCKED:human closed apps,but normal full Dart retry now fails generated/README.md(user-mapped section);owner unknown. Recovery ineffective;no further loop per AGENTS17.3. Preserve m6-t52-codegen-dart-resume.log. Ask save work/restart Windows then resume;inspect PG56130/M6 runtime before full generation+serializers/analyzer. T41/T42 VERIFIED,T52 Web passed but current Dart incomplete;T43/44/53notstarted. No source/DB changes/UnitTests this retry. Prior actual Web audit proof4management+1resolve,5receipts,rev14,10manual versions,0realgrants.
+
+
+- generated_from_state_revision:316
+- T41/T42 VERIFIED;T52 real Web ASSIGN+samegroupwarning,SWAP,RESOLVE preserving manual,LOCK/blocked edit/UNLOCK,vi/en/timezone/protected review/read reload PASS on human-approved synthetic fixture. Latest TS/Vite PASS. T52 BLOCKED:full Dart generation after execution_protected read field failed at generated/lib/src/api/competitions_api.dart(user-mapped section);asked user close diff/editor tabs. Preserve .tools/tmp/m6-codegen-dart.log;next retry fresh log then serializers/analyzer before VERIFIED/T43. Runtime backend23160 launcher5500/Web19576,DB0016 M6 only;human-auth browser2/tab1 retained,vi manualfixture bracketrev14. Screenshots m6-t52-{manual,protected}.png. No UnitTests/olddata edits/M7;T43/44/53notstarted.
+
+
+- generated_from_state_revision:315
+- T42 VERIFIED(immutable manual decisions,preview/CAS,swap/assign/remove/rebase,source review,preserve automation,frontier conflicts,management/execution locks);synthetic fixture IDs in taskrecord. Schema0016 onlyM6;TS/Vite/Python/generatedDart0errors27warnings/unauth401 PASS,no UnitTests. T52 integration IN_PROGRESS;human Web login restored browser2/tab1. Runtime backend21840 launcher23140,Web19576. Authenticated bracket writes/UI next;M6 only then T43/44/53.
+
+
+- generated_from_state_revision:314
+- T41 VERIFIED on human-approved separate SYNTHETIC fixture(IDs in task record),not M7 workflow acceptance. Rank->SF,winners->final,pending/replacement/protected target+provenance/new-checkout/stale/immutable guards PASS;Dart0errors27warnings,TS/Python PASS. T42 IN_PROGRESS next;M6 only,no UnitTests. Original fixtures unchanged. Metadata reread needed explicit UTF8 on Windows;state314 verified and history/handoff completed without duplicate transition.
+
+
+- generated_from_state_revision:313
+- Human approved isolated synthetic T41 source fixture;M6 resumed,no olddata changes or M7 workflow acceptance.
+
+
+- generated_from_state_revision:312
+- M6 T41 mapped-file blocker cleared:normal Dart generation/serializers/analyzer PASS(27warnings0errors),TS/PythonAST PASS. ActualDB read/rollback:sourceA/B6+10matches allunfinished/unconfirmed;3bracket checkout guards deny,0resolution snapshots. BLOCKED awaiting human choice:approve separate synthetic2groups2teams crossSF/final resolver fixture or prepare current official sources. No olddata mutations/UnitTests/M7 acceptance;T42notstarted.
+
+
+- generated_from_state_revision:311
+- M6 T41 resumed after user confirmed editors closed;normal full Dart generation PASS. Serializer/analyzer and resolver acceptance pending;M6 only,no UnitTests. Prior mapped-file blocker cleared.
+
+
 - generated_from_state_revision:310
 - M6 T40 VERIFIED with approved4team crossSF/final + soft same-group warning/reason. Actual Web bracket8fe42e95-48e1-4677-8b68-51d10d700dfc saved3matches6sources/allteamsnull;T52 create/read integrated,not fullVERIFIED. T41 source/immutable-resolution/protected-target/new-checkout guard coded;0015 onlyM6DB applied,read-only unresolved-source guard/Python/OpenAPI/TS PASS. BLOCKED Windows user-mapped file locks:normalDart generator failed README.md;diagnosed runtime-only recovery failed lib/pickle_referee_api.dart. No further workaround per17.3;asked user close SourceTree/VSCode/AndroidStudio diff/preview apps after saving. Partial generated APIs/models,supporting runtime incomplete;do not analyze/markVERIFIED yet. Logs .tools/tmp/m6-codegen-dart{,-runtime}.log retained. Resume fullnormal Dart generation+serializer/analyzer then T41 affected flows/UI;T42notstarted. Backend56138 launcher18020(actualPID inruntime log) remainsT40code;Web5174 user-authenticated. M6DB0015,oldM5DB0014(all44events preserved). No source-fixture writes/resolutions/newgrants/UnitTests. Ranking/template decisions already approved,no newpolicy question.
 

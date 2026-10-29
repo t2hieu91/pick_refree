@@ -2,6 +2,16 @@ import type vi from './vi';
 import type {TranslationShape} from './resource-types';
 const en = {
   brackets: {
+    executionProtected:'Execution/result inputs are protected. Bracket editing cannot change teams or release this protection.',
+    resolve:'Update teams from current sources',candidate:'Current source team',manualDecision:'Manual decision',actor:'Decision actor',provenance:'Applied source versions',
+    action:'Bracket action',previewChange:'Preview bracket change',targetMatch:'Target match',targetSlot:'Target slot',otherSlot:'Swap with slot',team:'Assigned team',
+    impact:'Proposed impact',applyChange:'Confirm and apply bracket change',confirmImpact:'Review teams and warnings before confirming. The previewed reason is preserved when applying.',
+    resolverLimits:'Automatic assignment requires eligible official sources. Checked-out or started matches are protected; automation preserves manual decisions. Changed sources require review before a new grant.',
+    lockState:{LOCKED:'Bracket editing locked',OPEN:'Bracket editing unlocked'},
+    operations:{ASSIGN:'Assign a team directly',SWAP:'Swap two slots',REMOVE:'Remove manual decision',REBASE:'Reconfirm manual decision against current sources',LOCK:'Lock bracket match editing',UNLOCK:'Unlock bracket match editing'},
+    resolution:{CURRENT:'Resolved against current sources',UNRESOLVED:'Sources incomplete',NEEDS_REVIEW:'Sources changed — review required',BLOCKED:'Blocked by sources or constraints'},
+    dependency:{TEAM_REGISTRATION:'Team registration',GROUP_STANDING:'Group standing',MATCH_RESULT:'Match result',STANDING_DECISION:'Standing decision',BRACKET_DECISION:'Bracket decision'},
+    warnings:{SAME_GROUP_BEFORE_FINAL:'Teams from the same group meet before the final. Admin may continue with the entered reason.'},otherWarning:'An unrecognized warning needs review;reload data and check before applying.',
     realLimits:'Server data with the approved four-team template only. Incomplete sources remain unresolved, never implicit byes.',
     approvedTemplate:'Two qualifiers from each of A/B. SF1: A1–B2; SF2: B1–A2; final: semifinal winners. No byes/Lucky Loser/playoff. Early same-group rematches warn and require an Admin reason.',
     create:'Create bracket from two groups',previewTemplate:'Preview bracket template',save:'Save bracket structure',sourceGroup:'Source group {{side}}',

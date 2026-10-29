@@ -86,11 +86,13 @@ class BracketService:
 
     def get(self, principal, scope, division, id):
         with self.sessions.begin() as db:
+            db.execute(text('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'))
             self.auth.authorize(db, principal, scope, division=division, capability='MANAGE')
             return view(db, scope, division, id)
 
     def list(self, principal, scope, division, after, limit):
         with self.sessions.begin() as db:
+            db.execute(text('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'))
             self.auth.authorize(db, principal, scope, division=division, capability='MANAGE')
             ids = db.execute(text('''SELECT id FROM competition_brackets WHERE tournament_id=:t AND division_id=:d
                 AND (CAST(:after AS uuid) IS NULL OR id>:after) ORDER BY id LIMIT :n'''), {'t': scope, 'd': division, 'after': after, 'n': limit}).scalars()
@@ -171,3 +173,21 @@ class BracketService:
             apply_resolution(unit, structure_view(unit.session, scope, division, id), command)
             return view(unit.session, scope, division, id)
         return self.execute(principal, scope, division, id, command, 'RESOLVE_BRACKET', apply, locks)
+
+    def change_preview(self, principal, scope, division, id, command):
+        from .management import preview
+        with self.sessions.begin() as db:
+            db.execute(text('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'))
+            self.auth.authorize(db, principal, scope, division=division, capability='MANAGE')
+            return preview(db, view(db, scope, division, id), command)[0]
+
+    def change(self, principal, scope, division, id, command):
+        from .management import apply as apply_change
+        with self.sessions.begin() as db:
+            self.auth.authorize(db, principal, scope, division=division, capability='MANAGE')
+            base = structure_view(db, scope, division, id)
+            locks = tuple(LockRef('match', m.match_id) for m in base.matches)
+        def apply(unit):
+            apply_change(unit, view(unit.session, scope, division, id), command, principal.actor_id)
+            return view(unit.session, scope, division, id)
+        return self.execute(principal, scope, division, id, command, 'MANAGE_BRACKET', apply, locks)
