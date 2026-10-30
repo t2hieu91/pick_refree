@@ -1,6 +1,10 @@
 import type vi from './vi';
 import type {TranslationShape} from './resource-types';
 const en = {
+  handovers: {title: 'Normal handover', limits: 'Admin selects the recipient. The old device must be online, stop scoring, synchronize and consent; the recipient accepts on Mobile. Only then are ownership and resources transferred, preserving score/history. No forced offline takeover. Select the same referee to change devices.',
+    recent: 'Showing up to 100 recent requests for this match.', request: 'Request handover', recipient: 'Receiving referee', cancel: 'Cancel handover request',
+    stale: 'The source session is no longer valid for normal handover. Never renew authority or unfreeze a device automatically.', completedEvent: 'Scoring ownership transferred',
+    states: {REQUESTED: 'Awaiting old-device consent', PREPARED: 'Old device frozen and synchronized; awaiting recipient', CANCELLED: 'Cancelled', COMPLETED: 'Scoring ownership transferred'}},
   schedule: {
     previewReady: 'Preview ready; no changes applied.',
     title: 'Schedule, courts and referees', limits: 'Plan manually, preview conflicts, then apply. No default duration, rest policy or automatic scheduling is assumed.',

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 331,
-  "updated_at_utc": "2026-10-30T05:28:32.253629+00:00",
+  "state_revision": 341,
+  "updated_at_utc": "2026-10-30T15:00:12.662984+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,11 +16,11 @@
     }
   },
   "run_control": {
-    "autorun_authorized": false,
+    "autorun_authorized": true,
     "authorized_scope": [
-      "M6 only:T37..44 and T51..53 per approved plan9.0/product milestones;preview then integration in dependency order;preserve OPEN05/06/14;no Unit Tests or other milestone"
+      "M7 only per approved plan9.0:T26/T27/T31/T32/T45..49/T54 and completeT36;dependency order;no UnitTests or other milestone;business OPEN decisions require explicit user approval."
     ],
-    "authorization_ref": "User approves4team2group crossSF/final and same-group warning+reason;continue M6 only",
+    "authorization_ref": "Direct human request2026-10-30:implement M7 sequentially following AGENTS/approved plan;no UnitTests;stop on missing decisions/dependencies.",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-04",
@@ -36,15 +36,17 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": null,
-    "next_candidate_task_id": null,
-    "run_id": "M6-20261027",
-    "stop_latch": false,
+    "active_task_id": "T-27",
+    "next_candidate_task_id": "T-31",
+    "run_id": "M7-20261030",
+    "stop_latch": true,
     "owner_run_id": null,
-    "pending_questions": [],
-    "stop_reason": null,
-    "run_state": "COMPLETED",
-    "resume_condition": "M6 complete. Await explicit user assignment for another milestone;do not auto-advance.",
+    "pending_questions": [
+      "Approve/adjust scoped Admin forced handover and evidence-backed full-state reconciliation policy;Mobile recipient consent;no heartbeat-triggered takeover."
+    ],
+    "stop_reason": "T27_OPEN16_FORCED_HANDOVER_POLICY",
+    "run_state": "WAITING_USER",
+    "resume_condition": "User requested commit and shutdown. On resume do not assume runtimes alive;T27 still waits OPEN16 forced/reconciliation approval. Preserve all database/resources and native data;reauthenticate sessions as needed.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -1707,23 +1709,105 @@
       ]
     },
     "T-26": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "662b9b982e21f750e630986879d282c4e35de3eec1857b0282ac6ed8b2f00fb0",
       "depends_on": [
         "T-23",
         "T-25"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-30T12:21:32.276425+00:00",
+      "updated_at_utc": "2026-10-30T14:34:59.804203+00:00",
+      "approved_scope": [
+        "Human approved Admin request/select active recipient;oldowneronline durablefreeze/sync/consent;recipientMobiledeviceaccept;atomic assignment/resources/epoch/newmanifest/grant;preserve score/history;minimalBackend/Mobile/Web normalhandover only,noforcedoffline."
+      ],
+      "blockers": [],
+      "last_completed_step": "Normal handover Backend/Mobile/Web implemented;build/analyzer/API guards and atomic transfer checks PASS. Native accepted epoch4 snapshot2-0-2,scored/synced3-0-2 seq8rev9;human explicitly confirmed manual verification works after interrupted turn.",
+      "next_safe_action": "T26 complete;T27 requires OPEN16 forced authority/reconciliation decision. Preserve all synthetic state/history.",
+      "allowlist": [
+        "backend/migrations/versions/0019_normal_handovers.py",
+        "backend/src/pickle_referee/modules/matches/**",
+        "backend/src/pickle_referee/modules/referees/**",
+        "backend/src/pickle_referee/modules/sync/**",
+        "mobile/lib/application/**",
+        "mobile/lib/features/**",
+        "mobile/lib/l10n/**",
+        "web-admin/src/features/dashboard/**",
+        "web-admin/src/features/schedule/**",
+        "web-admin/src/api/adapters/management.ts",
+        "web-admin/src/i18n/**",
+        "contracts/api/matches.md",
+        "contracts/api/openapi.json",
+        "mobile/lib/data/remote/generated/**",
+        "web-admin/src/api/generated/**",
+        "docs/decisions/ledger.json",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t26_m7_20261030",
+        "schema_revision": "0019_normal_handovers",
+        "tournament_id": "7ea6ef7e-d73f-40c1-9a22-42856a8b4c5e",
+        "admin_actor_id": "26796851-7402-4087-ab5e-7dd9b79d2d6a",
+        "admin_username": "m7.admin",
+        "backend_port": 56139,
+        "web_port": 5175,
+        "backend_launcher": 19836,
+        "backend_pid": 9356,
+        "web_pid": 19376,
+        "note": "Main native owner3-0-2 epoch4seq8rev9/6held;incominga902c0d6COMPLETED. Outgoing8f01443aREQUESTED remains as history/fixture,no freeze/accept executed by agent. Human manual verification accepted. Busy fixture remains6heldNOT_STARTED;do not force release. Backend9356/Web19376.",
+        "division_id": "d64930ec-130a-44e3-83f9-0d875c6ec45b",
+        "match_id": "7b71f3a8-d903-462a-a4de-df5f8e469ea7",
+        "court_id": "eca880b2-ce6d-45df-8319-59fb419c012c",
+        "source_referee_id": "1e1e28f4-0b85-4902-8f5f-80a5296cb92b",
+        "target_referee_id": "94e94f7c-2da0-45e8-8213-f6ac5f48605c",
+        "pending_handover_id": "8f01443a-78cc-4392-942c-54908c87b157",
+        "api_session": 67531,
+        "busy_guard_match_id": "3a16efc7-d1d6-421d-8414-05e08a76dda9",
+        "busy_guard_note": "NOT_STARTED epoch2seq2rev3;6held/source m7.source;handoverCANCELLED. Deliberately preserved after release denied untilFINISHED;do not delete/force release.",
+        "native_device_id": "8d84516b-6488-4661-9036-79152d6af1d4",
+        "native_match_head": {
+          "writer_epoch": 4,
+          "event_seq": 8,
+          "match_revision": 9
+        },
+        "runtime_after_shutdown": "User requested shutdown;previous PIDs historical. Verify/restart known M7 DB/Backend/Web only after next authorization;API Python67531 credentials are RAM-only and will be lost."
+      },
+      "verification_notes": [
+        "PASS sourceAST/FastAPI OpenAPI7handover operations;generated TS and Dart via installed7.26.0 --minimal-update/no tests/docs generation;Dart serializers10outputs;wholeMobile0errors28generatedwarnings;TS/Vite279modules564.55kB/gzip143.63kB warning>500kB.",
+        "Flutter gen-l10n initial SDKlockpermission failed;correct known absolute workspacecache +normal authorized SDKlock retryPASS,no download. Misplaced mobile/.tools telemetry runtime cache from initial wrongroot moved intact to existing .tools/tmp/m7-flutter-home-invocation after verifying paths within workspace;no evidence deleted.",
+        "0019 applied fresh isolated M7 DB only;official hidden-prompt CLI first-admin bootstrap used real transactions/audit,not direct auth inserts. Backend14608 launcher18664/Web19376 at56139/5175. No M6/M5runtime/data edits.",
+        "Implementation:Admin request grants recipient scoped READ,oldowner durableSQLitefreeze/sync/exactprepare;serverPREPARED blocks newaccepted scoring whileduplicates retainoriginalreceipts;targetdevice acceptance swaps assignment/referee resources/manifest/epoch/grant atomically;oldexistingREAD retained forreceipt/evidenceonly,oldEXECUTErevoked. Cancel requiresauthenticated state/head reconciliation beforeoldunfreeze;pendingcourtmove mutuallyexclusive. Integration notyetverified.",
+        "Real M7 match7b71f3a8:setup/start/point1-0-2 at epoch2 seq4 rev5;PREPARED rejects new scoring DEPENDENCY_LOCKED,duplicate accepted_receipts unchanged;cancel preserves head. Normal transfer epoch3 seq5 rev6/full_state identical,exact accept retry same package;old new event FORBIDDEN,oldduplicate original receipt;target scored2-0-2 epoch3 seq6 rev7. DB:epoch2 0held/6released,epoch3 6held/0released;oldassignmentCANCELLEDrev3,newIN_PROGRESSrev1;oldgrantsrevoked/newEXECUTEactive. Prepare pending1,falseconsent,wrong snapshot/revision all409. No UnitTests.",
+        "PASS accept guards:nonrecipient and unchanged ownerdevice403;pending1,falseconsent,wrong snapshot/head/generation409;second pending request409. Busy target referee on other match rejected409 MATCH_NOT_OFFLINE_READY;source package exactly unchanged after rollback. Busy guard handover CANCELLED. Cleanup release returned409 INVALID_TRANSITION because existing release requires FINISHED;no retry/policy change/forced release. Synthetic busy fixture remainsNOT_STARTED epoch2seq2rev3/6held. Native/Web manual proof pending;no UnitTests.",
+        "User reports native VALIDATION_FAILED persists. Host API control login/me/logout200 for m7.target MOBILE and m7.admin WEB via Vite5175;Backend/PG/Web healthy. Root cause not established. Temporary in-memory RequestValidationError wrapper (no source/helper file) logs only path/location/type,never input/password/token. Backend9356 launcher19836 restarted56139 sameDB;health200. Await human actual Android attempt.",
+        "Actual human Android retries captured sanitized validation twice: path/api/v1/auth/login,location body.username,type string_pattern_mismatch. Root field established;no password/token/input value logged. Backend Username regex requires lowercase ASCII a-z/digits/._- (3..64chars,first alphanumeric). No product code or policy change needed;await exact username entry.",
+        "Native UI observed COMPLETED a902c0d6 on device8d84516b-6488-4661-9036-79152d6af1d4;EXECUTE grant and scoring2-0-2 rendered;one native rally saved/synced3-0-2 Backendepoch4seq8rev9. Created outgoing8f01443a REQUESTED before human interruption;readback confirms remainsREQUESTED,notPREPARED. Human says manually verified and works;remaining manual UI/restart acceptance credited to human confirmation,not claimed automated. No new UnitTests/build rerun because no source changes since passing build."
+      ],
+      "verified_revision": 1,
+      "required_verification_revision": 1
     },
     "T-27": {
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "definition_revision": 1,
       "definition_sha256": "0ab842437ca828859091369b1d9c1f1299fc742b8e731948fbb53cc00c15644b",
       "depends_on": [
         "T-23",
         "T-24",
         "T-26"
-      ]
+      ],
+      "implementation_state": "NOT_STARTED",
+      "verification_state": "NOT_STARTED",
+      "started_at_utc": "2026-10-30T14:34:59.804203+00:00",
+      "updated_at_utc": "2026-10-30T14:34:59.804203+00:00",
+      "blockers": [
+        "OPEN-16 forced handover authority and authoritative reconciliation approval remain unresolved;human policy question pending."
+      ],
+      "last_completed_step": "Direct dependencies T23/T24/T26 VERIFIED;read plan11.7.3 and OPEN16;no T27 implementation changes.",
+      "next_safe_action": "Await explicit approval/adjustment of scoped Admin forced revoke->HANDOVER_REVIEW,authoritative evidence/full-state engine validation approval and recipient Mobile acceptance;do not implement policy or switch tasks before reply."
     },
     "T-28": {
       "status": "VERIFIED",
@@ -5118,26 +5202,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 331,
-    "event_type": "M6_COMPLETE_T53_VERIFIED",
-    "occurred_at_utc": "2026-10-30T05:28:32.253629+00:00",
-    "task_id": "T-53",
-    "verified_task_ids": [
-      "T-37",
-      "T-38",
-      "T-39",
-      "T-40",
-      "T-41",
-      "T-42",
-      "T-43",
-      "T-44",
-      "T-51",
-      "T-52",
-      "T-53"
-    ],
-    "remaining_task_ids": [],
-    "unit_tests_run": false,
-    "stop_at_milestone": true
+    "state_revision": 341,
+    "event_type": "M7_COMMIT_SHUTDOWN_REQUESTED_T27_POLICY_PENDING",
+    "occurred_at_utc": "2026-10-30T15:00:12.662984+00:00",
+    "task_id": "T-27"
   },
   "execution_policy": {
     "version": "1.3",

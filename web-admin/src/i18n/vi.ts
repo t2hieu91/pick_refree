@@ -1,4 +1,8 @@
 const vi = {
+  handovers: {title: 'Bàn giao bình thường', limits: 'Admin chọn trọng tài nhận. Máy cũ phải online, dừng chấm và đồng bộ hết rồi xác nhận; người nhận chấp nhận trên Mobile. Chỉ khi đó mới chuyển quyền và tài nguyên, giữ nguyên điểm/lịch sử. Không cưỡng chế máy cũ offline. Chọn cùng trọng tài nếu chỉ đổi thiết bị.',
+    recent: 'Hiển thị tối đa 100 yêu cầu gần nhất của trận.', request: 'Gửi yêu cầu bàn giao', recipient: 'Trọng tài nhận bàn giao', cancel: 'Hủy yêu cầu bàn giao',
+    stale: 'Phiên nguồn không còn hợp lệ; chưa thể bàn giao bình thường. Không tự cấp lại quyền hoặc mở khóa thiết bị.', completedEvent: 'Đã bàn giao quyền chấm',
+    states: {REQUESTED: 'Chờ máy cũ xác nhận', PREPARED: 'Máy cũ đã khóa và đồng bộ; chờ bên nhận', CANCELLED: 'Đã hủy', COMPLETED: 'Đã chuyển quyền chấm'}},
   schedule: {
     previewReady: 'Đã xem trước; chưa áp dụng thay đổi.',
     title: 'Lịch, sân và trọng tài', limits: 'Lập lịch thủ công, xem trước xung đột rồi áp dụng. Chưa áp dụng thời lượng mặc định, thời gian nghỉ hoặc xếp lịch tự động.',

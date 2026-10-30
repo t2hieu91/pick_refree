@@ -8,6 +8,7 @@ import '../../core/locale/locale_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../scoring/scoring_engine.dart';
 import '../scoring/scoring_screen.dart';
+import 'normal_handover.dart';
 
 class PreparationScreen extends StatefulWidget {
   const PreparationScreen({super.key, required this.localeController});
@@ -24,6 +25,7 @@ class _PreparationScreenState extends State<PreparationScreen>
   final password = TextEditingController();
   PreparationStore? store;
   List<JsonMap> matches = [];
+  List<JsonMap> incoming = [];
   String? selected, error, notice;
   bool busy = true, flip = false;
   AppLocalizations get s => AppLocalizations.of(context);
@@ -46,6 +48,7 @@ class _PreparationScreenState extends State<PreparationScreen>
   Future<void> openStore() async {
     store = await PreparationStore.open(session);
     matches = await store!.list();
+    incoming = await store!.incomingHandovers();
     store!.onProgress = () {
       if (mounted) setState(() {});
     };
@@ -61,7 +64,10 @@ class _PreparationScreenState extends State<PreparationScreen>
       });
     try {
       await work();
-      if (store != null) matches = await store!.list();
+      if (store != null) {
+        matches = await store!.list();
+        incoming = await store!.incomingHandovers();
+      }
     } catch (e) {
       error = e is MobileApiFailure
           ? e.code
@@ -205,6 +211,7 @@ class _PreparationScreenState extends State<PreparationScreen>
                     await store!.close();
                     store = null;
                     matches = [];
+                    incoming = [];
                     selected = null;
                   }),
                   action(s.prepForget, () async {
@@ -214,11 +221,46 @@ class _PreparationScreenState extends State<PreparationScreen>
                     await store!.close();
                     store = null;
                     matches = [];
+                    incoming = [];
                     selected = null;
                   }),
                 ],
               ),
               if (matches.isEmpty) Text(s.prepEmpty),
+              if (incoming.isNotEmpty) ...[
+                Text(s.handoverIncoming),
+                ...incoming.map(
+                  (request) => Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${request['division_name']} · ${request['court_name'] ?? s.prepUnspecified}',
+                          ),
+                          Text(
+                            '${request['owner_referee_name']} → ${request['target_referee_name']}',
+                          ),
+                          Text(
+                            '${handoverStatus(s, request['status'])} · ${request['score_call'] ?? '—'}',
+                          ),
+                          Text(request['reason'] as String),
+                          if ((request['status'] == 'PREPARED' &&
+                                  request['stale'] != true) ||
+                              request['local_pending_accept'] == true)
+                            action(s.handoverAccept, () async {
+                              if (!await confirm(s.handoverRecipientConsent))
+                                return;
+                              await store!.acceptHandover(request);
+                              selected = request['match_id'] as String;
+                            }),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
               if (selected == null)
                 ...matches.map((m) {
                   final a = object(m['assignment']);
@@ -401,6 +443,18 @@ class _PreparationScreenState extends State<PreparationScreen>
       widgets.add(
         Text(lifecycle == 'IN_PROGRESS' ? s.prepStarted : s.prepSetupAccepted),
       );
+      if (c['handover_block'] is Map &&
+          object(c['handover_block'])['status'] != 'CANCELLED') {
+        widgets.add(Text(s.handoverBlocked));
+      }
+      if (grant['capability'] == 'EXECUTE_MATCH' && lifecycle != 'FINISHED') {
+        widgets.add(
+          action(
+            s.handoverTitle,
+            () => showNormalHandover(context, store!, selected!),
+          ),
+        );
+      }
       widgets.add(
         action(s.prepInspectLocal, () async {
           final restored = await store!.restoreState(selected!);

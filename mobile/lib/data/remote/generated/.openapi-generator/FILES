@@ -93,6 +93,10 @@ lib/src/model/group_result_source.dart
 lib/src/model/group_standing_row.dart
 lib/src/model/group_standings_view.dart
 lib/src/model/group_view.dart
+lib/src/model/handover_accept.dart
+lib/src/model/handover_prepare.dart
+lib/src/model/handover_request.dart
+lib/src/model/handover_view.dart
 lib/src/model/health_response.dart
 lib/src/model/http_validation_error.dart
 lib/src/model/journal_change.dart

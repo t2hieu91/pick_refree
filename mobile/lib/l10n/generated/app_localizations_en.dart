@@ -430,4 +430,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courtMoveDone => 'Court moved and new execution grant received';
+
+  @override
+  String get handoverTitle => 'Normal handover';
+
+  @override
+  String get handoverIncoming => 'Incoming handovers';
+
+  @override
+  String get handoverNone => 'No applicable handover request.';
+
+  @override
+  String get handoverHelp =>
+      'The old device stops creating events and synchronizes before confirming. Scoring stays frozen until the recipient accepts or Admin cancels. Keep all data; never unfreeze automatically when offline.';
+
+  @override
+  String get handoverRequested => 'Awaiting old-device consent';
+
+  @override
+  String get handoverPrepared =>
+      'Old device frozen and synchronized; awaiting recipient';
+
+  @override
+  String get handoverCompleted => 'Ownership transferred';
+
+  @override
+  String get handoverCancelled => 'Admin cancelled the request';
+
+  @override
+  String get handoverBlocked =>
+      'Scoring is frozen for handover; reconcile with the server.';
+
+  @override
+  String get handoverPrepare => 'Synchronize and confirm handover';
+
+  @override
+  String get handoverRefresh => 'Reconcile handover status';
+
+  @override
+  String get handoverAccept => 'Accept on this device / retry';
+
+  @override
+  String get handoverOldConsent =>
+      'I agree to stop scoring and hand over after all data is synchronized.';
+
+  @override
+  String get handoverRecipientConsent =>
+      'Accept the match on this device from the synchronized state? Score only after the new snapshot and grant have been saved successfully.';
 }

@@ -8,6 +8,7 @@ import {formatDateTime} from '../../i18n/format';
 import {observationRead,useObservation} from './useObservation';
 import type {ScopeObservation} from './observation';
 import {CourtMoves} from './CourtMoves';
+import {NormalHandovers} from './NormalHandovers';
 
 export function LiveDashboard({session,api}:{session:SessionView;api:ManagementClient}) {
   const {t}=useTranslation();
@@ -30,7 +31,10 @@ function ObservedTournament({tournament,identity,api}:{tournament:string;identit
     {observation&&<DashboardView observation={observation} details={m=>setMatch(m?.id??null)}/>}
     {observation&&match&&<AcceptedHistory match={match} guard={guard}/>}
     {observation&&match&&observation.matches.some(m=>m.id===match)&&<CourtMoves key={match} api={api} identity={identity} tournament={tournament}
-      timezone={observation.timezone} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
+      timezone={observation.timezone} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
+    {observation&&match&&observation.matches.some(m=>m.id===match)&&<NormalHandovers key={`handover:${match}`} api={api}
+      identity={identity} tournament={tournament} timezone={observation.timezone}
+      match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
 }
 
 type History={match_id:string;stream_id:string;recovery_generation:string;snapshot_cursor:number;match_revision:number;head_event_seq:number;
@@ -38,7 +42,8 @@ type History={match_id:string;stream_id:string;recovery_generation:string;snapsh
 const eventLabels={GAME_SETUP_RECORDED:'dashboard.events.GAME_SETUP_RECORDED',GAME_STARTED:'dashboard.events.GAME_STARTED',
   RALLY_WON:'dashboard.events.RALLY_WON',PAUSE_STARTED:'dashboard.events.PAUSE_STARTED',PAUSE_ENDED:'dashboard.events.PAUSE_ENDED',
   TIMEOUT_STARTED:'dashboard.events.TIMEOUT_STARTED',TIMEOUT_ENDED:'dashboard.events.TIMEOUT_ENDED',
-  END_CHANGE_CONFIRMED:'dashboard.events.END_CHANGE_CONFIRMED',COURT_RELOCATED:'courtMoves.confirmedEvent'} as const;
+  END_CHANGE_CONFIRMED:'dashboard.events.END_CHANGE_CONFIRMED',COURT_RELOCATED:'courtMoves.confirmedEvent',
+  NORMAL_HANDOVER_COMPLETED:'handovers.completedEvent'} as const;
 function AcceptedHistory({match,guard}:{match:string;guard:ScopeObservation}) {
   const {t}=useTranslation();const [history,setHistory]=useState<History|null>(null),[error,setError]=useState<unknown>(null);
   const observation=guard.current;

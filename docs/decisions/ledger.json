@@ -382,6 +382,22 @@
         "forced_offline_intervention": false
       },
       "remaining_open": "Forced handover/correction authority OPEN16/OPEN15 unchanged;no duration/rest/optimizer policy."
+    },
+    {
+      "decision_id": "M7-T26-NORMAL-HANDOVER-20261030",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-30:Duyệt luồng bàn giao nêu trên",
+      "approved_value": {
+        "admin_requests_and_selects_recipient": true,
+        "current_owner_online_freezes_syncs_confirms": true,
+        "recipient_authenticated_mobile_device_accepts": true,
+        "atomic_assignment_and_resource_transfer": true,
+        "increment_epoch_and_issue_snapshot_grant": true,
+        "preserve_score_history": true,
+        "minimal_backend_mobile_web_scope": true,
+        "forced_offline_intervention": false
+      },
+      "remaining_open": "Forcedhandover/correction authority OPEN16/15 and resultconfirmation OPEN04 unchanged."
     }
   ]
 }

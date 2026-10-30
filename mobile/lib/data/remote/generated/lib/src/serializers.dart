@@ -88,6 +88,10 @@ import 'package:pickle_referee_api/src/model/group_standing_row.dart';
 import 'package:pickle_referee_api/src/model/group_standings_view.dart';
 import 'package:pickle_referee_api/src/model/group_view.dart';
 import 'package:pickle_referee_api/src/model/http_validation_error.dart';
+import 'package:pickle_referee_api/src/model/handover_accept.dart';
+import 'package:pickle_referee_api/src/model/handover_prepare.dart';
+import 'package:pickle_referee_api/src/model/handover_request.dart';
+import 'package:pickle_referee_api/src/model/handover_view.dart';
 import 'package:pickle_referee_api/src/model/health_response.dart';
 import 'package:pickle_referee_api/src/model/journal_change.dart';
 import 'package:pickle_referee_api/src/model/journal_envelope.dart';
@@ -248,6 +252,10 @@ part 'serializers.g.dart';
   GroupStandingsView,
   GroupView,
   HTTPValidationError,
+  HandoverAccept,
+  HandoverPrepare,
+  HandoverRequest,
+  HandoverView,
   HealthResponse,
   JournalChange,
   JournalEnvelope,
@@ -431,6 +439,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BracketMatchView)]),
         () => ListBuilder<BracketMatchView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HandoverView)]),
+        () => ListBuilder<HandoverView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BracketView)]),

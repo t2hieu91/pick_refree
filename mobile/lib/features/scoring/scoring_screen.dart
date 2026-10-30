@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../application/match_controller.dart';
 import '../../application/mobile_session.dart';
 import '../../application/preparation_store.dart';
+import '../preparation/normal_handover.dart';
 import '../../core/locale/locale_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'court_view.dart';
@@ -50,6 +51,8 @@ class _ScoringScreenState extends State<ScoringScreen>
   }
 
   String status() {
+    if (controller.handoverMode || controller.handoverFrozen)
+      return s.handoverBlocked;
     if (controller.courtMoveMode || controller.courtMovePending)
       return s.courtMovePending;
     if (controller.busy) return s.scoreSaving;
@@ -161,6 +164,24 @@ class _ScoringScreenState extends State<ScoringScreen>
       controller.courtMoveFailure(e);
     } finally {
       controller.setCourtMoveMode(false);
+      await controller.poll();
+    }
+  }
+
+  Future<void> handover() async {
+    if (controller.busy ||
+        controller.handoverMode ||
+        controller.courtMoveMode ||
+        controller.pendingAction != null)
+      return;
+    controller.setHandoverMode(true);
+    try {
+      await showNormalHandover(context, widget.store, widget.matchId);
+      await controller.reload();
+    } catch (e) {
+      controller.courtMoveFailure(e);
+    } finally {
+      controller.setHandoverMode(false);
       await controller.poll();
     }
   }
@@ -296,10 +317,23 @@ class _ScoringScreenState extends State<ScoringScreen>
                           onPressed:
                               controller.busy ||
                                   controller.courtMoveMode ||
+                                  controller.handoverMode ||
+                                  controller.handoverFrozen ||
                                   controller.pendingAction != null
                               ? null
                               : () => unawaited(courtMove()),
                           icon: const Icon(Icons.move_up),
+                        ),
+                        IconButton(
+                          tooltip: s.handoverTitle,
+                          onPressed:
+                              controller.busy ||
+                                  controller.handoverMode ||
+                                  controller.courtMoveMode ||
+                                  controller.pendingAction != null
+                              ? null
+                              : () => unawaited(handover()),
+                          icon: const Icon(Icons.swap_horiz),
                         ),
                       ],
                     ),

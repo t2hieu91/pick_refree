@@ -329,3 +329,13 @@
 {"state_revision": 329, "event_type": "M6_T53_CODE_BUILD_UI_PARTIAL_AWAIT_RUNNING_APPROVAL", "occurred_at_utc": "2026-10-30T05:11:41.724836+00:00", "task_id": "T-53"}
 {"state_revision": 330, "event_type": "M6_T53_APPROVED_RUNNING_VERIFICATION_RESUMED", "occurred_at_utc": "2026-10-30T05:17:40.239309+00:00", "task_id": "T-53"}
 {"state_revision": 331, "event_type": "M6_COMPLETE_T53_VERIFIED", "occurred_at_utc": "2026-10-30T05:28:32.253629+00:00", "task_id": "T-53", "verified_task_ids": ["T-37", "T-38", "T-39", "T-40", "T-41", "T-42", "T-43", "T-44", "T-51", "T-52", "T-53"], "remaining_task_ids": [], "unit_tests_run": false, "stop_at_milestone": true}
+{"state_revision": 332, "event_type": "M7_ASSIGNED_T26_BLOCKED_NORMAL_HANDOVER_DECISION", "occurred_at_utc": "2026-10-30T12:21:32.276425+00:00", "task_id": "T-26"}
+{"state_revision": 333, "event_type": "M7_T26_NORMAL_HANDOVER_APPROVED_STARTED", "occurred_at_utc": "2026-10-30T13:25:31.644656+00:00", "task_id": "T-26"}
+{"state_revision": 334, "event_type": "M7_T26_CODE_GENERATED_CHECKS_PASS_INTEGRATION_PENDING", "occurred_at_utc": "2026-10-30T13:50:33.732707+00:00", "task_id": "T-26"}
+{"state_revision": 335, "event_type": "M7_T26_REAL_API_TRANSFER_PASS_NATIVE_PENDING", "occurred_at_utc": "2026-10-30T14:00:19.484714+00:00", "task_id": "T-26"}
+{"state_revision": 336, "event_type": "M7_T26_API_GUARDS_PASS_WAIT_NATIVE_LOGIN", "occurred_at_utc": "2026-10-30T14:03:41.461455+00:00", "task_id": "T-26"}
+{"state_revision": 337, "event_type": "M7_T26_NATIVE_LOGIN_DIAGNOSIS_WAIT_USER", "occurred_at_utc": "2026-10-30T14:19:30.111621+00:00", "task_id": "T-26"}
+{"state_revision": 338, "event_type": "M7_T26_NATIVE_LOGIN_USERNAME_VALIDATION_IDENTIFIED", "occurred_at_utc": "2026-10-30T14:25:01.933683+00:00", "task_id": "T-26"}
+{"state_revision": 339, "event_type": "M7_T26_NATIVE_LOGIN_CONFIRMED_RESUMED", "occurred_at_utc": "2026-10-30T14:30:14.420146+00:00", "task_id": "T-26"}
+{"state_revision": 340, "event_type": "M7_T26_VERIFIED_T27_BLOCKED_OPEN16_DECISION", "occurred_at_utc": "2026-10-30T14:34:59.804203+00:00", "task_id": "T-27"}
+{"state_revision": 341, "event_type": "M7_COMMIT_SHUTDOWN_REQUESTED_T27_POLICY_PENDING", "occurred_at_utc": "2026-10-30T15:00:12.662984+00:00", "task_id": "T-27"}

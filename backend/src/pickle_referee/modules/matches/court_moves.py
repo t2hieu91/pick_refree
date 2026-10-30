@@ -82,6 +82,9 @@ class CourtMoveService:
                     raise MatchFailure('INVALID_TRANSITION')
                 event(unit, row, principal.actor_id, 'CANCELLED', command.reason, {})
             else:
+                from .handovers import pending_handover
+                if pending_handover(db, match_id):
+                    raise MatchFailure('DEPENDENCY_LOCKED')
                 if command.expected_revision != match['match_revision']:
                     raise MatchFailure('REVISION_CONFLICT')
                 owner = db.execute(text("SELECT * FROM writer_ownership WHERE match_id=:m AND state='OWNED'"), {'m': match_id}).mappings().one_or_none()

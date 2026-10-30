@@ -49,6 +49,31 @@ import {
     CourtMoveViewToJSON,
 } from '../models/CourtMoveView.js';
 import {
+    type HTTPValidationError,
+    HTTPValidationErrorFromJSON,
+    HTTPValidationErrorToJSON,
+} from '../models/HTTPValidationError.js';
+import {
+    type HandoverAccept,
+    HandoverAcceptFromJSON,
+    HandoverAcceptToJSON,
+} from '../models/HandoverAccept.js';
+import {
+    type HandoverPrepare,
+    HandoverPrepareFromJSON,
+    HandoverPrepareToJSON,
+} from '../models/HandoverPrepare.js';
+import {
+    type HandoverRequest,
+    HandoverRequestFromJSON,
+    HandoverRequestToJSON,
+} from '../models/HandoverRequest.js';
+import {
+    type HandoverView,
+    HandoverViewFromJSON,
+    HandoverViewToJSON,
+} from '../models/HandoverView.js';
+import {
     type MatchCommand,
     MatchCommandFromJSON,
     MatchCommandToJSON,
@@ -69,6 +94,21 @@ import {
     ReleaseExecutionCommandToJSON,
 } from '../models/ReleaseExecutionCommand.js';
 
+export interface AcceptNormalHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    handoverAccept: HandoverAccept;
+}
+
 export interface AcquireMatchExecutionRequest {
     /**
      * 
@@ -81,6 +121,21 @@ export interface AcquireMatchExecutionRequest {
 }
 
 export interface CancelCourtMoveRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    matchCommand: MatchCommand;
+}
+
+export interface CancelNormalHandoverRequest {
     /**
      * 
      */
@@ -128,6 +183,17 @@ export interface GetMatchPreparationRequest {
     matchId: string;
 }
 
+export interface GetNormalHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+}
+
 export interface GetOfflinePackageRequest {
     /**
      * 
@@ -135,11 +201,44 @@ export interface GetOfflinePackageRequest {
     matchId: string;
 }
 
+export interface IncomingNormalHandoversRequest {
+    /**
+     * 
+     */
+    after?: string | null;
+    /**
+     * 
+     */
+    limit?: number;
+}
+
 export interface ListCourtMovesRequest {
     /**
      * 
      */
     matchId: string;
+}
+
+export interface ListNormalHandoversRequest {
+    /**
+     * 
+     */
+    matchId: string;
+}
+
+export interface PrepareNormalHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    handoverPrepare: HandoverPrepare;
 }
 
 export interface PreviewOfflineCheckoutRequest {
@@ -171,10 +270,92 @@ export interface RequestCourtMoveRequest {
     courtMoveRequest: CourtMoveRequest;
 }
 
+export interface RequestNormalHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    handoverRequest: HandoverRequest;
+}
+
 /**
  * 
  */
 export class MatchesApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for acceptNormalHandover without sending the request
+     */
+    async acceptNormalHandoverRequestOpts(requestParameters: AcceptNormalHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling acceptNormalHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling acceptNormalHandover().'
+            );
+        }
+
+        if (requestParameters['handoverAccept'] == null) {
+            throw new runtime.RequiredError(
+                'handoverAccept',
+                'Required parameter "handoverAccept" was null or undefined when calling acceptNormalHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers/{request_id}/accept`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HandoverAcceptToJSON(requestParameters['handoverAccept']),
+        };
+    }
+
+    /**
+     * Accept Handover
+     */
+    async acceptNormalHandoverRaw(requestParameters: AcceptNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OfflinePackage>> {
+        const requestOptions = await this.acceptNormalHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OfflinePackageFromJSON(jsonValue));
+    }
+
+    /**
+     * Accept Handover
+     */
+    async acceptNormalHandover(requestParameters: AcceptNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
+        const response = await this.acceptNormalHandoverRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for acquireMatchExecution without sending the request
@@ -307,6 +488,77 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async cancelCourtMove(requestParameters: CancelCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CourtMoveView> {
         const response = await this.cancelCourtMoveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for cancelNormalHandover without sending the request
+     */
+    async cancelNormalHandoverRequestOpts(requestParameters: CancelNormalHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling cancelNormalHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling cancelNormalHandover().'
+            );
+        }
+
+        if (requestParameters['matchCommand'] == null) {
+            throw new runtime.RequiredError(
+                'matchCommand',
+                'Required parameter "matchCommand" was null or undefined when calling cancelNormalHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers/{request_id}/cancel`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MatchCommandToJSON(requestParameters['matchCommand']),
+        };
+    }
+
+    /**
+     * Cancel Handover
+     */
+    async cancelNormalHandoverRaw(requestParameters: CancelNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HandoverView>> {
+        const requestOptions = await this.cancelNormalHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Cancel Handover
+     */
+    async cancelNormalHandover(requestParameters: CancelNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HandoverView> {
+        const response = await this.cancelNormalHandoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -498,6 +750,67 @@ export class MatchesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getNormalHandover without sending the request
+     */
+    async getNormalHandoverRequestOpts(requestParameters: GetNormalHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling getNormalHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling getNormalHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers/{request_id}`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get Handover
+     */
+    async getNormalHandoverRaw(requestParameters: GetNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HandoverView>> {
+        const requestOptions = await this.getNormalHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Get Handover
+     */
+    async getNormalHandover(requestParameters: GetNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HandoverView> {
+        const response = await this.getNormalHandoverRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getOfflinePackage without sending the request
      */
     async getOfflinePackageRequestOpts(requestParameters: GetOfflinePackageRequest): Promise<runtime.RequestOpts> {
@@ -551,6 +864,59 @@ export class MatchesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for incomingNormalHandovers without sending the request
+     */
+    async incomingNormalHandoversRequestOpts(requestParameters: IncomingNormalHandoversRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/normal-handovers/incoming`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Incoming Handovers
+     */
+    async incomingNormalHandoversRaw(requestParameters: IncomingNormalHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<HandoverView>>> {
+        const requestOptions = await this.incomingNormalHandoversRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(HandoverViewFromJSON));
+    }
+
+    /**
+     * Incoming Handovers
+     */
+    async incomingNormalHandovers(requestParameters: IncomingNormalHandoversRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<HandoverView>> {
+        const response = await this.incomingNormalHandoversRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listCourtMoves without sending the request
      */
     async listCourtMovesRequestOpts(requestParameters: ListCourtMovesRequest): Promise<runtime.RequestOpts> {
@@ -600,6 +966,130 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async listCourtMoves(requestParameters: ListCourtMovesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CourtMoveView>> {
         const response = await this.listCourtMovesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listNormalHandovers without sending the request
+     */
+    async listNormalHandoversRequestOpts(requestParameters: ListNormalHandoversRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling listNormalHandovers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List Handovers
+     */
+    async listNormalHandoversRaw(requestParameters: ListNormalHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<HandoverView>>> {
+        const requestOptions = await this.listNormalHandoversRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(HandoverViewFromJSON));
+    }
+
+    /**
+     * List Handovers
+     */
+    async listNormalHandovers(requestParameters: ListNormalHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<HandoverView>> {
+        const response = await this.listNormalHandoversRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for prepareNormalHandover without sending the request
+     */
+    async prepareNormalHandoverRequestOpts(requestParameters: PrepareNormalHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling prepareNormalHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling prepareNormalHandover().'
+            );
+        }
+
+        if (requestParameters['handoverPrepare'] == null) {
+            throw new runtime.RequiredError(
+                'handoverPrepare',
+                'Required parameter "handoverPrepare" was null or undefined when calling prepareNormalHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers/{request_id}/prepare`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HandoverPrepareToJSON(requestParameters['handoverPrepare']),
+        };
+    }
+
+    /**
+     * Prepare Handover
+     */
+    async prepareNormalHandoverRaw(requestParameters: PrepareNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HandoverView>> {
+        const requestOptions = await this.prepareNormalHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Prepare Handover
+     */
+    async prepareNormalHandover(requestParameters: PrepareNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HandoverView> {
+        const response = await this.prepareNormalHandoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -779,6 +1269,69 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async requestCourtMove(requestParameters: RequestCourtMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CourtMoveView> {
         const response = await this.requestCourtMoveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for requestNormalHandover without sending the request
+     */
+    async requestNormalHandoverRequestOpts(requestParameters: RequestNormalHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling requestNormalHandover().'
+            );
+        }
+
+        if (requestParameters['handoverRequest'] == null) {
+            throw new runtime.RequiredError(
+                'handoverRequest',
+                'Required parameter "handoverRequest" was null or undefined when calling requestNormalHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/handovers`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HandoverRequestToJSON(requestParameters['handoverRequest']),
+        };
+    }
+
+    /**
+     * Request Handover
+     */
+    async requestNormalHandoverRaw(requestParameters: RequestNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HandoverView>> {
+        const requestOptions = await this.requestNormalHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Request Handover
+     */
+    async requestNormalHandover(requestParameters: RequestNormalHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HandoverView> {
+        const response = await this.requestNormalHandoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

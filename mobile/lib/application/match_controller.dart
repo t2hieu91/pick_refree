@@ -23,6 +23,7 @@ final class MatchController extends ChangeNotifier {
   bool busy = true, reconciliation = false, grantValid = false;
   int pending = 0;
   bool courtMoveMode = false, courtMovePending = false;
+  bool handoverMode = false, handoverFrozen = false;
   bool _disposed = false, _polling = false;
   Timer? _poll;
   final _monotonic = Stopwatch()..start();
@@ -47,10 +48,17 @@ final class MatchController extends ChangeNotifier {
       pendingAction == null &&
       !courtMoveMode &&
       !courtMovePending &&
+      !handoverMode &&
+      !handoverFrozen &&
       grantValid &&
       !blocked;
   void setCourtMoveMode(bool value) {
     courtMoveMode = value;
+    _notify();
+  }
+
+  void setHandoverMode(bool value) {
+    handoverMode = value;
     _notify();
   }
 
@@ -110,6 +118,7 @@ final class MatchController extends ChangeNotifier {
           .getSingle();
       pending = rows.read<int>('pending');
       courtMovePending = await store.pendingCourtMove(matchId) != null;
+      handoverFrozen = await store.handoverBlocked(matchId);
       reconciliation =
           reconciliation || (rows.readNullable<int>('conflicts') ?? 0) > 0;
       try {

@@ -865,6 +865,90 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã chuyển sân và nhận quyền chấm mới'**
   String get courtMoveDone;
+
+  /// Normal voluntary handover: handoverTitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Bàn giao bình thường'**
+  String get handoverTitle;
+
+  /// Normal voluntary handover: handoverIncoming
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu nhận bàn giao'**
+  String get handoverIncoming;
+
+  /// Normal voluntary handover: handoverNone
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có yêu cầu bàn giao phù hợp.'**
+  String get handoverNone;
+
+  /// Normal voluntary handover: handoverHelp
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy cũ dừng tạo sự kiện và đồng bộ hết trước khi xác nhận. Sau đó tiếp tục khóa chấm cho đến khi bên nhận chấp nhận hoặc Admin hủy yêu cầu. Không xóa dữ liệu hay tự mở khóa khi mất mạng.'**
+  String get handoverHelp;
+
+  /// Normal voluntary handover: handoverRequested
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ máy cũ xác nhận'**
+  String get handoverRequested;
+
+  /// Normal voluntary handover: handoverPrepared
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy cũ đã khóa và đồng bộ; chờ bên nhận'**
+  String get handoverPrepared;
+
+  /// Normal voluntary handover: handoverCompleted
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển quyền chấm'**
+  String get handoverCompleted;
+
+  /// Normal voluntary handover: handoverCancelled
+  ///
+  /// In vi, this message translates to:
+  /// **'Admin đã hủy yêu cầu'**
+  String get handoverCancelled;
+
+  /// Normal voluntary handover: handoverBlocked
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang khóa chấm do bàn giao; cần đối chiếu trạng thái với server.'**
+  String get handoverBlocked;
+
+  /// Normal voluntary handover: handoverPrepare
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ và xác nhận bàn giao'**
+  String get handoverPrepare;
+
+  /// Normal voluntary handover: handoverRefresh
+  ///
+  /// In vi, this message translates to:
+  /// **'Đối chiếu trạng thái bàn giao'**
+  String get handoverRefresh;
+
+  /// Normal voluntary handover: handoverAccept
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấp nhận trên thiết bị này / thử lại'**
+  String get handoverAccept;
+
+  /// Normal voluntary handover: handoverOldConsent
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý dừng chấm và bàn giao sau khi đồng bộ hết dữ liệu.'**
+  String get handoverOldConsent;
+
+  /// Normal voluntary handover: handoverRecipientConsent
+  ///
+  /// In vi, this message translates to:
+  /// **'Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.'**
+  String get handoverRecipientConsent;
 }
 
 class _AppLocalizationsDelegate

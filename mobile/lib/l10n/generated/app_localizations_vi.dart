@@ -428,4 +428,50 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get courtMoveDone => 'Đã chuyển sân và nhận quyền chấm mới';
+
+  @override
+  String get handoverTitle => 'Bàn giao bình thường';
+
+  @override
+  String get handoverIncoming => 'Yêu cầu nhận bàn giao';
+
+  @override
+  String get handoverNone => 'Chưa có yêu cầu bàn giao phù hợp.';
+
+  @override
+  String get handoverHelp =>
+      'Máy cũ dừng tạo sự kiện và đồng bộ hết trước khi xác nhận. Sau đó tiếp tục khóa chấm cho đến khi bên nhận chấp nhận hoặc Admin hủy yêu cầu. Không xóa dữ liệu hay tự mở khóa khi mất mạng.';
+
+  @override
+  String get handoverRequested => 'Chờ máy cũ xác nhận';
+
+  @override
+  String get handoverPrepared => 'Máy cũ đã khóa và đồng bộ; chờ bên nhận';
+
+  @override
+  String get handoverCompleted => 'Đã chuyển quyền chấm';
+
+  @override
+  String get handoverCancelled => 'Admin đã hủy yêu cầu';
+
+  @override
+  String get handoverBlocked =>
+      'Đang khóa chấm do bàn giao; cần đối chiếu trạng thái với server.';
+
+  @override
+  String get handoverPrepare => 'Đồng bộ và xác nhận bàn giao';
+
+  @override
+  String get handoverRefresh => 'Đối chiếu trạng thái bàn giao';
+
+  @override
+  String get handoverAccept => 'Chấp nhận trên thiết bị này / thử lại';
+
+  @override
+  String get handoverOldConsent =>
+      'Tôi đồng ý dừng chấm và bàn giao sau khi đồng bộ hết dữ liệu.';
+
+  @override
+  String get handoverRecipientConsent =>
+      'Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.';
 }

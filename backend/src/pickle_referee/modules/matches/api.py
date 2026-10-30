@@ -13,6 +13,8 @@ from .models import AcquireExecutionCommand, CheckoutCommand, CheckoutPreview, O
 from .models import MatchCommand
 from .court_move_models import CourtMoveRequest, CourtMoveConfirm, CourtMoveView
 from .court_moves import CourtMoveService
+from .handover_models import HandoverRequest, HandoverPrepare, HandoverAccept, HandoverView
+from .handovers import HandoverService
 
 
 def service(auth=Depends(get_auth_service)):
@@ -80,4 +82,41 @@ def install(app):
                      principal=Depends(current_principal), app_service=Depends(court_moves)):
         return app_service.confirm(principal, match_id, request_id, command)
 
+    def handovers(auth=Depends(get_auth_service)):
+        return HandoverService(auth)
+
+    @router.get('/handovers', response_model=tuple[HandoverView, ...], operation_id='list_normal_handovers')
+    def list_handovers(match_id: UUID4, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.list(principal, match_id)
+
+    @router.get('/handovers/{request_id}', response_model=HandoverView, operation_id='get_normal_handover')
+    def get_handover(match_id: UUID4, request_id: UUID4, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.get(principal, match_id, request_id)
+
+    @router.post('/handovers', response_model=HandoverView, operation_id='request_normal_handover')
+    def request_handover(match_id: UUID4, command: HandoverRequest, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.request(principal, match_id, command)
+
+    @router.post('/handovers/{request_id}/cancel', response_model=HandoverView, operation_id='cancel_normal_handover')
+    def cancel_handover(match_id: UUID4, request_id: UUID4, command: MatchCommand, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.cancel(principal, match_id, request_id, command)
+
+    @router.post('/handovers/{request_id}/prepare', response_model=HandoverView, operation_id='prepare_normal_handover')
+    def prepare_handover(match_id: UUID4, request_id: UUID4, command: HandoverPrepare, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.prepare(principal, match_id, request_id, command)
+
+    @router.post('/handovers/{request_id}/accept', response_model=OfflinePackage, operation_id='accept_normal_handover')
+    def accept_handover(match_id: UUID4, request_id: UUID4, command: HandoverAccept, principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.accept(principal, match_id, request_id, command)
+
+    from typing import Annotated
+    from fastapi import Query
+    incoming = APIRouter(prefix='/api/v1/normal-handovers', tags=['matches'], responses={401: {'model': ApiError}, 403: {'model': ApiError}})
+
+    @incoming.get('/incoming', response_model=tuple[HandoverView, ...], operation_id='incoming_normal_handovers')
+    def incoming_handovers(after: UUID4 | None = None, limit: Annotated[int, Query(ge=1, le=200)] = 100,
+                          principal=Depends(current_principal), app_service=Depends(handovers)):
+        return app_service.incoming(principal, after, limit)
+
+    app.include_router(incoming)
     app.include_router(router)

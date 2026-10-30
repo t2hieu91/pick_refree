@@ -517,5 +517,61 @@
   "courtMoveDone": "Đã chuyển sân và nhận quyền chấm mới",
   "@courtMoveDone": {
     "description": "T44 owner-confirmed court relocation: courtMoveDone"
+  },
+  "handoverTitle": "Bàn giao bình thường",
+  "@handoverTitle": {
+    "description": "Normal voluntary handover: handoverTitle"
+  },
+  "handoverIncoming": "Yêu cầu nhận bàn giao",
+  "@handoverIncoming": {
+    "description": "Normal voluntary handover: handoverIncoming"
+  },
+  "handoverNone": "Chưa có yêu cầu bàn giao phù hợp.",
+  "@handoverNone": {
+    "description": "Normal voluntary handover: handoverNone"
+  },
+  "handoverHelp": "Máy cũ dừng tạo sự kiện và đồng bộ hết trước khi xác nhận. Sau đó tiếp tục khóa chấm cho đến khi bên nhận chấp nhận hoặc Admin hủy yêu cầu. Không xóa dữ liệu hay tự mở khóa khi mất mạng.",
+  "@handoverHelp": {
+    "description": "Normal voluntary handover: handoverHelp"
+  },
+  "handoverRequested": "Chờ máy cũ xác nhận",
+  "@handoverRequested": {
+    "description": "Normal voluntary handover: handoverRequested"
+  },
+  "handoverPrepared": "Máy cũ đã khóa và đồng bộ; chờ bên nhận",
+  "@handoverPrepared": {
+    "description": "Normal voluntary handover: handoverPrepared"
+  },
+  "handoverCompleted": "Đã chuyển quyền chấm",
+  "@handoverCompleted": {
+    "description": "Normal voluntary handover: handoverCompleted"
+  },
+  "handoverCancelled": "Admin đã hủy yêu cầu",
+  "@handoverCancelled": {
+    "description": "Normal voluntary handover: handoverCancelled"
+  },
+  "handoverBlocked": "Đang khóa chấm do bàn giao; cần đối chiếu trạng thái với server.",
+  "@handoverBlocked": {
+    "description": "Normal voluntary handover: handoverBlocked"
+  },
+  "handoverPrepare": "Đồng bộ và xác nhận bàn giao",
+  "@handoverPrepare": {
+    "description": "Normal voluntary handover: handoverPrepare"
+  },
+  "handoverRefresh": "Đối chiếu trạng thái bàn giao",
+  "@handoverRefresh": {
+    "description": "Normal voluntary handover: handoverRefresh"
+  },
+  "handoverAccept": "Chấp nhận trên thiết bị này / thử lại",
+  "@handoverAccept": {
+    "description": "Normal voluntary handover: handoverAccept"
+  },
+  "handoverOldConsent": "Tôi đồng ý dừng chấm và bàn giao sau khi đồng bộ hết dữ liệu.",
+  "@handoverOldConsent": {
+    "description": "Normal voluntary handover: handoverOldConsent"
+  },
+  "handoverRecipientConsent": "Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.",
+  "@handoverRecipientConsent": {
+    "description": "Normal voluntary handover: handoverRecipientConsent"
   }
 }

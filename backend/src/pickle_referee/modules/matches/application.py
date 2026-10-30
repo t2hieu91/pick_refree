@@ -265,6 +265,9 @@ class MatchService:
         generation = db.execute(text("SELECT recovery_generation FROM server_state WHERE singleton=1")).scalar_one()
         if owner["state"] != "OWNED" or grant["revoked_at"] or grant["expires_at"] <= _now(db) or grant["recovery_generation"] != generation:
             raise MatchFailure("OWNERSHIP_REVOKED")
+        from .handovers import pending_handover
+        if pending_handover(db, match_id, prepared_only=True):
+            raise MatchFailure("DEPENDENCY_LOCKED")
         return match, owner, grant
 
     def _barrier(self, db, match, grant, event_type, payload):

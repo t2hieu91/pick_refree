@@ -1,5 +1,35 @@
 # Handoff
 
+- generated_from_state_revision:341
+- Humanrequested commit+shutdown. T26VERIFIED/T27BLOCKED_OPEN16 unchanged. After shutdown allPIDs historical;restart/reauthenticate onlyknownM7 services whenauthorized,Python67531 RAMtokens lost. Preservemainnative3-0-2 epoch4seq8rev9/6held,outgoing8f01443aREQUESTED andbusy3a16efc7NOT_STARTED/6held;no forcedrelease/delete. Syntheticcredentials notinrepo;futuretestnames simpleASCII.
+
+- generated_from_state_revision:340
+- T26VERIFIED:prior build/analyzer/deepAPI PASS;nativea902c0d6 receivedepoch4 at2-0-2,scored/synced3-0-2 seq8rev9;human explicitly manualverifiedworks. Remainingmanualevidence creditedhuman,notautomatedrestartclaim. Main7b71f3a8 native device8d84516b/6held;outgoing8f01443a REQUESTED preserved,notfrozen. Busy3a16efc7 NOT_STARTEDepoch2seq2rev3/6held preserved. T27BLOCKED_OPEN16:deps23/24/26VERIFIED;asked scopedAdminforcedrevoke->HANDOVER_REVIEW,evidence/fullstateenginevalidation approval+recipientMobileaccept,noheartbeat takeovers. Awaitpolicybeforecode;no switchT31. Backend9356 launcher19836/Web19376 ports56139/5175;Python67531 RAMsessions;sanitizedruntimevalidationdiagnostic remains,no secrets. NoUnitTests/downloads. Futuretestdata shortASCII names perhumanpreference;do notrenameexistingaccounts.
+
+- generated_from_state_revision:338
+- ActualAndroid422 rootfield identified twice:body.username/string_pattern_mismatch. Not password/network. Humanmustreplace fullusername with exact lowercaseASCII m7.target usingEnglishkeyboard;no policychange/reset/secretlogging. Backend9356 launcher19836 diagnostic stillready56139;T26PARTIAL/BLOCKED untilnative login thenreceive/freeze/Webproof. Preserveprepareda902c0d6/main2-0-2 andbusyfixture6held. NoUnitTests/sourcechanges.
+
+- generated_from_state_revision:337
+- NativeLOGIN VALIDATION_FAILED persists;hostcontrolMobile/Weblogin/me/logout200,serviceshealthy. Backendrestarted verifiedold14608->new9356 launcher19836 sameDB56139,health200. Temporary in-memory sanitized RequestValidationError diagnostic logs path/location/type ONLY to.tools/tmp/m7-t26-login-diagnostic.out.log;no source/helper/authpolicychange. Humanasked retryMobilem7.targetonce;readactualcausebeforefix. T26PARTIAL/BLOCKED,native/Webproofpending. PreservemainPREPARED a902c0d6 andbusyfixture6held;no forcedrelease. NoUnitTests/downloads.
+
+- generated_from_state_revision:336
+- T26BLOCKED/PARTIAL waiting human Mobile m7.target login at10.0.2.2:56139,thenTainhiemvu,hold beforeaccept. ComputerUse prohibits authUIautomation. API guards/busy-target atomicrollback PASS;main7b71f3a8 2-0-2 epoch3seq6rev7/6held,PREPARED incominga902c0d6 same-ref newdevice. Busyfixture3a16efc7 NOT_STARTED epoch2seq2rev3/6held/source;handoverCANCELLED;release409 expected existingFINISHEDcondition—no forcedrelease/retry/delete. Native durable recipient+sourcefreeze andWebUI stillpending,notVERIFIED. Python67531 RAMsessions;Backend14608/Web19376 56139/5175. NoUnitTests/downloads/olddatachanges;T27OPEN16decisionafterT26.
+
+- generated_from_state_revision:335
+- T26PARTIAL:offline APK corrected SDK env/presence define PASS/install-r preserved userdata. Real isolated M7 match7b71f3a8 API transfer/cancel/freeze/duplicate original receipts/exact accept retry PASS;score2-0-2 epoch3seq6rev7,target6held/old6released,oldEXECUTErevoked. Native pending same-ref newdevice PREPARED a902c0d6;human m7.target login requested Backend10.0.2.2:56139. Python67531 tokens RAM only;Backend14608/Web19376 ports56139/5175. Need native durable receive/sourcefreeze+remaining guards beforeVERIFIED/T27;OPEN16forced notapproved. NoUnitTests/downloads/olddatachanges.
+
+- generated_from_state_revision:334
+- T26IN_PROGRESS/PARTIAL:approvednormalhandover Backend/Mobile/Webcoded;AST/OpenAPI7routes,TS/Vite564.55kBwarning,Dartgen/serializers/analyzer0errors28generatedwarningsPASS. FreshM7DBpick_refree_test_t26_m7_20261030 schema0019,officialCLI m7.admin/tournament7ea6ef7e created(no domainfixtures yet). Backend14608 launcher18664/Web19376 ports56139/5175. APKexec23927 running;wrong -Pdart-defines given initially—wait completion,then rebuild with computed base64 M4_DEV_PRESENCE=true beforeinstall. Do not install wrongflag artifact. ActualAPIrace/ACK/resource/native proofs pending;seedM7only viarealAPIs. M6/M5 untouched,normaloldREAD retained onlyforhistory/ACK notwrite;forced/correction/resultsOPENunchanged. NoUnitTests/downloads.
+
+
+- generated_from_state_revision:333
+- T26IN_PROGRESS:human approved Adminrequest/targetselection+oldowneronlinefreeze/sync/consent+recipientMobiledeviceaccept,atomicassignment/resources/epoch/newgrant,Backend+Mobile+minimalWeb,no forcedoffline. Ledger supplemental M7-T26-NORMAL-HANDOVER-20261030. Implement normal request/prepared freeze/targetaccept,exactretry/durableMobile;thenverifybeforeT27. Preserve M6/M5 data/resources;oldPIDs notassumedalive. M7only/noUnitTests/downloads;OPEN04/15/16forced unchanged.
+
+
+- generated_from_state_revision:332
+- M7assigned byhuman2026-10-30;firstT26 BLOCKED_DECISION,T23/T25VERIFIED. plan11.7.2 definesnormalfreeze/sync/barrier but protectedrefassignment/recipient approval authority missing;asked minimalAdminrequest+oldowneronlinefreeze/sync/consent+targetMobileacceptance,atomictransfer/epoch/grant,Backend+Mobile+minimalWeb,noforcedoffline. Await reply beforecoding. OPEN04/15/16 forced/correction remainopen. No source/runtime/DB changes,UnitTests/downloads. M6committed5ddfa8d(priorhandoff uncommitted notehistorical);Gitclean before metadata. After shutdown,do not assume oldPIDs/runtimealive. Preserve nativeT44f2620cb2 previous0-0-2 epoch3/seq4/rev5/6heldtarget;no forcedrelease or oldM5queue fabrication.
+
+
 - generated_from_state_revision:331
 - M6COMPLETE:37..44/51..53VERIFIED,no pending tasks/no UnitTests. T53 TS/VitePASS552.08kB(nonfatal>500kBwarning);actual Chromevi/en knowncourt-conflict block,sourceunknown/protected/overrun and approvedRUNNING scheduleapply10:10-10:40+07(schedule2 on6e4bda89),assignmentpreview/warnings/create/cancel/history PASS. Assignment744f60ad CANCELLEDrev2/managedREADrevoked/history2 preserved. Native T44f2620cb2 remains IN_PROGRESS0-0-2 epoch3/seq4/rev5/6heldtarget2d474693;do not force release. RuntimeBackend10788/Web14652,PG56130,M6DB0018. Scope stopped;await new user assignment,no M7. Git7118f1clocalonly;T53/status changes uncommitted,push notdone.
 

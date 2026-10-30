@@ -99,8 +99,13 @@ final class PreparationStore {
     for (final c in await list()) {
       if (c['package'] == null ||
           c['initial_request'] != null ||
+          _handoverFrozen(c) ||
           (c['pending_command'] is Map &&
-              object(c['pending_command'])['operation'] == 'court_move'))
+              {
+                'court_move',
+                'handover_prepare',
+                'handover_accept',
+              }.contains(object(c['pending_command'])['operation'])))
         continue;
       final p = object(c['package']);
       if (p['full_state'] != null)
@@ -172,7 +177,7 @@ final class PreparationStore {
   Future<void> save(String id, JsonMap document) => db.transaction(() async {
     final previous = await cached(id);
     final next = {...?previous, ...document};
-    final assignment = object(next['assignment']);
+    final assignment = object(next['assignment'] ?? next['incoming_handover']);
     await db.customStatement(
       'INSERT INTO match_cache(match_id,cache_revision,tournament_id,division_id,document) '
       'SELECT ?,coalesce(max(cache_revision),0)+1,?,?,? FROM match_cache WHERE match_id=?',
@@ -203,12 +208,17 @@ final class PreparationStore {
                 'local_state': object(jsonDecode(state)),
             },
           )
+          .where((c) => c['assignment'] is Map)
           .toList();
 
   Future<void> refreshAssignments() async {
+    await refreshIncomingHandovers();
     final scopes = (session.view!['grants'] as List)
         .map((g) => object(g)['tournament_id'] as String)
         .toSet();
+    scopes.addAll(
+      (await incomingHandovers()).map((r) => r['tournament_id'] as String),
+    );
     for (final scope in scopes) {
       String? after;
       while (true) {
@@ -724,7 +734,13 @@ final class PreparationStore {
       binding(p),
       beforeCommit: () async {
         final intent = (await cached(id))?['pending_command'];
-        if (intent is Map && object(intent)['operation'] == 'court_move') {
+        if ((intent is Map &&
+                {
+                  'court_move',
+                  'handover_prepare',
+                  'handover_accept',
+                }.contains(object(intent)['operation'])) ||
+            _handoverFrozen((await cached(id))!)) {
           throw const MobileApiFailure('PENDING_COMMAND');
         }
       },
@@ -732,6 +748,350 @@ final class PreparationStore {
     worker(id, p).start();
     worker(id, p).notifyCommitted();
     return result;
+  }
+
+  static bool _handoverFrozen(JsonMap c) =>
+      c['handover_block'] is Map &&
+      object(c['handover_block'])['status'] != 'CANCELLED';
+
+  Future<bool> handoverBlocked(String id) async =>
+      _handoverFrozen((await cached(id))!);
+
+  Future<List<JsonMap>> incomingHandovers() async {
+    final rows = await db
+        .customSelect(
+          'SELECT c.document FROM match_cache c JOIN '
+          '(SELECT match_id,max(cache_revision) r FROM match_cache GROUP BY match_id) v '
+          'ON v.match_id=c.match_id AND v.r=c.cache_revision',
+        )
+        .get();
+    return rows
+        .map((r) => object(jsonDecode(r.read<String>('document'))))
+        .where((c) => c['incoming_handover'] is Map)
+        .map(
+          (c) => <String, Object?>{
+            ...object(c['incoming_handover']),
+            'local_pending_accept':
+                c['pending_command'] is Map &&
+                object(c['pending_command'])['operation'] ==
+                    'handover_accept' &&
+                object(object(c['pending_command'])['body'])['request_id'] ==
+                    object(c['incoming_handover'])['id'],
+          },
+        )
+        .where(
+          (r) =>
+              r['target_actor_id'] == db.actorId &&
+              !(r['owner_actor_id'] == db.actorId &&
+                  r['owner_device_id'] == db.deviceId) &&
+              (r['target_device_id'] == null ||
+                  r['target_device_id'] == db.deviceId),
+        )
+        .toList();
+  }
+
+  Future<void> refreshIncomingHandovers() async {
+    String? after;
+    for (;;) {
+      final rows = await session.request(
+        'GET',
+        '/api/v1/normal-handovers/incoming?limit=200${after == null ? '' : '&after=$after'}',
+      ) as List;
+      for (final raw in rows) {
+        final request = object(raw);
+        final previous = await cached(request['match_id'] as String);
+        final intent = previous?['pending_command'];
+        if (intent is Map &&
+            object(intent)['operation'] == 'handover_accept' &&
+            object(object(intent)['body'])['request_id'] != request['id'])
+          continue;
+        final old = previous?['incoming_handover'];
+        if (old is Map &&
+            DateTime.parse(object(old)['requested_at'] as String)
+                .isAfter(DateTime.parse(request['requested_at'] as String)))
+          continue;
+        await save(request['match_id'] as String, {
+          'incoming_handover': request,
+        });
+      }
+      if (rows.length < 200) break;
+      final next = object(rows.last)['id'] as String;
+      if (next == after) throw const MobileApiFailure('VALIDATION_FAILED');
+      after = next;
+    }
+  }
+
+  Future<JsonMap?> outgoingHandover(String id) async {
+    final c = (await cached(id))!;
+    final block = c['handover_block'];
+    if (block is Map && object(block)['status'] != 'CANCELLED') {
+      return object(
+        await session.request(
+          'GET',
+          '/api/v1/matches/$id/handovers/${object(block)['request_id']}',
+        ),
+      );
+    }
+    final rows =
+        await session.request('GET', '/api/v1/matches/$id/handovers') as List;
+    final pending = rows
+        .map(object)
+        .where(
+          (r) =>
+              r['owner_actor_id'] == db.actorId &&
+              r['owner_device_id'] == db.deviceId &&
+              {'REQUESTED', 'PREPARED'}.contains(r['status']),
+        );
+    return pending.isEmpty ? null : pending.first;
+  }
+
+  Future<void> prepareHandover(String id, JsonMap request) async {
+    if (request['owner_actor_id'] != db.actorId ||
+        request['owner_device_id'] != db.deviceId) {
+      throw const MobileApiFailure('FORBIDDEN');
+    }
+    final current = object(
+      await session.request(
+        'GET',
+        '/api/v1/matches/$id/handovers/${request['id']}',
+      ),
+    );
+    if (current['status'] == 'COMPLETED') {
+      await workers.remove(id)?.close();
+      await save(id, {
+        'handover_block': {'request_id': request['id'], 'status': 'COMPLETED'},
+        'pending_command': null,
+      });
+      return;
+    }
+    if (current['status'] == 'CANCELLED') {
+      final p = object(
+        await session.request('GET', '/api/v1/matches/$id/offline-package'),
+      );
+      requireGrant(p, execute: true);
+      await db.transaction(() async {
+        final h = await db
+            .customSelect(
+              'SELECT a.* FROM local_heads h JOIN accepted_anchors a ON a.anchor_id=h.anchor_id WHERE h.match_id=?',
+              variables: [Variable(id)],
+            )
+            .getSingle();
+        final pending = await db
+            .customSelect(
+              "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED'",
+              variables: [Variable(id)],
+            )
+            .get();
+        if (pending.isNotEmpty ||
+            h.read<int>('writer_epoch') != object(p['head'])['writer_epoch'] ||
+            h.read<int>('event_seq') != object(p['head'])['event_seq'] ||
+            h.read<int>('match_revision') !=
+                object(p['head'])['match_revision']) {
+          throw const MobileApiFailure('RECOVERY_RECONCILIATION_REQUIRED');
+        }
+        await save(id, {
+          'package': p,
+          'handover_block': {
+            'request_id': request['id'],
+            'status': 'CANCELLED',
+          },
+          'pending_command': null,
+        });
+      });
+      worker(id, p).start();
+      return;
+    }
+    var intent = (await cached(id))!['pending_command'];
+    if (intent != null && object(intent)['operation'] != 'handover_prepare')
+      throw const MobileApiFailure('PENDING_COMMAND');
+    if (intent is Map &&
+        object(object(intent)['body'])['request_id'] != request['id'])
+      throw const MobileApiFailure('PENDING_COMMAND');
+    if (intent == null && current['status'] == 'PREPARED') {
+      await workers.remove(id)?.close();
+      await save(id, {
+        'handover_block': {'request_id': request['id'], 'status': 'PREPARED'},
+      });
+      return;
+    }
+    if (intent == null) {
+      // Persist freeze under the same SQLite writer lock used by command dispatch.
+      await db.transaction(() async {
+        await db.customStatement(
+          'UPDATE local_heads SET last_candidate_seq=last_candidate_seq WHERE match_id=?',
+          [id],
+        );
+        if ((await cached(id))!['pending_command'] != null)
+          throw const MobileApiFailure('PENDING_COMMAND');
+        await save(id, {
+          'handover_block': {'request_id': request['id'], 'status': 'FREEZING'},
+        });
+      });
+      final synced = await synchronize(id);
+      if (synced.status != 'SYNCED')
+        throw MobileApiFailure(synced.code ?? synced.status);
+      await workers.remove(id)?.close();
+      final p = object(
+        await session.request('GET', '/api/v1/matches/$id/offline-package'),
+      );
+      requireGrant(p, execute: true);
+      final h = object(p['head']), g = object(p['grant']);
+      intent = {
+        'operation': 'handover_prepare',
+        'path': '/api/v1/matches/$id/handovers/${request['id']}/prepare',
+        'body': {
+          'command_id': newId(),
+          'request_id': request['id'],
+          'expected_revision': h['match_revision'],
+          'reason': 'Current owner voluntarily freezes and confirms fully synchronized normal handover',
+          'recovery_generation': h['recovery_generation'],
+          'manifest_id': g['manifest_id'],
+          'manifest_revision': g['manifest_revision'],
+          'grant_id': g['id'],
+          'writer_epoch': g['writer_epoch'],
+          'anchor_event_seq': h['event_seq'],
+          'snapshot_id': p['snapshot_id'],
+          'pending_count': 0,
+          'handover_confirmed': true,
+        },
+      };
+      await db.transaction(() async {
+        await db.customStatement(
+          'UPDATE local_heads SET last_candidate_seq=last_candidate_seq WHERE match_id=?',
+          [id],
+        );
+        final a = await db
+            .customSelect(
+              'SELECT a.*,h.last_candidate_seq FROM local_heads h JOIN accepted_anchors a ON a.anchor_id=h.anchor_id WHERE h.match_id=?',
+              variables: [Variable(id)],
+            )
+            .getSingle();
+        final queued = await db
+            .customSelect(
+              "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED'",
+              variables: [Variable(id)],
+            )
+            .get();
+        if (queued.isNotEmpty ||
+            a.read<int>('last_candidate_seq') != h['event_seq'] ||
+            a.read<int>('event_seq') != h['event_seq'] ||
+            a.read<int>('match_revision') != h['match_revision'] ||
+            a.read<String>('grant_id') != g['id'] ||
+            a.read<int>('writer_epoch') != h['writer_epoch'] ||
+            a.read<String>('recovery_generation') != h['recovery_generation']) {
+          throw const MobileApiFailure('PENDING_COMMAND');
+        }
+        await save(id, {'pending_command': intent});
+      });
+    }
+    await workers.remove(id)?.close();
+    final frozen = object(intent);
+    await session.request(
+      'POST',
+      frozen['path'] as String,
+      body: object(frozen['body']),
+    );
+    await save(id, {
+      'handover_block': {'request_id': request['id'], 'status': 'PREPARED'},
+    });
+  }
+
+  Future<void> acceptHandover(JsonMap request) async {
+    final id = request['match_id'] as String;
+    if (request['target_actor_id'] != db.actorId ||
+        (request['owner_actor_id'] == db.actorId &&
+            request['owner_device_id'] == db.deviceId)) {
+      throw const MobileApiFailure('FORBIDDEN');
+    }
+    await workers.remove(id)?.close();
+    var c = (await cached(id)) ?? <String, Object?>{};
+    var intent = c['pending_command'];
+    if (intent != null && object(intent)['operation'] != 'handover_accept')
+      throw const MobileApiFailure('PENDING_COMMAND');
+    if (intent is Map &&
+        object(object(intent)['body'])['request_id'] != request['id'])
+      throw const MobileApiFailure('PENDING_COMMAND');
+    if (intent == null) {
+      if (request['status'] != 'PREPARED' ||
+          request['stale'] == true ||
+          request['prepared_head'] == null) {
+        throw const MobileApiFailure('MATCH_NOT_OFFLINE_READY');
+      }
+      intent = {
+        'operation': 'handover_accept',
+        'path': '/api/v1/matches/$id/handovers/${request['id']}/accept',
+        'body': {
+          'command_id': newId(),
+          'request_id': request['id'],
+          'expected_revision': request['request_revision'],
+          'reason': 'Recipient voluntarily accepts synchronized normal handover on this authenticated Mobile device',
+          'recovery_generation': object(
+            request['prepared_head'],
+          )['recovery_generation'],
+          'expected_match_revision': object(
+            request['prepared_head'],
+          )['match_revision'],
+          'snapshot_id': request['snapshot_id'],
+          'pending_count': 0,
+          'acceptance_confirmed': true,
+        },
+      };
+      await db.transaction(() async {
+        await db.customStatement(
+          'UPDATE local_heads SET last_candidate_seq=last_candidate_seq WHERE match_id=?',
+          [id],
+        );
+        final queued = await db
+            .customSelect(
+              "SELECT 1 FROM outbox q JOIN candidate_log c ON c.event_id=q.event_id WHERE c.match_id=? AND q.status<>'ACKED'",
+              variables: [Variable(id)],
+            )
+            .get();
+        c = (await cached(id)) ?? <String, Object?>{};
+        if (queued.isNotEmpty ||
+            c['initial_request'] != null ||
+            c['pending_command'] != null)
+          throw const MobileApiFailure('PENDING_COMMAND');
+        await save(id, {
+          'incoming_handover': request,
+          'pending_command': intent,
+        });
+      });
+    }
+    final frozen = object(intent);
+    final next = object(
+      await session.request(
+        'POST',
+        frozen['path'] as String,
+        body: object(frozen['body']),
+      ),
+    );
+    requireGrant(next, execute: true);
+    final assignment = object(
+      await session.request(
+        'GET',
+        '/api/v1/tournaments/${request['tournament_id']}/assignments/${source(next)['assignment_id']}',
+      ),
+    );
+    final current = object(
+      await session.request(
+        'GET',
+        '/api/v1/matches/$id/handovers/${request['id']}',
+      ),
+    );
+    await db.transaction(() async {
+      await install(id, next);
+      await save(id, {
+        'package': next,
+        'assignment': assignment,
+        'incoming_handover': current,
+        'presentation': source(next)['presentation'],
+        'pending_command': null,
+        'handover_block': null,
+      });
+    });
+    progress.remove(id);
+    worker(id, next).start();
   }
 
   Future<List<JsonMap>> courtMoves(String id) async {

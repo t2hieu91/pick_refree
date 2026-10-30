@@ -83,6 +83,10 @@ models/GroupStandingRow.ts
 models/GroupStandingsView.ts
 models/GroupView.ts
 models/HTTPValidationError.ts
+models/HandoverAccept.ts
+models/HandoverPrepare.ts
+models/HandoverRequest.ts
+models/HandoverView.ts
 models/HealthResponse.ts
 models/JournalChange.ts
 models/JournalEnvelope.ts
