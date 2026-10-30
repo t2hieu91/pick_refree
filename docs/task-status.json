@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 323,
-  "updated_at_utc": "2026-10-29T15:44:06.8432854Z",
+  "state_revision": 331,
+  "updated_at_utc": "2026-10-30T05:28:32.253629+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,7 +16,7 @@
     }
   },
   "run_control": {
-    "autorun_authorized": true,
+    "autorun_authorized": false,
     "authorized_scope": [
       "M6 only:T37..44 and T51..53 per approved plan9.0/product milestones;preview then integration in dependency order;preserve OPEN05/06/14;no Unit Tests or other milestone"
     ],
@@ -36,17 +36,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-44",
-    "next_candidate_task_id": "T-53",
+    "active_task_id": null,
+    "next_candidate_task_id": null,
     "run_id": "M6-20261027",
-    "stop_latch": true,
+    "stop_latch": false,
     "owner_run_id": null,
-    "pending_questions": [
-      "Automatic approval review again failed at model capacity on local PostgreSQL read; action not executed. Need service recovery/user guidance."
-    ],
-    "stop_reason": "Automatic approval review unavailable on resume;local DB read not executed. AGENTS17.3 stop,no bypass.",
-    "run_state": "BLOCKED_DEPENDENCY",
-    "resume_condition": "Normal approval service available;read back native synthetic fixture/audit/schedule before any reseed,then native owner confirmation T44 before T53.",
+    "pending_questions": [],
+    "stop_reason": null,
+    "run_state": "COMPLETED",
+    "resume_condition": "M6 complete. Await explicit user assignment for another milestone;do not auto-advance.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -2697,17 +2695,17 @@
       ]
     },
     "T-44": {
-      "status": "BLOCKED_DEPENDENCY",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "4185f1e3c1cd737c420ce1a9f8f6e8c103c99629ca551160375b55a2a035f254",
       "depends_on": [
         "T-23",
         "T-43"
       ],
-      "implementation_state": "IN_PROGRESS",
-      "verification_state": "PARTIAL",
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
       "started_at_utc": "2026-10-29T20:50:15.534017+07:00",
-      "updated_at_utc": "2026-10-29T15:44:06.8432854Z",
+      "updated_at_utc": "2026-10-30T04:40:20.560161+00:00",
       "approved_scope": [
         "Planned vs actual court projection/checkout preparation/Dashboard using existing T10/T23 reservation guards;never release from clock/heartbeat. Relocation authority/owner-confirmation question pending before dependent transfer implementation.",
         "Human approved voluntary Admin request + current-owner online/synced/physical Mobile confirmation;atomic resource move/epoch++/new grant same actor-device. Forced offline intervention remains forbidden/unapproved."
@@ -2737,10 +2735,8 @@
         "web-admin/src/features/management/Forms.tsx"
       ],
       "risk": "High:actual resource holdings/epoch/offline protection;do not choose forced intervention authority. Appropriate actual integration and affected analyzer/build,no UnitTests.",
-      "blockers": [
-        "Automatic approval review unavailable on resume;local DB read not executed. AGENTS17.3 stop,no bypass."
-      ],
-      "last_completed_step": "API owner valid end-change/scoring finished11-0;release confirmed epoch3/seq17/rev18,0held and grant revoked;assignment COMPLETED. Native fixture creation attempted in prior context;readback required before proceeding,no duplicate seed.",
+      "blockers": [],
+      "last_completed_step": "Native owner-confirmed relocation and durable SQLite exact-retry recovery verified;API guard/resource/release and analyzer/build evidence reused.",
       "dev_fixture": {
         "database": "pick_refree_test_m6",
         "synthetic": true,
@@ -2770,12 +2766,43 @@
         "PASS actual API guards:pending_count1,physicalfalse,bad snapshot,wrong grant,stale revision denied409;other device403;referee cannot create Admin request403. Temporary target-court blocker made confirmation fail with original head unchanged,then only synthetic blocker released through T10 guard.",
         "PASS live Dashboard planned original vs actual target/held/score/history COURT_RELOCATED;Admin new request cancelled without changing head/epoch/currentcourt. APK debug installed preservingdata (app previouslyabsent);Pixel_4 online. Native proof/end-release/remaining verification not complete.",
         "BLOCK automatic approval review failed due modelcapacity on write_stdin completion operation;tool states action NOT executed and not an unsafe determination. No retry through alternate tool/identity;await user/service recovery.",
-        "PASS valid mandatory END_CHANGE_CONFIRMED then owner scoring to FINISHED11-0;all6resources retained until explicit owner release,then0held/grant revoked/assignment COMPLETED. Resume PostgreSQL read blocked by OS permission;normal elevated read rejected by automatic approval modelcapacity,not executed. No bypass/reseed/UnitTests."
+        "PASS valid mandatory END_CHANGE_CONFIRMED then owner scoring to FINISHED11-0;all6resources retained until explicit owner release,then0held/grant revoked/assignment COMPLETED. Resume PostgreSQL read blocked by OS permission;normal elevated read rejected by automatic approval modelcapacity,not executed. No bypass/reseed/UnitTests.",
+        "Resume PASS:normal elevated PostgreSQL read available. Initial query used incorrect audit_events table;read existing migration and corrected to audit_log,verified exactly one native fixture and planned window revision1 without reseed. Backend10788 launcher18544 and Web14652 restarted on56138/5174 using existing runtimes;await human Mobile sign-in. No UnitTests/downloads.",
+        "Human Mobile login confirmed correct actor e2bf6f5d-a064-448b-a754-ffcc22f1a7ef/origin56138;native screenshot actual FORBIDDEN. Read-onlyDB confirms T44native assignment5bad8885 has active scoped REFEREE role;two T43synthetic WAITING assignments866b5b8b/f6adbdda have managed_read_role_idNULL. refreshAssignments saves rows then preparation403 aborts UI list reload. No privilege/data/product changes;request explicit cancellation decision. No UnitTests.",
+        "Human explicitly approved cancelling only two T43 warning-only assignments. Actual normal Admin HTTP login/CSRF/authorization transition endpoints succeeded;866b5b8b and f6adbdda CANCELLED revision2;fresh GET and immutable history2rows each verified. Temporary Admin session logged out,secrets memory-only;no new grants/deletes/directDBwrites. Native task refresh now running.",
+        "Native PASS task reload after two audited cancellations;accepted T44 assignment,downloaded SETUP_ONLY,confirmed4synthetic players/tossAserve/startingplayer1each/AfirstEND_A/preview0-0-2;local save+syncIDLE accepted;native acquire EXECUTE_MATCH succeeded. At Start confirmation automatic review rejected click due missing explicit start approval;NOT executed. Asked user exact synthetic start/move approval;do not bypass. No UnitTests.",
+        "PASS human explicitly approved synthetic native start+move. Native start accepted/synced0-0-2;Dashboard snapshot past planned_end still actual-held. Admin request alone did not mutate holdings/epoch;native physical confirmation Backendepoch2->3/seq3->4/rev4->5,same device,6held target. Initial immediate Mobile install remained pending;observed emulatorUTC~0.45s behind host (possible not-yet-issued grant;not conclusively captured). Safe exact persisted command44cdfce3 retry succeeded with original grant/expiry/no second barrier. Readback actual native SQLite intentNULL,epoch3anchor4,oldanchors retained,score0-0-2;Backendhistory exactlyREQUESTED1/CONFIRMED2. Prior API deep guards/lostACK/newepochscoring/explicitrelease and all analyzers/build reused. Native synthetic match intentionally IN_PROGRESS/6held on target;do not force release. No UnitTests."
       ],
-      "next_safe_action": "Normal approval service available;read back native synthetic fixture/audit/schedule before any reseed,then native owner confirmation T44 before T53.",
+      "next_safe_action": "T53 only within authorized M6.",
       "ui_evidence": [
         ".tools/tmp/m6-t44-moved-api.png"
-      ]
+      ],
+      "native_dev_fixture": {
+        "database": "pick_refree_test_m6",
+        "synthetic": true,
+        "division_id": "16d687d9-9e68-444e-80b2-ec67dd5251f1",
+        "match_id": "f2620cb2-1078-423f-8f8d-def3677c266c",
+        "assignment_id": "5bad8885-b60d-4671-8d2d-589b7a1f26e7",
+        "court_ids": [
+          "070a4465-70ef-4cd4-9347-b7d9b935db86",
+          "2d474693-1d7e-4554-93ae-fd035db8b64c"
+        ],
+        "schedule_revision": 1,
+        "planned_start": "2026-10-29T00:00:00Z",
+        "planned_end": "2026-10-29T00:15:00Z",
+        "assignment_status": "ACCEPTED",
+        "capability": "EXECUTE_MATCH",
+        "setup_score_call": "0-0-2",
+        "start_confirmation": "HUMAN_APPROVED_COMPLETED",
+        "match_revision": 5,
+        "head_event_seq": 4,
+        "writer_epoch": 3,
+        "current_court_id": "2d474693-1d7e-4554-93ae-fd035db8b64c",
+        "held_resources": 6,
+        "score_call": "0-0-2",
+        "court_move_request_id": "cffb4d02-a6a6-4d62-a3c7-a41836a3a3d3",
+        "pending_command": null
+      }
     },
     "T-45": {
       "status": "NOT_STARTED",
@@ -3036,7 +3063,7 @@
       ]
     },
     "T-53": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "14ff331213fed200937bf47d37de949577e98b4ff0a4057b96c67c98e744c7ac",
       "depends_on": [
@@ -3044,7 +3071,61 @@
         "T-16",
         "T-43",
         "T-44"
-      ]
+      ],
+      "implementation_state": "COMPLETE",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-30T04:40:20.560161+00:00",
+      "updated_at_utc": "2026-10-30T05:28:32.253629+00:00",
+      "approved_scope": [
+        "Web schedule/court/referee assignment/live operations through existing T12/T16/T43/T44 APIs;manual P0 only,no optimizer/rest policy/forced owner transfer."
+      ],
+      "allowlist": [
+        "web-admin/src/features/schedule/**",
+        "web-admin/src/app/App.tsx",
+        "web-admin/src/api/adapters/management.ts",
+        "web-admin/src/i18n/vi.ts",
+        "web-admin/src/i18n/en.ts",
+        "web-admin/README.md",
+        "docs/task-status.json",
+        "docs/task-history.jsonl",
+        "docs/handoff.md"
+      ],
+      "blockers": [],
+      "next_safe_action": "M6 scope complete;await explicit user assignment before work in another milestone.",
+      "last_completed_step": "Actual human-auth Chrome RUNNING schedule preview/apply/GET,assignment precommit warnings/create/cancel/history and scoped-role revocation verified;native T44 head/6resources unchanged. TS/Vite PASS;M6 all assigned tasks VERIFIED.",
+      "verification_notes": [
+        "PASS TypeScript and Vite production build latest source;274modules,main551.84kB/gzip142.10kB;nonfatal >500kB chunk warning retained,no config weakening/UnitTests/downloads. Initial TS DTO/date assumptions corrected to actual string contract and explicit live mapping;UTC input forwarded unchanged for strict server calendar validation,preview displays server-normalized UTC in tournament timezone.",
+        "PASS actual Admin HTTP roster/schedule reads with CSRF and logged-out temporary session. Tournament is PREPARING,so AC35RUNNING not yet verified. No schedule/assignment test writes yet.",
+        "PASS actual human-auth Chrome Web schedule scope/rows/names/unknown candidates/timezone. Synthetic extra match6e4bda89 proposed02:10Z oncourt1 whileSF1occupies02:00-02:30:preview CONFIRMED_CONFLICT and no Apply form,server schedule untouched. Preview-only success text corrected to explicitly no changes applied.",
+        "PASS real Chrome vi/en T44 native fixture:planned original vs actual target/held0-0-2,overrun warning,no direct schedule/assignment forms for execution_protected,owner-confirmation CourtMoves integrated. Language restoredvi. Native task remains6held,do not force release.",
+        "Chrome native select popup created separate legacy window;first UIA click outside/overpopup denied before mutation;fresh screenshot+keyboard selection resolved safely. Human opened Chrome after launcher approval timeout;no authentication UI automated.",
+        "Remaining required verification:actual Web plan preview+apply/freshread/retry/stale/hard guards as applicable;assignment warnings before commit/create/cancel/history;RUNNING independent edits leave native match unchanged. Await explicit one-way lifecycle/synthetic write approval,no UnitTests.",
+        "Human explicitly approved M6 synthetic PREPARING->RUNNING and schedule/create-cancel smoke on6e4bda89. Normal Admin lifecycle transition committed,GETRUNNINGrowrev2;native T44 baseline and after unchanged0-0-2/epoch3/seq4/rev5/court2d474693/heldtrue;temporary Admin session logged out. No accounts/results altered.",
+        "PASS actual Chrome schedule apply on approved synthetic6e4bda89 while tournamentRUNNING:10:10-10:40+07 retained as03:10-03:40Z,order3,schedule_revision1->2;fresh Web fields/readback reflect normalized UTC,DB immutable versions1/2 retain exact reasons. Native T44 remainsIN_PROGRESSrev5/seq4/epoch3.",
+        "PASS actual Web precommit assignment preview shows other assignments/UNKNOWN timing and active-resource warning BEFORE confirm. Added actual-held referee warning and require live observation before new assignment preview;latest TS/VitePASS274modules552.08kB/gzip142.18kB,nonfatalchunkwarning>500kB. Existing T43 API known-referee overlap/half-open/permissions/source-guard evidence reused;no UnitTests.",
+        "PASS Web created exactly one approved synthetic assignment744f60ad-1179-4528-8447-95df07ff1999 WAITINGrev1;actual UI backend warnings includedACTIVE_OTHER_MATCH. Web cancelled this assignmentCANCELLEDrev2 with reason. Actual UI history2rows includes status/tournamenttimezone/actor/reason;DB confirms only managed READ role96cec968-ffe7-44eb-b86d-fbcc20d62094 revoked,history preserved.",
+        "PASS final readback:synthetic tournamentRUNNING;native T44f2620cb2 IN_PROGRESSrev5/seq4/epoch3,6unreleased resources epoch3,targetcourt2d474693,originalnative READrole intact. No accounts/results/othermilestone changes. Earlier browser URL-confidence stop cleared on user resume with fresh verifiedURL and foreground Chrome;no bypass. Source diff whitespace check clean."
+      ],
+      "ui_evidence": [
+        ".tools/tmp/m6-t53-native-protected-vi.png",
+        ".tools/tmp/m6-t53-assignment-preview.png",
+        ".tools/tmp/m6-t53-assignment-history.png"
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_m6",
+        "synthetic": true,
+        "tournament_id": "23b7dd76-0516-43d8-8d70-eef23a3e4c61",
+        "tournament_lifecycle": "RUNNING",
+        "division_id": "2fbee3ec-43a1-479a-80ec-7c1098847f68",
+        "match_id": "6e4bda89-9dbb-4e58-8214-59f52369e692",
+        "schedule_revision": 2,
+        "planned_start": "2026-10-30T03:10:00Z",
+        "planned_end": "2026-10-30T03:40:00Z",
+        "assignment_id": "744f60ad-1179-4528-8447-95df07ff1999",
+        "assignment_status": "CANCELLED",
+        "assignment_revision": 2,
+        "managed_read_role_revoked": true
+      }
     },
     "T-54": {
       "status": "NOT_STARTED",
@@ -5037,10 +5118,26 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 323,
-    "event_type": "M6_T44_OWNER_FINISHED_RELEASED_NATIVE_BLOCKED_APPROVAL_CAPACITY",
-    "occurred_at_utc": "2026-10-29T15:44:06.8432854Z",
-    "task_id": "T-44"
+    "state_revision": 331,
+    "event_type": "M6_COMPLETE_T53_VERIFIED",
+    "occurred_at_utc": "2026-10-30T05:28:32.253629+00:00",
+    "task_id": "T-53",
+    "verified_task_ids": [
+      "T-37",
+      "T-38",
+      "T-39",
+      "T-40",
+      "T-41",
+      "T-42",
+      "T-43",
+      "T-44",
+      "T-51",
+      "T-52",
+      "T-53"
+    ],
+    "remaining_task_ids": [],
+    "unit_tests_run": false,
+    "stop_at_milestone": true
   },
   "execution_policy": {
     "version": "1.3",

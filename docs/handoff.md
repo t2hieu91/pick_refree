@@ -1,5 +1,37 @@
 # Handoff
 
+- generated_from_state_revision:331
+- M6COMPLETE:37..44/51..53VERIFIED,no pending tasks/no UnitTests. T53 TS/VitePASS552.08kB(nonfatal>500kBwarning);actual Chromevi/en knowncourt-conflict block,sourceunknown/protected/overrun and approvedRUNNING scheduleapply10:10-10:40+07(schedule2 on6e4bda89),assignmentpreview/warnings/create/cancel/history PASS. Assignment744f60ad CANCELLEDrev2/managedREADrevoked/history2 preserved. Native T44f2620cb2 remains IN_PROGRESS0-0-2 epoch3/seq4/rev5/6heldtarget2d474693;do not force release. RuntimeBackend10788/Web14652,PG56130,M6DB0018. Scope stopped;await new user assignment,no M7. Git7118f1clocalonly;T53/status changes uncommitted,push notdone.
+
+
+- generated_from_state_revision:330
+- Human approved T53 syntheticRUNNING + schedule/assignmentcreate-cancel smoke on6e4bda89. Admin lifecycle M6 committedRUNNINGrev2;nativeT44f2620cb2 unchanged0-0-2 epoch3/seq4/rev5/6heldtarget2d474693. T53IN_PROGRESS actualWebapply/assignment/history verification next;Chrome5310532 human-auth,Backend10788/Web14652. No newaccounts/results/UnitTests,M6only.
+
+
+- generated_from_state_revision:329
+- T53 code complete/PARTIAL/BLOCKED pending explicit human approval of one-way M6 PREPARING->RUNNING + schedule/apply and assignmentcreate/cancel smoke on synthetic6e4bda89. TS/VitePASS551.84kBwarning;real Chromevi/en knowncourt-overlap blocked/noApply and T44actualtarget/held/overrun/protection PASS. Latestdateforwarding refinement built;actualapply/assignmentwrites notdone. Human Chrome window5310532(native sky) authenticated,vi restored;HMR may reset view after source edit,reobserve. T44VERIFIED,nativef2620cb2 IN_PROGRESS0-0-2 epoch3/seq4/rev5/6heldtarget;do not force release. Backend10788/Web14652. No UnitTests/M7/downloads. Git7118f1clocalonly,push notdone;new T53/status changes uncommitted.
+
+
+- generated_from_state_revision:328
+- T44VERIFIED after explicit human native start/move approval:fixturef2620cb2 moved to2d474693,0-0-2 preserved,epoch3/seq4/rev5/6held. Native initial pending safely exact-command retried;SQLite epoch3anchor4/intentNULL/alloldanchors verified,BackendoneCONFIRMED. Emulatorclock~0.45sbehindhost possible initial validity timing;no guard weakened. Native match remains IN_PROGRESS6held;no forcedrelease. T53IN_PROGRESS Webmanualschedule/referees/assignment/livecourt through existing APIs;deps12/16/43/44VERIFIED,M6only/noUnitTests. Backend10788/Web14652.
+
+
+- generated_from_state_revision:327
+- Native T44 accepted/downloaded/setup0-0-2/local save+syncIDLE/acquireEXECUTE_MATCH PASS. Current emulator start-confirmation modal open for fixturef2620cb2;automatic review rejected confirm click(missing explicit start authority),NOT executed. Human async question exact synthetic start+original->target move pending;no bypass/retry until reply. Old two T43synthetic assignments CANCELLEDrev2/history verified. T53notstarted,M6only/noUnitTests.
+
+
+- generated_from_state_revision:326
+- Human approved cancellation of two T43synthetic warning-only assignments866b5b8b/f6adbdda;normal Admin API transitions CANCELLEDrev2,GET/history2each verified;temporary Admin session logged out,no privilege expansion/delete. T44 resumed native task reload/setup/move,thenT53,M6only/noUnitTests. Backend10788/Web14652;native fixturef2620cb2.
+
+
+- generated_from_state_revision:325
+- T44 BLOCKED awaiting user decision:Mobile human login correct m6.referee/origin56138;native screenshot FORBIDDEN on task refresh. T44native scoped role active,fixture untouchedWAITING. Two old T43synthetic warning assignments866b5b8b-058f-4a82-ac0c-6f1004c93180/f6adbdda-5d1d-4f93-b7dd-e3c91fcdd6b0 lack READ roles;preparation403 aborts list reload. Asked approval cancel exactly these via Admin with reason/history preserved,no privilege expansion/delete. Do not mask error or proceed T53. Approval service recovered;Backend10788/Web14652 ready. M6only/noUnitTests.
+
+
+- generated_from_state_revision:324
+- T44 resumed:normal approval service available;native synthetic fixture f2620cb2-1078-423f-8f8d-def3677c266c/audit/schedule revision1 verified,no reseed. Backend10788(launcher18544)/Web14652 ready56138/5174. Pixel_4 at Android home;human Mobile login requested(m6.referee,credentials chat only),hold task list before accept/start. Continue native owner relocation before T44VERIFIED/T53;M6only/noUnitTests. API trial finished/released as323.
+
+
 - generated_from_state_revision:323
 - T44 PARTIAL/BLOCKED:API owner finished11-0 via valid mandatory end change,epoch3/seq17/rev18;explicit owner release0held/grant revoked/assignment COMPLETED. Native confirmation pending. Prior native fixture seed output unavailable after context resume:verify audit T44_NATIVE_SYNTHETIC_FIXTURE + schedule entry before any reseed. Current normal elevated PostgreSQL read rejected by approval-service modelcapacity,NOT executed;no bypass. Ask service recovery/user guidance perAGENTS17.3. T53notstarted;M6only/noUnitTests. Existing build/analyzer/API move proofs retained.
 
