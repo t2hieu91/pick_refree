@@ -474,4 +474,18 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get handoverRecipientConsent =>
       'Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.';
+
+  @override
+  String get forcedTitle => 'Bàn giao và đối soát bắt buộc';
+
+  @override
+  String get forcedReview => 'Đang khóa quyền chấm để Admin đối soát';
+
+  @override
+  String get forcedEvidenceRetained =>
+      'Dữ liệu chưa gửi được giữ nguyên làm bằng chứng; không tự cộng vào điểm chính thức.';
+
+  @override
+  String get forcedRecipientConsent =>
+      'Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?';
 }

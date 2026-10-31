@@ -477,4 +477,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get handoverRecipientConsent =>
       'Accept the match on this device from the synchronized state? Score only after the new snapshot and grant have been saved successfully.';
+
+  @override
+  String get forcedTitle => 'Forced handover and reconciliation';
+
+  @override
+  String get forcedReview => 'Scoring locked pending Admin reconciliation';
+
+  @override
+  String get forcedEvidenceRetained =>
+      'Unsent data is retained as evidence and is never automatically added to the official score.';
+
+  @override
+  String get forcedRecipientConsent =>
+      'I have checked the Admin-approved state and confirmed the physical court, all players and referee. Accept scoring on this device only after the new snapshot and grant are saved?';
 }

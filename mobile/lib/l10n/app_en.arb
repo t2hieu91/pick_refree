@@ -573,5 +573,21 @@
   "handoverRecipientConsent": "Accept the match on this device from the synchronized state? Score only after the new snapshot and grant have been saved successfully.",
   "@handoverRecipientConsent": {
     "description": "Normal voluntary handover: handoverRecipientConsent"
+  },
+  "forcedTitle": "Forced handover and reconciliation",
+  "@forcedTitle": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedReview": "Scoring locked pending Admin reconciliation",
+  "@forcedReview": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedEvidenceRetained": "Unsent data is retained as evidence and is never automatically added to the official score.",
+  "@forcedEvidenceRetained": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedRecipientConsent": "I have checked the Admin-approved state and confirmed the physical court, all players and referee. Accept scoring on this device only after the new snapshot and grant are saved?",
+  "@forcedRecipientConsent": {
+    "description": "Forced handover review and explicit recipient consent"
   }
 }

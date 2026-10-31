@@ -49,6 +49,21 @@ import {
     CourtMoveViewToJSON,
 } from '../models/CourtMoveView.js';
 import {
+    type ForcedAccept,
+    ForcedAcceptFromJSON,
+    ForcedAcceptToJSON,
+} from '../models/ForcedAccept.js';
+import {
+    type ForcedHandoverView,
+    ForcedHandoverViewFromJSON,
+    ForcedHandoverViewToJSON,
+} from '../models/ForcedHandoverView.js';
+import {
+    type ForcedReconciliation,
+    ForcedReconciliationFromJSON,
+    ForcedReconciliationToJSON,
+} from '../models/ForcedReconciliation.js';
+import {
     type HTTPValidationError,
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
@@ -58,6 +73,11 @@ import {
     HandoverAcceptFromJSON,
     HandoverAcceptToJSON,
 } from '../models/HandoverAccept.js';
+import {
+    type HandoverEvidence,
+    HandoverEvidenceFromJSON,
+    HandoverEvidenceToJSON,
+} from '../models/HandoverEvidence.js';
 import {
     type HandoverPrepare,
     HandoverPrepareFromJSON,
@@ -93,6 +113,21 @@ import {
     ReleaseExecutionCommandFromJSON,
     ReleaseExecutionCommandToJSON,
 } from '../models/ReleaseExecutionCommand.js';
+
+export interface AcceptForcedHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    forcedAccept: ForcedAccept;
+}
 
 export interface AcceptNormalHandoverRequest {
     /**
@@ -176,6 +211,39 @@ export interface ConfirmCourtMoveRequest {
     courtMoveConfirm: CourtMoveConfirm;
 }
 
+export interface ForceHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    handoverRequest: HandoverRequest;
+}
+
+export interface GetForcedHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+}
+
+export interface GetHandoverEvidenceRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+}
+
 export interface GetMatchPreparationRequest {
     /**
      * 
@@ -201,6 +269,17 @@ export interface GetOfflinePackageRequest {
     matchId: string;
 }
 
+export interface IncomingForcedHandoversRequest {
+    /**
+     * 
+     */
+    after?: string | null;
+    /**
+     * 
+     */
+    limit?: number;
+}
+
 export interface IncomingNormalHandoversRequest {
     /**
      * 
@@ -213,6 +292,13 @@ export interface IncomingNormalHandoversRequest {
 }
 
 export interface ListCourtMovesRequest {
+    /**
+     * 
+     */
+    matchId: string;
+}
+
+export interface ListForcedHandoversRequest {
     /**
      * 
      */
@@ -246,6 +332,21 @@ export interface PreviewOfflineCheckoutRequest {
      * 
      */
     matchId: string;
+}
+
+export interface ReconcileForcedHandoverRequest {
+    /**
+     * 
+     */
+    matchId: string;
+    /**
+     * 
+     */
+    requestId: string;
+    /**
+     * 
+     */
+    forcedReconciliation: ForcedReconciliation;
 }
 
 export interface ReleaseMatchExecutionRequest {
@@ -285,6 +386,77 @@ export interface RequestNormalHandoverRequest {
  * 
  */
 export class MatchesApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for acceptForcedHandover without sending the request
+     */
+    async acceptForcedHandoverRequestOpts(requestParameters: AcceptForcedHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling acceptForcedHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling acceptForcedHandover().'
+            );
+        }
+
+        if (requestParameters['forcedAccept'] == null) {
+            throw new runtime.RequiredError(
+                'forcedAccept',
+                'Required parameter "forcedAccept" was null or undefined when calling acceptForcedHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers/{request_id}/accept`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ForcedAcceptToJSON(requestParameters['forcedAccept']),
+        };
+    }
+
+    /**
+     * Accept Forced
+     */
+    async acceptForcedHandoverRaw(requestParameters: AcceptForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OfflinePackage>> {
+        const requestOptions = await this.acceptForcedHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OfflinePackageFromJSON(jsonValue));
+    }
+
+    /**
+     * Accept Forced
+     */
+    async acceptForcedHandover(requestParameters: AcceptForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OfflinePackage> {
+        const response = await this.acceptForcedHandoverRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for acceptNormalHandover without sending the request
@@ -697,6 +869,191 @@ export class MatchesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for forceHandover without sending the request
+     */
+    async forceHandoverRequestOpts(requestParameters: ForceHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling forceHandover().'
+            );
+        }
+
+        if (requestParameters['handoverRequest'] == null) {
+            throw new runtime.RequiredError(
+                'handoverRequest',
+                'Required parameter "handoverRequest" was null or undefined when calling forceHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HandoverRequestToJSON(requestParameters['handoverRequest']),
+        };
+    }
+
+    /**
+     * Force Handover
+     */
+    async forceHandoverRaw(requestParameters: ForceHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ForcedHandoverView>> {
+        const requestOptions = await this.forceHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ForcedHandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Force Handover
+     */
+    async forceHandover(requestParameters: ForceHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ForcedHandoverView> {
+        const response = await this.forceHandoverRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getForcedHandover without sending the request
+     */
+    async getForcedHandoverRequestOpts(requestParameters: GetForcedHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling getForcedHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling getForcedHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers/{request_id}`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get Forced
+     */
+    async getForcedHandoverRaw(requestParameters: GetForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ForcedHandoverView>> {
+        const requestOptions = await this.getForcedHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ForcedHandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Get Forced
+     */
+    async getForcedHandover(requestParameters: GetForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ForcedHandoverView> {
+        const response = await this.getForcedHandoverRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getHandoverEvidence without sending the request
+     */
+    async getHandoverEvidenceRequestOpts(requestParameters: GetHandoverEvidenceRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling getHandoverEvidence().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling getHandoverEvidence().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers/{request_id}/evidence`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Evidence
+     */
+    async getHandoverEvidenceRaw(requestParameters: GetHandoverEvidenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<HandoverEvidence>>> {
+        const requestOptions = await this.getHandoverEvidenceRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(HandoverEvidenceFromJSON));
+    }
+
+    /**
+     * Evidence
+     */
+    async getHandoverEvidence(requestParameters: GetHandoverEvidenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<HandoverEvidence>> {
+        const response = await this.getHandoverEvidenceRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getMatchPreparation without sending the request
      */
     async getMatchPreparationRequestOpts(requestParameters: GetMatchPreparationRequest): Promise<runtime.RequestOpts> {
@@ -864,6 +1221,59 @@ export class MatchesApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for incomingForcedHandovers without sending the request
+     */
+    async incomingForcedHandoversRequestOpts(requestParameters: IncomingForcedHandoversRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/normal-handovers/forced-incoming`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Forced Incoming
+     */
+    async incomingForcedHandoversRaw(requestParameters: IncomingForcedHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ForcedHandoverView>>> {
+        const requestOptions = await this.incomingForcedHandoversRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ForcedHandoverViewFromJSON));
+    }
+
+    /**
+     * Forced Incoming
+     */
+    async incomingForcedHandovers(requestParameters: IncomingForcedHandoversRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ForcedHandoverView>> {
+        const response = await this.incomingForcedHandoversRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for incomingNormalHandovers without sending the request
      */
     async incomingNormalHandoversRequestOpts(requestParameters: IncomingNormalHandoversRequest): Promise<runtime.RequestOpts> {
@@ -966,6 +1376,59 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async listCourtMoves(requestParameters: ListCourtMovesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CourtMoveView>> {
         const response = await this.listCourtMovesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listForcedHandovers without sending the request
+     */
+    async listForcedHandoversRequestOpts(requestParameters: ListForcedHandoversRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling listForcedHandovers().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * List Forced
+     */
+    async listForcedHandoversRaw(requestParameters: ListForcedHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ForcedHandoverView>>> {
+        const requestOptions = await this.listForcedHandoversRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ForcedHandoverViewFromJSON));
+    }
+
+    /**
+     * List Forced
+     */
+    async listForcedHandovers(requestParameters: ListForcedHandoversRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ForcedHandoverView>> {
+        const response = await this.listForcedHandoversRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1143,6 +1606,77 @@ export class MatchesApi extends runtime.BaseAPI {
      */
     async previewOfflineCheckout(requestParameters: PreviewOfflineCheckoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckoutPreview> {
         const response = await this.previewOfflineCheckoutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reconcileForcedHandover without sending the request
+     */
+    async reconcileForcedHandoverRequestOpts(requestParameters: ReconcileForcedHandoverRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['matchId'] == null) {
+            throw new runtime.RequiredError(
+                'matchId',
+                'Required parameter "matchId" was null or undefined when calling reconcileForcedHandover().'
+            );
+        }
+
+        if (requestParameters['requestId'] == null) {
+            throw new runtime.RequiredError(
+                'requestId',
+                'Required parameter "requestId" was null or undefined when calling reconcileForcedHandover().'
+            );
+        }
+
+        if (requestParameters['forcedReconciliation'] == null) {
+            throw new runtime.RequiredError(
+                'forcedReconciliation',
+                'Required parameter "forcedReconciliation" was null or undefined when calling reconcileForcedHandover().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/matches/{match_id}/forced-handovers/{request_id}/reconcile`;
+        urlPath = urlPath.replace('{match_id}', encodeURIComponent(String(requestParameters['matchId'])));
+        urlPath = urlPath.replace('{request_id}', encodeURIComponent(String(requestParameters['requestId'])));
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ForcedReconciliationToJSON(requestParameters['forcedReconciliation']),
+        };
+    }
+
+    /**
+     * Reconcile Forced
+     */
+    async reconcileForcedHandoverRaw(requestParameters: ReconcileForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ForcedHandoverView>> {
+        const requestOptions = await this.reconcileForcedHandoverRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ForcedHandoverViewFromJSON(jsonValue));
+    }
+
+    /**
+     * Reconcile Forced
+     */
+    async reconcileForcedHandover(requestParameters: ReconcileForcedHandoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ForcedHandoverView> {
+        const response = await this.reconcileForcedHandoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -573,5 +573,21 @@
   "handoverRecipientConsent": "Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.",
   "@handoverRecipientConsent": {
     "description": "Normal voluntary handover: handoverRecipientConsent"
+  },
+  "forcedTitle": "Bàn giao và đối soát bắt buộc",
+  "@forcedTitle": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedReview": "Đang khóa quyền chấm để Admin đối soát",
+  "@forcedReview": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedEvidenceRetained": "Dữ liệu chưa gửi được giữ nguyên làm bằng chứng; không tự cộng vào điểm chính thức.",
+  "@forcedEvidenceRetained": {
+    "description": "Forced handover review and explicit recipient consent"
+  },
+  "forcedRecipientConsent": "Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?",
+  "@forcedRecipientConsent": {
+    "description": "Forced handover review and explicit recipient consent"
   }
 }

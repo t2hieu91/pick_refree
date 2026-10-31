@@ -65,6 +65,9 @@ models/EndChangeCandidate.ts
 models/EndChangePayload.ts
 models/ErrorCode.ts
 models/ExecutionHead.ts
+models/ForcedAccept.ts
+models/ForcedHandoverView.ts
+models/ForcedReconciliation.ts
 models/GameScore.ts
 models/GameSetup.ts
 models/GroupCreate.ts
@@ -84,6 +87,7 @@ models/GroupStandingsView.ts
 models/GroupView.ts
 models/HTTPValidationError.ts
 models/HandoverAccept.ts
+models/HandoverEvidence.ts
 models/HandoverPrepare.ts
 models/HandoverRequest.ts
 models/HandoverView.ts

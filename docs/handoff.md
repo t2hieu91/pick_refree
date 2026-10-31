@@ -1,5 +1,21 @@
 # Handoff
 
+- generated_from_state_revision:345
+- Human requested commit of current T27 work after pause. M7 remains PAUSED/autorunoff;T27 PARTIAL,notVERIFIED. Native/Web verification stillpending;no taskresume/push/shutdown requested. Reuse revision344 handoff fixture/runtime details after explicit resume;no UnitTests or redundant builds for this metadata-only update.
+
+- generated_from_state_revision:344
+- User explicitly paused M7 to leave; autorun disabled, no work until user resumes. T27 implemented/PARTIAL, not VERIFIED; T26 remains VERIFIED. Changes uncommitted; no commit/shutdown requested.
+- Completed: Python/OpenAPI; generated TS/Dart clients/serializers; TS/Vite (~586kB nonfatal chunk warning); Mobile analyzer 0errors/28generated warnings; offline APK build/install-r preserving data. Real API normal/forced shared transfer, old ACK/quarantine, authoritative review, lost ACK retry, late-evidence invalidation/reapproval and two-device race (1winner/1denial) passed. Initial double-revocation trigger500 fixed; rollback proven before successful retry. No UnitTests/downloads.
+- Resume T27 native/Web verification: human opens Chrome http://127.0.0.1:5176/ as admin1; Android Backend http://10.0.2.2:56140 as ref2, then reload tasks. Credentials provided in chat only, not repo. Human login not yet confirmed. Keep REVIEW before Admin approval/recipient acceptance; use Computer Use rules, no auth UI automation or ADB UI.
+- Reuse T27 DB pick_refree_test_t27_m7_20261031 schema0020, tournament cc1304fe-7425-4c5a-b6ad-a101b69fae0a, match44663546-8342-4580-92cd-4f13dc7ae76a, court db58a696-3685-48b2-8762-caab1b322ea1, pending forced request872894ff-1990-41b3-a83a-67cfaee3d29c. Last ACK3-0-2; HANDOVER_REVIEW epoch7/seq13/rev14; no newEXECUTE grant. Epoch6 retains6resources; do not release/delete/reseed. Evidence retained (4ACCEPTED/2DUPLICATE/3REVIEW_REQUIRED).
+- Backend18784 launcher17544 (56140), Web11260 (5176), PG56130; verify PIDs on resume, not assumed alive. Python70494 keeps API sessions in RAM if alive. Runtime logs .tools/tmp/m7-t27-*; no secrets logged. Old M6/M7 fixtures unchanged. Finish native/UI checks before T27VERIFIED/T31; OPEN15/04 still require decisions later.
+
+- generated_from_state_revision:343
+- T27IMPLEMENTED/PARTIAL.0020 freshDBpick_refree_test_t27_m7_20261031/tournamentcc1304fe,realAPIfixture44663546 (court db58a696);admin1/ref1/ref2 simpleusernames,credentialsRAM/chatonly. TS/Vite586kBwarning,Dart0errors28generatedwarnings/offlineAPKPASS. APIforce/review/approve2-0-2/transfer/exactretry,newref2score3-0-2 epoch4seq8rev9,oldnewuploadsquarantine/originalACK PASS. Initialaccept500immutablegrant doubleupdatefixedWHERErevoked_atISNULL;rollback6heldverifiedthenretryPASS. Remaininglateevidence/race/native/Web proofs pending;notVERIFIED. Backendnewlauncher17544(port56140,readfixedlogactualPID),Web11260/5176;Python70494 tokensRAM. PreserveoldM7/M6fixtures/resources. NoUnitTests/downloads.
+
+- generated_from_state_revision:342
+- T27IN_PROGRESS:humanapproved scopedAdmin force/reason+revision,revokeold/increaseepoch/HANDOVER_REVIEW,evidence-backedAdminfullstateapproval,recipientMobileaccept;oldcandidateevidence+originalACK retained,noheartbeat takeover. LedgerM7-T27-FORCED-HANDOVER-20261031. ImplementT27Backend/Mobile/Web+contractclients thennonunitverify;no newOPEN15/04policy. RuntimePIDs historical aftershutdown;preserveM7fixtures/6held and nativecache.
+
 - generated_from_state_revision:341
 - Humanrequested commit+shutdown. T26VERIFIED/T27BLOCKED_OPEN16 unchanged. After shutdown allPIDs historical;restart/reauthenticate onlyknownM7 services whenauthorized,Python67531 RAMtokens lost. Preservemainnative3-0-2 epoch4seq8rev9/6held,outgoing8f01443aREQUESTED andbusy3a16efc7NOT_STARTED/6held;no forcedrelease/delete. Syntheticcredentials notinrepo;futuretestnames simpleASCII.
 

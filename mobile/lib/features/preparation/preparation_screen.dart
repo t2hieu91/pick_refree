@@ -250,7 +250,11 @@ class _PreparationScreenState extends State<PreparationScreen>
                                   request['stale'] != true) ||
                               request['local_pending_accept'] == true)
                             action(s.handoverAccept, () async {
-                              if (!await confirm(s.handoverRecipientConsent))
+                              if (!await confirm(
+                                request['handover_kind'] == 'FORCED'
+                                    ? s.forcedRecipientConsent
+                                    : s.handoverRecipientConsent,
+                              ))
                                 return;
                               await store!.acceptHandover(request);
                               selected = request['match_id'] as String;

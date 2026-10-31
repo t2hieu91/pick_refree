@@ -70,6 +70,9 @@ import 'package:pickle_referee_api/src/model/end_change_candidate.dart';
 import 'package:pickle_referee_api/src/model/end_change_payload.dart';
 import 'package:pickle_referee_api/src/model/error_code.dart';
 import 'package:pickle_referee_api/src/model/execution_head.dart';
+import 'package:pickle_referee_api/src/model/forced_accept.dart';
+import 'package:pickle_referee_api/src/model/forced_handover_view.dart';
+import 'package:pickle_referee_api/src/model/forced_reconciliation.dart';
 import 'package:pickle_referee_api/src/model/game_score.dart';
 import 'package:pickle_referee_api/src/model/game_setup.dart';
 import 'package:pickle_referee_api/src/model/group_create.dart';
@@ -89,6 +92,7 @@ import 'package:pickle_referee_api/src/model/group_standings_view.dart';
 import 'package:pickle_referee_api/src/model/group_view.dart';
 import 'package:pickle_referee_api/src/model/http_validation_error.dart';
 import 'package:pickle_referee_api/src/model/handover_accept.dart';
+import 'package:pickle_referee_api/src/model/handover_evidence.dart';
 import 'package:pickle_referee_api/src/model/handover_prepare.dart';
 import 'package:pickle_referee_api/src/model/handover_request.dart';
 import 'package:pickle_referee_api/src/model/handover_view.dart';
@@ -234,6 +238,9 @@ part 'serializers.g.dart';
   EndChangePayload,
   ErrorCode,
   ExecutionHead,
+  ForcedAccept,
+  ForcedHandoverView,
+  ForcedReconciliation,
   GameScore,
   GameSetup,
   GroupCreate,
@@ -253,6 +260,7 @@ part 'serializers.g.dart';
   GroupView,
   HTTPValidationError,
   HandoverAccept,
+  HandoverEvidence,
   HandoverPrepare,
   HandoverRequest,
   HandoverView,
@@ -341,12 +349,20 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HandoverEvidence)]),
+        () => ListBuilder<HandoverEvidence>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(String)]),
         () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(StandingDecisionView)]),
         () => ListBuilder<StandingDecisionView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ForcedHandoverView)]),
+        () => ListBuilder<ForcedHandoverView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PreparationPlayer)]),

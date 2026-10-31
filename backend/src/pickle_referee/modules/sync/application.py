@@ -73,7 +73,7 @@ class SyncService:
                     dict(a=principal.actor_id,r=command.request_id,body=result.model_dump_json()))
             accepted = {receipt.event_id for receipt in result.accepted_receipts}
             for id,candidate in zip(evidence,command.candidates):
-                status = ("ACCEPTED" if result.processing_status == "ACCEPTED" else "DUPLICATE") if candidate.event_id in accepted else "REJECTED"
+                status = ("ACCEPTED" if result.processing_status == "ACCEPTED" else "DUPLICATE") if candidate.event_id in accepted else ("REVIEW_REQUIRED" if result.processing_status == "REVIEW_REQUIRED" else "REJECTED")
                 db.execute(text("UPDATE candidate_evidence SET processing_status=:s WHERE id=:id"),dict(s=status,id=id))
         return result
 
@@ -99,6 +99,12 @@ class SyncService:
             return response(status="DUPLICATE")
         if command.recovery_generation != generation:
             return response("RECOVERY_RECONCILIATION_REQUIRED", "REVIEW_REQUIRED")
+        # A revoked forced epoch stays evidence after review/completion too.
+        # Duplicates above keep their original immutable receipts.
+        forced = db.execute(text('SELECT 1 FROM forced_handover_requests WHERE match_id=:m AND writer_epoch>=:e LIMIT 1'),
+                            {'m':command.match_id,'e':command.writer_epoch}).first()
+        if forced:
+            return response('OWNERSHIP_REVOKED','REVIEW_REQUIRED')
         try:
             # Public Matches gate owns active owner/grant/capability and replay.
             self.matches.validate_upload_authority(db, principal, command)

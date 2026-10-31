@@ -791,38 +791,59 @@ final class PreparationStore {
   }
 
   Future<void> refreshIncomingHandovers() async {
-    String? after;
-    for (;;) {
-      final rows = await session.request(
-        'GET',
-        '/api/v1/normal-handovers/incoming?limit=200${after == null ? '' : '&after=$after'}',
-      ) as List;
-      for (final raw in rows) {
-        final request = object(raw);
-        final previous = await cached(request['match_id'] as String);
-        final intent = previous?['pending_command'];
-        if (intent is Map &&
-            object(intent)['operation'] == 'handover_accept' &&
-            object(object(intent)['body'])['request_id'] != request['id'])
-          continue;
-        final old = previous?['incoming_handover'];
-        if (old is Map &&
-            DateTime.parse(object(old)['requested_at'] as String)
-                .isAfter(DateTime.parse(request['requested_at'] as String)))
-          continue;
-        await save(request['match_id'] as String, {
-          'incoming_handover': request,
-        });
+    for (final route in ['incoming', 'forced-incoming']) {
+      String? after;
+      for (;;) {
+        final rows = await session.request(
+          'GET',
+          '/api/v1/normal-handovers/$route?limit=200${after == null ? '' : '&after=$after'}',
+        ) as List;
+        for (final raw in rows) {
+          final request = object(raw);
+          final previous = await cached(request['match_id'] as String);
+          final intent = previous?['pending_command'];
+          if (intent is Map &&
+              object(intent)['operation'] == 'handover_accept' &&
+              object(object(intent)['body'])['request_id'] != request['id'])
+            continue;
+          final old = previous?['incoming_handover'];
+          if (old is Map &&
+              DateTime.parse(object(old)['requested_at'] as String)
+                  .isAfter(DateTime.parse(request['requested_at'] as String)))
+            continue;
+          await save(request['match_id'] as String, {
+            'incoming_handover': request,
+          });
+        }
+        if (rows.length < 200) break;
+        final next = object(rows.last)['id'] as String;
+        if (next == after) throw const MobileApiFailure('VALIDATION_FAILED');
+        after = next;
       }
-      if (rows.length < 200) break;
-      final next = object(rows.last)['id'] as String;
-      if (next == after) throw const MobileApiFailure('VALIDATION_FAILED');
-      after = next;
     }
   }
 
   Future<JsonMap?> outgoingHandover(String id) async {
     final c = (await cached(id))!;
+    final forced = await session.request(
+      'GET',
+      '/api/v1/matches/$id/forced-handovers',
+    ) as List;
+    final epoch = c['package'] is Map
+        ? object(object(c['package'])['grant'])['writer_epoch'] as int
+        : 0;
+    for (final raw in forced) {
+      final r = object(raw);
+      if (r['owner_actor_id'] == db.actorId &&
+          r['owner_device_id'] == db.deviceId &&
+          (r['writer_epoch'] as int) >= epoch) {
+        await workers.remove(id)?.close();
+        await save(id, {
+          'handover_block': {'request_id': r['id'], 'status': 'FORCED_REVIEW'},
+        });
+        return r;
+      }
+    }
     final block = c['handover_block'];
     if (block is Map && object(block)['status'] != 'CANCELLED') {
       return object(
@@ -1019,7 +1040,8 @@ final class PreparationStore {
       }
       intent = {
         'operation': 'handover_accept',
-        'path': '/api/v1/matches/$id/handovers/${request['id']}/accept',
+        'path':
+            '/api/v1/matches/$id/${request['handover_kind'] == 'FORCED' ? 'forced-handovers' : 'handovers'}/${request['id']}/accept',
         'body': {
           'command_id': newId(),
           'request_id': request['id'],
@@ -1034,6 +1056,8 @@ final class PreparationStore {
           'snapshot_id': request['snapshot_id'],
           'pending_count': 0,
           'acceptance_confirmed': true,
+          if (request['handover_kind'] == 'FORCED')
+            'physical_resources_confirmed': true,
         },
       };
       await db.transaction(() async {
@@ -1076,7 +1100,7 @@ final class PreparationStore {
     final current = object(
       await session.request(
         'GET',
-        '/api/v1/matches/$id/handovers/${request['id']}',
+        '/api/v1/matches/$id/${request['handover_kind'] == 'FORCED' ? 'forced-handovers' : 'handovers'}/${request['id']}',
       ),
     );
     await db.transaction(() async {

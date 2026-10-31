@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 341,
-  "updated_at_utc": "2026-10-30T15:00:12.662984+00:00",
+  "state_revision": 345,
+  "updated_at_utc": "2026-10-31T03:58:06.907454+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,7 +16,7 @@
     }
   },
   "run_control": {
-    "autorun_authorized": true,
+    "autorun_authorized": false,
     "authorized_scope": [
       "M7 only per approved plan9.0:T26/T27/T31/T32/T45..49/T54 and completeT36;dependency order;no UnitTests or other milestone;business OPEN decisions require explicit user approval."
     ],
@@ -41,12 +41,10 @@
     "run_id": "M7-20261030",
     "stop_latch": true,
     "owner_run_id": null,
-    "pending_questions": [
-      "Approve/adjust scoped Admin forced handover and evidence-backed full-state reconciliation policy;Mobile recipient consent;no heartbeat-triggered takeover."
-    ],
-    "stop_reason": "T27_OPEN16_FORCED_HANDOVER_POLICY",
-    "run_state": "WAITING_USER",
-    "resume_condition": "User requested commit and shutdown. On resume do not assume runtimes alive;T27 still waits OPEN16 forced/reconciliation approval. Preserve all database/resources and native data;reauthenticate sessions as needed.",
+    "pending_questions": [],
+    "stop_reason": "HUMAN_PAUSE_SAVE_AND_RESUME_LATER",
+    "run_state": "PAUSED",
+    "resume_condition": "User explicitly resumes M7. Resume T27 native/Web verification first;do not mark VERIFIED or advanceT31 yet. Login may need renewal;verify runtime processes before reuse.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -1791,7 +1789,7 @@
       "required_verification_revision": 1
     },
     "T-27": {
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "0ab842437ca828859091369b1d9c1f1299fc742b8e731948fbb53cc00c15644b",
       "depends_on": [
@@ -1799,15 +1797,51 @@
         "T-24",
         "T-26"
       ],
-      "implementation_state": "NOT_STARTED",
-      "verification_state": "NOT_STARTED",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
       "started_at_utc": "2026-10-30T14:34:59.804203+00:00",
-      "updated_at_utc": "2026-10-30T14:34:59.804203+00:00",
-      "blockers": [
-        "OPEN-16 forced handover authority and authoritative reconciliation approval remain unresolved;human policy question pending."
+      "updated_at_utc": "2026-10-31T03:56:55.639838+00:00",
+      "blockers": [],
+      "last_completed_step": "Code/contracts/clients/builds complete;real API force/quarantine/authoritative review/accept/lostACK/race/lateevidence guards passed. User explicitly paused before Web/Android verification;not VERIFIED.",
+      "next_safe_action": "After explicit resume,verify Backend56140/Web5176/PG56130. Human login Chrome5176 asadmin1 and Android Backend10.0.2.2:56140 asref2,refresh tasks;hold REVIEW before approve/accept. Use existing native forced request872894ff,not reseed. Verify Web reconciliation/recipient physical acceptance/durable Mobile install and oldqueue retention;then T27 completion beforeT31. No UnitTests/downloads.",
+      "decision_refs": [
+        "M7-T27-FORCED-HANDOVER-20261031"
       ],
-      "last_completed_step": "Direct dependencies T23/T24/T26 VERIFIED;read plan11.7.3 and OPEN16;no T27 implementation changes.",
-      "next_safe_action": "Await explicit approval/adjustment of scoped Admin forced revoke->HANDOVER_REVIEW,authoritative evidence/full-state engine validation approval and recipient Mobile acceptance;do not implement policy or switch tasks before reply."
+      "approved_scope": [
+        "Backend matches/sync + new0020 migration;Mobile handover/reconciliation UX and persistence;minimal Web controls/evidence view;contracts/generated clients;existing ledger/status/history/handoff only."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0020_forced_handovers",
+        "tournament_id": "cc1304fe-7425-4c5a-b6ad-a101b69fae0a",
+        "admin_actor_id": "a15ff64d-0278-4a6d-bd62-586c00c46783",
+        "admin_username": "admin1",
+        "match_id": "44663546-8342-4580-92cd-4f13dc7ae76a",
+        "court_id": "db58a696-3685-48b2-8762-caab1b322ea1",
+        "source_referee_id": "0d85cc41-efe3-44c7-b21e-c2c4ad9aa94b",
+        "target_referee_id": "44a1e876-ffce-451a-9c54-96b0296b36cd",
+        "backend_launcher": 17544,
+        "backend_port": 56140,
+        "web_pid": 11260,
+        "web_port": 5176,
+        "api_session": 70494,
+        "note": "Fresh T27 DB only;fixture44663546/Court1/tournamentcc1304fe;admin1/ref1/ref2 simple usernames. API70494 tokensRAMonly ifalive. APKinstalled;human Web/Androidlogin notconfirmed. Preserveoldfixtures/appdata. Human requested commit after pause;T27 remainsPARTIAL andautorunoff.",
+        "backend_pid": 18784,
+        "pending_forced_handover_id": "872894ff-1990-41b3-a83a-67cfaee3d29c",
+        "review_head": {
+          "writer_epoch": 7,
+          "event_seq": 13,
+          "match_revision": 14
+        },
+        "state_at_pause": "HANDOVER_REVIEW;lastACK3-0-2,oldref1 API device previousowner,6held reservations epoch6. No active newEXECUTE grant until authoritative Admin review and recipient acceptance."
+      },
+      "verification_notes": [
+        "PASS freshPG0020,officialCLIadminbootstrap and realAdminAPI domainfixtures;noauth/grant/acceptedeventSQLfabrication.",
+        "PASS Mobileforce403;forceREVIEW/exactretry;duplicateacceptedreceipts original;oldunsent REVIEW_REQUIRED/evidence1. Adminrejectsfalseconfirmation/stalefingerprint/incoherentstate;validapproval2-0-2/exactretry;wrongrecipient/physicalfalse/pending1/snapshotwrong denied.",
+        "Initialaccept500 diagnosedimmutablegranttrigger:alreadyrevokedgrant cannot receive evennoopUPDATE. CorrectedUPDATEWHERErevoked_atISNULL;rollback readbackheld6/oldassignment/reviewhead intact. Exactacceptretry afterfixPASS;epoch4seq7rev8/stateidentical;newref2scored3-0-2 seq8rev9;oldnew suffixstillREVIEW_REQUIRED/originalACK unchanged.",
+        "TSinitialtypeddynamici18n keys correctedasconst;first edittoolencodingcp932failedbeforeedit,appliedpatchUTF8thenTS/VitePASS. Dartanalyzer initial unsupported --no-fatal-infos invocation correctedto --no-fatal-warnings;0errors28generatedwarnings. No UnitTests/downloads.",
+        "Additional PASS: late evidence beforeaccept returns REVIEW_REQUIRED and invalidates prior approvedfingerprint with409 IMPACT_PREVIEW_STALE;Admin reapproval succeeds. Two concurrent recipientdevices produce exactly1newgrant/1winner and1denial409;winner exact lostACKretry returnssamepackage. SQL after thirdforce:HANDOVER_REVIEW epoch7seq13rev14;old epochs2/4 reservations0held6released each,epoch6 holds6;grants1/2/4/6 allrevoked. Evidence4ACCEPTED/2DUPLICATE/3REVIEW_REQUIRED. Mobile analyzer0errors28generatedwarnings and APKofflinePASS/install-r preserved appdata. Web timer proposal now reuses commandId for stable exact retries;TS/Vite recheckedPASS. Native/Web evidence still pending human login,not claimed passed."
+      ]
     },
     "T-28": {
       "status": "VERIFIED",
@@ -5202,9 +5236,9 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 341,
-    "event_type": "M7_COMMIT_SHUTDOWN_REQUESTED_T27_POLICY_PENDING",
-    "occurred_at_utc": "2026-10-30T15:00:12.662984+00:00",
+    "state_revision": 345,
+    "event_type": "M7_T27_PAUSED_WORK_COMMIT_REQUESTED",
+    "occurred_at_utc": "2026-10-31T03:58:06.907454+00:00",
     "task_id": "T-27"
   },
   "execution_policy": {

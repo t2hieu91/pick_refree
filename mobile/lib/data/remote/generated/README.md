@@ -93,20 +93,27 @@ Class | Method | HTTP request | Description
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**refreshGroupStandings**](doc/CompetitionsApi.md#refreshgroupstandings) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id}/standings-refresh | Refresh Standings
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**resolveBracket**](doc/CompetitionsApi.md#resolvebracket) | **POST** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/brackets/{bracket_id}/resolve | Resolve
 [*CompetitionsApi*](doc/CompetitionsApi.md) | [**updateGroupMembership**](doc/CompetitionsApi.md#updategroupmembership) | **PUT** /api/v1/tournaments/{tournament_id}/divisions/{division_id}/groups/{group_id} | Membership
+[*MatchesApi*](doc/MatchesApi.md) | [**acceptForcedHandover**](doc/MatchesApi.md#acceptforcedhandover) | **POST** /api/v1/matches/{match_id}/forced-handovers/{request_id}/accept | Accept Forced
 [*MatchesApi*](doc/MatchesApi.md) | [**acceptNormalHandover**](doc/MatchesApi.md#acceptnormalhandover) | **POST** /api/v1/matches/{match_id}/handovers/{request_id}/accept | Accept Handover
 [*MatchesApi*](doc/MatchesApi.md) | [**acquireMatchExecution**](doc/MatchesApi.md#acquirematchexecution) | **POST** /api/v1/matches/{match_id}/execution:acquire | Acquire
 [*MatchesApi*](doc/MatchesApi.md) | [**cancelCourtMove**](doc/MatchesApi.md#cancelcourtmove) | **POST** /api/v1/matches/{match_id}/court-moves/{request_id}/cancel | Cancel Move
 [*MatchesApi*](doc/MatchesApi.md) | [**cancelNormalHandover**](doc/MatchesApi.md#cancelnormalhandover) | **POST** /api/v1/matches/{match_id}/handovers/{request_id}/cancel | Cancel Handover
 [*MatchesApi*](doc/MatchesApi.md) | [**checkoutOfflineMatch**](doc/MatchesApi.md#checkoutofflinematch) | **POST** /api/v1/matches/{match_id}/offline-package | Checkout
 [*MatchesApi*](doc/MatchesApi.md) | [**confirmCourtMove**](doc/MatchesApi.md#confirmcourtmove) | **POST** /api/v1/matches/{match_id}/court-moves/{request_id}/confirm | Confirm Move
+[*MatchesApi*](doc/MatchesApi.md) | [**forceHandover**](doc/MatchesApi.md#forcehandover) | **POST** /api/v1/matches/{match_id}/forced-handovers | Force Handover
+[*MatchesApi*](doc/MatchesApi.md) | [**getForcedHandover**](doc/MatchesApi.md#getforcedhandover) | **GET** /api/v1/matches/{match_id}/forced-handovers/{request_id} | Get Forced
+[*MatchesApi*](doc/MatchesApi.md) | [**getHandoverEvidence**](doc/MatchesApi.md#gethandoverevidence) | **GET** /api/v1/matches/{match_id}/forced-handovers/{request_id}/evidence | Evidence
 [*MatchesApi*](doc/MatchesApi.md) | [**getMatchPreparation**](doc/MatchesApi.md#getmatchpreparation) | **GET** /api/v1/matches/{match_id}/preparation | Preparation
 [*MatchesApi*](doc/MatchesApi.md) | [**getNormalHandover**](doc/MatchesApi.md#getnormalhandover) | **GET** /api/v1/matches/{match_id}/handovers/{request_id} | Get Handover
 [*MatchesApi*](doc/MatchesApi.md) | [**getOfflinePackage**](doc/MatchesApi.md#getofflinepackage) | **GET** /api/v1/matches/{match_id}/offline-package | Package
+[*MatchesApi*](doc/MatchesApi.md) | [**incomingForcedHandovers**](doc/MatchesApi.md#incomingforcedhandovers) | **GET** /api/v1/normal-handovers/forced-incoming | Forced Incoming
 [*MatchesApi*](doc/MatchesApi.md) | [**incomingNormalHandovers**](doc/MatchesApi.md#incomingnormalhandovers) | **GET** /api/v1/normal-handovers/incoming | Incoming Handovers
 [*MatchesApi*](doc/MatchesApi.md) | [**listCourtMoves**](doc/MatchesApi.md#listcourtmoves) | **GET** /api/v1/matches/{match_id}/court-moves | List Moves
+[*MatchesApi*](doc/MatchesApi.md) | [**listForcedHandovers**](doc/MatchesApi.md#listforcedhandovers) | **GET** /api/v1/matches/{match_id}/forced-handovers | List Forced
 [*MatchesApi*](doc/MatchesApi.md) | [**listNormalHandovers**](doc/MatchesApi.md#listnormalhandovers) | **GET** /api/v1/matches/{match_id}/handovers | List Handovers
 [*MatchesApi*](doc/MatchesApi.md) | [**prepareNormalHandover**](doc/MatchesApi.md#preparenormalhandover) | **POST** /api/v1/matches/{match_id}/handovers/{request_id}/prepare | Prepare Handover
 [*MatchesApi*](doc/MatchesApi.md) | [**previewOfflineCheckout**](doc/MatchesApi.md#previewofflinecheckout) | **GET** /api/v1/matches/{match_id}/offline-preview | Preview
+[*MatchesApi*](doc/MatchesApi.md) | [**reconcileForcedHandover**](doc/MatchesApi.md#reconcileforcedhandover) | **POST** /api/v1/matches/{match_id}/forced-handovers/{request_id}/reconcile | Reconcile Forced
 [*MatchesApi*](doc/MatchesApi.md) | [**releaseMatchExecution**](doc/MatchesApi.md#releasematchexecution) | **POST** /api/v1/matches/{match_id}/execution:release | Release
 [*MatchesApi*](doc/MatchesApi.md) | [**requestCourtMove**](doc/MatchesApi.md#requestcourtmove) | **POST** /api/v1/matches/{match_id}/court-moves | Request Move
 [*MatchesApi*](doc/MatchesApi.md) | [**requestNormalHandover**](doc/MatchesApi.md#requestnormalhandover) | **POST** /api/v1/matches/{match_id}/handovers | Request Handover
@@ -217,6 +224,9 @@ Class | Method | HTTP request | Description
  - [EndChangePayload](doc/EndChangePayload.md)
  - [ErrorCode](doc/ErrorCode.md)
  - [ExecutionHead](doc/ExecutionHead.md)
+ - [ForcedAccept](doc/ForcedAccept.md)
+ - [ForcedHandoverView](doc/ForcedHandoverView.md)
+ - [ForcedReconciliation](doc/ForcedReconciliation.md)
  - [GameScore](doc/GameScore.md)
  - [GameSetup](doc/GameSetup.md)
  - [GroupCreate](doc/GroupCreate.md)
@@ -236,6 +246,7 @@ Class | Method | HTTP request | Description
  - [GroupView](doc/GroupView.md)
  - [HTTPValidationError](doc/HTTPValidationError.md)
  - [HandoverAccept](doc/HandoverAccept.md)
+ - [HandoverEvidence](doc/HandoverEvidence.md)
  - [HandoverPrepare](doc/HandoverPrepare.md)
  - [HandoverRequest](doc/HandoverRequest.md)
  - [HandoverView](doc/HandoverView.md)

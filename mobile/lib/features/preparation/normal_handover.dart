@@ -8,6 +8,7 @@ String handoverStatus(AppLocalizations s, Object? status) => switch (status) {
   'PREPARED' => s.handoverPrepared,
   'COMPLETED' => s.handoverCompleted,
   'CANCELLED' => s.handoverCancelled,
+  'REVIEW' => s.forcedReview,
   _ => s.handoverBlocked,
 };
 
@@ -23,6 +24,24 @@ Future<void> showNormalHandover(
   if (request == null) {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(s.handoverNone)));
+    return;
+  }
+  if (request['handover_kind'] == 'FORCED') {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.forcedTitle),
+        content: Text(
+          '${s.forcedReview}\n${request['reason']}\n${s.forcedEvidenceRetained}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(s.prepBack),
+          ),
+        ],
+      ),
+    );
     return;
   }
   var consent = request['status'] != 'REQUESTED';

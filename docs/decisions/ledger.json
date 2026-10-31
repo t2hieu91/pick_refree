@@ -398,6 +398,22 @@
         "forced_offline_intervention": false
       },
       "remaining_open": "Forcedhandover/correction authority OPEN16/15 and resultconfirmation OPEN04 unchanged."
+    },
+    {
+      "decision_id": "M7-T27-FORCED-HANDOVER-20261031",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-31:Duyệt chính sách trên",
+      "approved_value": {
+        "scoped_admin_forces_with_reason_and_expected_revision": true,
+        "revoke_old_grant_increment_epoch_and_review_lock": true,
+        "admin_approves_full_state_after_referee_or_record_evidence": true,
+        "record_evidence_source": true,
+        "recipient_authenticated_mobile_acceptance": true,
+        "old_pending_kept_as_evidence_never_auto_official": true,
+        "original_receipts_preserved": true,
+        "no_heartbeat_takeover": true
+      },
+      "remaining_open": "General correction/Undo OPEN15 and result confirmation OPEN04 unchanged;approval scoped to T27 forced reconciliation."
     }
   ]
 }

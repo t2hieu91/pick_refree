@@ -949,6 +949,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chấp nhận trận trên thiết bị này từ mốc trạng thái đã đồng bộ? Chỉ chấm sau khi đã lưu snapshot và quyền mới thành công.'**
   String get handoverRecipientConsent;
+
+  /// Forced handover review and explicit recipient consent
+  ///
+  /// In vi, this message translates to:
+  /// **'Bàn giao và đối soát bắt buộc'**
+  String get forcedTitle;
+
+  /// Forced handover review and explicit recipient consent
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang khóa quyền chấm để Admin đối soát'**
+  String get forcedReview;
+
+  /// Forced handover review and explicit recipient consent
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu chưa gửi được giữ nguyên làm bằng chứng; không tự cộng vào điểm chính thức.'**
+  String get forcedEvidenceRetained;
+
+  /// Forced handover review and explicit recipient consent
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?'**
+  String get forcedRecipientConsent;
 }
 
 class _AppLocalizationsDelegate

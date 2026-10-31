@@ -8,6 +8,7 @@ import {CompetitionScope, type Scope} from '../competitions/LiveGroups';
 import {CommandForm, Problem} from '../management/Forms';
 import {CourtMoves} from '../dashboard/CourtMoves';
 import {NormalHandovers} from '../dashboard/NormalHandovers';
+import {ForcedHandovers} from '../dashboard/ForcedHandovers';
 import type {DashboardMatch as LiveMatch} from '../dashboard/model';
 import {formatDateTime} from '../../i18n/format';
 
@@ -114,6 +115,8 @@ function Workspace(scope: Scope) {
       {actual && <CourtMoves key={actual.id} api={api} identity={session.actorId} tournament={tournamentId} timezone={timezone} match={actual} cursor={observation.data!.snapshotCursor} />}
       {actual && <NormalHandovers key={`handover:${actual.id}`} api={api} identity={session.actorId} tournament={tournamentId}
         timezone={timezone} match={actual} cursor={observation.data!.snapshotCursor} />}
+      {actual && <ForcedHandovers key={`forced:${actual.id}`} api={api} identity={session.actorId} tournament={tournamentId}
+        match={actual} cursor={observation.data!.snapshotCursor} />}
     </section>}
     {fullAdmin && referees.data && <Referees scope={scope} rows={referees.data} updated={() => refresh(v => v+1)} key={`referees:${revision}`} />}
   </>;

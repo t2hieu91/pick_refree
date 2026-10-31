@@ -9,6 +9,7 @@ import {observationRead,useObservation} from './useObservation';
 import type {ScopeObservation} from './observation';
 import {CourtMoves} from './CourtMoves';
 import {NormalHandovers} from './NormalHandovers';
+import {ForcedHandovers} from './ForcedHandovers';
 
 export function LiveDashboard({session,api}:{session:SessionView;api:ManagementClient}) {
   const {t}=useTranslation();
@@ -34,7 +35,9 @@ function ObservedTournament({tournament,identity,api}:{tournament:string;identit
       timezone={observation.timezone} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
     {observation&&match&&observation.matches.some(m=>m.id===match)&&<NormalHandovers key={`handover:${match}`} api={api}
       identity={identity} tournament={tournament} timezone={observation.timezone}
-      match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
+      match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
+    {observation&&match&&observation.matches.some(m=>m.id===match)&&<ForcedHandovers key={`forced:${match}`} api={api}
+      identity={identity} tournament={tournament} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
 }
 
 type History={match_id:string;stream_id:string;recovery_generation:string;snapshot_cursor:number;match_revision:number;head_event_seq:number;

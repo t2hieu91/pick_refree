@@ -76,6 +76,9 @@ lib/src/model/end_change_candidate.dart
 lib/src/model/end_change_payload.dart
 lib/src/model/error_code.dart
 lib/src/model/execution_head.dart
+lib/src/model/forced_accept.dart
+lib/src/model/forced_handover_view.dart
+lib/src/model/forced_reconciliation.dart
 lib/src/model/game_score.dart
 lib/src/model/game_setup.dart
 lib/src/model/group_create.dart
@@ -94,6 +97,7 @@ lib/src/model/group_standing_row.dart
 lib/src/model/group_standings_view.dart
 lib/src/model/group_view.dart
 lib/src/model/handover_accept.dart
+lib/src/model/handover_evidence.dart
 lib/src/model/handover_prepare.dart
 lib/src/model/handover_request.dart
 lib/src/model/handover_view.dart

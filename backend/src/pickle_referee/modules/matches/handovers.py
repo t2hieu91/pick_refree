@@ -33,6 +33,7 @@ def row(db, match_id, request_id):
 
 
 class HandoverService:
+    barrier_kind = 'NORMAL_HANDOVER_COMPLETED'
     def __init__(self, auth):
         self.auth, self.sessions, self.matches = auth, auth.sessions, MatchService(auth)
 
@@ -257,45 +258,50 @@ class HandoverService:
             checkpoint = db.execute(text('SELECT * FROM match_execution_checkpoints WHERE id=:id AND match_id=:m AND match_revision=:r'), {'id': command.snapshot_id, 'm': match_id, 'r': match['match_revision']}).mappings().one_or_none()
             if not checkpoint or str(match['head_event_seq']) != str(prepared['document']['head']['event_seq']):
                 raise MatchFailure('REVISION_CONFLICT')
-            actual = db.execute(text('SELECT * FROM execution_reservations WHERE match_id=:m AND released_at IS NULL'), {'m': match_id}).mappings().all()
-            frozen = deepcopy(db.execute(text('SELECT frozen_input FROM execution_manifests WHERE id=:id'), {'id': old['manifest_id']}).scalar_one())
-            expected = {('COURT', str(old['court_id'])), ('REFEREE', str(request['old_referee_id']))}
-            expected.update(('PLAYER', p) for team in frozen['context']['participants'].values() for p in team['player_ids'])
-            if (len(actual) != 6 or {(r['kind'], str(r['resource_id'])) for r in actual} != expected
-                    or any(r['writer_epoch'] != request['writer_epoch'] for r in actual) or set(held) != {r['resource_key_id'] for r in actual}):
-                raise MatchFailure('MATCH_NOT_OFFLINE_READY')
-            assignment = db.execute(text('SELECT * FROM referee_assignments WHERE id=:id FOR UPDATE'), {'id': request['old_assignment_id']}).mappings().one()
-            if assignment['status'] not in ('ACCEPTED', 'IN_PROGRESS') or assignment['referee_id'] != request['old_referee_id']:
-                raise MatchFailure('REVISION_CONFLICT')
-            assignment_id, assignment_revision = assignment['id'], assignment['row_revision']
-            if ref['id'] != request['old_referee_id']:
-                assignment_revision = 1; assignment_id = uuid4()
-                db.execute(text("UPDATE referee_assignments SET status='CANCELLED',row_revision=row_revision+1,updated_at=clock_timestamp() WHERE id=:id"), {'id': assignment['id']})
-                self._assignment_event(unit, assignment['id'], assignment['row_revision']+1, 'CANCELLED', principal.actor_id, command.reason, match['tournament_id'])
-                # Keep the previous scoped READ authority for immutable receipts and
-                # evidence. The old EXECUTE grant is revoked below; READ is not a writer.
-                status = 'IN_PROGRESS' if match['lifecycle'] == 'IN_PROGRESS' else 'ACCEPTED'
-                db.execute(text('''INSERT INTO referee_assignments(id,tournament_id,division_id,referee_id,match_id,planned_court_id,
-                    managed_read_role_id,status,row_revision) VALUES(:id,:t,:d,:ref,:m,:court,:role,:status,1)'''),
-                    {'id': assignment_id, 't': match['tournament_id'], 'd': match['division_id'], 'ref': ref['id'], 'm': match_id,
-                     'court': old['court_id'], 'role': request['target_read_role_id'], 'status': status})
-                self._assignment_event(unit, assignment_id, 1, status, principal.actor_id, command.reason, match['tournament_id'])
-            frozen.update(referee_id=str(ref['id']), assignment_id=str(assignment_id), assignment_revision=assignment_revision)
-            manifest_id = uuid4(); manifest_revision = old['manifest_revision']+1
-            db.execute(text('''INSERT INTO execution_manifests(id,tournament_id,match_id,manifest_revision,frozen_input)
-                VALUES(:id,:t,:m,:v,CAST(:body AS jsonb))'''), {'id': manifest_id, 't': match['tournament_id'], 'm': match_id, 'v': manifest_revision, 'body': json_value(frozen)})
-            keys = tuple(r['resource_key_id'] for r in actual if r['kind'] != 'REFEREE')+(target,)
-            release_resources(unit, match['tournament_id'], match_id, held)
-            db.execute(text('UPDATE offline_grants SET revoked_at=clock_timestamp() WHERE id=:id'), {'id': old['id']})
-            match = db.execute(text('UPDATE matches SET writer_epoch=writer_epoch+1,head_event_seq=head_event_seq+1,match_revision=match_revision+1 WHERE id=:m RETURNING *'), {'m': match_id}).mappings().one()
-            db.execute(text("UPDATE writer_ownership SET actor_id=:a,device_id=:d,manifest_id=:f,writer_epoch=:e,state='OWNED' WHERE match_id=:m"), {'a': principal.actor_id, 'd': principal.device_id, 'f': manifest_id, 'e': match['writer_epoch'], 'm': match_id})
-            grant = self.matches._grant(db, match, principal, manifest_id, manifest_revision, 'EXECUTE_MATCH', old['court_id'])
-            reserve_resources(unit, match['tournament_id'], match_id, match['writer_epoch'], keys)
-            self.matches._barrier(db, match, grant, 'NORMAL_HANDOVER_COMPLETED', {'request_id': str(request_id), 'previous_epoch': old['writer_epoch']})
-            self.matches.save_checkpoint(db, match, grant, checkpoint['full_state'], checkpoint['ruleset_version'])
-            self._event(unit, request, principal.actor_id, 'COMPLETED', command.reason, {'device_id': str(principal.device_id), 'grant_id': str(grant['id']), 'writer_epoch': match['writer_epoch']})
-            return self.matches.package(db, match, grant)
+            return self.transfer(unit, match, request, principal, command, checkpoint, held, target, ref, old)
         return self._execute(principal, match_id, request_id, command, 'ACCEPT', apply, resources=tuple(sorted(set(held) | {target})))
+
+    def transfer(self, unit, match, request, principal, command, checkpoint, held, target, ref, old):
+        db = unit.session
+        match_id = match['id']
+        actual = db.execute(text('SELECT * FROM execution_reservations WHERE match_id=:m AND released_at IS NULL'), {'m': match_id}).mappings().all()
+        frozen = deepcopy(db.execute(text('SELECT frozen_input FROM execution_manifests WHERE id=:id'), {'id': old['manifest_id']}).scalar_one())
+        expected = {('COURT', str(old['court_id'])), ('REFEREE', str(request['old_referee_id']))}
+        expected.update(('PLAYER', p) for team in frozen['context']['participants'].values() for p in team['player_ids'])
+        if (len(actual) != 6 or {(r['kind'], str(r['resource_id'])) for r in actual} != expected
+                or any(r['writer_epoch'] != request['writer_epoch'] for r in actual) or set(held) != {r['resource_key_id'] for r in actual}):
+            raise MatchFailure('MATCH_NOT_OFFLINE_READY')
+        assignment = db.execute(text('SELECT * FROM referee_assignments WHERE id=:id FOR UPDATE'), {'id': request['old_assignment_id']}).mappings().one()
+        if assignment['status'] not in ('ACCEPTED', 'IN_PROGRESS') or assignment['referee_id'] != request['old_referee_id']:
+            raise MatchFailure('REVISION_CONFLICT')
+        assignment_id, assignment_revision = assignment['id'], assignment['row_revision']
+        if ref['id'] != request['old_referee_id']:
+            assignment_revision = 1; assignment_id = uuid4()
+            db.execute(text("UPDATE referee_assignments SET status='CANCELLED',row_revision=row_revision+1,updated_at=clock_timestamp() WHERE id=:id"), {'id': assignment['id']})
+            self._assignment_event(unit, assignment['id'], assignment['row_revision']+1, 'CANCELLED', principal.actor_id, command.reason, match['tournament_id'])
+            # Keep the previous scoped READ authority for immutable receipts and
+            # evidence. The old EXECUTE grant is revoked below; READ is not a writer.
+            status = 'IN_PROGRESS' if match['lifecycle'] != 'NOT_STARTED' else 'ACCEPTED'
+            db.execute(text('''INSERT INTO referee_assignments(id,tournament_id,division_id,referee_id,match_id,planned_court_id,
+                managed_read_role_id,status,row_revision) VALUES(:id,:t,:d,:ref,:m,:court,:role,:status,1)'''),
+                {'id': assignment_id, 't': match['tournament_id'], 'd': match['division_id'], 'ref': ref['id'], 'm': match_id,
+                 'court': old['court_id'], 'role': request['target_read_role_id'], 'status': status})
+            self._assignment_event(unit, assignment_id, 1, status, principal.actor_id, command.reason, match['tournament_id'])
+        frozen.update(referee_id=str(ref['id']), assignment_id=str(assignment_id), assignment_revision=assignment_revision)
+        manifest_id = uuid4(); manifest_revision = old['manifest_revision']+1
+        db.execute(text('''INSERT INTO execution_manifests(id,tournament_id,match_id,manifest_revision,frozen_input)
+            VALUES(:id,:t,:m,:v,CAST(:body AS jsonb))'''), {'id': manifest_id, 't': match['tournament_id'], 'm': match_id, 'v': manifest_revision, 'body': json_value(frozen)})
+        keys = tuple(r['resource_key_id'] for r in actual if r['kind'] != 'REFEREE')+(target,)
+        release_resources(unit, match['tournament_id'], match_id, held)
+        db.execute(text('UPDATE offline_grants SET revoked_at=clock_timestamp() WHERE id=:id AND revoked_at IS NULL'), {'id': old['id']})
+        match = db.execute(text('UPDATE matches SET writer_epoch=writer_epoch+1,head_event_seq=head_event_seq+1,match_revision=match_revision+1 WHERE id=:m RETURNING *'), {'m': match_id}).mappings().one()
+        db.execute(text("UPDATE writer_ownership SET actor_id=:a,device_id=:d,manifest_id=:f,writer_epoch=:e,state='OWNED' WHERE match_id=:m"), {'a': principal.actor_id, 'd': principal.device_id, 'f': manifest_id, 'e': match['writer_epoch'], 'm': match_id})
+        grant = self.matches._grant(db, match, principal, manifest_id, manifest_revision, 'EXECUTE_MATCH', old['court_id'])
+        reserve_resources(unit, match['tournament_id'], match_id, match['writer_epoch'], keys)
+        self.matches._barrier(db, match, grant, self.barrier_kind, {'request_id': str(request['id']), 'previous_epoch': old['writer_epoch']})
+        self.matches.save_checkpoint(db, match, grant, checkpoint['full_state'], checkpoint['ruleset_version'])
+        self._event(unit, request, principal.actor_id, 'COMPLETED', command.reason, {'device_id': str(principal.device_id), 'grant_id': str(grant['id']), 'writer_epoch': match['writer_epoch']})
+        return self.matches.package(db, match, grant)
 
     @staticmethod
     def _assignment_event(unit, assignment_id, revision, status, actor, reason, scope):

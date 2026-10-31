@@ -15,6 +15,8 @@ from .court_move_models import CourtMoveRequest, CourtMoveConfirm, CourtMoveView
 from .court_moves import CourtMoveService
 from .handover_models import HandoverRequest, HandoverPrepare, HandoverAccept, HandoverView
 from .handovers import HandoverService
+from .forced_handovers import ForcedHandoverService
+from .forced_models import ForcedHandoverView, ForcedReconciliation, ForcedAccept, HandoverEvidence
 
 
 def service(auth=Depends(get_auth_service)):
@@ -109,9 +111,41 @@ def install(app):
     def accept_handover(match_id: UUID4, request_id: UUID4, command: HandoverAccept, principal=Depends(current_principal), app_service=Depends(handovers)):
         return app_service.accept(principal, match_id, request_id, command)
 
+    def forced_handovers(auth=Depends(get_auth_service)):
+        return ForcedHandoverService(auth)
+
+    @router.get('/forced-handovers',response_model=tuple[ForcedHandoverView,...],operation_id='list_forced_handovers')
+    def list_forced(match_id: UUID4,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.list(principal,match_id)
+
+    @router.post('/forced-handovers',response_model=ForcedHandoverView,operation_id='force_handover')
+    def force_handover(match_id: UUID4,command: HandoverRequest,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.force(principal,match_id,command)
+
+    @router.get('/forced-handovers/{request_id}',response_model=ForcedHandoverView,operation_id='get_forced_handover')
+    def get_forced(match_id: UUID4,request_id: UUID4,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.get(principal,match_id,request_id)
+
+    @router.get('/forced-handovers/{request_id}/evidence',response_model=tuple[HandoverEvidence,...],operation_id='get_handover_evidence')
+    def evidence(match_id: UUID4,request_id: UUID4,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.evidence(principal,match_id,request_id)
+
+    @router.post('/forced-handovers/{request_id}/reconcile',response_model=ForcedHandoverView,operation_id='reconcile_forced_handover')
+    def reconcile_forced(match_id: UUID4,request_id: UUID4,command: ForcedReconciliation,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.reconcile(principal,match_id,request_id,command)
+
+    @router.post('/forced-handovers/{request_id}/accept',response_model=OfflinePackage,operation_id='accept_forced_handover')
+    def accept_forced(match_id: UUID4,request_id: UUID4,command: ForcedAccept,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.accept(principal,match_id,request_id,command)
+
     from typing import Annotated
     from fastapi import Query
     incoming = APIRouter(prefix='/api/v1/normal-handovers', tags=['matches'], responses={401: {'model': ApiError}, 403: {'model': ApiError}})
+
+    @incoming.get('/forced-incoming',response_model=tuple[ForcedHandoverView,...],operation_id='incoming_forced_handovers')
+    def forced_incoming(after: UUID4 | None=None,limit: Annotated[int,Query(ge=1,le=200)]=100,
+                        principal=Depends(current_principal),app_service=Depends(forced_handovers)):
+        return app_service.incoming(principal,after,limit)
 
     @incoming.get('/incoming', response_model=tuple[HandoverView, ...], operation_id='incoming_normal_handovers')
     def incoming_handovers(after: UUID4 | None = None, limit: Annotated[int, Query(ge=1, le=200)] = 100,
