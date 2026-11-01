@@ -495,6 +495,56 @@
         "protected_descendant_policy": "B_ACCEPT_SOURCE_QUARANTINE_AFFECTED_BRANCH",
         "never_overwrite_protected_target": true
       }
+    },
+    {
+      "decision_id": "M8-T55-LOCAL-EVENT-PROFILE-SIGNING-20261101",
+      "status": "APPROVED",
+      "source": "Direct human approval:opt-in controlledprivateLANHTTP/WS;newprivate stable signingkey and parallel vn.pickreferee.mobile.localevent package",
+      "approved_value": {
+        "http_profile": "local_event explicitopt-in,loopback/privateIPonly,noautoFirewall",
+        "default_https_certificate_validation_unchanged": true,
+        "create_private_local_signing_key": true,
+        "parallel_package": "vn.pickreferee.mobile.localevent",
+        "preserve_M7_app_and_data": true,
+        "no_secrets_in_git_docs_logs": true
+      }
+    },
+    {
+      "decision_id": "M8-T55-DATASTORE-CACHE-20261101",
+      "status": "APPROVED",
+      "source": "Direct human approval to download missing dependency cache",
+      "approved_value": {
+        "repository": "https://dl.google.com/dl/android/maven2/",
+        "modules": [
+          "androidx.datastore:datastore-jvm:1.1.7",
+          "androidx.datastore:datastore-preferences-jvm:1.1.7"
+        ],
+        "metadata_allowed": true,
+        "other_versions_packages_unchanged": true,
+        "no_sdk_jdk_download": true,
+        "build_after_cache_offline": true
+      }
+    },
+    {
+      "decision_id": "M8-T55-DATASTORE-TRANSITIVE-CACHE-20261101",
+      "status": "APPROVED",
+      "source": "Direct human approval2026-11-01:Duyệt cache dependency bắc cầu đã khóa",
+      "approved_value": {
+        "scope": "DataStore1.1.7 localEventLintChecksClasspath transitive dependencies at required lockedversions",
+        "known_missing": [
+          "androidx.datastore:datastore-core-jvm:1.1.7",
+          "androidx.datastore:datastore-preferences-core-jvm:1.1.7"
+        ],
+        "repositories": [
+          "Google Maven",
+          "Maven Central"
+        ],
+        "no_manifest_lock_version_changes": true,
+        "no_sdk_jdk_download": true,
+        "lint_not_disabled": true,
+        "offline_build_after_cache": true
+      },
+      "execution": "NOT_STARTED;user requested save+commit immediately afterward"
     }
   ]
 }

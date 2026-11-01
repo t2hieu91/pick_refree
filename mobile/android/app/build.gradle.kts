@@ -17,6 +17,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "vn.pickreferee.mobile"
+        manifestPlaceholders["appLabel"] = "Pickle Referee"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,11 +30,31 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("localEvent") {
+            val privateStore = System.getenv("PICKLE_EVENT_KEYSTORE_PATH")
+            if (!privateStore.isNullOrBlank()) {
+                storeFile = file(privateStore)
+                storePassword = System.getenv("PICKLE_EVENT_STORE_PASSWORD")
+                keyAlias = System.getenv("PICKLE_EVENT_KEY_ALIAS") ?: "local-event"
+                keyPassword = System.getenv("PICKLE_EVENT_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+        }
+        create("localEvent") {
+            initWith(getByName("release"))
+            isDebuggable = false
+            applicationIdSuffix = ".localevent"
+            matchingFallbacks += listOf("release")
+            signingConfig = signingConfigs.getByName("localEvent")
+            manifestPlaceholders["appLabel"] = "Pickle Referee Local Event"
+            manifestPlaceholders["localEventCleartext"] = if (System.getenv("PICKLE_EVENT_ALLOW_HTTP") == "true") "true" else "false"
         }
     }
 }

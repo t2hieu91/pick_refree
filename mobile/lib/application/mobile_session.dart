@@ -32,13 +32,27 @@ final class MobileSession {
 
   static Uri validateOrigin(String value) {
     final uri = Uri.parse(value.trim());
+    const localEvent = bool.fromEnvironment('LOCAL_EVENT');
+    const localHttp = bool.fromEnvironment('LOCAL_EVENT_ALLOW_HTTP');
+    final address = InternetAddress.tryParse(uri.host);
+    final bytes = address?.rawAddress;
+    final private =
+        address?.type == InternetAddressType.IPv4 &&
+        bytes != null &&
+        (bytes[0] == 10 ||
+            (bytes[0] == 172 && bytes[1] >= 16 && bytes[1] <= 31) ||
+            (bytes[0] == 192 && bytes[1] == 168));
+    final eventHttp =
+        localEvent &&
+        localHttp &&
+        (uri.host == 'localhost' || address?.isLoopback == true || private);
     if (!{'http', 'https'}.contains(uri.scheme) ||
         uri.host.isEmpty ||
         uri.userInfo.isNotEmpty ||
         uri.hasQuery ||
         uri.hasFragment ||
         !{'', '/'}.contains(uri.path) ||
-        (kReleaseMode && uri.scheme != 'https')) {
+        (kReleaseMode && uri.scheme != 'https' && !eventHttp)) {
       throw const MobileApiFailure('INVALID_ORIGIN');
     }
     return Uri.parse(uri.origin);

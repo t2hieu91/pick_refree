@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import hmac
 import json
 import os
+import ipaddress
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
@@ -54,10 +55,20 @@ class AuthTransport:
         dev = os.environ.get("AUTH_ALLOW_HTTP_DEV") == "true"
         if dev and os.environ.get("APP_ENV") not in {"dev", "test"}:
             raise ValueError("HTTP auth is confined to explicit dev/test mode")
+        event_http=os.environ.get('AUTH_ALLOW_HTTP_LOCAL_EVENT')=='true'
+        if event_http and (os.environ.get('APP_ENV')!='local_event' or dev):
+            raise ValueError('Local-event HTTP requires its separate explicit environment/profile')
         origins = json.loads(os.environ["ALLOWED_ORIGINS"])
         if not isinstance(origins, list) or not all(isinstance(v, str) for v in origins):
             raise ValueError("ALLOWED_ORIGINS must be a JSON array")
-        return cls(tuple(origins), secure_cookie=not dev)
+        if event_http:
+            for origin in origins:
+                host=urlsplit(origin).hostname
+                if host=='localhost':continue
+                address=ipaddress.ip_address(host or '')
+                private=address.version==4 and any(address in ipaddress.ip_network(n) for n in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))
+                if not (address.is_loopback or private):raise ValueError('Local-event HTTP origins must be loopback or private IP literals')
+        return cls(tuple(origins), secure_cookie=not (dev or event_http))
 
 
 def install(app, service: AuthService | None = None, transport: AuthTransport | None = None) -> None:

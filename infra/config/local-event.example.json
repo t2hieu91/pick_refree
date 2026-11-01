@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "python_executable": "backend/.venv/Scripts/python.exe",
+  "node_executable": ".tools/node-24.19.0/node-v24.19.0-win-x64/node.exe",
+  "flutter_root": "D:/flutter",
+  "java_home": "C:/Program Files/Android/Android Studio/jbr",
+  "android_sdk": "C:/Android/sdk",
+  "pub_cache": ".tools/t08/pub-cache",
+  "artifact_root": ".tools/local-event/releases",
+  "runtime_root": ".tools/local-event/runtime",
+  "bind_address": "127.0.0.1",
+  "port": 56200,
+  "expected_database": "pick_refree_event_REPLACE_ME",
+  "transport": "https",
+  "tls_certificate_file": "",
+  "tls_private_key_file": ""
+}

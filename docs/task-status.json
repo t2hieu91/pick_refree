@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 363,
-  "updated_at_utc": "2026-11-01T05:50:44.636517+00:00",
+  "state_revision": 367,
+  "updated_at_utc": "2026-11-01T06:59:17.487250+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,11 +16,11 @@
     }
   },
   "run_control": {
-    "autorun_authorized": true,
+    "autorun_authorized": false,
     "authorized_scope": [
-      "M7 only per approved plan9.0:T26/T27/T31/T32/T45..49/T54 and completeT36;dependency order;no UnitTests or other milestone;business OPEN decisions require explicit user approval."
+      "M8 only:T55..63 per plan9.0/dependency order;noUnitTests;stop on unmetdependencies/missingpolicy/resources;noothermilestone."
     ],
-    "authorization_ref": "Direct human request2026-10-30:implement M7 sequentially following AGENTS/approved plan;no UnitTests;stop on missing decisions/dependencies.",
+    "authorization_ref": "Direct human assignment2026-11-01:implement M8 sequentially,checkswithoutUnitTests,updateexistingstatus/handoff,stoponunmetdependencies/decisions.",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-05",
@@ -35,16 +35,16 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-36",
-    "next_candidate_task_id": null,
-    "run_id": "M7-20261030",
+    "active_task_id": "T-55",
+    "next_candidate_task_id": "T-56",
+    "run_id": "M8-20261101",
     "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [],
-    "stop_reason": "M7 functional implementation completed within approved scope;full T36/manual and protected-DAG/race acceptance explicitly deferred byhuman. No other milestone authorized.",
-    "run_state": "WAITING_HUMAN",
-    "resume_condition": "Only resume deferred M7 acceptance or in-scope fixes when requested;do not invent evidence/markVERIFIED or advanceM8.",
-    "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
+    "stop_reason": "Human requested save status and commit near context/token limit;no further build/download/task advancement this turn.",
+    "run_state": "PAUSED",
+    "resume_condition": "Human resumes M8/T55. Transitive dependency download is already approved;do not askagain. Resolve pinned DataStore lint dependency cache from officialGoogleMaven/MavenCentral,then offlinebuild with newartifactID;complete APK/runtime checks withouttouchingM7. T56 stilldependsT47PARTIAL;stoponunmetdependency.",
+    "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration;M8T55approvedlocalLANHTTP/privatekey+parallelAPK;GoogleMaven DataStorejvm/preferencesjvm1.1.7 downloadedverified;latestexplicitapproval covers pinnedlint transitivecache includingcore-jvm/preferences-core-jvm1.1.7,GoogleMaven/MavenCentral,noSDK/JDK/versionchanges."
   },
   "task_field_defaults": {
     "implementation_state": "NOT_STARTED",
@@ -3514,7 +3514,7 @@
       }
     },
     "T-55": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "c384dd6cf5d6dc281ba800f8fe5204bffd6e619ec99e3de9af0fb6fca1d86368",
       "depends_on": [
@@ -3524,6 +3524,58 @@
         "T-11",
         "T-33",
         "T-50"
+      ],
+      "implementation_state": "IN_PROGRESS",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T06:20:12.860994+00:00",
+      "updated_at_utc": "2026-11-01T06:59:17.487250+00:00",
+      "blockers": [
+        "Release lint offline cache still lacks datastore-core-jvm:1.1.7 and datastore-preferences-core-jvm:1.1.7 (possibly their pinnedtransitives);download nowapproved butnotexecuted before userpause. APKnotbuilt/installed;T55notVERIFIED."
+      ],
+      "last_completed_step": "ApprovedLANHTTP/privatekey/parallelpackage implemented. KeycreatedoutsideGit/ACLrestricted. Analyzer0errors28warnings;BackendWebimmutableartifactbuild/start/readiness/statichash/auth401/occupiedportguard/ownedstop+idempotentstop+restartPASS. ReleaseGradleUDSloopback fixed shortTEMP/TMP;offlinebuild progressednative3ABIs/lint. Two authorizedDataStorejvm wrapperscached+SHAverified;offlinebuildthenreportedmissingcoreJVMtransitives. Latestuserapproval recorded;pausedbeforedownload.",
+      "next_safe_action": "On explicitresume,useexistingapprovedpinnedtransitivecacheauthority. Inspectcurrent logs/processes/cache,resolvewholepinnedlintgraphwithnoSDK/JDK/lockupdates,thennewBuildId offlineAPK/signature/package/releaseguards/runtimechecks;do not overwrite partialartifacts or regeneratekey.",
+      "approved_scope": [
+        "infra runtime/build/start/stop scripts and examplepublicconfig;Backend stable entrypoint/staticWeb/readiness;Android local_event build/signing configuration and narrowly scoped LAN transport onlyifapproved;existingcontract/progress/handoff/ledger asneeded. Noextra docs/reports/SDKdownloads."
+      ],
+      "verification_notes": [
+        "PASS directdependencies04/05/10/11/33/50 VERIFIED. Existing releaseengine directories android-arm/arm64/x64 and Gradlecache available;no downloads/upgrades. Publicconfig containsonly paths/transport/namespace,neverDATABASE_URL/password. Start requires separatePICKLE_EVENT_DATABASE_URL;no inheriteddev/test fallback.",
+        "PASS PowerShell ASTparse ofnewsource scripts,PythonAST,TScompile/Vitebuild626.89kB(nonfatalchunkwarning). build-local -SkipAndroid produced immutableBackend/Web artifact in pathcontaining spaces+Vietnamesecharacters;verify_build checkedfiles/Pythonpackages/schema0025,Androidincludedfalse. Schema determinedfrommigrations withoutDBcontact. No runtime/backendPGstart,migration,seed,Adminaccount,keygeneration,APKinstall orFirewallchange.",
+        "Start/stop/readiness implementation not yet functionallyverified. CLI defaultsHTTPS/explicitTLS,loopbackoropt-inRFC1918bind,oneworker,noreload,noaccesslog,read-onlyreadiness DB/schema/hashchecks. Stop verifies PID/creationtime/executable/instance;noPG/processname-widekill. Android buildbranchawaits approvedlocalEventbuildtype/signing andmustnot beadvertisedready. T55 notVERIFIED. NoUnitTests/newreports/UIautomation.",
+        "PASS approvedHTTPbackendguard limitslocal_event origins toloopback/RFC1918;defaultHTTPSunchanged. DartreleaseallowsHTTPonlyLOCAL_EVENT+LOCAL_EVENT_ALLOW_HTTP/privatehost;nondebuglocalEventAndroidbuildtype parallelpackage vn.pickreferee.mobile.localevent andprivate signingconfig prepared. Persistent3072bitRSA/PKCS12 key+randompasswordgeneratedonlyinignoredACLrestricteddirectory;no secret inrepo/docs/logs. AndroidAPKnotcompleted.",
+        "FirstreleasebuildfailedJBR25UnixDomainSocketsconnectinvalidargument. Diagnoseddaemon2372;shortworkspaceTEMP/TMP(reusedM7buildsetting) allowednextbuildpastfailure/nativeall3ABIs. Nextfailuremissingdatastore-jvm/preferences-jvm1.1.7 offline;userapprovedtwoonly. Targetedtransitive=false resolver downloaded2jars,total2572bytes andPOM/modulemetadata,matchingofficialmoduleSHA256. Subsequentofflinebuildfailedcore-jvm/preferences-core-jvm1.1.7. Userthenapprovedfullpinnedtransitiveclosure;notyetdownloaded. Do not disablelint/useonlinefallback silently.",
+        "Createdseparatesyntheticpick_refree_event_t55_20261101 onPG56130,ownerexistingtestadmin;explicitAlembicmigration0025,restrictedruntime rolepickle_referee_event_t55 DML/noDDLowner/nosuperuser. ExistinglocaltrustPGtestcluster,notclaimedrealdeploymentcredentialhardening;noAdminaccount/seedcreated. M7DBuntouched. Startscriptnevercreates/migrates/seedsDB.",
+        "BackendWeb-onlyHTTPartifactt55-runtime-http-20261101 inUnicode/spacepathbuilt+verified. Runtime9096/56200 currentinstanceb182f1d9;readinesschecksbuild/db/schema200/no-store,servedJSsha matchesmanifest,unauthAPI401PASS. Occupiedportstartrefusedwithoutstoppinganyprocess. Ownedinstancec9903fae stopped/stopagain/restartb182f1d9PASS;M7backend56140stillhealthy. NoUnitTests/UIautomation/SDKdownloads/firewallchanges. RealAndroid/LAN/noInternet/fullAPKacceptance notexecuted."
+      ],
+      "build_artifact": {
+        "path": ".tools/local-event/kiểm tra có dấu/releases/t55-web-backend-20261101",
+        "format": "PICKLE_LOCAL_EVENT_V1",
+        "schema_revision": "0025_result_corrections",
+        "android_included": false,
+        "runtime_started": true,
+        "configuration": ".tools/t55/build-settings.json",
+        "note": "Paths only,nosecretvalues. RuntimeBackendWebonly/Androidfalse;do notinstall any incompleteAPK. OldM7services/data preserved. T55changes beingcommitted onhumanrequest;verifyPIDbeforefutureuse.",
+        "current_runtime_artifact": ".tools/local-event/kiểm tra có dấu/releases/t55-runtime-http-20261101",
+        "current_runtime_state": ".tools/local-event/runtime/b182f1d9-fe24-4789-89ac-6b0940b2525b.json",
+        "backend_pid": 9096,
+        "port": 56200,
+        "instance_id": "b182f1d9-fe24-4789-89ac-6b0940b2525b",
+        "database": "pick_refree_event_t55_20261101",
+        "database_role": "pickle_referee_event_t55",
+        "signing_config": ".tools/local-event/signing/signing.private.json",
+        "signing_key": ".tools/local-event/signing/local-event.p12",
+        "approved_cache_resolver": ".tools/t55/cache-resolve",
+        "cache_hashes": ".tools/t55/authorized-datastore-cache-hashes.json",
+        "latest_build_log": ".tools/t55/event-build-offline.log",
+        "failed_artifacts": [
+          ".tools/local-event/kiểm tra có dấu/releases/t55-event-http-20261101",
+          ".tools/local-event/kiểm tra có dấu/releases/t55-event-http-short-temp-20261101",
+          ".tools/local-event/kiểm tra có dấu/releases/t55-event-offline-20261101"
+        ]
+      },
+      "decision_refs": [
+        "M8-T55-LOCAL-EVENT-PROFILE-SIGNING-20261101",
+        "M8-T55-DATASTORE-CACHE-20261101",
+        "M8-T55-DATASTORE-TRANSITIVE-CACHE-20261101"
       ]
     },
     "T-56": {
@@ -5491,10 +5543,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 363,
-    "event_type": "M7_IMPLEMENTATION_COMPLETE_T54_CHECKED_T36_ACCEPTANCE_DEFERRED",
-    "occurred_at_utc": "2026-11-01T05:50:44.636517+00:00",
-    "task_id": "T-54"
+    "state_revision": 367,
+    "event_type": "M8_T55_PAUSED_SAVE_COMMIT_TRANSITIVE_DOWNLOAD_APPROVED_NOT_STARTED",
+    "occurred_at_utc": "2026-11-01T06:59:17.487250+00:00",
+    "task_id": "T-55"
   },
   "execution_policy": {
     "version": "1.3",
