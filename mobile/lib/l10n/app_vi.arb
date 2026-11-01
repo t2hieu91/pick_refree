@@ -589,5 +589,121 @@
   "forcedRecipientConsent": "Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?",
   "@forcedRecipientConsent": {
     "description": "Forced handover review and explicit recipient consent"
+  },
+  "controlUndo": "Hoàn tác pha",
+  "@controlUndo": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlReplay": "Đánh lại pha",
+  "@controlReplay": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlUndoHelp": "Hoàn tác pha thắng gần nhất còn hiệu lực và khôi phục đầy đủ điểm, giao/đỡ, vị trí. Không vượt time-out, tạm dừng, đổi bên, bàn giao, sửa trạng thái hoặc kết thúc trận. Lịch sử vẫn được giữ.",
+  "@controlUndoHelp": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlReplayHelp": "Ghi nhận đánh lại pha; không đổi điểm, người giao/đỡ hoặc vị trí.",
+  "@controlReplayHelp": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlOptionalReason": "Lý do (không bắt buộc)",
+  "@controlOptionalReason": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "handoverAndCorrectionTitle": "Bàn giao / sửa trạng thái",
+  "@handoverAndCorrectionTitle": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTitle": "Sửa trạng thái trận",
+  "@correctionTitle": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionApproved": "Admin đã duyệt; chờ nhận trạng thái mới",
+  "@correctionApproved": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionHelp": "Dừng chấm và đồng bộ hết trước khi xác nhận. Admin sẽ xem trước và duyệt trạng thái đầy đủ. Bạn nhận quyền mới trên chính thiết bị này trước khi chấm tiếp.",
+  "@correctionHelp": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionRecipientConsent": "Tôi đã đối chiếu toàn bộ trạng thái trước/sau với thực tế sân, VĐV và thời gian. Xác nhận áp dụng trạng thái Admin đã duyệt trên thiết bị này?",
+  "@correctionRecipientConsent": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionBefore": "Trước sửa",
+  "@correctionBefore": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionAfter": "Sau sửa",
+  "@correctionAfter": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionAccept": "Nhận trạng thái mới / thử lại",
+  "@correctionAccept": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionNotStarted": "Chưa bắt đầu",
+  "@correctionNotStarted": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionPlaying": "Đang thi đấu",
+  "@correctionPlaying": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionFinished": "Đã kết thúc",
+  "@correctionFinished": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTimeOut": "Đang time-out",
+  "@correctionTimeOut": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionPendingEnds": "Chờ xác nhận đổi bên",
+  "@correctionPendingEnds": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionNoInterruption": "Không gián đoạn",
+  "@correctionNoInterruption": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTimerStart": "Mốc bắt đầu gián đoạn",
+  "@correctionTimerStart": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "resultTitle": "Kết quả trận / gửi kết quả",
+  "resultGames": "Tổng số ván",
+  "resultGameWins": "Số ván thắng A – B",
+  "resultWinner": "Đội thắng",
+  "resultSubmitConfirm": "Xác nhận toàn bộ tỷ số và đội thắng? Lệnh gửi sẽ được lưu cuối hàng đợi và khóa luồng chấm. Backend nhận đủ dữ liệu mới trả ACK; ACK chưa phải kết quả chính thức.",
+  "resultSend": "Xác nhận gửi kết quả",
+  "resultLocal": "Đã kết thúc cục bộ; chưa gửi kết quả",
+  "resultPending": "Đã lưu lệnh gửi; chờ ACK từ Backend",
+  "resultAcknowledged": "Backend đã nhận; chờ xác nhận chính thức",
+  "@resultTitle": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultGames": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultGameWins": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultWinner": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultSubmitConfirm": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultSend": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultLocal": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultPending": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultAcknowledged": {
+    "description": "Final result submission status or confirmation label"
   }
 }

@@ -6,10 +6,38 @@ part of 'handover_view.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
+const HandoverViewHandoverKindEnum _$handoverViewHandoverKindEnum_NORMAL =
+    const HandoverViewHandoverKindEnum._('NORMAL');
+const HandoverViewHandoverKindEnum _$handoverViewHandoverKindEnum_CORRECTION =
+    const HandoverViewHandoverKindEnum._('CORRECTION');
+
+HandoverViewHandoverKindEnum _$handoverViewHandoverKindEnumValueOf(
+  String name,
+) {
+  switch (name) {
+    case 'NORMAL':
+      return _$handoverViewHandoverKindEnum_NORMAL;
+    case 'CORRECTION':
+      return _$handoverViewHandoverKindEnum_CORRECTION;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<HandoverViewHandoverKindEnum>
+_$handoverViewHandoverKindEnumValues = BuiltSet<HandoverViewHandoverKindEnum>(
+  const <HandoverViewHandoverKindEnum>[
+    _$handoverViewHandoverKindEnum_NORMAL,
+    _$handoverViewHandoverKindEnum_CORRECTION,
+  ],
+);
+
 const HandoverViewStatusEnum _$handoverViewStatusEnum_REQUESTED =
     const HandoverViewStatusEnum._('REQUESTED');
 const HandoverViewStatusEnum _$handoverViewStatusEnum_PREPARED =
     const HandoverViewStatusEnum._('PREPARED');
+const HandoverViewStatusEnum _$handoverViewStatusEnum_APPROVED =
+    const HandoverViewStatusEnum._('APPROVED');
 const HandoverViewStatusEnum _$handoverViewStatusEnum_CANCELLED =
     const HandoverViewStatusEnum._('CANCELLED');
 const HandoverViewStatusEnum _$handoverViewStatusEnum_COMPLETED =
@@ -21,6 +49,8 @@ HandoverViewStatusEnum _$handoverViewStatusEnumValueOf(String name) {
       return _$handoverViewStatusEnum_REQUESTED;
     case 'PREPARED':
       return _$handoverViewStatusEnum_PREPARED;
+    case 'APPROVED':
+      return _$handoverViewStatusEnum_APPROVED;
     case 'CANCELLED':
       return _$handoverViewStatusEnum_CANCELLED;
     case 'COMPLETED':
@@ -34,24 +64,63 @@ final BuiltSet<HandoverViewStatusEnum> _$handoverViewStatusEnumValues =
     BuiltSet<HandoverViewStatusEnum>(const <HandoverViewStatusEnum>[
       _$handoverViewStatusEnum_REQUESTED,
       _$handoverViewStatusEnum_PREPARED,
+      _$handoverViewStatusEnum_APPROVED,
       _$handoverViewStatusEnum_CANCELLED,
       _$handoverViewStatusEnum_COMPLETED,
     ]);
 
+Serializer<HandoverViewHandoverKindEnum>
+_$handoverViewHandoverKindEnumSerializer =
+    _$HandoverViewHandoverKindEnumSerializer();
 Serializer<HandoverViewStatusEnum> _$handoverViewStatusEnumSerializer =
     _$HandoverViewStatusEnumSerializer();
+
+class _$HandoverViewHandoverKindEnumSerializer
+    implements PrimitiveSerializer<HandoverViewHandoverKindEnum> {
+  static const Map<String, Object> _toWire = const <String, Object>{
+    'NORMAL': 'NORMAL',
+    'CORRECTION': 'CORRECTION',
+  };
+  static const Map<Object, String> _fromWire = const <Object, String>{
+    'NORMAL': 'NORMAL',
+    'CORRECTION': 'CORRECTION',
+  };
+
+  @override
+  final Iterable<Type> types = const <Type>[HandoverViewHandoverKindEnum];
+  @override
+  final String wireName = 'HandoverViewHandoverKindEnum';
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    HandoverViewHandoverKindEnum object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => _toWire[object.name] ?? object.name;
+
+  @override
+  HandoverViewHandoverKindEnum deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => HandoverViewHandoverKindEnum.valueOf(
+    _fromWire[serialized] ?? (serialized is String ? serialized : ''),
+  );
+}
 
 class _$HandoverViewStatusEnumSerializer
     implements PrimitiveSerializer<HandoverViewStatusEnum> {
   static const Map<String, Object> _toWire = const <String, Object>{
     'REQUESTED': 'REQUESTED',
     'PREPARED': 'PREPARED',
+    'APPROVED': 'APPROVED',
     'CANCELLED': 'CANCELLED',
     'COMPLETED': 'COMPLETED',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'REQUESTED': 'REQUESTED',
     'PREPARED': 'PREPARED',
+    'APPROVED': 'APPROVED',
     'CANCELLED': 'CANCELLED',
     'COMPLETED': 'COMPLETED',
   };
@@ -85,6 +154,8 @@ class _$HandoverView extends HandoverView {
   final String divisionId;
   @override
   final String divisionName;
+  @override
+  final HandoverViewHandoverKindEnum? handoverKind;
   @override
   final String id;
   @override
@@ -133,6 +204,7 @@ class _$HandoverView extends HandoverView {
     this.courtName,
     required this.divisionId,
     required this.divisionName,
+    this.handoverKind,
     required this.id,
     required this.matchId,
     required this.ownerActorId,
@@ -168,6 +240,7 @@ class _$HandoverView extends HandoverView {
         courtName == other.courtName &&
         divisionId == other.divisionId &&
         divisionName == other.divisionName &&
+        handoverKind == other.handoverKind &&
         id == other.id &&
         matchId == other.matchId &&
         ownerActorId == other.ownerActorId &&
@@ -196,6 +269,7 @@ class _$HandoverView extends HandoverView {
     _$hash = $jc(_$hash, courtName.hashCode);
     _$hash = $jc(_$hash, divisionId.hashCode);
     _$hash = $jc(_$hash, divisionName.hashCode);
+    _$hash = $jc(_$hash, handoverKind.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, matchId.hashCode);
     _$hash = $jc(_$hash, ownerActorId.hashCode);
@@ -226,6 +300,7 @@ class _$HandoverView extends HandoverView {
           ..add('courtName', courtName)
           ..add('divisionId', divisionId)
           ..add('divisionName', divisionName)
+          ..add('handoverKind', handoverKind)
           ..add('id', id)
           ..add('matchId', matchId)
           ..add('ownerActorId', ownerActorId)
@@ -265,6 +340,11 @@ class HandoverViewBuilder
   String? _divisionName;
   String? get divisionName => _$this._divisionName;
   set divisionName(String? divisionName) => _$this._divisionName = divisionName;
+
+  HandoverViewHandoverKindEnum? _handoverKind;
+  HandoverViewHandoverKindEnum? get handoverKind => _$this._handoverKind;
+  set handoverKind(HandoverViewHandoverKindEnum? handoverKind) =>
+      _$this._handoverKind = handoverKind;
 
   String? _id;
   String? get id => _$this._id;
@@ -365,6 +445,7 @@ class HandoverViewBuilder
       _courtName = $v.courtName;
       _divisionId = $v.divisionId;
       _divisionName = $v.divisionName;
+      _handoverKind = $v.handoverKind;
       _id = $v.id;
       _matchId = $v.matchId;
       _ownerActorId = $v.ownerActorId;
@@ -420,6 +501,7 @@ class HandoverViewBuilder
               r'HandoverView',
               'divisionName',
             ),
+            handoverKind: handoverKind,
             id: BuiltValueNullFieldError.checkNotNull(
               id,
               r'HandoverView',

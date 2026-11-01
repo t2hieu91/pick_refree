@@ -45,8 +45,13 @@ models/ConfigApplyCommand.ts
 models/ConfigPreviewCommand.ts
 models/ConfigPreviewView.ts
 models/ConfigVersionView.ts
+models/CorrectionAccept.ts
+models/CorrectionApproval.ts
 models/CorrectionCandidate.ts
 models/CorrectionPayload.ts
+models/CorrectionPreview.ts
+models/CorrectionProposal.ts
+models/CorrectionView.ts
 models/CourtCreate.ts
 models/CourtMetadataView.ts
 models/CourtMoveConfirm.ts
@@ -132,6 +137,13 @@ models/RegistrationCommand.ts
 models/RegistrationWarning.ts
 models/ReleaseExecutionCommand.ts
 models/ReplayCandidate.ts
+models/ResultConfirmation.ts
+models/ResultImpactApply.ts
+models/ResultImpactCommand.ts
+models/ResultImpactContext.ts
+models/ResultImpactPreview.ts
+models/ResultRecord.ts
+models/ResultReview.ts
 models/RevisionDetails.ts
 models/RuleProfileView.ts
 models/ScheduleApplyCommand.ts

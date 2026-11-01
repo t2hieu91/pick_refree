@@ -10,6 +10,8 @@ import type {ScopeObservation} from './observation';
 import {CourtMoves} from './CourtMoves';
 import {NormalHandovers} from './NormalHandovers';
 import {ForcedHandovers} from './ForcedHandovers';
+import {Corrections} from './Corrections';
+import {ResultConfirmation} from './ResultConfirmation';
 
 export function LiveDashboard({session,api}:{session:SessionView;api:ManagementClient}) {
   const {t}=useTranslation();
@@ -29,6 +31,9 @@ function ObservedTournament({tournament,identity,api}:{tournament:string;identit
   const {observation,guard,state,error,retry}=useObservation(tournament,identity);
   return <><div className="management" role="status">{t(`dashboard.connection.${state}`)}<Problem error={error}/>
     {['CONFLICT','FORBIDDEN'].includes(state)&&<button onClick={retry}>{t('dashboard.reconcile')}</button>}</div>
+    {observation&&<section className="management panel"><h2>{t('resultCorrection.pending')}</h2>
+      {observation.matches.filter(m=>m.official_status==='PENDING').map(m=><p key={m.id}>{m.division_name} · {m.court_name??'—'} · {m.team_a.join(', ')} — {m.team_b.join(', ')} <button onClick={()=>setMatch(m.id)}>{t('resultCorrection.open')}</button></p>)}
+    </section>}
     {observation&&<DashboardView observation={observation} details={m=>setMatch(m?.id??null)}/>}
     {observation&&match&&<AcceptedHistory match={match} guard={guard}/>}
     {observation&&match&&observation.matches.some(m=>m.id===match)&&<CourtMoves key={match} api={api} identity={identity} tournament={tournament}
@@ -37,7 +42,11 @@ function ObservedTournament({tournament,identity,api}:{tournament:string;identit
       identity={identity} tournament={tournament} timezone={observation.timezone}
       match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
     {observation&&match&&observation.matches.some(m=>m.id===match)&&<ForcedHandovers key={`forced:${match}`} api={api}
-      identity={identity} tournament={tournament} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
+      identity={identity} tournament={tournament} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
+    {observation&&match&&observation.matches.some(m=>m.id===match)&&<Corrections key={`correction:${match}`} api={api}
+      identity={identity} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}
+    {observation&&match&&observation.matches.some(m=>m.id===match)&&<ResultConfirmation key={`result:${match}`} api={api}
+      identity={identity} match={observation.matches.find(m=>m.id===match)!} cursor={observation.snapshot_cursor}/>}</>;
 }
 
 type History={match_id:string;stream_id:string;recovery_generation:string;snapshot_cursor:number;match_revision:number;head_event_seq:number;
@@ -46,7 +55,8 @@ const eventLabels={GAME_SETUP_RECORDED:'dashboard.events.GAME_SETUP_RECORDED',GA
   RALLY_WON:'dashboard.events.RALLY_WON',PAUSE_STARTED:'dashboard.events.PAUSE_STARTED',PAUSE_ENDED:'dashboard.events.PAUSE_ENDED',
   TIMEOUT_STARTED:'dashboard.events.TIMEOUT_STARTED',TIMEOUT_ENDED:'dashboard.events.TIMEOUT_ENDED',
   END_CHANGE_CONFIRMED:'dashboard.events.END_CHANGE_CONFIRMED',COURT_RELOCATED:'courtMoves.confirmedEvent',
-  NORMAL_HANDOVER_COMPLETED:'handovers.completedEvent'} as const;
+  NORMAL_HANDOVER_COMPLETED:'handovers.completedEvent',RESULT_CONFIRMED:'resultConfirmation.states.CONFIRMED',
+  RESULT_CORRECTION_APPLIED:'resultCorrection.title'} as const;
 function AcceptedHistory({match,guard}:{match:string;guard:ScopeObservation}) {
   const {t}=useTranslation();const [history,setHistory]=useState<History|null>(null),[error,setError]=useState<unknown>(null);
   const observation=guard.current;

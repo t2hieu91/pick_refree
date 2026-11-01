@@ -9,6 +9,8 @@ import {CommandForm, Problem} from '../management/Forms';
 import {CourtMoves} from '../dashboard/CourtMoves';
 import {NormalHandovers} from '../dashboard/NormalHandovers';
 import {ForcedHandovers} from '../dashboard/ForcedHandovers';
+import {Corrections} from '../dashboard/Corrections';
+import {ResultConfirmation} from '../dashboard/ResultConfirmation';
 import type {DashboardMatch as LiveMatch} from '../dashboard/model';
 import {formatDateTime} from '../../i18n/format';
 
@@ -117,6 +119,8 @@ function Workspace(scope: Scope) {
         timezone={timezone} match={actual} cursor={observation.data!.snapshotCursor} />}
       {actual && <ForcedHandovers key={`forced:${actual.id}`} api={api} identity={session.actorId} tournament={tournamentId}
         match={actual} cursor={observation.data!.snapshotCursor} />}
+      {actual&&<Corrections key={`correction:${actual.id}`} api={api} identity={session.actorId} match={actual} cursor={observation.data!.snapshotCursor} />}
+      {actual&&<ResultConfirmation key={`result:${actual.id}`} api={api} identity={session.actorId} match={actual} cursor={observation.data!.snapshotCursor}/>}
     </section>}
     {fullAdmin && referees.data && <Referees scope={scope} rows={referees.data} updated={() => refresh(v => v+1)} key={`referees:${revision}`} />}
   </>;

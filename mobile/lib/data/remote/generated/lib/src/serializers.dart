@@ -50,8 +50,13 @@ import 'package:pickle_referee_api/src/model/config_apply_command.dart';
 import 'package:pickle_referee_api/src/model/config_preview_command.dart';
 import 'package:pickle_referee_api/src/model/config_preview_view.dart';
 import 'package:pickle_referee_api/src/model/config_version_view.dart';
+import 'package:pickle_referee_api/src/model/correction_accept.dart';
+import 'package:pickle_referee_api/src/model/correction_approval.dart';
 import 'package:pickle_referee_api/src/model/correction_candidate.dart';
 import 'package:pickle_referee_api/src/model/correction_payload.dart';
+import 'package:pickle_referee_api/src/model/correction_preview.dart';
+import 'package:pickle_referee_api/src/model/correction_proposal.dart';
+import 'package:pickle_referee_api/src/model/correction_view.dart';
 import 'package:pickle_referee_api/src/model/court_create.dart';
 import 'package:pickle_referee_api/src/model/court_metadata_view.dart';
 import 'package:pickle_referee_api/src/model/court_move_confirm.dart';
@@ -138,6 +143,13 @@ import 'package:pickle_referee_api/src/model/registration_command.dart';
 import 'package:pickle_referee_api/src/model/registration_warning.dart';
 import 'package:pickle_referee_api/src/model/release_execution_command.dart';
 import 'package:pickle_referee_api/src/model/replay_candidate.dart';
+import 'package:pickle_referee_api/src/model/result_confirmation.dart';
+import 'package:pickle_referee_api/src/model/result_impact_apply.dart';
+import 'package:pickle_referee_api/src/model/result_impact_command.dart';
+import 'package:pickle_referee_api/src/model/result_impact_context.dart';
+import 'package:pickle_referee_api/src/model/result_impact_preview.dart';
+import 'package:pickle_referee_api/src/model/result_record.dart';
+import 'package:pickle_referee_api/src/model/result_review.dart';
 import 'package:pickle_referee_api/src/model/revision_details.dart';
 import 'package:pickle_referee_api/src/model/rule_profile_view.dart';
 import 'package:pickle_referee_api/src/model/schedule_apply_command.dart';
@@ -218,8 +230,13 @@ part 'serializers.g.dart';
   ConfigPreviewCommand,
   ConfigPreviewView,
   ConfigVersionView,
+  CorrectionAccept,
+  CorrectionApproval,
   CorrectionCandidate,
   CorrectionPayload,
+  CorrectionPreview,
+  CorrectionProposal,
+  CorrectionView,
   CourtCreate,
   CourtMetadataView,
   CourtMoveConfirm,
@@ -306,6 +323,13 @@ part 'serializers.g.dart';
   RegistrationWarning,
   ReleaseExecutionCommand,
   ReplayCandidate,
+  ResultConfirmation,
+  ResultImpactApply,
+  ResultImpactCommand,
+  ResultImpactContext,
+  ResultImpactPreview,
+  ResultRecord,
+  ResultReview,
   RevisionDetails,
   RuleProfileView,
   ScheduleApplyCommand,
@@ -389,6 +413,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<RuleProfileView>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CorrectionView)]),
+        () => ListBuilder<CorrectionView>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentHistoryView)]),
         () => ListBuilder<AssignmentHistoryView>(),
       )
@@ -443,6 +471,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(GroupPairView)]),
         () => ListBuilder<GroupPairView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ResultRecord)]),
+        () => ListBuilder<ResultRecord>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BracketSourceDependency)]),

@@ -55,8 +55,13 @@ lib/src/model/config_apply_command.dart
 lib/src/model/config_preview_command.dart
 lib/src/model/config_preview_view.dart
 lib/src/model/config_version_view.dart
+lib/src/model/correction_accept.dart
+lib/src/model/correction_approval.dart
 lib/src/model/correction_candidate.dart
 lib/src/model/correction_payload.dart
+lib/src/model/correction_preview.dart
+lib/src/model/correction_proposal.dart
+lib/src/model/correction_view.dart
 lib/src/model/court_create.dart
 lib/src/model/court_metadata_view.dart
 lib/src/model/court_move_confirm.dart
@@ -144,6 +149,13 @@ lib/src/model/registration_command.dart
 lib/src/model/registration_warning.dart
 lib/src/model/release_execution_command.dart
 lib/src/model/replay_candidate.dart
+lib/src/model/result_confirmation.dart
+lib/src/model/result_impact_apply.dart
+lib/src/model/result_impact_command.dart
+lib/src/model/result_impact_context.dart
+lib/src/model/result_impact_preview.dart
+lib/src/model/result_record.dart
+lib/src/model/result_review.dart
 lib/src/model/revision_details.dart
 lib/src/model/rule_profile_view.dart
 lib/src/model/schedule_apply_command.dart

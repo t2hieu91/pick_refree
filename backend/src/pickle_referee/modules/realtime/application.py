@@ -34,6 +34,10 @@ class RealtimeService:
         with self.sessions.begin() as db:
             self._begin(db)
             pos=self._position(db,principal,scope)
+            dependency_review=set(db.execute(text('''SELECT DISTINCT s.match_id FROM bracket_slots s
+                JOIN competition_brackets b ON b.id=s.bracket_id
+                JOIN bracket_resolution_heads h ON h.bracket_id=b.id JOIN bracket_resolution_versions v ON v.id=h.resolution_id
+                WHERE b.tournament_id=:t AND v.document->'slots'->CAST(s.id AS text)->>'state' IN ('NEEDS_REVIEW','BLOCKED')'''),{'t':scope}).scalars())
             rows=db.execute(text('''SELECT m.*,d.name AS division_name,c.id AS court_id,c.name AS court_name,
                 r.id AS referee_id,r.display_name AS referee_name,ss.snapshot,
                 pc.id AS planned_court_id,pc.name AS planned_court_name,ac.id AS actual_court_id,ac.name AS actual_court_name,
@@ -88,7 +92,7 @@ class RealtimeService:
                     planned_start=row['planned_start'],planned_end=row['planned_end'],schedule_revision=row['schedule_revision'] or 0,
                     source_status='UNKNOWN' if seen is None else 'STALE' if (pos['observed_at']-seen).total_seconds()>15 else 'RECENT',
                     official_status='CONFIRMED' if row['confirmed'] else 'PENDING' if status in ('SUBMITTED','AWAITING_APPROVAL') else 'NOT_SUBMITTED',
-                    review_warning=status=='CORRECTION_REQUIRED',**teams))
+                    review_warning=status=='CORRECTION_REQUIRED' or row['id'] in dependency_review,**teams))
             return DashboardSnapshot(tournament_id=scope,timezone=pos['timezone'],stream_id=pos['stream_id'],
                 recovery_generation=pos['recovery_generation'],snapshot_cursor=pos['cursor'],observed_at=pos['observed_at'],
                 presence_stale_seconds=15 if presence_enabled() else None,matches=matches)

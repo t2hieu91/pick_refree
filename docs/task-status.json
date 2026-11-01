@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 345,
-  "updated_at_utc": "2026-10-31T03:58:06.907454+00:00",
+  "state_revision": 363,
+  "updated_at_utc": "2026-11-01T05:50:44.636517+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -16,14 +16,13 @@
     }
   },
   "run_control": {
-    "autorun_authorized": false,
+    "autorun_authorized": true,
     "authorized_scope": [
       "M7 only per approved plan9.0:T26/T27/T31/T32/T45..49/T54 and completeT36;dependency order;no UnitTests or other milestone;business OPEN decisions require explicit user approval."
     ],
     "authorization_ref": "Direct human request2026-10-30:implement M7 sequentially following AGENTS/approved plan;no UnitTests;stop on missing decisions/dependencies.",
     "unresolved_project_decision_ids": [
       "OPEN-01",
-      "OPEN-04",
       "OPEN-05",
       "OPEN-06",
       "OPEN-07",
@@ -36,15 +35,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-27",
-    "next_candidate_task_id": "T-31",
+    "active_task_id": "T-36",
+    "next_candidate_task_id": null,
     "run_id": "M7-20261030",
     "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [],
-    "stop_reason": "HUMAN_PAUSE_SAVE_AND_RESUME_LATER",
-    "run_state": "PAUSED",
-    "resume_condition": "User explicitly resumes M7. Resume T27 native/Web verification first;do not mark VERIFIED or advanceT31 yet. Login may need renewal;verify runtime processes before reuse.",
+    "stop_reason": "M7 functional implementation completed within approved scope;full T36/manual and protected-DAG/race acceptance explicitly deferred byhuman. No other milestone authorized.",
+    "run_state": "WAITING_HUMAN",
+    "resume_condition": "Only resume deferred M7 acceptance or in-scope fixes when requested;do not invent evidence/markVERIFIED or advanceM8.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration"
   },
   "task_field_defaults": {
@@ -1789,7 +1788,7 @@
       "required_verification_revision": 1
     },
     "T-27": {
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "0ab842437ca828859091369b1d9c1f1299fc742b8e731948fbb53cc00c15644b",
       "depends_on": [
@@ -1798,12 +1797,12 @@
         "T-26"
       ],
       "implementation_state": "IMPLEMENTED",
-      "verification_state": "PARTIAL",
+      "verification_state": "PASSED",
       "started_at_utc": "2026-10-30T14:34:59.804203+00:00",
-      "updated_at_utc": "2026-10-31T03:56:55.639838+00:00",
+      "updated_at_utc": "2026-10-31T07:16:04.560164+00:00",
       "blockers": [],
-      "last_completed_step": "Code/contracts/clients/builds complete;real API force/quarantine/authoritative review/accept/lostACK/race/lateevidence guards passed. User explicitly paused before Web/Android verification;not VERIFIED.",
-      "next_safe_action": "After explicit resume,verify Backend56140/Web5176/PG56130. Human login Chrome5176 asadmin1 and Android Backend10.0.2.2:56140 asref2,refresh tasks;hold REVIEW before approve/accept. Use existing native forced request872894ff,not reseed. Verify Web reconciliation/recipient physical acceptance/durable Mobile install and oldqueue retention;then T27 completion beforeT31. No UnitTests/downloads.",
+      "last_completed_step": "Prior builds/analyzer/deepAPI PASS;human completed manual Web/Android approval/acceptance/restart/offline quarantine and recipientref1 verification. Actual final8-0-2 due extra manualrallies,Web/Mobile agree. T27 complete.",
+      "next_safe_action": "T27 complete. Preserve actual8-0-2 and all audit/evidence/localqueue data;do not reset to guide5-0-2. T31 dependencies verified but await OPEN15 Undo boundaries before code.",
       "decision_refs": [
         "M7-T27-FORCED-HANDOVER-20261031"
       ],
@@ -1820,28 +1819,49 @@
         "court_id": "db58a696-3685-48b2-8762-caab1b322ea1",
         "source_referee_id": "0d85cc41-efe3-44c7-b21e-c2c4ad9aa94b",
         "target_referee_id": "44a1e876-ffce-451a-9c54-96b0296b36cd",
-        "backend_launcher": 17544,
+        "backend_launcher": 7048,
         "backend_port": 56140,
-        "web_pid": 11260,
+        "web_pid": 8352,
         "web_port": 5176,
-        "api_session": 70494,
-        "note": "Fresh T27 DB only;fixture44663546/Court1/tournamentcc1304fe;admin1/ref1/ref2 simple usernames. API70494 tokensRAMonly ifalive. APKinstalled;human Web/Androidlogin notconfirmed. Preserveoldfixtures/appdata. Human requested commit after pause;T27 remainsPARTIAL andautorunoff.",
-        "backend_pid": 18784,
-        "pending_forced_handover_id": "872894ff-1990-41b3-a83a-67cfaee3d29c",
-        "review_head": {
+        "api_session": null,
+        "note": "M7 T27fixture44663546 now humanverified8-0-2/ref1. Preservehistory/evidence and extra validactions;noreset/reseed. Old review request872894ff historical;latestmanualrequestUUID/head notreadback. RuntimePIDs verifybeforeuse;credentialschatonly.",
+        "backend_pid": 5904,
+        "pending_forced_handover_id": null,
+        "review_head": null,
+        "state_at_pause": "Historical pause state superseded by human manual completion. Actual final8-0-2 ref1,Web/Mobile agreement;do not assume oldepoch7seq13rev14 stillcurrent.",
+        "pg_pid": 16672,
+        "backend_runtime_log": ".tools/tmp/m7-t27-resume-20261031-064640",
+        "web_runtime_log": ".tools/tmp/m7-t27-web-resume-20261031-064640",
+        "last_known_head_before_manual": {
           "writer_epoch": 7,
           "event_seq": 13,
           "match_revision": 14
         },
-        "state_at_pause": "HANDOVER_REVIEW;lastACK3-0-2,oldref1 API device previousowner,6held reservations epoch6. No active newEXECUTE grant until authoritative Admin review and recipient acceptance."
+        "current_manual_result": {
+          "recipient_username": "ref1",
+          "score_call": "8-0-2",
+          "web_mobile_agree": true,
+          "source": "Direct human manual verification;extra rally actions acknowledged",
+          "technical_head_not_read_back": true
+        },
+        "technical_head_after_manual_readback": {
+          "writer_epoch": 10,
+          "event_seq": 23,
+          "match_revision": 24,
+          "score_call": "8-0-2",
+          "lifecycle": "IN_PROGRESS"
+        }
       },
       "verification_notes": [
         "PASS freshPG0020,officialCLIadminbootstrap and realAdminAPI domainfixtures;noauth/grant/acceptedeventSQLfabrication.",
         "PASS Mobileforce403;forceREVIEW/exactretry;duplicateacceptedreceipts original;oldunsent REVIEW_REQUIRED/evidence1. Adminrejectsfalseconfirmation/stalefingerprint/incoherentstate;validapproval2-0-2/exactretry;wrongrecipient/physicalfalse/pending1/snapshotwrong denied.",
         "Initialaccept500 diagnosedimmutablegranttrigger:alreadyrevokedgrant cannot receive evennoopUPDATE. CorrectedUPDATEWHERErevoked_atISNULL;rollback readbackheld6/oldassignment/reviewhead intact. Exactacceptretry afterfixPASS;epoch4seq7rev8/stateidentical;newref2scored3-0-2 seq8rev9;oldnew suffixstillREVIEW_REQUIRED/originalACK unchanged.",
         "TSinitialtypeddynamici18n keys correctedasconst;first edittoolencodingcp932failedbeforeedit,appliedpatchUTF8thenTS/VitePASS. Dartanalyzer initial unsupported --no-fatal-infos invocation correctedto --no-fatal-warnings;0errors28generatedwarnings. No UnitTests/downloads.",
-        "Additional PASS: late evidence beforeaccept returns REVIEW_REQUIRED and invalidates prior approvedfingerprint with409 IMPACT_PREVIEW_STALE;Admin reapproval succeeds. Two concurrent recipientdevices produce exactly1newgrant/1winner and1denial409;winner exact lostACKretry returnssamepackage. SQL after thirdforce:HANDOVER_REVIEW epoch7seq13rev14;old epochs2/4 reservations0held6released each,epoch6 holds6;grants1/2/4/6 allrevoked. Evidence4ACCEPTED/2DUPLICATE/3REVIEW_REQUIRED. Mobile analyzer0errors28generatedwarnings and APKofflinePASS/install-r preserved appdata. Web timer proposal now reuses commandId for stable exact retries;TS/Vite recheckedPASS. Native/Web evidence still pending human login,not claimed passed."
-      ]
+        "Additional PASS: late evidence beforeaccept returns REVIEW_REQUIRED and invalidates prior approvedfingerprint with409 IMPACT_PREVIEW_STALE;Admin reapproval succeeds. Two concurrent recipientdevices produce exactly1newgrant/1winner and1denial409;winner exact lostACKretry returnssamepackage. SQL after thirdforce:HANDOVER_REVIEW epoch7seq13rev14;old epochs2/4 reservations0held6released each,epoch6 holds6;grants1/2/4/6 allrevoked. Evidence4ACCEPTED/2DUPLICATE/3REVIEW_REQUIRED. Mobile analyzer0errors28generatedwarnings and APKofflinePASS/install-r preserved appdata. Web timer proposal now reuses commandId for stable exact retries;TS/Vite recheckedPASS. Native/Web evidence still pending human login,not claimed passed.",
+        "Human explicit confirmation: first approval/receive flow PASS;app reopen PASS;offline oldwriter didnot overwriteWeb PASS;ref1 received8-0-2 andWeb/Mobile match. Human performed multiple additional actions,so expected guide5-0-2 is not a golden expectation;actual8-0-2 accepted without changing data. Functional UI verification credited human,not agentautomation. No new UnitTests or redundant builds for metadata-only completion."
+      ],
+      "verified_revision": 1,
+      "required_verification_revision": 1
     },
     "T-28": {
       "status": "VERIFIED",
@@ -2165,24 +2185,115 @@
       }
     },
     "T-31": {
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "definition_revision": 1,
       "definition_sha256": "4a4f184c40f67f7b93b408e25e23f25a5e3dff17e62485c66d5bb34a02af7fc6",
       "depends_on": [
         "T-19",
         "T-25",
         "T-29"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PASSED",
+      "started_at_utc": "2026-10-31T07:16:04.560164+00:00",
+      "updated_at_utc": "2026-10-31T07:50:10.033863+00:00",
+      "blockers": [],
+      "last_completed_step": "Prior source/build/analyzer/deepAPI PASS;human explicitly confirmed onlineUndoReplay,offline+reopen,sync,andtimeoutboundary allwork. T31 complete.",
+      "next_safe_action": "T31 complete;proceed approvedT32. Preserve all actualmanualstate/history;no repeatedchecks or tests.",
+      "decision_refs": [
+        "M7-T31-UNDO-REPLAY-P0-20261031"
+      ],
+      "approved_scope": [
+        "Python/Dart scoring engines;Backend Matches/sync Undo history replay;Mobile local writer/recovery/sync/history support/controllers/scoring controls/l10n;existing contract/progress/decision records. Source helpers only for concrete shared history need;no new tests/reports/tooling."
+      ],
+      "verification_notes": [
+        "PASS sourceAST/FastAPIimports/OpenAPI;wireDTO unchanged (historicalNullableUndo.reason remains valid intake,effectiveUndo reason nonblank requiredbyengine). TS labelscheckPASS;wholeMobileanalyzer0errors28generatedwarnings;offlineAPKPASS(1m18s),final reasonUI>=3alignmentrebuildPASS(1m3s)/install-r preservingdata. NoUnitTests/newtooling/downloads.",
+        "PASS realPG/HTTP setup/acquire/start;RALLY,RALLY,UNDO in onebatch accepted with final1-0-2;Undo priorrallyafterACK restored full0state;Replay leftfullstate unchanged;side-outUndo restored fullstate/server/receiver/positions;consecutiveUndo/Replay retainedhistory;alreadyundone/nonlatest/wrongtarget/missingreason denied;originalbatch lostACK receipts unchanged.",
+        "PASS time-out active/afterresume and pause boundaries deny olderUndo;normalT26same-refdevice transfer regressionPASS;old-epochUndo denied;pending/confirmedendchange boundaries deny olderUndo;newsegmentUndo afterendchange restores full6state;finishedUndo denied. APItrialfinished11-0/released0held,originaloldACKstillunchanged afterepoch/finish.",
+        "T31 manualfixture WAITING untouched,0held. T27 originalfixture readback8-0-2 epoch10seq23rev24 IN_PROGRESS unchanged;noreset/reseed/alteredgoldenexpectations. Functional AndroidUI/SQLiteoffline/restart outcome intentionally pendinghuman,notclaimed automated.",
+        "Direct human manual confirmation: Undo/Replayonline,offline+appreopen,sync,andtime-outboundary allwork. UI/SQLite/restartfunctionalproof creditedhuman,notagentautomation. Actual finalscore notspecified;do notoverwrite with guideexpectations."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "tournament_id": "cc1304fe-7425-4c5a-b6ad-a101b69fae0a",
+        "division_id": "355121f2-7922-4d83-8885-68ee7bd79507",
+        "api_match_id": "2d11bb1a-e6f9-409b-a15d-3c2222476ab9",
+        "api_final_state": "FINISHED11-0;epoch3seq33rev32;0held;grantrevoked",
+        "manual_match_id": "f84adba8-fc02-4197-919d-f4f1a85f0e6d",
+        "manual_court_id": "97349848-8345-4318-b52f-2d3ff25ca86ec",
+        "manual_court_name": "Undo",
+        "manual_assignment_id": "03f9f61b-bc41-425c-a23a-f71136f5bafe",
+        "manual_referee_username": "ref2",
+        "manual_status": "WAITING;NOT_STARTED epoch0seq0rev0;0held;no checkout/start byagent",
+        "backend_pid": 17240,
+        "backend_launcher": 16488,
+        "backend_port": 56140,
+        "backend_runtime_log": ".tools/tmp/m7-t31-backend-20261031-072635",
+        "web_pid": 8352,
+        "web_port": 5176,
+        "api_session": 81357,
+        "note": "SameM7services/data;newT31fixtures only via realAdminAPIs,noSQLstatefabrication. Admin1/ref2 credentials samechatonly. API81357 tokensRAMifalive. ManualUI lefttohuman;APKinstalled. NoT32 yet."
+      },
+      "verified_revision": 1,
+      "required_verification_revision": 1
     },
     "T-32": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "6eda20878c7559628ba5699fb75aaa1d0b82db6e03eda00805f03e3d028388be",
       "depends_on": [
         "T-11",
         "T-27",
         "T-31"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-10-31T07:50:10.033863+00:00",
+      "updated_at_utc": "2026-11-01T05:14:55.876104+00:00",
+      "blockers": [],
+      "decision_refs": [
+        "M7-T32-INMATCH-CORRECTION-20261031",
+        "M7-T32-PRE-FINISHED-ONLY-20261101"
+      ],
+      "last_completed_step": "Prior build/API/analyzer proofs retained;human followed all manual T32 steps and explicitly confirmed correct results.",
+      "next_safe_action": "Manual acceptance deferred byuser;preserve currentdata/history and implementation. Continue authorized M7 implementation dependencies;do not markVERIFIED without evidence.",
+      "approved_scope": [
+        "New0021 correction migration;Backend matches/sync/scoring business boundaries as needed;Mobile preparation/scoring workflow+durableintents/l10n;minimalWebAdmin before/afterpreview/approval and historylabels;contracts/generatedclients;existing progress/decisionrecords only."
+      ],
+      "verification_notes": [
+        "PASS earlier AST/import/OpenAPI7correctionpaths,migration0021,generated TS/Dart clients+serializers,TS/Vite build. This resume fixed missing Mobile imports;analyzer0errors28generatedwarnings;offlineAPK build1m37s/install-r preservesdata. NoUnitTests/downloads/UIautomation.",
+        "Human approved T27 recovery of exact Sua API fixture after lost RAM session. Actual forced/reconcile/same-ref newdevice acceptance preserved1-0-2. RealAPI correction Admin-only,wrongdevice/pendingguards,previewbeforefreeze/stalefingerprint/incoherentstate denial,exactrequest/prepare/preview/approve/accept retryPASS. APPROVED publishes no score/head change;source frozen uploadsDEPENDENCY_LOCKED. Accept3-0-2 newepoch5;newrally4;oldwriter new suffixREVIEW_REQUIRED;duplicate accepted receipts unchanged;Undo3 within epoch and prior-epochUndo denied. REQUESTED/APPROVEDcancel unchangedstate/grantPASS.",
+        "FINISHED unsubmitted preview/approvalPASS,but accept409 MATCH_NOT_OFFLINE_READY:reserve_resources invariant excludesFINISHED. Readback fullrollback sameepoch5seq19rev20/sixheld. Requestcancelled throughAdmin API;authorized finish11-0/releasePASS epoch5seq20rev21/0held. No policy/sourceworkaround or failedcheck claimedPASS.",
+        "Preserved originalT27 epoch10seq23rev24/6held;T31manual remainsNOT_STARTED0held;T32manualNOT_STARTED0held. FunctionalUI/offline/restart checks remain human pending. git diff --check reports generatedclient trailingwhitespace;not a cleancheck.",
+        "Human chose pre-FINISHED-only T32;post-finish correction deferred. Source and proposed FINISHED guarded;existing shared resource invariant unchanged. TS/Vite605.41kB(nonfatalchunkwarning),ASTPASS;realHTTP FINISHED request409INVALID_TRANSITION,completedhistory and exact prioracceptreceipt retained with current revokedgrant metadataPASS. gitdiffcheckPASS after whitespace/line-ending normalization;TS buildcache retained in ignored tmp. No repeated Mobilebuild needed:only Web/Backend behavior changed since successful APK. Manual UI pending,notVERIFIED.",
+        "Direct human confirmation2026-11-01:followed manual guide and results correct,covering request/freeze/sync/preview/approval/noearlypublish/same-deviceaccept/scoring/Undo boundary/reopen/cancel. UIproofcreditedhuman;actualfinalhead notreadback,neverreset toguide.",
+        "Subsequent actualSQL readback duringT45:documented manualSua e54cf03b remainsNOT_STARTED epoch0seq0rev0/0held. Human pass statement retained;asked exact match/court/backend/current score to resolve evidence identity. VERIFIED deferred pending reconciliation;no reset or speculative failure claim.",
+        "Direct human instruction2026-11-01:skip manual verification and continue implementing remaining functions. Manual verification/evidence identity deferred byuser,not passed;retain prior technical checks and human statements without VERIFIED claim. Implementation continuation explicitly authorized;acceptance gates remain pending."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0021_in_match_corrections",
+        "tournament_id": "cc1304fe-7425-4c5a-b6ad-a101b69fae0a",
+        "api_match_id": "fa9eb5c5-5c07-4e5e-ada7-711d48f429f2",
+        "api_final_state": "FINISHED11-0;epoch5seq20rev21;0held;requestcancelled;grantrevoked",
+        "manual_match_id": "e54cf03b-0fd5-4bb9-9e90-ca71178d23e0",
+        "manual_court_id": "b1ec4976-9fdd-4bdc-b5a2-f69f038f89ca",
+        "manual_court_name": "Sua",
+        "manual_assignment_id": "a730bcbf-6698-423f-9c8e-7cd29afa72ab",
+        "manual_referee_username": "ref3",
+        "manual_status": "Human manual verified;actual current score/head notreadback,not initialWAITING.",
+        "backend_pid": 9796,
+        "backend_launcher": 2840,
+        "backend_port": 56140,
+        "web_pid": 18444,
+        "web_port": 5176,
+        "pg_pid": 7636,
+        "api_session": 7210,
+        "backend_runtime_log": ".tools/tmp/m7-t32-prefinish-20261101-112947",
+        "note": "Credentials RAM/chatonly. Verify PIDs/session on resume. APK installed;allfunctionalUI checks humanmanual. NoT45."
+      },
+      "verified_revision": null,
+      "required_verification_revision": 1
     },
     "T-33": {
       "status": "VERIFIED",
@@ -2382,7 +2493,7 @@
       "implementation_state": "IN_PROGRESS",
       "verification_state": "PARTIAL",
       "started_at_utc": "2026-10-26T19:40:13.700023+07:00",
-      "updated_at_utc": "2026-10-27T13:05:09.730285+07:00",
+      "updated_at_utc": "2026-11-01T05:50:44.636517+00:00",
       "milestone_phase": "M5_EARLY_TRIAL_USER_ACCEPTED",
       "approved_scope": [
         "Early ordinary-match trial on explicit dev fixture/emulator after T28/29/30/33/34/35;not full T36 verification;preserve existing M2/M3 fixture and held resources"
@@ -2403,7 +2514,7 @@
       "risk": "HIGH:scoring/offline recovery/ACK convergence;real synthetic integration and immutable history comparison,no Unit Tests",
       "blockers": [],
       "last_completed_step": "First offline/cold recovery and reconnect PASS: original5events seq12..16 accepted with IDs/fingerprints/receipts and full-state equality;server4-1/rev13/seq16. Native second offline finish11-1/seq24/8pending and change ends at6-1 observed previously;final sync not verified. Current DB confirms IN_PROGRESS/rev13/seq16,0official results;old M3 FINISHED/rev21/seq27 preserved.",
-      "next_safe_action": "Full T36 acceptance remains M7;M5 early trial accepted by user manual check,do not replay missing final8events.",
+      "next_safe_action": "FullM7vertical/offline/restart/submit/officialconfirm/correction acceptance deferred byhuman. Do not reconstruct missing historicalM5events or claim fullVERIFIED. No additional M7featurecoding identified;wait for requested acceptance/fixes.",
       "dev_fixture": {
         "database": "pick_refree_test_t28_m2",
         "tournament_id": "2c174575-252d-4f22-8cb8-6f8ff2450ade",
@@ -2427,7 +2538,8 @@
         "PASS first5offline event IDs/fingerprints/receipts and whole-state convergence at seq16/rev13 (prior session).",
         "NOT VERIFIED final8offline events17..24 ACK/Dashboard:current emulator app absent;do not infer from screenshot or fabricate replacement IDs.",
         "No source changes or Unit Tests;existing M4 builds reused.",
-        "User reports manual M5 check works and explicitly requests next part;M5 early trial accepted by user,not agent-verified final8ACK evidence or full T36/G-VERTICAL closure."
+        "User reports manual M5 check works and explicitly requests next part;M5 early trial accepted by user,not agent-verified final8ACK evidence or full T36/G-VERTICAL closure.",
+        "Human explicitly requested skipping manualverification and continuing implementation. T26/27/28/29/30/31/33/34/35 verified;T32/45/46/47/48/49/54 codingimplemented with recorded technicalchecks,manualacceptancePARTIAL. CompleteT36/G-VERTICAL/M7acceptance notexecuted or passed;oldM5history/evidence preserved,not replayed/fabricated."
       ],
       "ui_control_preference": "User selected manual scrolling instead of ADB UI;use CUA only,do not switch to ADB UI",
       "early_trial_evidence": {
@@ -2923,7 +3035,7 @@
       }
     },
     "T-45": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "97c2300d3caac060b5b119b16ad91f0318dcb22925453974a8c876c7c2a04a6f",
       "depends_on": [
@@ -2931,10 +3043,48 @@
         "T-25",
         "T-30",
         "T-31"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T04:32:21.174518+00:00",
+      "updated_at_utc": "2026-11-01T05:14:55.876104+00:00",
+      "blockers": [],
+      "last_completed_step": "Ordered SUBMIT_RESULT/confirmed head validation/local durableseal/server final replay+derived SUBMITTED result and immutable boundary implemented. AST/import/OpenAPI,migration0022,Mobileanalyzer0errors28generatedwarnings,offlineAPK1m7s/install-rPASS. RealAPI finalbatch/lostACK/sealing/permissions/pending/noofficialstanding/releasePASS.",
+      "next_safe_action": "Manual acceptance deferred byuser;preserve currentdata/history and implementation. Continue authorized M7 implementation dependencies;do not markVERIFIED without evidence.",
+      "approved_scope": [
+        "Backend scoring and Matches ordered upload application;new0022match_submissions migration;Mobile scoring/localwriter/recovery/sync/controller/confirmation/status/l10n;existing sync contract/status/history/handoff. Existing SubmitPayload wire DTO unchanged;no newclients/tests/reports."
+      ],
+      "verification_notes": [
+        "PASS AST/import/FastAPIOpenAPI using existing SubmitPayload;0022 applied to existing M7testDB only. Python/Dart engines validate FINISHED/allgames/winner;external confirmedseq mustequal preceding eventseq. Localwriter append+queue+seal shareSQLite transaction;existing exactactionretry precedes seal check. Recovery/ACK replay validates submit sequence. Backend replays currentgrant acceptedprefix then whole suffix before writes;submitmustlast;derived noncurrentSUBMITTED result+submission+receipt+checkpoint+journal atomic. No official confirmation policy chosen.",
+        "PASS actualHTTP/PG separateGuiAPI/ref2 fixture:unfinished submit denied;final11-0RALLY+SUBMIT onebatch accepted. Badconfirmedseq/winner/scores/post-submitextraevent batches rejected with unchangedhead;validbatch2receipts/lostACKsameexactreceiptsPASS. Newsubmit/newrally aftersealLOG_SEALED;wrongMobile403. Exactly1immutable submission/noncurrentSUBMITTED result derived11-0;DashboardPENDING,groupstanding bothwins0/confirmedmatches0. Authorized finish/release0held and duplicateoriginalACK afterrevocationPASS.",
+        "PASS Mobileanalyzer0errors28generatedwarnings;offlineAPK1m7s/install-rpreservesuserdata;gitdiffcheckPASS(onlyexistinggeneratorlineendingwarnings). Initial DartSQL dollar escaping and requiredARBdescription corrected;wrongroot l10n invocation corrected toMobile directory using installedFlutter snapshot. First interactive engine projection used fullwirecandidate instead of fouractionfields;assertion stopped beforeupload,correctedcallshape thenrealAPIproofPASS. NoUnitTests/newtooling/downloads/UIautomation.",
+        "Manual UI/offline/restart/ACK verification not performed byagent. HumanT32 pass received,but documentedSua fixture stillNOT_STARTED;asked identity before sending dependent manual instructions. No currentmanualscore assumed or data overwritten.",
+        "Direct human instruction2026-11-01:skip manual verification and continue implementing remaining functions. Manual verification/evidence identity deferred byuser,not passed;retain prior technical checks and human statements without VERIFIED claim. Implementation continuation explicitly authorized;acceptance gates remain pending."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0022_match_submissions",
+        "tournament_id": "cc1304fe-7425-4c5a-b6ad-a101b69fae0a",
+        "division_id": "5b420e3a-9de5-4670-8ff2-ebc2c2cf4343",
+        "api_match_id": "9c1da435-70da-4d7f-bbd0-6019938dc682",
+        "api_court_id": "9c9b2250-0d24-4162-a6a3-642f2bd53e72",
+        "api_group_id": "34b76c10-7470-4a31-ad1f-4624fd687ac5",
+        "api_state": "FINISHED11-0;SUBMITTED/noncurrent;epoch2seq17rev17;0held;grantrevoked",
+        "api_referee_username": "ref2",
+        "backend_pid": 19152,
+        "backend_launcher": 17244,
+        "backend_port": 56140,
+        "backend_runtime_log": ".tools/tmp/m7-t45-20261101-113711",
+        "web_pid": 18444,
+        "web_port": 5176,
+        "pg_pid": 7636,
+        "api_session": 7210,
+        "manual_match_id": null,
+        "note": "No newmanualfixture until human identifies T32 tested backend/match. APKupdated;keep olduserdata/data;credentialschatRAMonly. Source/progressuncommitted."
+      }
     },
     "T-46": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "e75db937bcf422250077ccf2eb6486d7de156c0d71f4eba9827229b3b92926bf",
       "depends_on": [
@@ -2942,10 +3092,23 @@
         "T-39",
         "T-41",
         "T-45"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "updated_at_utc": "2026-11-01T05:23:02.957544+00:00",
+      "blockers": [],
+      "last_completed_step": "Approved two-step confirmation implemented:scopedWebAdmin reviewed expectedsubmission/resultrevision,immutableCONFIRMED version/audit/exactreceipts,minimalWebreview. OpenAPI/clientgeneration/serializers/TS/Vite610.55kB/analyzer0errors28generatedwarnings/migration0023PASS;manualacceptance deferred.",
+      "next_safe_action": "Integrate T47 atomic projections before considering result flow complete;manualacceptance remainsdeferred.",
+      "started_at_utc": "2026-11-01T05:19:14.215428+00:00",
+      "decision_refs": [
+        "M7-OPEN04-TWO-STEP-20261101"
+      ],
+      "verification_notes": [
+        "PASS FastAPI/OpenAPI,TS/Dartgeneration+serializers,TS/Vite build(nonfatalchunkwarning),Mobileanalyzer0errors28generatedwarnings;0023migration applied M7testDB. NoUnitTests/UIautomation;manualverificationdeferred. First serializer outputlog path resolved outsideworkspace due relative traversal;command didnotrun,corrected absolutepath. Serializer completion returnedlate;secondinvocation skippedall/wrote0,not additional verification evidence."
       ]
     },
     "T-47": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "568488bbc41226a0d93834811a9e1d78bdb7fcb9179fe485edb380f8b626e35c",
       "depends_on": [
@@ -2953,26 +3116,87 @@
         "T-42",
         "T-44",
         "T-46"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T05:23:02.957544+00:00",
+      "updated_at_utc": "2026-11-01T05:29:04.557825+00:00",
+      "blockers": [],
+      "last_completed_step": "Atomicconfirmation increments matchrevision/control event+snapshot and recomputes standing/affected bracket projections under scope+source/target locks. Existingresolver protects checkout/playing/finished/manualtargets and recordsreview;sharedjournal/outbox samecommit. RealPGHTTP confirmation scope/revision/review/retry/singlewin and finalbarrier/releasePASS;manualDAGacceptancedeferred.",
+      "next_safe_action": "Proceed T48 with approvedpolicyB;do not claim full acceptance or gatesverified.",
+      "verification_notes": [
+        "PASS imports/AST/OpenAPI;T46 TS/Vite610.55kB andMobileanalyzer0errors28generatedwarnings retained. RealAPI GuiAPI9c1da435 confirms once resultversion2,DashboardCONFIRMED,standingwins1/confirmedmatches2;wrongdevice403,falseconsent422,staleversion409,newsecondcommand409/exactretryPASS. Finalsource-control increment added afterward;newChotAPI02fb0071 realfinish/submit/confirm increments matchrev+1/eventseq+1 and exactretryPASS;release finalepoch2seq18rev19/0held. NoUnitTests/manualUI;full protectedDAG/raceproof deferred,notclaimedVERIFIED."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0023_result_confirmations",
+        "api_match_id": "02fb0071-d056-42c6-8028-59bca5873cc4",
+        "api_state": "FINISHED11-0/CONFIRMEDv2;epoch2seq18rev19;0held",
+        "backend_pid": 3368,
+        "backend_launcher": 12084,
+        "backend_port": 56140,
+        "backend_runtime_log": ".tools/tmp/m7-t47-final-20261101-122543",
+        "web_pid": 18444,
+        "web_port": 5176,
+        "api_session": 7210
+      }
     },
     "T-48": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "0c6c4413c52d0e0c1363a0ac10d60c12921e45941f6fca2520ec8b86565991a4",
       "depends_on": [
         "T-32",
         "T-42",
         "T-47"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T05:29:04.557825+00:00",
+      "updated_at_utc": "2026-11-01T05:32:31.587038+00:00",
+      "blockers": [],
+      "decision_refs": [
+        "M7-RESULT-CORRECTION-B-20261101"
+      ],
+      "next_safe_action": "Implement T49 apply revalidating exact dependencies/token under source+DAGlocks,policyB protects descendants;then export/generate/check combinedAPI surface.",
+      "last_completed_step": "Admin immutable resultimpact preview implemented with enginevalidatedFINISHED proposal,dependencytoken,targetclassifications/standing simulation in rollbacksavepoint;no published result/projection mutation. Import/OpenAPI and migration0024PASS;wireclients/UI rollout followsT49/T54;manualacceptance deferred."
     },
     "T-49": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "1951a4bbfe2956ce4c60f42afe861025a710faeae869c56f5a623552dd1c7149",
       "depends_on": [
         "T-27",
         "T-48"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T05:32:31.587038+00:00",
+      "updated_at_utc": "2026-11-01T05:37:53.790199+00:00",
+      "blockers": [],
+      "decision_refs": [
+        "M7-RESULT-CORRECTION-B-20261101"
+      ],
+      "next_safe_action": "Proceed T54 user-facing pending/confirm/correction/impact/evidence/history;noVERIFIEDclaim.",
+      "last_completed_step": "PolicyB correction apply implemented:exactpreview/dependency recheck,immutable result version+epoch/control/snapshot,oldauthorityrevocation/alreadyrevokedterminalreference(originalexpiry),atomicstanding/DAGreview/audit/receipts. Actual readonlypreview/invalidtoken/consent/newversion/epoch/exactretry/oldwriterquarantinePASS. Import/OpenAPI/migration0025/clients/serializers/TS/analyzer0errors28warningsPASS;manual/DAGacceptancedeferred.",
+      "verification_notes": [
+        "PASS actual ChotAPI02fb0071 preview simulated groupchange and returned without changing official result;exactpreviewretryPASS. Falseconsent422/wrongtoken409 denied;apply resultv3 Bwin0-11/epoch3seq19rev20,newterminalgrantrevoked andoriginalexpiryretained;exactapplyretry returnedidenticalresult;newsecondcommandstale409;oldsource suffixREVIEW_REQUIRED. Sourcealready0held;no reservationacquired. ProtectedDAG/race/manualproof deferred,notclaimedpassed.",
+        "PASS migration0024/0025,sourceimports/OpenAPI,TS/Dartclients+serializers10outputs,TypeScript compile,Mobileanalyzer0errors28generatedwarnings. NoUnitTests/UIautomation/downloads."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0025_result_corrections",
+        "api_match_id": "02fb0071-d056-42c6-8028-59bca5873cc4",
+        "preview_id": "57875acb-6b97-411f-8e35-d2c99cc827a8",
+        "state": "CONFIRMEDv3 corrected0-11;FINISHEDepoch3seq19rev20;0held;terminalgrantrevoked",
+        "backend_pid": 16472,
+        "backend_launcher": 17948,
+        "backend_port": 56140,
+        "backend_runtime_log": ".tools/tmp/m7-t49-20261101-123406",
+        "web_pid": 18444,
+        "web_port": 5176,
+        "api_session": 7210
+      }
     },
     "T-50": {
       "status": "VERIFIED",
@@ -3246,7 +3470,7 @@
       }
     },
     "T-54": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "a80e302f93c20235156e543bdd6dd6272c1d090da25fb6a3d38f3c3041bc7bc5",
       "depends_on": [
@@ -3256,7 +3480,38 @@
         "T-47",
         "T-48",
         "T-49"
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T05:37:53.790199+00:00",
+      "updated_at_utc": "2026-11-01T05:50:44.636517+00:00",
+      "blockers": [],
+      "last_completed_step": "Web pendingnavigation/officialreview+confirm/finished-onlycorrection editor+beforeafter/standing+protectedtargetimpact/apply+paginatedversionhistory/evidence implemented in Dashboard/Schedule. Scoped history/evidence API and readonly dependency warnings wired. Source/OpenAPI/TS/Vite626.89kB/clients+serializers/analyzer0errors28warnings/gitdiffcheckPASS;actualhistory/evidence pagination/DashboardreadPASS. Manualacceptance deferred.",
+      "next_safe_action": "T54 coding complete;manual acceptance deferred. No other milestone;preserve alluser/testdata and existing proof.",
+      "approved_scope": [
+        "Web Dashboard/Schedule resultconfirmation/correction/impact/history/evidence UX+i18n;minimalBackend scoped history/evidence reads+DTO and readonlyDashboard dependencywarning;contracts/generatedclients;existing progress/ledger/handoff only."
+      ],
+      "verification_notes": [
+        "PASS final TS/Vite build626.89kB/gzip153.95kB (nonfatal>500kBwarning);generatedTS/Dartclients and serializers4outputs;wholeMobileanalyzer0errors28existinggeneratedwarnings;sourceimports/OpenAPI/AST and gitdiffcheck. Initial export failed Query localimport shadowing earlyroute defaults;removed redundant localimport,exportthenPASS. ReadonlyDashboardwarning uses direct persisted-resolution query,avoiding FOR SHARE in readonlysnapshot. NoUnitTests/UIautomation/downloads/newreports.",
+        "PASS scoped realHTTP history returns immutableversions1/2/3 withCORRECTION/currentv3;afterversion2/limit1 returnsv3. Evidence paginationlimit1 returnsretainedREVIEW_REQUIRED/REJECTED;wrongMobileconfirm403;Dashboardreads current0-11. Finalresult/DashboardreadPASS with production-sourcecode loaded. Full protectedDAG/race/manualacceptance deferredbyhuman,notclaimedVERIFIED.",
+        "Final T49/M7 safety gate: new candidate suffixes from dependentmatches with stale bracket sources are REVIEW_REQUIRED/DEPENDENCY_LOCKED;Matchesauthority rechecks same sourceguard undertransaction. Originalduplicate receipts remainfirst;noaccepted scoring on quarantined branch,no automatic reopen. Existing protected participants remain unchanged. No new branch-resolution business policy invented."
+      ],
+      "dev_fixture": {
+        "database": "pick_refree_test_t27_m7_20261031",
+        "schema_revision": "0025_result_corrections",
+        "api_match_id": "02fb0071-d056-42c6-8028-59bca5873cc4",
+        "api_result": "FINISHED0-11/CONFIRMEDv3;epoch3seq19rev20;0held;terminalgrantrevoked",
+        "backend_pid": 11008,
+        "backend_launcher": 12240,
+        "backend_port": 56140,
+        "backend_runtime_log": ".tools/tmp/m7-implementation-final-20261101-124849",
+        "web_pid": 18444,
+        "web_port": 5176,
+        "pg_pid": 7636,
+        "pg_port": 56130,
+        "api_session": 7210,
+        "note": "Allcode/progressuncommitted;credentialschat/RAMonly. Verify PIDs beforefutureuse. LastAndroidAPK remains T45 build;T46..54 changedBackend/Web and standalonegenerated clients only,not Flutter productUI. No newAPKrequiredforunchangedMobileUI."
+      }
     },
     "T-55": {
       "status": "NOT_STARTED",
@@ -5236,10 +5491,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 345,
-    "event_type": "M7_T27_PAUSED_WORK_COMMIT_REQUESTED",
-    "occurred_at_utc": "2026-10-31T03:58:06.907454+00:00",
-    "task_id": "T-27"
+    "state_revision": 363,
+    "event_type": "M7_IMPLEMENTATION_COMPLETE_T54_CHECKED_T36_ACCEPTANCE_DEFERRED",
+    "occurred_at_utc": "2026-11-01T05:50:44.636517+00:00",
+    "task_id": "T-54"
   },
   "execution_policy": {
     "version": "1.3",

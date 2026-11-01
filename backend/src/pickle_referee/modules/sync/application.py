@@ -103,8 +103,17 @@ class SyncService:
         # Duplicates above keep their original immutable receipts.
         forced = db.execute(text('SELECT 1 FROM forced_handover_requests WHERE match_id=:m AND writer_epoch>=:e LIMIT 1'),
                             {'m':command.match_id,'e':command.writer_epoch}).first()
-        if forced:
+        corrected = db.execute(text('''SELECT 1 FROM normal_handover_requests r JOIN in_match_corrections c ON c.request_id=r.id
+            WHERE r.match_id=:m AND r.writer_epoch>=:e AND (SELECT action FROM normal_handover_events h WHERE h.request_id=r.id ORDER BY request_revision DESC LIMIT 1)='COMPLETED' LIMIT 1'''),
+            {'m':command.match_id,'e':command.writer_epoch}).first()
+        result_corrected=db.execute(text('SELECT 1 FROM result_corrections WHERE match_id=:m AND previous_epoch>=:e LIMIT 1'),{'m':command.match_id,'e':command.writer_epoch}).first()
+        if forced or corrected or result_corrected:
             return response('OWNERSHIP_REVOKED','REVIEW_REQUIRED')
+        from pickle_referee.modules.competitions.resolution import require_match_sources
+        from pickle_referee.modules.tournaments.application import TournamentFailure
+        try:require_match_sources(db,command.match_id)
+        except TournamentFailure as error:
+            return response(error.code,'REVIEW_REQUIRED')
         try:
             # Public Matches gate owns active owner/grant/capability and replay.
             self.matches.validate_upload_authority(db, principal, command)

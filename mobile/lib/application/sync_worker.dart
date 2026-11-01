@@ -7,6 +7,7 @@ import 'package:drift/drift.dart';
 
 import '../data/local/local_command_writer.dart';
 import '../data/local/local_database.dart';
+import '../data/local/local_event_history.dart';
 import '../data/remote/upload_transport.dart';
 import '../scoring/scoring_engine.dart';
 
@@ -530,7 +531,12 @@ final class SyncWorker {
         : 'PENDING';
   });
 
-  EngineState _apply(EngineState state, JsonMap candidate) {
+  Future<EngineState> _apply(EngineState state, JsonMap candidate) async {
+    if (candidate['event_type'] == 'SUBMIT_RESULT' &&
+        (candidate['payload'] as Map)['confirmed_event_seq'] !=
+            (candidate['event_seq'] as int) - 1) {
+      throw const SyncFailure('REVISION_CONFLICT');
+    }
     final action = {
       for (final key in [
         'event_id',
@@ -540,7 +546,15 @@ final class SyncWorker {
       ])
         key: candidate[key],
     };
-    final result = engine.apply(state, action);
+    final frame = candidate['event_type'] == 'UNDO_APPLIED'
+        ? await localUndoFrame(
+            database,
+            engine,
+            binding.historyScope,
+            (candidate['event_seq'] as int) - 1,
+          )
+        : null;
+    final result = engine.apply(state, action, undoFrame: frame);
     if (result.error != null) throw SyncFailure(result.error!);
     return result.state;
   }
@@ -574,7 +588,7 @@ final class SyncWorker {
     for (final row in suffix) {
       if (row['event_seq'] != ++seq)
         throw const SyncFailure('MISSING_SEQUENCE');
-      state = _apply(state, _json(row['document']));
+      state = await _apply(state, _json(row['document']));
       if (prefix && row['status'] == 'ACKED') {
         final receipt = await _one(
           'SELECT * FROM accepted_receipts WHERE accepted_recovery_generation=? AND event_id=?',

@@ -49,7 +49,8 @@ class HandoverView(WireModel):
     requested_at: AwareDatetime
     request_revision: Sequence
     writer_epoch: Sequence
-    status: Literal['REQUESTED', 'PREPARED', 'CANCELLED', 'COMPLETED']
+    status: Literal['REQUESTED', 'PREPARED', 'APPROVED', 'CANCELLED', 'COMPLETED']
+    handover_kind: Literal['NORMAL','CORRECTION'] = 'NORMAL'
     stale: bool
     court_name: str | None
     score_call: str | None

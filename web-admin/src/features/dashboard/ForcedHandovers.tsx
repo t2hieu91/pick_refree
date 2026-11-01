@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {keepPreviousData, useQuery} from '@tanstack/react-query';
 import {useTranslation} from 'react-i18next';
 import {allRows, type ManagementClient} from '../../api/adapters/management';
-import type {ForcedHandoverView} from '../../api/generated/models';
+import type {ForcedHandoverView, Command} from '../../api/generated/models';
 import {CommandForm, Problem, type Field} from '../management/Forms';
 import type {DashboardMatch} from './model';
 
@@ -21,7 +21,7 @@ type State = {state_version: string; profile_id: string; score_call: string | nu
 
 // Construct a complete proposal for authoritative review, never a score patch.
 // The server validates all engine invariants before committing this boundary.
-function proposal(request: ForcedHandoverView, v: Record<string, string>, boundaryId: string): State {
+function proposal(request: Pick<ForcedHandoverView,'fullState'|'frozenInput'>, v: Record<string, string>, boundaryId: string): State {
   const state = structuredClone(request.fullState) as unknown as State;
   const frozen = request.frozenInput as unknown as Frozen;
   const a = frozen.context.participants.team_a, b = frozen.context.participants.team_b;
@@ -56,7 +56,10 @@ function proposal(request: ForcedHandoverView, v: Record<string, string>, bounda
   return state;
 }
 
-function Review({api, request, refresh}: {api: ManagementClient; request: ForcedHandoverView; refresh: () => void}) {
+export function StateEditor({request, title, submit, confirmSubmission = false, help, allowFinished = true, finishedOnly = false}: {
+  request: Pick<ForcedHandoverView,'fullState'|'frozenInput'|'preparedHead'>; title: string; help?: string; confirmSubmission?: boolean; allowFinished?: boolean; finishedOnly?: boolean;
+  submit: (state: Record<string, unknown>, source: string, command: Command) => Promise<void>;
+}) {
   const {t} = useTranslation(); const raw = request.fullState as unknown as State;
   const f = request.frozenInput as unknown as Frozen, e = raw.execution, score = e.game_scores[0];
   const players = [...f.presentation.players_a, ...f.presentation.players_b];
@@ -66,7 +69,7 @@ function Review({api, request, refresh}: {api: ManagementClient; request: Forced
     {name: 'source', label: t('forced.source'), maxLength: 2000},
     {name: 'a', label: t('forced.scoreA'), type: 'number', value: String(score.team_a_score)},
     {name: 'b', label: t('forced.scoreB'), type: 'number', value: String(score.team_b_score)},
-    {name: 'life', label: t('forced.life'), value: e.lifecycle, options: (['NOT_STARTED', 'IN_PROGRESS', 'FINISHED'] as const).map(value => ({value, label: t(`forced.lifeStates.${value}`)}))},
+    {name: 'life', label: t('forced.life'), value: e.lifecycle, options: (['NOT_STARTED', 'IN_PROGRESS', 'FINISHED'] as const).filter(value => (!finishedOnly || value==='FINISHED') && (allowFinished || value !== 'FINISHED')).map(value => ({value, label: t(`forced.lifeStates.${value}`)}))},
     {name: 'startA', label: t('forced.startA'), value: e.game_setup.starting_server_a, options: options(f.presentation.players_a)},
     {name: 'startB', label: t('forced.startB'), value: e.game_setup.starting_server_b, options: options(f.presentation.players_b)},
     {name: 'first', label: t('forced.first'), value: e.game_setup.first_serving_team_id, options: teams},
@@ -81,9 +84,22 @@ function Review({api, request, refresh}: {api: ManagementClient; request: Forced
     {name: 'timerStart', label: t('forced.timerStart'), value: raw.timer?.started_at ?? '', required: false},
     {name: 'timerTeam', label: t('forced.timerTeam'), value: raw.timer?.team_id ?? teams[0].value, options: teams},
   ];
+  return <><p>{help ?? t('forced.reviewHelp')}</p><CommandForm title={title} revision={request.preparedHead!.matchRevision} fields={fields}
+      onRun={async (values, command) => {
+        const state = proposal(request, values, command.commandId);
+        const person = players.find(p => p.id === state.execution.server_player_id)?.display_name ?? '—';
+        if (confirmSubmission && !window.confirm(t('forced.preview', {before: raw.score_call ?? '—', after: state.score_call ?? t('forced.lifeStates.FINISHED'), person, source: values.source}))) throw new Error('USER_CANCELLED');
+        await submit(state as unknown as Record<string, unknown>, values.source, command);
+      }}><label><input type="checkbox" required />{t('forced.confirmPhysical')}</label></CommandForm></>;
+}
+
+function Review({api, request, refresh}: {api: ManagementClient; request: ForcedHandoverView; refresh: () => void}) {
+  const {t} = useTranslation();
+  const f = request.frozenInput as unknown as Frozen;
+  const teams = [{value:f.context.participants.team_a.team_id,label:t('forced.teamA')},{value:f.context.participants.team_b.team_id,label:t('forced.teamB')}];
   const evidence = useQuery({queryKey: ['forced-evidence', request.id, request.evidenceFingerprint], retry: false,
     queryFn: () => api.matches.getHandoverEvidence({matchId: request.matchId, requestId: request.id})});
-  return <><p>{t('forced.reviewHelp')}</p><p>{t('forced.evidenceCount', {count: request.evidenceCount})}</p>
+  return <><p>{t('forced.evidenceCount', {count: request.evidenceCount})}</p>
     <Problem error={evidence.error} />{evidence.data?.map(item => {
       const body = item.originalBody as {event_type?: string; client_created_at?: string; payload?: {winning_team_id?: string}};
       const names: Record<string, string> = {RALLY_WON: t('forced.events.RALLY_WON'), GAME_STARTED: t('forced.events.GAME_STARTED'), GAME_SETUP_RECORDED: t('forced.events.GAME_SETUP_RECORDED'), REPLAY_RECORDED: t('forced.events.REPLAY_RECORDED'), TIMEOUT_STARTED: t('forced.events.TIMEOUT_STARTED'), TIMEOUT_ENDED: t('forced.events.TIMEOUT_ENDED'), PAUSE_STARTED: t('forced.events.PAUSE_STARTED'), PAUSE_ENDED: t('forced.events.PAUSE_ENDED'), END_CHANGE_CONFIRMED: t('forced.events.END_CHANGE_CONFIRMED')};
@@ -91,15 +107,32 @@ function Review({api, request, refresh}: {api: ManagementClient; request: Forced
         {body.payload?.winning_team_id && <p>{t('forced.winner')}: {body.payload.winning_team_id === teams[0].value ? teams[0].label : teams[1].label}</p>}
         <small>{t('forced.evidenceId')}: {item.id}</small></article>;
     })}
-    <CommandForm title={t('forced.approve')} revision={request.preparedHead!.matchRevision} fields={fields}
-      onRun={async (values, command) => {
-        const state = proposal(request, values, command.commandId);
-        const person = players.find(p => p.id === state.execution.server_player_id)?.display_name ?? '—';
-        if (!window.confirm(t('forced.preview', {before: raw.score_call ?? '—', after: state.score_call ?? t('forced.lifeStates.FINISHED'), person, source: values.source}))) throw new Error('USER_CANCELLED');
-        await api.matches.reconcileForcedHandover({matchId: request.matchId, requestId: request.id,
-          forcedReconciliation: {...command, expectedRequestRevision: request.requestRevision, evidenceFingerprint: request.evidenceFingerprint,
-            evidenceSource: values.source, physicalStateConfirmed: true, fullState: state as unknown as Record<string, object>}}); refresh();
-      }}><label><input type="checkbox" required />{t('forced.confirmPhysical')}</label></CommandForm></>;
+    <StateEditor request={request} title={t('forced.approve')} confirmSubmission submit={async (state, source, command) => {
+      await api.matches.reconcileForcedHandover({matchId:request.matchId,requestId:request.id,forcedReconciliation:{...command,
+        expectedRequestRevision:request.requestRevision,evidenceFingerprint:request.evidenceFingerprint,evidenceSource:source,physicalStateConfirmed:true,fullState:state}}); refresh();
+    }} /></>;
+}
+
+export function StateSummary({title, state, frozenInput}: {title:string;state:Record<string,unknown>;frozenInput:Record<string,unknown>}) {
+  const {t}=useTranslation();const s=state as unknown as State,f=frozenInput as unknown as Frozen,e=s.execution;
+  const a=f.context.participants.team_a,b=f.context.participants.team_b,players=[...f.presentation.players_a,...f.presentation.players_b];
+  const name=(id:string|null)=>players.find(p=>p.id===id)?.display_name??'—';
+  const team=(id:string|null)=>id===a.team_id?t('forced.teamA'):id===b.team_id?t('forced.teamB'):'—';
+  const life:Record<string,string>={NOT_STARTED:t('forced.lifeStates.NOT_STARTED'),IN_PROGRESS:t('forced.lifeStates.IN_PROGRESS'),FINISHED:t('forced.lifeStates.FINISHED')};
+  const interruption:Record<string,string>={NONE:t('forced.interruptions.NONE'),PAUSED:t('forced.interruptions.PAUSED'),TIMEOUT:t('forced.interruptions.TIMEOUT'),CHANGE_ENDS_PENDING:t('forced.interruptions.CHANGE_ENDS_PENDING')};
+  const end=(v:End)=>v==='END_A'?t('forced.ends.END_A'):t('forced.ends.END_B');
+  return <section className="preview"><h4>{title}</h4>
+    <p>{t('forced.scoreA')}: {e.game_scores[0].team_a_score} · {t('forced.scoreB')}: {e.game_scores[0].team_b_score} · {life[e.lifecycle]}</p>
+    <p>{s.score_call??'—'} · {interruption[e.interruption]}</p>
+    <p>{t('resultConfirmation.winner')}: {team(s.winner_team_id)}</p>
+    <p>{t('forced.startA')}: {name(e.game_setup.starting_server_a)} · {t('forced.startB')}: {name(e.game_setup.starting_server_b)} · {t('forced.first')}: {team(e.game_setup.first_serving_team_id)}</p>
+    <p>{t('forced.serving')}: {team(e.serving_team_id)} · {t('forced.server')}: {name(e.server_player_id)} · {t('forced.serverNumber')}: {e.server_number??'—'} · {t('correction.receiver')}: {name(e.receiver_player_id)}</p>
+    <p>{t('forced.teamA')}: {t('correction.right')} {name(s.positions.team_a_right)}, {t('correction.left')} {name(s.positions.team_a_left)}</p>
+    <p>{t('forced.teamB')}: {t('correction.right')} {name(s.positions.team_b_right)}, {t('correction.left')} {name(s.positions.team_b_left)}</p>
+    <p>{t('forced.initialEnd')}: {end(e.game_setup.team_a_end)} · {t('correction.actualEnd')}: {end(e.team_a_end)} · {t('forced.endsChanged')}: {t(s.end_change.completed?'forced.yes':'forced.no')}</p>
+    <p>{t('forced.timeoutA')}: {e.timeouts_used_a} · {t('forced.timeoutB')}: {e.timeouts_used_b}</p>
+    {s.timer&&<p>{t('forced.timerStart')}: {s.timer.started_at} · {team(s.timer.team_id)} · {s.timer.duration_seconds??'—'}</p>}
+  </section>;
 }
 
 export function ForcedHandovers({api, identity, tournament, match, cursor}: {

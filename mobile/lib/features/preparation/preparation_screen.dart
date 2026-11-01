@@ -454,7 +454,7 @@ class _PreparationScreenState extends State<PreparationScreen>
       if (grant['capability'] == 'EXECUTE_MATCH' && lifecycle != 'FINISHED') {
         widgets.add(
           action(
-            s.handoverTitle,
+            s.handoverAndCorrectionTitle,
             () => showNormalHandover(context, store!, selected!),
           ),
         );

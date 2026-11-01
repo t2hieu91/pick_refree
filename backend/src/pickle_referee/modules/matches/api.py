@@ -2,7 +2,7 @@
 
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
 from pydantic import UUID4
 
@@ -17,6 +17,14 @@ from .handover_models import HandoverRequest, HandoverPrepare, HandoverAccept, H
 from .handovers import HandoverService
 from .forced_handovers import ForcedHandoverService
 from .forced_models import ForcedHandoverView, ForcedReconciliation, ForcedAccept, HandoverEvidence
+from .corrections import CorrectionService
+from .correction_models import CorrectionView, CorrectionProposal, CorrectionPreview, CorrectionApproval, CorrectionAccept
+from .results import ResultService
+from .result_models import ResultReview, ResultConfirmation, ResultRecord
+from .result_impacts import ResultImpactService
+from .result_impact_models import ResultImpactCommand, ResultImpactContext, ResultImpactPreview
+from .result_impact_models import ResultImpactApply
+from .result_corrections import ResultCorrectionService
 
 
 def service(auth=Depends(get_auth_service)):
@@ -38,6 +46,34 @@ def install(app):
         return response
 
     router = APIRouter(prefix="/api/v1/matches/{match_id}",tags=["matches"],responses={401:{"model":ApiError},403:{"model":ApiError},409:{"model":ApiError},422:{"model":ApiError}})
+
+    @router.get('/result',response_model=ResultReview|None,operation_id='get_match_result_review')
+    def result_review(match_id: UUID4,principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultService(auth).get(principal,match_id)
+
+    @router.get('/result/history',response_model=tuple[ResultRecord,...],operation_id='get_result_history')
+    def result_history(match_id:UUID4,after:int=Query(default=0,ge=0),limit:int=Query(default=50,ge=1,le=200),principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultService(auth).history(principal,match_id,after,limit)
+
+    @router.get('/result/evidence',response_model=tuple[HandoverEvidence,...],operation_id='get_result_evidence')
+    def result_evidence(match_id:UUID4,after:UUID4|None=None,limit:int=Query(default=50,ge=1,le=200),principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultService(auth).evidence(principal,match_id,after,limit)
+
+    @router.get('/result/correction-context',response_model=ResultImpactContext,operation_id='get_result_correction_context')
+    def result_context(match_id: UUID4,principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultImpactService(auth).context(principal,match_id)
+
+    @router.post('/result/correction-preview',response_model=ResultImpactPreview,operation_id='preview_result_correction')
+    def result_preview(match_id: UUID4,command:ResultImpactCommand,principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultImpactService(auth).preview(principal,match_id,command)
+
+    @router.post('/result/corrections',response_model=ResultReview,operation_id='apply_result_correction')
+    def result_correction(match_id:UUID4,command:ResultImpactApply,principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultCorrectionService(auth).apply(principal,match_id,command)
+
+    @router.post('/result/confirm',response_model=ResultReview,operation_id='confirm_match_result')
+    def confirm_result(match_id: UUID4,command:ResultConfirmation,principal=Depends(current_principal),auth=Depends(get_auth_service)):
+        return ResultService(auth).confirm(principal,match_id,command)
 
     @router.get("/offline-preview",response_model=CheckoutPreview,operation_id="preview_offline_checkout")
     def preview(match_id: UUID4, principal=Depends(current_principal), app_service=Depends(service)):
@@ -114,6 +150,41 @@ def install(app):
     def forced_handovers(auth=Depends(get_auth_service)):
         return ForcedHandoverService(auth)
 
+    def corrections(auth=Depends(get_auth_service)):
+        return CorrectionService(auth)
+
+    @router.get('/corrections',response_model=tuple[CorrectionView,...],operation_id='list_in_match_corrections')
+    def list_corrections(match_id: UUID4,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.list(principal,match_id)
+
+    @router.post('/corrections',response_model=CorrectionView,operation_id='request_in_match_correction')
+    def request_correction(match_id: UUID4,command: MatchCommand,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.request(principal,match_id,command)
+
+    @router.get('/corrections/{request_id}',response_model=CorrectionView,operation_id='get_in_match_correction')
+    def get_correction(match_id: UUID4,request_id: UUID4,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.get(principal,match_id,request_id)
+
+    @router.post('/corrections/{request_id}/cancel',response_model=CorrectionView,operation_id='cancel_in_match_correction')
+    def cancel_correction(match_id: UUID4,request_id: UUID4,command: MatchCommand,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.cancel(principal,match_id,request_id,command)
+
+    @router.post('/corrections/{request_id}/prepare',response_model=CorrectionView,operation_id='prepare_in_match_correction')
+    def prepare_correction(match_id: UUID4,request_id: UUID4,command: HandoverPrepare,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.prepare(principal,match_id,request_id,command)
+
+    @router.post('/corrections/{request_id}/preview',response_model=CorrectionPreview,operation_id='preview_in_match_correction')
+    def preview_correction(match_id: UUID4,request_id: UUID4,command: CorrectionProposal,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.preview(principal,match_id,request_id,command)
+
+    @router.post('/corrections/{request_id}/approve',response_model=CorrectionView,operation_id='approve_in_match_correction')
+    def approve_correction(match_id: UUID4,request_id: UUID4,command: CorrectionApproval,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.approve(principal,match_id,request_id,command)
+
+    @router.post('/corrections/{request_id}/accept',response_model=OfflinePackage,operation_id='accept_in_match_correction')
+    def accept_correction(match_id: UUID4,request_id: UUID4,command: CorrectionAccept,principal=Depends(current_principal),app_service=Depends(corrections)):
+        return app_service.accept(principal,match_id,request_id,command)
+
     @router.get('/forced-handovers',response_model=tuple[ForcedHandoverView,...],operation_id='list_forced_handovers')
     def list_forced(match_id: UUID4,principal=Depends(current_principal),app_service=Depends(forced_handovers)):
         return app_service.list(principal,match_id)
@@ -139,7 +210,6 @@ def install(app):
         return app_service.accept(principal,match_id,request_id,command)
 
     from typing import Annotated
-    from fastapi import Query
     incoming = APIRouter(prefix='/api/v1/normal-handovers', tags=['matches'], responses={401: {'model': ApiError}, 403: {'model': ApiError}})
 
     @incoming.get('/forced-incoming',response_model=tuple[ForcedHandoverView,...],operation_id='incoming_forced_handovers')

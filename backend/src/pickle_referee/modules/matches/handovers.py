@@ -12,7 +12,7 @@ from .handover_models import HandoverView
 
 
 def pending_handover(db, match_id, *, prepared_only=False):
-    actions = ('PREPARED',) if prepared_only else ('REQUESTED', 'PREPARED')
+    actions = ('PREPARED','APPROVED') if prepared_only else ('REQUESTED','PREPARED','APPROVED')
     return db.execute(text('''SELECT r.* FROM normal_handover_requests r
         WHERE r.match_id=:m AND (SELECT action FROM normal_handover_events e
         WHERE e.request_id=r.id ORDER BY request_revision DESC LIMIT 1)=ANY(:actions)'''),
@@ -34,8 +34,16 @@ def row(db, match_id, request_id):
 
 class HandoverService:
     barrier_kind = 'NORMAL_HANDOVER_COMPLETED'
+    workflow_kind = 'NORMAL'
     def __init__(self, auth):
         self.auth, self.sessions, self.matches = auth, auth.sessions, MatchService(auth)
+
+    @staticmethod
+    def is_correction(db, request_id):
+        return db.execute(text('SELECT 1 FROM in_match_corrections WHERE request_id=:r'),{'r':request_id}).first() is not None
+
+    def receipt_view(self, operation, response):
+        return HandoverView.model_validate(response)
 
     def _read(self, db, principal, match_id, request_id=None, *, manage=False):
         match = self.matches.read_match(db, principal, match_id)
@@ -72,12 +80,13 @@ class HandoverService:
             if execution['serving_team_id'] != frozen['context']['participants']['team_a']['team_id']:
                 a, b = b, a
             call = f"{a}-{b}-{execution['server_number']}"
-        stale = (current['action'] in ('REQUESTED', 'PREPARED') and
+        stale = (current['action'] in ('REQUESTED','PREPARED','APPROVED') and
                  (owner['state'] != 'OWNED' or owner['actor_id'] != request['owner_actor_id']
                   or owner['device_id'] != request['owner_device_id'] or owner['writer_epoch'] != request['writer_epoch']
                   or old['revoked_at'] is not None or old['expires_at'] <= _now(db) or generation != request['recovery_generation']))
         return HandoverView(**{k: request[k] for k in HandoverView.model_fields if k in request}, **names,
             request_revision=current['request_revision'], status=current['action'], stale=bool(stale), score_call=call,
+            handover_kind='CORRECTION' if self.is_correction(db,request['id']) else 'NORMAL',
             prepared_head=ExecutionHead.model_validate(prepared['head']) if prepared else None,
             snapshot_id=prepared['snapshot_id'] if prepared else None, target_device_id=doc.get('device_id') if current['action'] == 'COMPLETED' else None)
 
@@ -87,15 +96,17 @@ class HandoverService:
             VALUES(:id,:r,:v,:a,:action,:why,CAST(:doc AS jsonb))'''),
             {'id': uuid4(), 'r': request['id'], 'v': revision, 'a': actor, 'action': action, 'why': reason, 'doc': json_value(document)})
         unit.record_change(request['tournament_id'], 'NormalHandover', request['id'], revision, action)
+        prefix = 'IN_MATCH_CORRECTION' if self.is_correction(unit.session,request['id']) else 'NORMAL_HANDOVER'
         unit.session.execute(text('''INSERT INTO audit_log(id,tournament_id,actor_id,action,reason,after_value)
             VALUES(:id,:t,:a,:kind,:why,CAST(:doc AS jsonb))'''),
-            {'id': uuid4(), 't': request['tournament_id'], 'a': actor, 'kind': 'NORMAL_HANDOVER_'+action,
+            {'id': uuid4(), 't': request['tournament_id'], 'a': actor, 'kind': prefix+'_'+action,
              'why': reason, 'doc': json_value({'request_id': request['id'], 'revision': revision, **document})})
 
     def _execute(self, principal, match_id, request_id, command, operation, apply, *, resources=(), manage=False):
         with self.sessions.begin() as db:
             scope = self._read(db, principal, match_id, request_id, manage=manage)['tournament_id']
-        fingerprint = digest({'operation': operation, 'match': match_id, 'request': request_id,
+        fingerprint_operation = 'CORRECTION:'+operation if self.workflow_kind == 'CORRECTION' else operation
+        fingerprint = digest({'operation': fingerprint_operation, 'match': match_id, 'request': request_id,
                               'device': principal.device_id, 'command': command.model_dump(mode='json')})
         try:
             with mutation(self.sessions, [scope], [LockRef('match', match_id), *[LockRef('resource', k) for k in resources]]) as unit:
@@ -107,7 +118,7 @@ class HandoverService:
                     if previous['request_hash'] != fingerprint or previous['device_id'] != principal.device_id:
                         raise MatchFailure('IDEMPOTENCY_KEY_REUSED')
                     if previous['response_kind'] == 'VIEW':
-                        return HandoverView.model_validate(previous['response'])
+                        return self.receipt_view(operation,previous['response'])
                     response = OfflinePackage.model_validate(previous['response'])
                     current_grant = db.execute(text('SELECT * FROM offline_grants WHERE id=:id'), {'id': response.grant.id}).mappings().one()
                     generation = db.execute(text('SELECT recovery_generation FROM server_state WHERE singleton=1')).scalar_one()
@@ -139,6 +150,7 @@ class HandoverService:
             self.auth.require_active_principal(db, principal); self.matches._mobile(principal)
             requests = db.execute(text('''SELECT r.* FROM normal_handover_requests r JOIN referees f ON f.id=r.target_referee_id
                 WHERE r.target_actor_id=:a AND f.active AND (CAST(:after AS uuid) IS NULL OR r.id>:after)
+                AND NOT EXISTS(SELECT 1 FROM in_match_corrections c WHERE c.request_id=r.id)
                 AND EXISTS(SELECT 1 FROM auth_roles g WHERE g.user_id=:a AND g.tournament_id=r.tournament_id
                     AND g.revoked_at IS NULL AND (g.division_id IS NULL OR g.division_id=r.division_id)
                     AND (g.match_id IS NULL OR g.match_id=r.match_id)) ORDER BY r.id LIMIT :n'''),
@@ -146,12 +158,15 @@ class HandoverService:
             return tuple(self.view(db, r) for r in requests)
 
     def _valid_owner(self, db, principal, match_id, request):
+        if self.is_correction(db,request['id']):
+            from .corrections import CorrectionService
+            CorrectionService.unsealed(db,match_id)
         match, owner, grant = self.matches.read_execution(db, principal, match_id)
         generation = db.execute(text('SELECT recovery_generation FROM server_state WHERE singleton=1')).scalar_one()
         if (owner['state'] != 'OWNED' or grant['capability'] != 'EXECUTE_MATCH' or grant['revoked_at']
                 or grant['expires_at'] <= _now(db) or grant['recovery_generation'] != generation
                 or grant['id'] != request['grant_id'] or owner['writer_epoch'] != request['writer_epoch']
-                or match['lifecycle'] == 'FINISHED'):
+                or (match['lifecycle'] == 'FINISHED' and not self.is_correction(db,request['id']))):
             raise MatchFailure('OWNERSHIP_REVOKED')
         return match, owner, grant
 
@@ -192,7 +207,7 @@ class HandoverService:
             db = unit.session; request = row(db, match_id, request_id); current = latest(db, request_id)
             if current['request_revision'] != command.expected_revision:
                 raise MatchFailure('REVISION_CONFLICT')
-            if current['action'] not in ('REQUESTED', 'PREPARED'):
+            if current['action'] not in ('REQUESTED','PREPARED','APPROVED'):
                 raise MatchFailure('INVALID_TRANSITION')
             if request['target_read_role_id']:
                 self.auth.revoke_assignment_reader(db, principal, match['tournament_id'], match['division_id'], match_id,
@@ -231,6 +246,8 @@ class HandoverService:
             target = db.execute(text("SELECT id FROM resource_keys WHERE kind='REFEREE' AND resource_id=:ref"), {'ref': request['target_referee_id']}).scalar_one()
         def apply(unit, match):
             db = unit.session; request = row(db, match_id, request_id); prepared = latest(db, request_id)
+            if self.is_correction(db,request_id):
+                raise MatchFailure('INVALID_TRANSITION')
             self.matches._mobile(principal)
             if (principal.actor_id != request['target_actor_id'] or
                     (principal.actor_id == request['owner_actor_id'] and principal.device_id == request['owner_device_id'])):

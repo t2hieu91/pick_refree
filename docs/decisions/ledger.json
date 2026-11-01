@@ -136,15 +136,24 @@
     },
     {
       "decision_id": "OPEN-04",
-      "status": "OPEN",
+      "status": "APPROVED",
       "question": "Quy trình chính thức xác nhận kết quả: trọng tài một bước hay BTC duyệt hai bước?",
       "impact": "Khóa nhánh và audit",
       "source_ref": "requirement.md section 18",
       "gate_ref": "plan.md sections 2.3 / 12.I / task manifests",
-      "approved_value": null,
-      "approved_by": null,
-      "approved_at_utc": null,
-      "confirmation_source": null
+      "approved_value": {
+        "workflow": "TWO_STEP",
+        "submitter": "CURRENT_OWNER_REFEREE",
+        "confirmer": "SCOPED_WEB_ADMIN",
+        "review_scores_winner_history": true,
+        "athlete_signature_required": false,
+        "ack_not_official": true,
+        "advance_only_after_confirmation": true,
+        "scope": "Current approved M7 workflow"
+      },
+      "approved_by": "human_user",
+      "approved_at_utc": "2026-11-01T05:50:44.636517+00:00",
+      "confirmation_source": "Direct human approval;M7-OPEN04-TWO-STEP-20261101"
     },
     {
       "decision_id": "OPEN-05",
@@ -414,6 +423,78 @@
         "no_heartbeat_takeover": true
       },
       "remaining_open": "General correction/Undo OPEN15 and result confirmation OPEN04 unchanged;approval scoped to T27 forced reconciliation."
+    },
+    {
+      "decision_id": "M7-T31-UNDO-REPLAY-P0-20261031",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-31:Duyệt phạm vi P0 trên",
+      "approved_value": {
+        "current_referee_owner_only": true,
+        "undo_latest_effective_rally_in_current_game_epoch": true,
+        "undo_confirmation_and_meaningful_reason": true,
+        "append_only_undo_before_and_after_ack": true,
+        "restore_complete_scoring_state": true,
+        "no_crossing_timeout_pause_endchange_handover_correction_finished_submit": true,
+        "replay_does_not_change_score_or_serving": true,
+        "replay_reason_optional": true
+      },
+      "remaining_open": "General privileged correction/postmatch/result policies OPEN15/04 remain unresolved;approval limited T31 P0."
+    },
+    {
+      "decision_id": "M7-T32-INMATCH-CORRECTION-20261031",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-10-31:Duyệt luồng tối thiểu trên",
+      "approved_value": {
+        "scoped_admin_approval_only": true,
+        "unsubmitted_unconfirmed_match_only": true,
+        "reason_evidence_source_and_full_before_after_preview": true,
+        "preserve_locked_participants_rules": true,
+        "online_owner_freezes_syncs_confirms": true,
+        "offline_uses_T27": true,
+        "revalidate_revision_and_engine_state": true,
+        "new_epoch_snapshot_grant": true,
+        "same_referee_device_accepts_physical_state_before_resuming": true,
+        "minimal_backend_mobile_web": true
+      },
+      "remaining_open": "Submitted/confirmed result correction and OPEN04 confirmation workflow unchanged;scopeT32only."
+    },
+    {
+      "decision_id": "M7-T32-PRE-FINISHED-ONLY-20261101",
+      "status": "APPROVED",
+      "source": "Direct human reply2026-11-01:Giới hạn T-32 chỉ sửa trận chưa FINISHED;phần sửa sau khi kết thúc để quyết định sau",
+      "approved_value": {
+        "correction_source_and_proposed_state_pre_finished_only": true,
+        "post_finished_correction_deferred": true,
+        "existing_reservation_invariant_unchanged": true
+      }
+    },
+    {
+      "decision_id": "M7-OPEN04-TWO-STEP-20261101",
+      "status": "APPROVED",
+      "source": "Direct human approval of two-step referee submit/scopedAdminWeb confirmation;no athlete signature in current scope",
+      "approved_value": {
+        "owner_referee_submits": true,
+        "scoped_admin_web_confirms_after_review": true,
+        "athlete_signature_required": false,
+        "ack_is_pending_not_official": true,
+        "only_confirmed_results_advance_via_T47": true
+      },
+      "remaining_open": "Post-finish/result correction and other OPEN policies unchanged."
+    },
+    {
+      "decision_id": "M7-RESULT-CORRECTION-B-20261101",
+      "status": "APPROVED",
+      "source": "Human approved scopedAdmin correction of submitted/confirmed finished results plus policyB quarantine protected affected branch",
+      "approved_value": {
+        "scoped_web_admin_only": true,
+        "reason_evidence_full_before_after_impact_preview": true,
+        "engine_validated_finished_state_only": true,
+        "locked_participants_rules_unchanged": true,
+        "immutable_new_result_version_and_audit": true,
+        "no_reopen_for_scoring": true,
+        "protected_descendant_policy": "B_ACCEPT_SOURCE_QUARANTINE_AFFECTED_BRANCH",
+        "never_overwrite_protected_target": true
+      }
     }
   ]
 }

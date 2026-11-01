@@ -488,4 +488,96 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get forcedRecipientConsent =>
       'Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?';
+
+  @override
+  String get controlUndo => 'Hoàn tác pha';
+
+  @override
+  String get controlReplay => 'Đánh lại pha';
+
+  @override
+  String get controlUndoHelp =>
+      'Hoàn tác pha thắng gần nhất còn hiệu lực và khôi phục đầy đủ điểm, giao/đỡ, vị trí. Không vượt time-out, tạm dừng, đổi bên, bàn giao, sửa trạng thái hoặc kết thúc trận. Lịch sử vẫn được giữ.';
+
+  @override
+  String get controlReplayHelp =>
+      'Ghi nhận đánh lại pha; không đổi điểm, người giao/đỡ hoặc vị trí.';
+
+  @override
+  String get controlOptionalReason => 'Lý do (không bắt buộc)';
+
+  @override
+  String get handoverAndCorrectionTitle => 'Bàn giao / sửa trạng thái';
+
+  @override
+  String get correctionTitle => 'Sửa trạng thái trận';
+
+  @override
+  String get correctionApproved => 'Admin đã duyệt; chờ nhận trạng thái mới';
+
+  @override
+  String get correctionHelp =>
+      'Dừng chấm và đồng bộ hết trước khi xác nhận. Admin sẽ xem trước và duyệt trạng thái đầy đủ. Bạn nhận quyền mới trên chính thiết bị này trước khi chấm tiếp.';
+
+  @override
+  String get correctionRecipientConsent =>
+      'Tôi đã đối chiếu toàn bộ trạng thái trước/sau với thực tế sân, VĐV và thời gian. Xác nhận áp dụng trạng thái Admin đã duyệt trên thiết bị này?';
+
+  @override
+  String get correctionBefore => 'Trước sửa';
+
+  @override
+  String get correctionAfter => 'Sau sửa';
+
+  @override
+  String get correctionAccept => 'Nhận trạng thái mới / thử lại';
+
+  @override
+  String get correctionNotStarted => 'Chưa bắt đầu';
+
+  @override
+  String get correctionPlaying => 'Đang thi đấu';
+
+  @override
+  String get correctionFinished => 'Đã kết thúc';
+
+  @override
+  String get correctionTimeOut => 'Đang time-out';
+
+  @override
+  String get correctionPendingEnds => 'Chờ xác nhận đổi bên';
+
+  @override
+  String get correctionNoInterruption => 'Không gián đoạn';
+
+  @override
+  String get correctionTimerStart => 'Mốc bắt đầu gián đoạn';
+
+  @override
+  String get resultTitle => 'Kết quả trận / gửi kết quả';
+
+  @override
+  String get resultGames => 'Tổng số ván';
+
+  @override
+  String get resultGameWins => 'Số ván thắng A – B';
+
+  @override
+  String get resultWinner => 'Đội thắng';
+
+  @override
+  String get resultSubmitConfirm =>
+      'Xác nhận toàn bộ tỷ số và đội thắng? Lệnh gửi sẽ được lưu cuối hàng đợi và khóa luồng chấm. Backend nhận đủ dữ liệu mới trả ACK; ACK chưa phải kết quả chính thức.';
+
+  @override
+  String get resultSend => 'Xác nhận gửi kết quả';
+
+  @override
+  String get resultLocal => 'Đã kết thúc cục bộ; chưa gửi kết quả';
+
+  @override
+  String get resultPending => 'Đã lưu lệnh gửi; chờ ACK từ Backend';
+
+  @override
+  String get resultAcknowledged => 'Backend đã nhận; chờ xác nhận chính thức';
 }

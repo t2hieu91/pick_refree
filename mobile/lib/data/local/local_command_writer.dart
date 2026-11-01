@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../../scoring/scoring_engine.dart';
 import 'local_database.dart';
+import 'local_event_history.dart';
 
 /// This is an internal persistence boundary, not an offline permission grant.
 /// T23's caller must authenticate/authorize before constructing this binding.
@@ -21,6 +22,17 @@ final class LocalCommandBinding {
 
   final String matchId, generation, manifestId, grantId, rulesetVersion;
   final int writerEpoch, manifestRevision;
+
+  JsonMap get historyScope => {
+    'match_id': matchId,
+    'recovery_generation': generation,
+    'writer_epoch': writerEpoch,
+    'grant_id': grantId,
+    'manifest_id': manifestId,
+    'manifest_revision': manifestRevision,
+    'ruleset_version': rulesetVersion,
+    'engine_spec_version': engineSpecVersion,
+  };
 }
 
 final class LocalCommandFailure implements Exception {
@@ -222,6 +234,21 @@ final class LocalCommandWriter {
           );
         }
         final headSeq = head['last_candidate_seq'] as int;
+        final sealed = await database
+            .customSelect(
+              "SELECT 1 FROM candidate_log WHERE match_id=? AND recovery_generation_at_creation=? AND writer_epoch=? AND json_extract(document,'\$.event_type')='SUBMIT_RESULT' LIMIT 1",
+              variables: [
+                Variable(binding.matchId),
+                Variable(binding.generation),
+                Variable(binding.writerEpoch),
+              ],
+            )
+            .get();
+        if (sealed.isNotEmpty) throw const LocalCommandFailure('LOG_SEALED');
+        if (action['event_type'] == 'SUBMIT_RESULT' &&
+            (action['payload'] as Map)['confirmed_event_seq'] != headSeq) {
+          throw const LocalCommandFailure('REVISION_CONFLICT');
+        }
         final anchorSeq = anchor['event_seq'] as int;
         final suffix = await database
             .customSelect(
@@ -261,7 +288,15 @@ final class LocalCommandWriter {
         if (headSeq >= 9007199254740991) {
           throw const LocalCommandFailure('VALIDATION_FAILED');
         }
-        final transition = engine.apply(state, action);
+        final frame = action['event_type'] == 'UNDO_APPLIED'
+            ? await localUndoFrame(
+                database,
+                engine,
+                binding.historyScope,
+                headSeq,
+              )
+            : null;
+        final transition = engine.apply(state, action, undoFrame: frame);
         if (transition.error != null)
           throw LocalCommandFailure(transition.error!);
         final seq = headSeq + 1;

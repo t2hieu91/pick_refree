@@ -20,10 +20,12 @@ final class MatchController extends ChangeNotifier {
   EngineState? state;
   String? error;
   JsonMap? pendingAction;
+  String? undoTargetId;
   bool busy = true, reconciliation = false, grantValid = false;
   int pending = 0;
   bool courtMoveMode = false, courtMovePending = false;
   bool handoverMode = false, handoverFrozen = false;
+  bool resultSubmitted = false, resultAcknowledged = false;
   bool _disposed = false, _polling = false;
   Timer? _poll;
   final _monotonic = Stopwatch()..start();
@@ -50,6 +52,7 @@ final class MatchController extends ChangeNotifier {
       !courtMovePending &&
       !handoverMode &&
       !handoverFrozen &&
+      !resultSubmitted &&
       grantValid &&
       !blocked;
   void setCourtMoveMode(bool value) {
@@ -72,6 +75,39 @@ final class MatchController extends ChangeNotifier {
       execution['lifecycle'] == 'IN_PROGRESS' &&
       execution['game_phase'] == 'PLAYING' &&
       execution['interruption'] == 'NONE';
+
+  bool get canUndo => canRally && undoTargetId != null;
+
+  bool get canSubmitResult =>
+      canAct && !resultSubmitted && execution['lifecycle'] == 'FINISHED';
+
+  Future<void> submitResult() async {
+    if (!canSubmitResult) return;
+    final head = await store.db
+        .customSelect(
+          'SELECT last_candidate_seq FROM local_heads WHERE match_id=?',
+          variables: [Variable(matchId)],
+        )
+        .getSingle();
+    await submit('SUBMIT_RESULT', {
+      'confirmed_event_seq': head.read<int>('last_candidate_seq'),
+      'game_scores': execution['game_scores'],
+      'winning_team_id': document['winner_team_id'],
+    });
+  }
+
+  Future<void> undo(String targetId, String reason) async {
+    if (!canUndo || targetId != undoTargetId) return;
+    await submit('UNDO_APPLIED', {
+      'target_event_id': targetId,
+      'reason': reason,
+    });
+  }
+
+  Future<void> replay(String? reason) async {
+    if (!canRally) return;
+    await submit('REPLAY_RECORDED', {'reason': reason});
+  }
 
   Future<void> open() async {
     await reload();
@@ -117,8 +153,28 @@ final class MatchController extends ChangeNotifier {
           )
           .getSingle();
       pending = rows.read<int>('pending');
+      final submission = await store.db
+          .customSelect(
+            "SELECT q.status FROM candidate_log c JOIN outbox q ON q.event_id=c.event_id WHERE c.match_id=? AND c.writer_epoch=? AND c.recovery_generation_at_creation=? AND json_extract(c.document,'\$.event_type')='SUBMIT_RESULT' LIMIT 1",
+            variables: [
+              Variable(matchId),
+              Variable(object(package!['grant'])['writer_epoch'] as int),
+              Variable(
+                object(package!['head'])['recovery_generation'] as String,
+              ),
+            ],
+          )
+          .getSingleOrNull();
+      resultSubmitted = submission != null;
+      resultAcknowledged = submission?.read<String>('status') == 'ACKED';
       courtMovePending = await store.pendingCourtMove(matchId) != null;
       handoverFrozen = await store.handoverBlocked(matchId);
+      undoTargetId =
+          state != null &&
+              execution['lifecycle'] == 'IN_PROGRESS' &&
+              execution['interruption'] == 'NONE'
+          ? await store.undoTarget(matchId)
+          : null;
       reconciliation =
           reconciliation || (rows.readNullable<int>('conflicts') ?? 0) > 0;
       try {

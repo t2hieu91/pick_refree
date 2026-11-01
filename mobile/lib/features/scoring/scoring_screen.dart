@@ -325,7 +325,7 @@ class _ScoringScreenState extends State<ScoringScreen>
                           icon: const Icon(Icons.move_up),
                         ),
                         IconButton(
-                          tooltip: s.handoverTitle,
+                          tooltip: s.handoverAndCorrectionTitle,
                           onPressed:
                               controller.busy ||
                                   controller.handoverMode ||

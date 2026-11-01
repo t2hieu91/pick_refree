@@ -279,6 +279,27 @@ final class EngineState {
   JsonMap toJson() => _map(_thaw(_data));
 }
 
+final class UndoFrame {
+  const UndoFrame(this.eventId, this.before, this.after);
+  final String eventId;
+  final EngineState before, after;
+}
+
+bool _sameState(Object? a, Object? b) {
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.keys.every((key) => b.containsKey(key) && _sameState(a[key], b[key]));
+  }
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (!_sameState(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  return a == b;
+}
+
 final class TimerView {
   const TimerView(this.remainingSeconds, this.warning);
   final int? remainingSeconds;
@@ -650,7 +671,15 @@ final class ScoringEngine {
         _uuid(payload['target_event_id']);
         _reason(payload['reason'], nullable: true);
       case 'STATE_CORRECTION_APPLIED':
+        break;
       case 'SUBMIT_RESULT':
+        _map(payload, {
+          'confirmed_event_seq',
+          'game_scores',
+          'winning_team_id',
+        });
+        _integer(payload['confirmed_event_seq'], 0);
+        _uuid(payload['winning_team_id']);
         break;
       default:
         throw const ScoringError();
@@ -669,19 +698,52 @@ final class ScoringEngine {
     };
   }
 
-  TransitionResult apply(Object? state, Object? action) {
+  TransitionResult apply(
+    Object? state,
+    Object? action, {
+    UndoFrame? undoFrame,
+  }) {
     final before = validateState(state);
     final out = before.toJson();
     try {
       final command = _action(action), payload = _map(_map(action)['payload']);
       final kind = command['event_type'];
       final e = _child(out, 'execution'), end = _child(out, 'end_change');
-      if ([
-        'UNDO_APPLIED',
-        'STATE_CORRECTION_APPLIED',
-        'SUBMIT_RESULT',
-      ].contains(kind)) {
+      if (kind == 'SUBMIT_RESULT') {
+        _require(
+          e['lifecycle'] == 'FINISHED' && e['game_phase'] == 'FINISHED',
+          'INVALID_TRANSITION',
+        );
+        _require(
+          _sameState(payload['game_scores'], e['game_scores']) &&
+              payload['winning_team_id'] == out['winner_team_id'],
+        );
+        return TransitionResult(before);
+      }
+      if (kind == 'STATE_CORRECTION_APPLIED') {
         throw const ScoringError('POLICY_NOT_CONFIGURED');
+      }
+      if (kind == 'UNDO_APPLIED') {
+        _reason(payload['reason']);
+        _require(
+          undoFrame != null && undoFrame.eventId == payload['target_event_id'],
+          'INVALID_TRANSITION',
+        );
+        final restored = validateState(undoFrame!.before);
+        final after = validateState(undoFrame.after).toJson();
+        final previous = _child(restored.toJson(), 'execution');
+        _require(
+          _sameState(before.toJson(), after) &&
+              e['lifecycle'] == 'IN_PROGRESS' &&
+              previous['lifecycle'] == 'IN_PROGRESS' &&
+              e['game_phase'] == 'PLAYING' &&
+              previous['game_phase'] == 'PLAYING' &&
+              e['interruption'] == 'NONE' &&
+              previous['interruption'] == 'NONE' &&
+              _sameState(e['game_setup'], previous['game_setup']),
+          'INVALID_TRANSITION',
+        );
+        return TransitionResult(restored);
       }
       if (kind == 'GAME_SETUP_RECORDED' || kind == 'GAME_STARTED') {
         _require(e['lifecycle'] == 'NOT_STARTED', 'INVALID_TRANSITION');

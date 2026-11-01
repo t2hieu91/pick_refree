@@ -65,10 +65,17 @@ Serializers _$serializers =
           ..add(ConfigVersionView.serializer)
           ..add(ConfigVersionViewRuleProfileIdEnum.serializer)
           ..add(ConfigVersionViewSource_Enum.serializer)
+          ..add(CorrectionAccept.serializer)
+          ..add(CorrectionApproval.serializer)
           ..add(CorrectionCandidate.serializer)
           ..add(CorrectionCandidateEventTypeEnum.serializer)
           ..add(CorrectionCandidatePayloadVersionEnum.serializer)
           ..add(CorrectionPayload.serializer)
+          ..add(CorrectionPreview.serializer)
+          ..add(CorrectionProposal.serializer)
+          ..add(CorrectionView.serializer)
+          ..add(CorrectionViewHandoverKindEnum.serializer)
+          ..add(CorrectionViewStatusEnum.serializer)
           ..add(CourtCreate.serializer)
           ..add(CourtMetadataView.serializer)
           ..add(CourtMoveConfirm.serializer)
@@ -134,6 +141,7 @@ Serializers _$serializers =
           ..add(HandoverPrepare.serializer)
           ..add(HandoverRequest.serializer)
           ..add(HandoverView.serializer)
+          ..add(HandoverViewHandoverKindEnum.serializer)
           ..add(HandoverViewStatusEnum.serializer)
           ..add(HealthResponse.serializer)
           ..add(HealthResponseServiceEnum.serializer)
@@ -201,6 +209,16 @@ Serializers _$serializers =
           ..add(ReplayCandidate.serializer)
           ..add(ReplayCandidateEventTypeEnum.serializer)
           ..add(ReplayCandidatePayloadVersionEnum.serializer)
+          ..add(ResultConfirmation.serializer)
+          ..add(ResultImpactApply.serializer)
+          ..add(ResultImpactCommand.serializer)
+          ..add(ResultImpactContext.serializer)
+          ..add(ResultImpactPreview.serializer)
+          ..add(ResultRecord.serializer)
+          ..add(ResultRecordSource_Enum.serializer)
+          ..add(ResultReview.serializer)
+          ..add(ResultReviewStatusEnum.serializer)
+          ..add(ResultReviewWinningSideEnum.serializer)
           ..add(RevisionDetails.serializer)
           ..add(RevisionDetailsKindEnum.serializer)
           ..add(RuleProfileView.serializer)
@@ -394,6 +412,14 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(DashboardMatch)]),
             () => ListBuilder<DashboardMatch>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GameScore)]),
+            () => ListBuilder<GameScore>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(GameScore)]),
+            () => ListBuilder<GameScore>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(GameScore)]),
@@ -632,6 +658,105 @@ Serializers _$serializers =
               const FullType.nullable(JsonObject),
             ]),
             () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType.nullable(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType.nullable(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(String)]),
+            () => ListBuilder<String>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltMap, const [

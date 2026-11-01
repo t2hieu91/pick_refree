@@ -589,5 +589,121 @@
   "forcedRecipientConsent": "I have checked the Admin-approved state and confirmed the physical court, all players and referee. Accept scoring on this device only after the new snapshot and grant are saved?",
   "@forcedRecipientConsent": {
     "description": "Forced handover review and explicit recipient consent"
+  },
+  "controlUndo": "Undo rally",
+  "@controlUndo": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlReplay": "Replay rally",
+  "@controlReplay": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlUndoHelp": "Undo the latest effective rally and restore the complete score, serving and positions. Cannot cross a time-out, pause, end change, handover, correction or match finish. History is retained.",
+  "@controlUndoHelp": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlReplayHelp": "Record a replay without changing the score, server, receiver or positions.",
+  "@controlReplayHelp": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "controlOptionalReason": "Reason (optional)",
+  "@controlOptionalReason": {
+    "description": "Approved T31 P0 Undo/Replay control and confirmation"
+  },
+  "handoverAndCorrectionTitle": "Handover / correction",
+  "@handoverAndCorrectionTitle": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTitle": "In-match correction",
+  "@correctionTitle": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionApproved": "Admin approved; awaiting new state acceptance",
+  "@correctionApproved": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionHelp": "Freeze scoring and fully synchronize before confirming. Admin previews and approves the complete state. Accept the new grant on this same device before continuing.",
+  "@correctionHelp": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionRecipientConsent": "I have checked the complete before/after states against the court, players and timing. Apply the Admin-approved state on this device?",
+  "@correctionRecipientConsent": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionBefore": "Before correction",
+  "@correctionBefore": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionAfter": "After correction",
+  "@correctionAfter": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionAccept": "Accept new state / retry",
+  "@correctionAccept": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionNotStarted": "Not started",
+  "@correctionNotStarted": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionPlaying": "Playing",
+  "@correctionPlaying": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionFinished": "Finished",
+  "@correctionFinished": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTimeOut": "Time-out active",
+  "@correctionTimeOut": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionPendingEnds": "End change pending",
+  "@correctionPendingEnds": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionNoInterruption": "No interruption",
+  "@correctionNoInterruption": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "correctionTimerStart": "Interruption started",
+  "@correctionTimerStart": {
+    "description": "T32 owner freeze and full-state correction acceptance"
+  },
+  "resultTitle": "Match result / submit",
+  "resultGames": "Total games",
+  "resultGameWins": "Games won A – B",
+  "resultWinner": "Winner",
+  "resultSubmitConfirm": "Confirm every game score and winner? Submission is saved at the end of the queue and seals scoring. Backend ACK follows complete validation; ACK is not official confirmation.",
+  "resultSend": "Confirm submission",
+  "resultLocal": "Finished locally; result not submitted",
+  "resultPending": "Submission saved; awaiting Backend ACK",
+  "resultAcknowledged": "Backend received; awaiting official confirmation",
+  "@resultTitle": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultGames": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultGameWins": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultWinner": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultSubmitConfirm": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultSend": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultLocal": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultPending": {
+    "description": "Final result submission status or confirmation label"
+  },
+  "@resultAcknowledged": {
+    "description": "Final result submission status or confirmation label"
   }
 }

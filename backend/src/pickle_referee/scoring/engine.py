@@ -164,6 +164,14 @@ class EngineState:
 
 
 @dataclass(frozen=True, slots=True)
+class UndoFrame:
+    """Resolved by a trusted history adapter, never supplied by an upload body."""
+    event_id: str
+    before: EngineState
+    after: EngineState
+
+
+@dataclass(frozen=True, slots=True)
 class TimerView:
     remaining_seconds: int | None
     warning: bool
@@ -182,6 +190,30 @@ class TransitionResult:
     def to_dict(self) -> dict[str, object]:
         return {"state": self.state.to_dict(), "error": self.error,
                 "timer_view": self.timer_view.to_dict() if self.timer_view else None}
+
+
+class ScoringHistory:
+    """A single game/epoch prefix; control actions end the Undo segment."""
+    def __init__(self, engine: 'ScoringEngine', state):
+        self.engine = engine
+        self.state = engine.validate_state(state)
+        self.frames: list[UndoFrame] = []
+
+    def append(self, action):
+        kind = action['event_type']
+        frame = self.frames[-1] if self.frames else None
+        before = self.state
+        result = self.engine.apply(before, action, undo_frame=frame if kind == 'UNDO_APPLIED' else None)
+        if result.error:
+            raise ScoringError(result.error)
+        if kind == 'RALLY_WON':
+            self.frames.append(UndoFrame(action['event_id'], before, result.state))
+        elif kind == 'UNDO_APPLIED':
+            self.frames.pop()
+        elif kind != 'REPLAY_RECORDED':
+            self.frames.clear()
+        self.state = result.state
+        return result
 
 
 class ScoringEngine:
@@ -333,7 +365,11 @@ class ScoringEngine:
             _require(payload["team_a_end_before"] in ("END_A", "END_B") and payload["team_a_end_after"] in ("END_A", "END_B"))
         elif kind == "UNDO_APPLIED":
             _map(payload, {"target_event_id", "reason"}); _uuid(payload["target_event_id"]); _reason(payload["reason"], nullable=True)
-        elif kind not in ("STATE_CORRECTION_APPLIED", "SUBMIT_RESULT"):
+        elif kind == 'SUBMIT_RESULT':
+            _map(payload, {'confirmed_event_seq','game_scores','winning_team_id'})
+            _integer(payload['confirmed_event_seq'], 0)
+            _uuid(payload['winning_team_id'])
+        elif kind != "STATE_CORRECTION_APPLIED":
             raise ScoringError()
         return action
 
@@ -343,14 +379,30 @@ class ScoringEngine:
         return {"kind": kind, "team_id": team, "start_event_id": action["event_id"],
                 "started_at": _stamp(instant), "duration_seconds": None if kind == "PAUSE" else 60}
 
-    def apply(self, state: EngineState | Mapping[str, object], action: Mapping[str, object]) -> TransitionResult:
+    def apply(self, state: EngineState | Mapping[str, object], action: Mapping[str, object], *, undo_frame: UndoFrame | None = None) -> TransitionResult:
         before = self.validate_state(state)
         out = before.to_dict()
         try:
             command = self._action(action)
             kind, payload = command["event_type"], command["payload"]
             e = out["execution"]
-            if kind in ("UNDO_APPLIED", "STATE_CORRECTION_APPLIED", "SUBMIT_RESULT"):
+            if kind == 'UNDO_APPLIED':
+                _reason(payload['reason'])
+                _require(undo_frame is not None and undo_frame.event_id == payload['target_event_id'], 'INVALID_TRANSITION')
+                restored = self.validate_state(undo_frame.before)
+                target_after = self.validate_state(undo_frame.after).to_dict()
+                _require(before.to_dict() == target_after, 'INVALID_TRANSITION')
+                previous = restored.to_dict()['execution']
+                _require(e['lifecycle'] == previous['lifecycle'] == 'IN_PROGRESS'
+                         and e['game_phase'] == previous['game_phase'] == 'PLAYING'
+                         and e['interruption'] == previous['interruption'] == 'NONE'
+                         and e['game_setup'] == previous['game_setup'], 'INVALID_TRANSITION')
+                return TransitionResult(restored)
+            if kind == 'SUBMIT_RESULT':
+                _require(e['lifecycle']=='FINISHED' and e['game_phase']=='FINISHED', 'INVALID_TRANSITION')
+                _require(payload['game_scores']==e['game_scores'] and payload['winning_team_id']==out['winner_team_id'])
+                return TransitionResult(before)
+            if kind == "STATE_CORRECTION_APPLIED":
                 raise ScoringError("POLICY_NOT_CONFIGURED")
             if kind in ("GAME_SETUP_RECORDED", "GAME_STARTED"):
                 _require(e["lifecycle"] == "NOT_STARTED", "INVALID_TRANSITION")

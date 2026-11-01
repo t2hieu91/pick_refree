@@ -973,6 +973,180 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tôi đã đối chiếu trạng thái Admin duyệt và xác nhận sân, đủ VĐV, trọng tài thực tế. Nhận quyền chấm trên thiết bị này sau khi lưu snapshot và quyền mới thành công?'**
   String get forcedRecipientConsent;
+
+  /// Approved T31 P0 Undo/Replay control and confirmation
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác pha'**
+  String get controlUndo;
+
+  /// Approved T31 P0 Undo/Replay control and confirmation
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh lại pha'**
+  String get controlReplay;
+
+  /// Approved T31 P0 Undo/Replay control and confirmation
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác pha thắng gần nhất còn hiệu lực và khôi phục đầy đủ điểm, giao/đỡ, vị trí. Không vượt time-out, tạm dừng, đổi bên, bàn giao, sửa trạng thái hoặc kết thúc trận. Lịch sử vẫn được giữ.'**
+  String get controlUndoHelp;
+
+  /// Approved T31 P0 Undo/Replay control and confirmation
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi nhận đánh lại pha; không đổi điểm, người giao/đỡ hoặc vị trí.'**
+  String get controlReplayHelp;
+
+  /// Approved T31 P0 Undo/Replay control and confirmation
+  ///
+  /// In vi, this message translates to:
+  /// **'Lý do (không bắt buộc)'**
+  String get controlOptionalReason;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Bàn giao / sửa trạng thái'**
+  String get handoverAndCorrectionTitle;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa trạng thái trận'**
+  String get correctionTitle;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Admin đã duyệt; chờ nhận trạng thái mới'**
+  String get correctionApproved;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng chấm và đồng bộ hết trước khi xác nhận. Admin sẽ xem trước và duyệt trạng thái đầy đủ. Bạn nhận quyền mới trên chính thiết bị này trước khi chấm tiếp.'**
+  String get correctionHelp;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã đối chiếu toàn bộ trạng thái trước/sau với thực tế sân, VĐV và thời gian. Xác nhận áp dụng trạng thái Admin đã duyệt trên thiết bị này?'**
+  String get correctionRecipientConsent;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Trước sửa'**
+  String get correctionBefore;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau sửa'**
+  String get correctionAfter;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhận trạng thái mới / thử lại'**
+  String get correctionAccept;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa bắt đầu'**
+  String get correctionNotStarted;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang thi đấu'**
+  String get correctionPlaying;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết thúc'**
+  String get correctionFinished;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang time-out'**
+  String get correctionTimeOut;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ xác nhận đổi bên'**
+  String get correctionPendingEnds;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gián đoạn'**
+  String get correctionNoInterruption;
+
+  /// T32 owner freeze and full-state correction acceptance
+  ///
+  /// In vi, this message translates to:
+  /// **'Mốc bắt đầu gián đoạn'**
+  String get correctionTimerStart;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả trận / gửi kết quả'**
+  String get resultTitle;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng số ván'**
+  String get resultGames;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Số ván thắng A – B'**
+  String get resultGameWins;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Đội thắng'**
+  String get resultWinner;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận toàn bộ tỷ số và đội thắng? Lệnh gửi sẽ được lưu cuối hàng đợi và khóa luồng chấm. Backend nhận đủ dữ liệu mới trả ACK; ACK chưa phải kết quả chính thức.'**
+  String get resultSubmitConfirm;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận gửi kết quả'**
+  String get resultSend;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết thúc cục bộ; chưa gửi kết quả'**
+  String get resultLocal;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu lệnh gửi; chờ ACK từ Backend'**
+  String get resultPending;
+
+  /// Final result submission status or confirmation label
+  ///
+  /// In vi, this message translates to:
+  /// **'Backend đã nhận; chờ xác nhận chính thức'**
+  String get resultAcknowledged;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import '../../scoring/scoring_engine.dart';
 import 'local_command_writer.dart';
 import 'local_database.dart';
+import 'local_event_history.dart';
 
 final class LocalRecoveryFailure implements Exception {
   const LocalRecoveryFailure(this.code);
@@ -102,7 +103,7 @@ final class LocalMatchRecovery {
           if (item['queue_status'] == 'ACKED') {
             await _receipt(candidate, item['queue_generation'] as String?);
           }
-          state = _apply(state, document);
+          state = await _apply(state, document);
           activeIds.add(eventId);
           seq++;
         }
@@ -327,7 +328,7 @@ final class LocalMatchRecovery {
           throw const LocalRecoveryFailure('INCOMPLETE_ACCEPTED_HISTORY');
         final document = await _candidate(candidate, anchor, local: false);
         await _receipt(candidate, binding.generation);
-        state = _apply(state, document);
+        state = await _apply(state, document);
         seq++;
         revision = receipt.read<int>('accepted_match_revision');
       }
@@ -419,7 +420,20 @@ final class LocalMatchRecovery {
     }
   }
 
-  EngineState _apply(EngineState state, JsonMap document) {
+  Future<EngineState> _apply(EngineState state, JsonMap document) async {
+    if (document['event_type'] == 'SUBMIT_RESULT' &&
+        (document['payload'] as Map)['confirmed_event_seq'] !=
+            (document['event_seq'] as int) - 1) {
+      throw const LocalRecoveryFailure('REVISION_CONFLICT');
+    }
+    final frame = document['event_type'] == 'UNDO_APPLIED'
+        ? await localUndoFrame(
+            database,
+            engine,
+            binding.historyScope,
+            (document['event_seq'] as int) - 1,
+          )
+        : null;
     final result = engine.apply(state, {
       for (final key in [
         'event_id',
@@ -428,7 +442,7 @@ final class LocalMatchRecovery {
         'client_created_at',
       ])
         key: document[key],
-    });
+    }, undoFrame: frame);
     if (result.error != null) throw LocalRecoveryFailure(result.error!);
     return result.state;
   }

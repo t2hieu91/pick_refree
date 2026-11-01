@@ -13,29 +13,30 @@ part 'handover_view.g.dart';
 /// HandoverView
 ///
 /// Properties:
-/// * [courtName] 
-/// * [divisionId] 
-/// * [divisionName] 
-/// * [id] 
-/// * [matchId] 
-/// * [ownerActorId] 
-/// * [ownerDeviceId] 
-/// * [ownerRefereeName] 
-/// * [preparedHead] 
-/// * [reason] 
-/// * [requestRevision] 
-/// * [requestedAt] 
-/// * [requestedBy] 
-/// * [scoreCall] 
-/// * [snapshotId] 
-/// * [stale] 
-/// * [status] 
-/// * [targetActorId] 
-/// * [targetDeviceId] 
-/// * [targetRefereeId] 
-/// * [targetRefereeName] 
-/// * [tournamentId] 
-/// * [writerEpoch] 
+/// * [courtName]
+/// * [divisionId]
+/// * [divisionName]
+/// * [handoverKind]
+/// * [id]
+/// * [matchId]
+/// * [ownerActorId]
+/// * [ownerDeviceId]
+/// * [ownerRefereeName]
+/// * [preparedHead]
+/// * [reason]
+/// * [requestRevision]
+/// * [requestedAt]
+/// * [requestedBy]
+/// * [scoreCall]
+/// * [snapshotId]
+/// * [stale]
+/// * [status]
+/// * [targetActorId]
+/// * [targetDeviceId]
+/// * [targetRefereeId]
+/// * [targetRefereeName]
+/// * [tournamentId]
+/// * [writerEpoch]
 @BuiltValue()
 abstract class HandoverView implements Built<HandoverView, HandoverViewBuilder> {
   @BuiltValueField(wireName: r'court_name')
@@ -46,6 +47,10 @@ abstract class HandoverView implements Built<HandoverView, HandoverViewBuilder> 
 
   @BuiltValueField(wireName: r'division_name')
   String get divisionName;
+
+  @BuiltValueField(wireName: r'handover_kind')
+  HandoverViewHandoverKindEnum? get handoverKind;
+  // enum handoverKindEnum {  NORMAL,  CORRECTION,  };
 
   @BuiltValueField(wireName: r'id')
   String get id;
@@ -88,7 +93,7 @@ abstract class HandoverView implements Built<HandoverView, HandoverViewBuilder> 
 
   @BuiltValueField(wireName: r'status')
   HandoverViewStatusEnum get status;
-  // enum statusEnum {  REQUESTED,  PREPARED,  CANCELLED,  COMPLETED,  };
+  // enum statusEnum {  REQUESTED,  PREPARED,  APPROVED,  CANCELLED,  COMPLETED,  };
 
   @BuiltValueField(wireName: r'target_actor_id')
   String get targetActorId;
@@ -113,7 +118,8 @@ abstract class HandoverView implements Built<HandoverView, HandoverViewBuilder> 
   factory HandoverView([void updates(HandoverViewBuilder b)]) = _$HandoverView;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(HandoverViewBuilder b) => b;
+  static void _defaults(HandoverViewBuilder b) => b
+      ..handoverKind = HandoverViewHandoverKindEnum.valueOf('NORMAL');
 
   @BuiltValueSerializer(custom: true)
   static Serializer<HandoverView> get serializer => _$HandoverViewSerializer();
@@ -146,6 +152,13 @@ class _$HandoverViewSerializer implements PrimitiveSerializer<HandoverView> {
       object.divisionName,
       specifiedType: const FullType(String),
     );
+    if (object.handoverKind != null) {
+      yield r'handover_kind';
+      yield serializers.serialize(
+        object.handoverKind,
+        specifiedType: const FullType(HandoverViewHandoverKindEnum),
+      );
+    }
     yield r'id';
     yield serializers.serialize(
       object.id,
@@ -290,6 +303,14 @@ class _$HandoverViewSerializer implements PrimitiveSerializer<HandoverView> {
             specifiedType: const FullType(String),
           ) as String;
           result.divisionName = valueDes;
+          break;
+        case r'handover_kind':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(HandoverViewHandoverKindEnum),
+          ) as HandoverViewHandoverKindEnum?;
+          if (valueDes == null) continue;
+          result.handoverKind = valueDes;
           break;
         case r'id':
           final valueDes = serializers.deserialize(
@@ -469,6 +490,22 @@ class _$HandoverViewSerializer implements PrimitiveSerializer<HandoverView> {
 
 
 
+class HandoverViewHandoverKindEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'NORMAL')
+  static const HandoverViewHandoverKindEnum NORMAL = _$handoverViewHandoverKindEnum_NORMAL;
+  @BuiltValueEnumConst(wireName: r'CORRECTION')
+  static const HandoverViewHandoverKindEnum CORRECTION = _$handoverViewHandoverKindEnum_CORRECTION;
+
+  static Serializer<HandoverViewHandoverKindEnum> get serializer => _$handoverViewHandoverKindEnumSerializer;
+
+  const HandoverViewHandoverKindEnum._(String name): super(name);
+
+  static BuiltSet<HandoverViewHandoverKindEnum> get values => _$handoverViewHandoverKindEnumValues;
+  static HandoverViewHandoverKindEnum valueOf(String name) => _$handoverViewHandoverKindEnumValueOf(name);
+}
+
+
 
 
 
@@ -487,6 +524,8 @@ class HandoverViewStatusEnum extends EnumClass {
   static const HandoverViewStatusEnum REQUESTED = _$handoverViewStatusEnum_REQUESTED;
   @BuiltValueEnumConst(wireName: r'PREPARED')
   static const HandoverViewStatusEnum PREPARED = _$handoverViewStatusEnum_PREPARED;
+  @BuiltValueEnumConst(wireName: r'APPROVED')
+  static const HandoverViewStatusEnum APPROVED = _$handoverViewStatusEnum_APPROVED;
   @BuiltValueEnumConst(wireName: r'CANCELLED')
   static const HandoverViewStatusEnum CANCELLED = _$handoverViewStatusEnum_CANCELLED;
   @BuiltValueEnumConst(wireName: r'COMPLETED')
@@ -499,10 +538,3 @@ class HandoverViewStatusEnum extends EnumClass {
   static BuiltSet<HandoverViewStatusEnum> get values => _$handoverViewStatusEnumValues;
   static HandoverViewStatusEnum valueOf(String name) => _$handoverViewStatusEnumValueOf(name);
 }
-
-
-
-
-
-
-

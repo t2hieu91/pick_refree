@@ -13,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from pickle_referee.modules.auth.application import AuthService, Principal
 from pickle_referee.modules.tournaments.models import approved_profiles
-from pickle_referee.scoring.engine import ENGINE_SPEC_VERSION, ScoringContext, ScoringEngine, ScoringError
+from pickle_referee.scoring.engine import ENGINE_SPEC_VERSION, ScoringContext, ScoringEngine, ScoringError, ScoringHistory
 from pickle_referee.shared.contracts.canonical import candidate_fingerprint, canonical_candidate_json
 from pickle_referee.shared.contracts.models import ExecutionHead
 from pickle_referee.shared.persistence.transactions import (LockRef, PersistenceConflict, mutation,
@@ -352,6 +352,10 @@ class MatchService:
 
     def validate_upload_authority(self, db, principal, command):
         """Public gate for a new suffix; historical duplicate reads bypass expiry."""
+        from pickle_referee.modules.competitions.resolution import require_match_sources
+        from pickle_referee.modules.tournaments.application import TournamentFailure
+        try:require_match_sources(db,command.match_id)
+        except TournamentFailure as error:raise MatchFailure(error.code) from None
         match, owner, grant = self._active(db,principal,command.match_id)
         if (match["writer_epoch"] != command.writer_epoch or grant["id"] != command.grant_id
                 or owner["manifest_id"] != command.manifest_id
@@ -368,6 +372,27 @@ class MatchService:
                     or len(actual)!=6 or any(r["writer_epoch"]!=command.writer_epoch for r in actual)):
                 raise MatchFailure("MATCH_NOT_OFFLINE_READY")
         return match,grant
+
+    def replay_history(self, db, match, grant, engine):
+        base = db.execute(text('''SELECT * FROM match_execution_checkpoints WHERE match_id=:m AND grant_id=:g
+            AND writer_epoch=:e ORDER BY event_seq,match_revision LIMIT 1'''),
+            {'m':match['id'],'g':grant['id'],'e':grant['writer_epoch']}).mappings().one_or_none()
+        if not base or base['full_state'] is None or base['engine_spec_version'] != ENGINE_SPEC_VERSION:
+            raise MatchFailure('RECOVERY_RECONCILIATION_REQUIRED')
+        history = ScoringHistory(engine, base['full_state'])
+        seq = base['event_seq']
+        rows = db.execute(text('''SELECT * FROM accepted_match_events WHERE match_id=:m AND writer_epoch=:e
+            AND event_seq>:s AND event_seq<=:head ORDER BY event_seq'''),
+            {'m':match['id'],'e':grant['writer_epoch'],'s':seq,'head':match['head_event_seq']}).mappings()
+        for row in rows:
+            if row['event_seq'] != seq+1:
+                raise MatchFailure('MISSING_SEQUENCE')
+            history.append({'event_id':str(row['event_id']),'event_type':row['event_type'],
+                            'payload':row['payload'],'client_created_at':row['client_created_at'].isoformat()})
+            seq += 1
+        if seq != match['head_event_seq']:
+            raise MatchFailure('MISSING_SEQUENCE')
+        return history
 
     def apply_upload_suffix(self, unit, principal, command, suffix):
         """Replay everything before writes; caller's common transaction owns ACK."""
@@ -386,7 +411,19 @@ class MatchService:
             raise MatchFailure("UNSUPPORTED_VERSION")
         engine = ScoringEngine(ScoringContext.from_dict(frozen["context"]))
         state = checkpoint["full_state"]
+        history = None
+        if any(candidate.event_type in ('UNDO_APPLIED','SUBMIT_RESULT') for candidate in suffix):
+            try:
+                history = self.replay_history(db, match, grant, engine)
+            except ScoringError as error:
+                raise MatchFailure(error.code) from None
+            if history.state.to_dict() != state:
+                raise MatchFailure('RECOVERY_RECONCILIATION_REQUIRED')
         for index,candidate in enumerate(suffix):
+            if any(c.event_type=='SUBMIT_RESULT' for c in suffix[:index]):
+                raise MatchFailure('LOG_SEALED',event_id=candidate.event_id)
+            if candidate.event_type=='SUBMIT_RESULT' and candidate.payload.confirmed_event_seq != candidate.event_seq-1:
+                raise MatchFailure('REVISION_CONFLICT',event_id=candidate.event_id)
             if (candidate.event_seq != match["head_event_seq"]+1+index
                     or candidate.actor_id != principal.actor_id or candidate.device_id != principal.device_id
                     or candidate.grant_id != grant["id"] or candidate.writer_epoch != grant["writer_epoch"]
@@ -410,7 +447,7 @@ class MatchService:
                         raise MatchFailure("MATCH_NOT_OFFLINE_READY")
                     state = engine.ready(action["payload"]["setup"]).to_dict()
                 else:
-                    transition = engine.apply(state,action)
+                    transition = history.append(action) if history else engine.apply(state,action)
                     if transition.error is not None:
                         raise MatchFailure(transition.error,event_id=candidate.event_id)
                     state = transition.state.to_dict()
@@ -436,6 +473,17 @@ class MatchService:
         match = db.execute(text("""UPDATE matches SET head_event_seq=:s,match_revision=:r,lifecycle=:life
             WHERE id=:id RETURNING *"""),dict(id=command.match_id,s=suffix[-1].event_seq,r=revision,life=state["execution"]["lifecycle"])).mappings().one()
         self.save_checkpoint(db,match,grant,state,frozen["ruleset_version"])
+        if suffix[-1].event_type=='SUBMIT_RESULT':
+            candidate=suffix[-1]
+            result_id=uuid4()
+            version=db.execute(text('SELECT coalesce(max(result_version),0)+1 FROM match_result_versions WHERE match_id=:m'),{'m':command.match_id}).scalar_one()
+            db.execute(text('''INSERT INTO match_result_versions(id,tournament_id,division_id,match_id,result_version,status,is_current,winning_team_id,game_scores)
+                VALUES(:id,:t,:d,:m,:v,'SUBMITTED',false,:winner,CAST(:scores AS jsonb))'''),
+                {'id':result_id,'t':match['tournament_id'],'d':match['division_id'],'m':command.match_id,'v':version,'winner':state['winner_team_id'],'scores':json_value(state['execution']['game_scores'])})
+            db.execute(text('''INSERT INTO match_submissions(event_id,tournament_id,match_id,result_id,writer_epoch,confirmed_event_seq,actor_id,device_id)
+                VALUES(:id,:t,:m,:r,:e,:seq,:a,:device)'''),
+                {'id':candidate.event_id,'t':match['tournament_id'],'m':command.match_id,'r':result_id,'e':command.writer_epoch,'seq':candidate.payload.confirmed_event_seq,'a':principal.actor_id,'device':principal.device_id})
+            unit.record_change(match['tournament_id'],'MatchResult',result_id,version,'SUBMITTED')
         db.execute(text("""INSERT INTO audit_log(id,tournament_id,actor_id,action,reason,before_value,after_value)
             VALUES(:id,:t,:a,'ACCEPT_UPLOAD_SUFFIX','Validated candidate suffix',CAST(:before AS jsonb),CAST(:after AS jsonb))"""),
             dict(id=uuid4(),t=match["tournament_id"],a=principal.actor_id,

@@ -491,4 +491,98 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get forcedRecipientConsent =>
       'I have checked the Admin-approved state and confirmed the physical court, all players and referee. Accept scoring on this device only after the new snapshot and grant are saved?';
+
+  @override
+  String get controlUndo => 'Undo rally';
+
+  @override
+  String get controlReplay => 'Replay rally';
+
+  @override
+  String get controlUndoHelp =>
+      'Undo the latest effective rally and restore the complete score, serving and positions. Cannot cross a time-out, pause, end change, handover, correction or match finish. History is retained.';
+
+  @override
+  String get controlReplayHelp =>
+      'Record a replay without changing the score, server, receiver or positions.';
+
+  @override
+  String get controlOptionalReason => 'Reason (optional)';
+
+  @override
+  String get handoverAndCorrectionTitle => 'Handover / correction';
+
+  @override
+  String get correctionTitle => 'In-match correction';
+
+  @override
+  String get correctionApproved =>
+      'Admin approved; awaiting new state acceptance';
+
+  @override
+  String get correctionHelp =>
+      'Freeze scoring and fully synchronize before confirming. Admin previews and approves the complete state. Accept the new grant on this same device before continuing.';
+
+  @override
+  String get correctionRecipientConsent =>
+      'I have checked the complete before/after states against the court, players and timing. Apply the Admin-approved state on this device?';
+
+  @override
+  String get correctionBefore => 'Before correction';
+
+  @override
+  String get correctionAfter => 'After correction';
+
+  @override
+  String get correctionAccept => 'Accept new state / retry';
+
+  @override
+  String get correctionNotStarted => 'Not started';
+
+  @override
+  String get correctionPlaying => 'Playing';
+
+  @override
+  String get correctionFinished => 'Finished';
+
+  @override
+  String get correctionTimeOut => 'Time-out active';
+
+  @override
+  String get correctionPendingEnds => 'End change pending';
+
+  @override
+  String get correctionNoInterruption => 'No interruption';
+
+  @override
+  String get correctionTimerStart => 'Interruption started';
+
+  @override
+  String get resultTitle => 'Match result / submit';
+
+  @override
+  String get resultGames => 'Total games';
+
+  @override
+  String get resultGameWins => 'Games won A – B';
+
+  @override
+  String get resultWinner => 'Winner';
+
+  @override
+  String get resultSubmitConfirm =>
+      'Confirm every game score and winner? Submission is saved at the end of the queue and seals scoring. Backend ACK follows complete validation; ACK is not official confirmation.';
+
+  @override
+  String get resultSend => 'Confirm submission';
+
+  @override
+  String get resultLocal => 'Finished locally; result not submitted';
+
+  @override
+  String get resultPending => 'Submission saved; awaiting Backend ACK';
+
+  @override
+  String get resultAcknowledged =>
+      'Backend received; awaiting official confirmation';
 }

@@ -20,7 +20,7 @@ export function NormalHandovers({api, identity, tournament, timezone, match, cur
   return <section className="management panel"><h2>{t('handovers.title')}</h2><p>{t('handovers.limits')}</p>
     <button onClick={() => refresh(v => v+1)}>{t('management.reload')}</button><Problem error={requests.error || referees.error} />
     <p>{t('handovers.recent')}</p>
-    {requests.data?.map(request => <article className="preview" key={request.id}>
+    {requests.data?.filter(r => r.handoverKind !== 'CORRECTION').map(request => <article className="preview" key={request.id}>
       <strong>{request.ownerRefereeName} → {request.targetRefereeName}</strong>
       <p>{t(`handovers.states.${request.status}`)} · {request.scoreCall ?? '—'}</p><p>{request.reason}</p>
       <small>{formatDateTime(request.requestedAt, timezone)} ({timezone}) · {request.requestedBy}</small>
@@ -31,7 +31,7 @@ export function NormalHandovers({api, identity, tournament, timezone, match, cur
         }} />}
     </article>)}
     {match.court_held && match.lifecycle !== 'FINISHED' && requests.data && referees.data &&
-      !requests.data.some(r => ['REQUESTED', 'PREPARED'].includes(r.status)) && <CommandForm key={`${match.id}:${revision}`}
+      !requests.data.some(r => ['REQUESTED','PREPARED','APPROVED'].includes(r.status)) && <CommandForm key={`${match.id}:${revision}`}
         title={t('handovers.request')} revision={match.match_revision}
         fields={[{name: 'referee', label: t('handovers.recipient'), options: referees.data.filter(r => r.active && r.userId)
           .map(r => ({value: r.id, label: r.displayName}))}]} onRun={async (v, command) => {
