@@ -580,4 +580,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get resultAcknowledged => 'Backend đã nhận; chờ xác nhận chính thức';
+
+  @override
+  String get recoveryEvidence => 'Xuất bằng chứng sau khôi phục';
+
+  @override
+  String get recoveryEvidenceHelp =>
+      'Sao chép log đã ACK và chưa đồng bộ để Admin nhập vào trang đối soát. Nội dung có dữ liệu trận; chỉ chuyển cho Admin được phép. Không tự cộng lại điểm hoặc xóa dữ liệu trên máy.';
+
+  @override
+  String get recoveryEvidenceSent =>
+      'Đã sao chép bằng chứng. Chuyển cho Admin để đối soát; giữ nguyên dữ liệu trên máy.';
 }

@@ -196,8 +196,12 @@ Serializers _$serializers =
           ..add(RallyCandidatePayloadVersionEnum.serializer)
           ..add(RallyPayload.serializer)
           ..add(ReasonPayload.serializer)
+          ..add(RecoveryDecision.serializer)
+          ..add(RecoveryDecisionDecisionEnum.serializer)
           ..add(RecoveryDetails.serializer)
           ..add(RecoveryDetailsKindEnum.serializer)
+          ..add(RecoveryIntake.serializer)
+          ..add(RecoveryReview.serializer)
           ..add(RefereeCreate.serializer)
           ..add(RefereeUpdate.serializer)
           ..add(RefereeView.serializer)
@@ -408,6 +412,14 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(CandidatesInner)]),
             () => ListBuilder<CandidatesInner>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(CandidatesInner)]),
+            () => ListBuilder<CandidatesInner>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(AcceptedReceipt)]),
+            () => ListBuilder<AcceptedReceipt>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(DashboardMatch)]),
@@ -623,6 +635,22 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(ValidationIssue)]),
             () => ListBuilder<ValidationIssue>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType.nullable(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltMap, const [

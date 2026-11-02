@@ -32,6 +32,77 @@ final class PreparationStore {
   PreparationStore(this.session, this.db);
   final MobileSession session;
   final LocalDatabase db;
+
+  /// Explicit evidence export includes ACKED history, not only pending outbox.
+  /// It never rewrites the old generation, queue, receipts, or local anchor.
+  Future<String> exportRecoveryEvidence(String id) async {
+    await pauseWorkers();
+    final bundle = await db.transaction(() async {
+      final head =
+          (await db
+                  .customSelect(
+                    'SELECT a.* FROM local_heads h JOIN accepted_anchors a ON a.anchor_id=h.anchor_id WHERE h.match_id=?',
+                    variables: [Variable(id)],
+                  )
+                  .getSingle())
+              .data;
+      final generation = head['recovery_generation'];
+      final candidates = await db
+          .customSelect(
+            'SELECT document FROM candidate_log WHERE match_id=? AND recovery_generation_at_creation=? ORDER BY event_seq,event_id',
+            variables: [Variable(id), Variable(generation as String)],
+          )
+          .get();
+      final receipts = await db
+          .customSelect(
+            'SELECT document FROM accepted_receipts WHERE match_id=? AND accepted_recovery_generation=? ORDER BY event_seq,event_id',
+            variables: [Variable(id), Variable(generation)],
+          )
+          .get();
+      return <String, Object?>{
+        'source_device_id': db.deviceId,
+        'source_actor_id': db.actorId,
+        'reported_head': {
+          'match_id': id,
+          'recovery_generation': generation,
+          'writer_epoch': head['writer_epoch'],
+          'event_seq': head['event_seq'],
+          'match_revision': head['match_revision'],
+        },
+        'candidates': candidates
+            .map((r) => jsonDecode(r.read<String>('document')))
+            .toList(),
+        'receipts': receipts
+            .map((r) => jsonDecode(r.read<String>('document')))
+            .toList(),
+      };
+    });
+    final candidates = bundle['candidates'] as List;
+    final receipts = bundle['receipts'] as List;
+    final length = max(candidates.length, receipts.length);
+    final chunks = <JsonMap>[];
+    for (var offset = 0; offset < max(1, length); offset += 128) {
+      final body = <String, Object?>{
+        ...bundle,
+        'candidates': candidates.skip(offset).take(128).toList(),
+        'receipts': receipts.skip(offset).take(128).toList(),
+      };
+      // A repeat export of unchanged evidence keeps the command ID.
+      final bytes = sha256
+          .convert(utf8.encode(jsonEncode(body)))
+          .bytes
+          .toList()
+          .sublist(0, 16);
+      bytes[6] = bytes[6] & 15 | 64;
+      bytes[8] = bytes[8] & 63 | 128;
+      final hex = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+      body['command_id'] =
+          '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
+      chunks.add(body);
+    }
+    return jsonEncode(chunks);
+  }
+
   final workers = <String, SyncWorker>{};
   final progress = <String, SyncProgress>{};
   void Function()? onProgress;

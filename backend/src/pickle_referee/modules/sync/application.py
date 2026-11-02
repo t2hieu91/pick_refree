@@ -66,7 +66,8 @@ class SyncService:
                 original = UploadResponse.model_validate(previous)
                 # A committed request retried after a lost ACK is an all-duplicate
                 # read: original receipts, current head, no second execution.
-                result = self._process(unit,principal,command,match) if original.processing_status == "ACCEPTED" else original
+                generation = db.execute(text('SELECT recovery_generation FROM server_state WHERE singleton=1')).scalar_one()
+                result = self._process(unit,principal,command,match) if original.processing_status == "ACCEPTED" or command.recovery_generation != generation else original
             else:
                 result = self._process(unit, principal, command, match)
                 db.execute(text("INSERT INTO upload_results(actor_id,request_id,response) VALUES(:a,:r,CAST(:body AS jsonb))"),
@@ -95,10 +96,10 @@ class SyncService:
                 return response("MISSING_SEQUENCE")
             else:
                 receipts.append(self.receipt(old))
-        if not suffix:
-            return response(status="DUPLICATE")
         if command.recovery_generation != generation:
             return response("RECOVERY_RECONCILIATION_REQUIRED", "REVIEW_REQUIRED")
+        if not suffix:
+            return response(status="DUPLICATE")
         # A revoked forced epoch stays evidence after review/completion too.
         # Duplicates above keep their original immutable receipts.
         forced = db.execute(text('SELECT 1 FROM forced_handover_requests WHERE match_id=:m AND writer_epoch>=:e LIMIT 1'),

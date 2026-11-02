@@ -16,6 +16,12 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    // Flutter copies the app's custom build type into libraries, including its
+    // shrinking flag. Keep library classes until the app's R8 sees all callers.
+    afterEvaluate {
+        extensions.findByType<com.android.build.gradle.LibraryExtension>()
+            ?.buildTypes?.findByName("localEvent")?.isMinifyEnabled = false
+    }
     project.evaluationDependsOn(":app")
 }
 

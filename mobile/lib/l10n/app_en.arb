@@ -705,5 +705,17 @@
   },
   "@resultAcknowledged": {
     "description": "Final result submission status or confirmation label"
+  },
+  "recoveryEvidence": "Export post-restore evidence",
+  "recoveryEvidenceHelp": "Copy ACKed and pending history for the Admin recovery page. It contains match data; share only with an authorized Admin. No points are replayed or device data deleted.",
+  "recoveryEvidenceSent": "Evidence copied. Give it to your Admin for reconciliation and keep device data.",
+  "@recoveryEvidence": {
+    "description": "Post-restore evidence intake; never automatically replays history"
+  },
+  "@recoveryEvidenceHelp": {
+    "description": "Post-restore evidence intake; never automatically replays history"
+  },
+  "@recoveryEvidenceSent": {
+    "description": "Post-restore evidence intake; never automatically replays history"
   }
 }

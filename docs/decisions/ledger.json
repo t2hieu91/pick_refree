@@ -545,6 +545,21 @@
         "offline_build_after_cache": true
       },
       "execution": "NOT_STARTED;user requested save+commit immediately afterward"
+    },
+    {
+      "decision_id": "M8-T56-RECOVERY-MINIMAL-20261101",
+      "status": "APPROVED",
+      "source": "Direct human approval: Duyệt phạm vi đối soát tối thiểu",
+      "approved_value": {
+        "restore_new_database_only": true,
+        "rotate_generation_and_stream": true,
+        "revoke_old_sessions_and_grants": true,
+        "hold_scoring_until_review": true,
+        "device_logs_and_receipts_are_evidence_only": true,
+        "automatic_replay_forbidden": true,
+        "authority": "Tournament-scoped Admin with reason/source and difference preview;insufficient evidence stays held",
+        "retention_encryption_external_storage": "Unchanged OPEN13;no auto deletion/external upload"
+      }
     }
   ]
 }

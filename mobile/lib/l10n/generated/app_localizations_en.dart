@@ -585,4 +585,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resultAcknowledged =>
       'Backend received; awaiting official confirmation';
+
+  @override
+  String get recoveryEvidence => 'Export post-restore evidence';
+
+  @override
+  String get recoveryEvidenceHelp =>
+      'Copy ACKed and pending history for the Admin recovery page. It contains match data; share only with an authorized Admin. No points are replayed or device data deleted.';
+
+  @override
+  String get recoveryEvidenceSent =>
+      'Evidence copied. Give it to your Admin for reconciliation and keep device data.';
 }

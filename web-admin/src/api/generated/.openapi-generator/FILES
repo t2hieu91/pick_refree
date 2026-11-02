@@ -2,6 +2,7 @@ apis/AuthApi.ts
 apis/CompetitionsApi.ts
 apis/MatchesApi.ts
 apis/RealtimeApi.ts
+apis/RecoveryApi.ts
 apis/RefereesApi.ts
 apis/RegistrationsApi.ts
 apis/SyncApi.ts
@@ -128,7 +129,10 @@ models/ProcessingStatus.ts
 models/RallyCandidate.ts
 models/RallyPayload.ts
 models/ReasonPayload.ts
+models/RecoveryDecision.ts
 models/RecoveryDetails.ts
+models/RecoveryIntake.ts
+models/RecoveryReview.ts
 models/RefereeCreate.ts
 models/RefereeUpdate.ts
 models/RefereeView.ts

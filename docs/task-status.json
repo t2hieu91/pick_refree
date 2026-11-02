@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 367,
-  "updated_at_utc": "2026-11-01T06:59:17.487250+00:00",
+  "state_revision": 371,
+  "updated_at_utc": "2026-11-02T05:22:12.409774+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -20,7 +20,7 @@
     "authorized_scope": [
       "M8 only:T55..63 per plan9.0/dependency order;noUnitTests;stop on unmetdependencies/missingpolicy/resources;noothermilestone."
     ],
-    "authorization_ref": "Direct human assignment2026-11-01:implement M8 sequentially,checkswithoutUnitTests,updateexistingstatus/handoff,stoponunmetdependencies/decisions.",
+    "authorization_ref": "Direct human assignment2026-11-01:implement M8 sequentially,checkswithoutUnitTests,updateexistingstatus/handoff,stoponunmetdependencies/decisions.;Human explicitly assigned T56 after deferring acceptance until implementation complete;T47/T55 PARTIAL accepted for implementation only,not verification.",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-05",
@@ -35,15 +35,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-55",
-    "next_candidate_task_id": "T-56",
+    "active_task_id": "T-56",
+    "next_candidate_task_id": "T-57",
     "run_id": "M8-20261101",
     "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [],
-    "stop_reason": "Human requested save status and commit near context/token limit;no further build/download/task advancement this turn.",
-    "run_state": "PAUSED",
-    "resume_condition": "Human resumes M8/T55. Transitive dependency download is already approved;do not askagain. Resolve pinned DataStore lint dependency cache from officialGoogleMaven/MavenCentral,then offlinebuild with newartifactID;complete APK/runtime checks withouttouchingM7. T56 stilldependsT47PARTIAL;stoponunmetdependency.",
+    "stop_reason": "Assigned T56 implementation complete;manual acceptance deferred by human. No authority inferred for next candidate.",
+    "run_state": "WAITING_FOR_USER",
+    "resume_condition": "User assigns next task or requests deferred acceptance. T56/T47/T55 remain PARTIAL until actual required verification completes.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration;M8T55approvedlocalLANHTTP/privatekey+parallelAPK;GoogleMaven DataStorejvm/preferencesjvm1.1.7 downloadedverified;latestexplicitapproval covers pinnedlint transitivecache includingcore-jvm/preferences-core-jvm1.1.7,GoogleMaven/MavenCentral,noSDK/JDK/versionchanges."
   },
   "task_field_defaults": {
@@ -3525,15 +3525,15 @@
         "T-33",
         "T-50"
       ],
-      "implementation_state": "IN_PROGRESS",
+      "implementation_state": "IMPLEMENTED",
       "verification_state": "PARTIAL",
       "started_at_utc": "2026-11-01T06:20:12.860994+00:00",
-      "updated_at_utc": "2026-11-01T06:59:17.487250+00:00",
+      "updated_at_utc": "2026-11-01T09:12:08.661563+00:00",
       "blockers": [
-        "Release lint offline cache still lacks datastore-core-jvm:1.1.7 and datastore-preferences-core-jvm:1.1.7 (possibly their pinnedtransitives);download nowapproved butnotexecuted before userpause. APKnotbuilt/installed;T55notVERIFIED."
+        "Real Android/LAN/noInternet acceptance not performed;human explicitly has emulator only and requested recording this as incomplete. Emulator functional UI verification remains manual."
       ],
-      "last_completed_step": "ApprovedLANHTTP/privatekey/parallelpackage implemented. KeycreatedoutsideGit/ACLrestricted. Analyzer0errors28warnings;BackendWebimmutableartifactbuild/start/readiness/statichash/auth401/occupiedportguard/ownedstop+idempotentstop+restartPASS. ReleaseGradleUDSloopback fixed shortTEMP/TMP;offlinebuild progressednative3ABIs/lint. Two authorizedDataStorejvm wrapperscached+SHAverified;offlinebuildthenreportedmissingcoreJVMtransitives. Latestuserapproval recorded;pausedbeforedownload.",
-      "next_safe_action": "On explicitresume,useexistingapprovedpinnedtransitivecacheauthority. Inspectcurrent logs/processes/cache,resolvewholepinnedlintgraphwithnoSDK/JDK/lockupdates,thennewBuildId offlineAPK/signature/package/releaseguards/runtimechecks;do not overwrite partialartifacts or regeneratekey.",
+      "last_completed_step": "Approved pinned DataStore graph cached from official repositories; core JVM SHA256 matches module metadata. Diagnosed custom localEvent library shrinking removed plugin classes; libraries now retain classes until app R8. Offline signed universal APK build/lint/appR8 passed (5m19s); signature/package/nondebug/3ABI/artifact checks passed. Installed parallel package on emulator preserving original app. Full artifact start/readiness(build+DB+schema)/ownedstop on56201 passed.",
+      "next_safe_action": "Await human manual emulator checks and real Android/LAN/noInternet resources. User explicitly has only emulator; retain real-device acceptance incomplete. Do not advance T56 while T55 and direct dependency T47 remain PARTIAL.",
       "approved_scope": [
         "infra runtime/build/start/stop scripts and examplepublicconfig;Backend stable entrypoint/staticWeb/readiness;Android local_event build/signing configuration and narrowly scoped LAN transport onlyifapproved;existingcontract/progress/handoff/ledger asneeded. Noextra docs/reports/SDKdownloads."
       ],
@@ -3544,16 +3544,20 @@
         "PASS approvedHTTPbackendguard limitslocal_event origins toloopback/RFC1918;defaultHTTPSunchanged. DartreleaseallowsHTTPonlyLOCAL_EVENT+LOCAL_EVENT_ALLOW_HTTP/privatehost;nondebuglocalEventAndroidbuildtype parallelpackage vn.pickreferee.mobile.localevent andprivate signingconfig prepared. Persistent3072bitRSA/PKCS12 key+randompasswordgeneratedonlyinignoredACLrestricteddirectory;no secret inrepo/docs/logs. AndroidAPKnotcompleted.",
         "FirstreleasebuildfailedJBR25UnixDomainSocketsconnectinvalidargument. Diagnoseddaemon2372;shortworkspaceTEMP/TMP(reusedM7buildsetting) allowednextbuildpastfailure/nativeall3ABIs. Nextfailuremissingdatastore-jvm/preferences-jvm1.1.7 offline;userapprovedtwoonly. Targetedtransitive=false resolver downloaded2jars,total2572bytes andPOM/modulemetadata,matchingofficialmoduleSHA256. Subsequentofflinebuildfailedcore-jvm/preferences-core-jvm1.1.7. Userthenapprovedfullpinnedtransitiveclosure;notyetdownloaded. Do not disablelint/useonlinefallback silently.",
         "Createdseparatesyntheticpick_refree_event_t55_20261101 onPG56130,ownerexistingtestadmin;explicitAlembicmigration0025,restrictedruntime rolepickle_referee_event_t55 DML/noDDLowner/nosuperuser. ExistinglocaltrustPGtestcluster,notclaimedrealdeploymentcredentialhardening;noAdminaccount/seedcreated. M7DBuntouched. Startscriptnevercreates/migrates/seedsDB.",
-        "BackendWeb-onlyHTTPartifactt55-runtime-http-20261101 inUnicode/spacepathbuilt+verified. Runtime9096/56200 currentinstanceb182f1d9;readinesschecksbuild/db/schema200/no-store,servedJSsha matchesmanifest,unauthAPI401PASS. Occupiedportstartrefusedwithoutstoppinganyprocess. Ownedinstancec9903fae stopped/stopagain/restartb182f1d9PASS;M7backend56140stillhealthy. NoUnitTests/UIautomation/SDKdownloads/firewallchanges. RealAndroid/LAN/noInternet/fullAPKacceptance notexecuted."
+        "BackendWeb-onlyHTTPartifactt55-runtime-http-20261101 inUnicode/spacepathbuilt+verified. Runtime9096/56200 currentinstanceb182f1d9;readinesschecksbuild/db/schema200/no-store,servedJSsha matchesmanifest,unauthAPI401PASS. Occupiedportstartrefusedwithoutstoppinganyprocess. Ownedinstancec9903fae stopped/stopagain/restartb182f1d9PASS;M7backend56140stillhealthy. NoUnitTests/UIautomation/SDKdownloads/firewallchanges. RealAndroid/LAN/noInternet/fullAPKacceptance notexecuted.",
+        "2026-11-01 resume: official pinned DataStore transitive closure resolved; initial Google content filter omitted androidx.annotation1.7.0, corrected routing without version changes. No SDK/JDK/lock changes. Native Gradle/cache/ADB require environment permission outside workspace; approved execution succeeded.",
+        "First resumed offline build passed lint dependencies but failed R8 missing4plugin classes. Installed Flutter copies custom app minify=true to library buildtypes; SharedPreferences localEvent runtime jar was22bytes and usage.txt listed removed plugin. Scoped root afterEvaluate disables only library localEvent minification;app R8 and lint retained. Corrected offline build SUCCESS5m19s/220tasks;Web626.89kB warning retained.",
+        "APK apksigner v2/RSA3072 PASS;certSHA2560949f63bda7e846db88d90337de0f0a2c9117527e8d37ad5bb042de79426aee4. Packagevn.pickreferee.mobile.localevent0.1.0/1;noDEBUGGABLE flag;HTTPoptintrue;arm64/armv7/x86_64. verify_build105files/schema0025/androidincludedtrue PASS. adb install-rSuccess;both original andlocalEvent packages present. No automatedUI/UnitTests.",
+        "Full artifact isolated56201 instanceb537aadc/17656 ready200 withbuild/database/schema true thenownedstopPASS. Previous56200/M7services notstopped. Human hasonlyemulator;realAndroid/LAN/noInternet acceptance explicitlyincomplete,notVERIFIED."
       ],
       "build_artifact": {
-        "path": ".tools/local-event/kiểm tra có dấu/releases/t55-web-backend-20261101",
+        "path": ".tools/local-event/kiểm tra có dấu/releases/t55-event-library-shrink-fix-20261101",
         "format": "PICKLE_LOCAL_EVENT_V1",
         "schema_revision": "0025_result_corrections",
-        "android_included": false,
+        "android_included": true,
         "runtime_started": true,
-        "configuration": ".tools/t55/build-settings.json",
-        "note": "Paths only,nosecretvalues. RuntimeBackendWebonly/Androidfalse;do notinstall any incompleteAPK. OldM7services/data preserved. T55changes beingcommitted onhumanrequest;verifyPIDbeforefutureuse.",
+        "configuration": ".tools/t55/event-settings.json",
+        "note": "Complete signed artifact;parallel APK installed emulator. ManualUI/realAndroid/LAN/noInternet acceptance incomplete. Private key unchanged/outsideGit. Existing long-running BackendWeb-only56200 record retained;fullartifact temporary56201 stopped.",
         "current_runtime_artifact": ".tools/local-event/kiểm tra có dấu/releases/t55-runtime-http-20261101",
         "current_runtime_state": ".tools/local-event/runtime/b182f1d9-fe24-4789-89ac-6b0940b2525b.json",
         "backend_pid": 9096,
@@ -3565,12 +3569,15 @@
         "signing_key": ".tools/local-event/signing/local-event.p12",
         "approved_cache_resolver": ".tools/t55/cache-resolve",
         "cache_hashes": ".tools/t55/authorized-datastore-cache-hashes.json",
-        "latest_build_log": ".tools/t55/event-build-offline.log",
+        "latest_build_log": ".tools/t55/event-build-library-shrink-fix.log",
         "failed_artifacts": [
           ".tools/local-event/kiểm tra có dấu/releases/t55-event-http-20261101",
           ".tools/local-event/kiểm tra có dấu/releases/t55-event-http-short-temp-20261101",
-          ".tools/local-event/kiểm tra có dấu/releases/t55-event-offline-20261101"
-        ]
+          ".tools/local-event/kiểm tra có dấu/releases/t55-event-offline-20261101",
+          ".tools/local-event/kiểm tra có dấu/releases/t55-event-transitive-ready-20261101"
+        ],
+        "packaged_runtime_smoke_state": ".tools/local-event/runtime/b537aadc-2c35-48f4-a428-dae3c80a3d24.json",
+        "packaged_runtime_smoke_phase": "STOPPED"
       },
       "decision_refs": [
         "M8-T55-LOCAL-EVENT-PROFILE-SIGNING-20261101",
@@ -3579,7 +3586,7 @@
       ]
     },
     "T-56": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "b7d8a347aad9cd3e482de01507fa40a9dd2669d59f722a3577de146236b44a8e",
       "depends_on": [
@@ -3589,6 +3596,52 @@
         "T-33",
         "T-47",
         "T-55"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-01T09:22:39.581557+00:00",
+      "updated_at_utc": "2026-11-02T05:22:12.409774+00:00",
+      "next_safe_action": "Assigned T56 implementation complete. Manual UI/device acceptance is explicitly deferred until implementation finishes. Do not mark VERIFIED or auto-start T57 without assignment; do not point existing apps at restore databases or migrate M7 source implicitly.",
+      "blockers": [
+        "Manual Mobile/Web acceptance and full restore/cutover drill remain explicitly deferred by user;not a code/build failure."
+      ],
+      "last_completed_step": "Implemented consistent snapshot backup, SHA256/inventory manifest and no-overwrite isolated restore; recovery generation/streams rotate and sessions/grants revoke. Scoped Admin imports offline device evidence, reviews differences and records retain-state decision; late evidence fences again. Recovery-reviewed active matches resume only through T27 physical handover. Mobile exports ACKed and pending history without resetting identity/queue. Final offline Web/APK build and focused real-PostgreSQL checks passed.",
+      "decision_refs": [
+        "M8-T56-RECOVERY-MINIMAL-20261101"
+      ],
+      "verification_notes": [
+        "T10/24/27/33 verified;T47/T55 implemented/PARTIAL. Human explicitly assigned T56 after choosing to defer acceptance;implementation-only continuation authorized,dependency verification not upgraded.",
+        "Consistent pg_export_snapshot + pg_dump18.6 archive + pg_restore--list + SHA256 + public-table count/content inventory passed against untouched M7 source. Restore target must be fresh test_restore/event_restore namespace;checksum/trusted archive/major/existing-target guards;no drop/clean/live switch/pruning. Entire pre-recovery inventory matched before target-only migration to0027 and generation rotation.",
+        "Real clone A recovery:old grants0 active after restore,scope holds7;mutation denied before review;Admin intake/duplicate/retain-state decision/exact retry passed. T27 force/reconcile/recipient physical acceptance then new grant/head generations agree. Initial smoke invocation used nonexistent view.head;resumed same request with contract prepared_head,without rollback/reset.",
+        "Actual lost-ACK drill:clone A backed up atseq29/8-0,then engine/sync accepted a realRALLY atseq30/9-0 and produced receipt. Restore B from that earlier archive remainsseq29/8-0;concurrent exact duplicate evidence import records once and detects missing event/receipt. Stale preview and unaccounted-device approval denied;Admin retain approval grants no authority/does not replay;late evidence fences again. Mobile caller denied Admin review. Wrong checksum and existing target refused.",
+        "Read-only source preservation:original M7 match44663546 remains epoch10/seq23/rev24/8-0;clone A epoch14/seq30/rev31/9-0;clone B epoch14/seq29/rev30/8-0. No M7 schema/data migration or server cutover. Clones and all backup/history evidence retained.",
+        "Unicode/space paths:initial PostgreSQL argv path mangled diacritics. Fixed by wide working directory + ASCII archive filename. Resulting completed bundle then hit Python stdout legacy-codepage UnicodeEncodeError;fixed CLI stdout UTF8. Fresh Unicode backup/list and restore C now pass with full inventory and a new generation. Earlier outputs/logs retained,not relabelled PASS.",
+        "Contract exported,TS/Dart clients and built_value serializers generated offline without tests. Web TypeScript/Vite pass(626.89kB existing chunk warning). Mobile analyzer0errors30generated warnings;first analyzer ran before serializers,then a default-permission telemetry write failed;final escalated installed analyzer passed. Offline signed localEvent APK/appR8/lint build passed,final50s. No downloads/UnitTests/UI automation.",
+        "Final immutable artifact has109files,head0027_recovery_sources,Android included. Earlier final signature command could not read Unicode path;byte-identical ASCII build-output APK verified successfully. Generated trailing whitespace normalized;Windows in-place generated-file write was blocked,atomic replacement succeeded. PowerShell syntax/diff checks passed. No manual UI/device acceptance claim;new APK not installed and existing services not switched."
+      ],
+      "evidence_refs": [
+        ".tools/t56/backup-smoke-fixed.log",
+        ".tools/t56/restore-smoke.log",
+        ".tools/t56/recovery-integration.log",
+        ".tools/t56/handover-resume.log",
+        ".tools/t56/post-backup-ack.log",
+        ".tools/t56/lost-ack-reconciliation.log",
+        ".tools/t56/backup-unicode-utf8.log",
+        ".tools/t56/restore-unicode.log",
+        ".tools/t56/mobile-analyze-complete.log",
+        ".tools/t56/build-event-unicode-final.log"
+      ],
+      "build_artifact": {
+        "path": ".tools/local-event/kiểm tra có dấu/releases/t56-recovery-unicode-final-20261102",
+        "schema_revision": "0027_recovery_sources",
+        "android_included": true,
+        "installed": false,
+        "database_cutover": false
+      },
+      "restore_databases": [
+        "pick_refree_test_restore_t56_20261101_a",
+        "pick_refree_test_restore_t56_20261102_b",
+        "pick_refree_test_restore_t56_20261102_c"
       ]
     },
     "T-57": {
@@ -5543,10 +5596,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 367,
-    "event_type": "M8_T55_PAUSED_SAVE_COMMIT_TRANSITIVE_DOWNLOAD_APPROVED_NOT_STARTED",
-    "occurred_at_utc": "2026-11-01T06:59:17.487250+00:00",
-    "task_id": "T-55"
+    "state_revision": 371,
+    "event_type": "T56_IMPLEMENTED_NONUNIT_CHECKS_PASSED_MANUAL_ACCEPTANCE_DEFERRED",
+    "occurred_at_utc": "2026-11-02T05:22:12.409774+00:00",
+    "task_id": "T-56"
   },
   "execution_policy": {
     "version": "1.3",

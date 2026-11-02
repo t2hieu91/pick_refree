@@ -134,7 +134,10 @@ import 'package:pickle_referee_api/src/model/processing_status.dart';
 import 'package:pickle_referee_api/src/model/rally_candidate.dart';
 import 'package:pickle_referee_api/src/model/rally_payload.dart';
 import 'package:pickle_referee_api/src/model/reason_payload.dart';
+import 'package:pickle_referee_api/src/model/recovery_decision.dart';
 import 'package:pickle_referee_api/src/model/recovery_details.dart';
+import 'package:pickle_referee_api/src/model/recovery_intake.dart';
+import 'package:pickle_referee_api/src/model/recovery_review.dart';
 import 'package:pickle_referee_api/src/model/referee_create.dart';
 import 'package:pickle_referee_api/src/model/referee_update.dart';
 import 'package:pickle_referee_api/src/model/referee_view.dart';
@@ -314,7 +317,10 @@ part 'serializers.g.dart';
   RallyCandidate,
   RallyPayload,
   ReasonPayload,
+  RecoveryDecision,
   RecoveryDetails,
+  RecoveryIntake,
+  RecoveryReview,
   RefereeCreate,
   RefereeUpdate,
   RefereeView,
@@ -373,6 +379,82 @@ part 'serializers.g.dart';
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ScheduleEntryView)]),
+        () => ListBuilder<ScheduleEntryView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CorrectionView)]),
+        () => ListBuilder<CorrectionView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(JsonObject)])]),
+        () => ListBuilder<BuiltMap<String, JsonObject>>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CourtMoveView)]),
+        () => ListBuilder<CourtMoveView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
+        () => MapBuilder<String, String?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CourtView)]),
+        () => ListBuilder<CourtView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketMatchView)]),
+        () => ListBuilder<BracketMatchView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HandoverView)]),
+        () => ListBuilder<HandoverView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketView)]),
+        () => ListBuilder<BracketView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DivisionView)]),
+        () => ListBuilder<DivisionView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RefereeView)]),
+        () => ListBuilder<RefereeView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AcceptedReceipt)]),
+        () => ListBuilder<AcceptedReceipt>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupView)]),
+        () => ListBuilder<GroupView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TeamView)]),
+        () => ListBuilder<TeamView>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DashboardMatch)]),
+        () => ListBuilder<DashboardMatch>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BracketMatchDraft)]),
+        () => ListBuilder<BracketMatchDraft>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CandidatesInner)]),
+        () => ListBuilder<CandidatesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(GroupResultSource)]),
+        () => ListBuilder<GroupResultSource>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
+        () => MapBuilder<String, JsonObject>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(HandoverEvidence)]),
         () => ListBuilder<HandoverEvidence>(),
       )
@@ -397,10 +479,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<BracketDiagnostic>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ScheduleEntryView)]),
-        () => ListBuilder<ScheduleEntryView>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentWarning)]),
         () => ListBuilder<AssignmentWarning>(),
       )
@@ -413,24 +491,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<RuleProfileView>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CorrectionView)]),
-        () => ListBuilder<CorrectionView>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AssignmentHistoryView)]),
         () => ListBuilder<AssignmentHistoryView>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(JsonObject)])]),
-        () => ListBuilder<BuiltMap<String, JsonObject>>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(GameScore)]),
         () => ListBuilder<GameScore>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CourtMoveView)]),
-        () => ListBuilder<CourtMoveView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LocationInner)]),
@@ -445,16 +511,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, int>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
-        () => MapBuilder<String, String?>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(int)])]),
         () => ListBuilder<BuiltMap<String, int>>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CourtView)]),
-        () => ListBuilder<CourtView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(PlayerView)]),
@@ -485,22 +543,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<TournamentView>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BracketMatchView)]),
-        () => ListBuilder<BracketMatchView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(HandoverView)]),
-        () => ListBuilder<HandoverView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BracketView)]),
-        () => ListBuilder<BracketView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DivisionView)]),
-        () => ListBuilder<DivisionView>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RegistrationWarning)]),
         () => ListBuilder<RegistrationWarning>(),
       )
@@ -513,52 +555,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<JournalChange>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RefereeView)]),
-        () => ListBuilder<RefereeView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AcceptedReceipt)]),
-        () => ListBuilder<AcceptedReceipt>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ScopeGrant)]),
         () => ListBuilder<ScopeGrant>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(GroupView)]),
-        () => ListBuilder<GroupView>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(TeamView)]),
-        () => ListBuilder<TeamView>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DashboardMatch)]),
-        () => ListBuilder<DashboardMatch>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ValidationError)]),
         () => ListBuilder<ValidationError>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(BracketMatchDraft)]),
-        () => ListBuilder<BracketMatchDraft>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CandidatesInner)]),
-        () => ListBuilder<CandidatesInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
         () => ListBuilder<String>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(GroupResultSource)]),
-        () => ListBuilder<GroupResultSource>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ConfigVersionView)]),

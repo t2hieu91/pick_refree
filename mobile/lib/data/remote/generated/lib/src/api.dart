@@ -13,6 +13,7 @@ import 'package:pickle_referee_api/src/api/auth_api.dart';
 import 'package:pickle_referee_api/src/api/competitions_api.dart';
 import 'package:pickle_referee_api/src/api/matches_api.dart';
 import 'package:pickle_referee_api/src/api/realtime_api.dart';
+import 'package:pickle_referee_api/src/api/recovery_api.dart';
 import 'package:pickle_referee_api/src/api/referees_api.dart';
 import 'package:pickle_referee_api/src/api/registrations_api.dart';
 import 'package:pickle_referee_api/src/api/sync_api.dart';
@@ -135,6 +136,12 @@ class PickleRefereeApi {
   /// by doing that all interceptors will not be executed
   RealtimeApi getRealtimeApi() {
     return RealtimeApi(dio, serializers);
+  }
+
+  /// Get RecoveryApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RecoveryApi getRecoveryApi() {
+    return RecoveryApi(dio, serializers);
   }
 
   /// Get RefereesApi instance, base route and serializer can be overridden by a given but be careful,

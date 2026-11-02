@@ -32,6 +32,12 @@ def service(auth=Depends(get_auth_service)):
 
 
 def install(app):
+    from pickle_referee.shared.persistence.transactions import RecoveryRequired
+
+    @app.exception_handler(RecoveryRequired)
+    async def recovery_failure(request, error):
+        return JSONResponse(status_code=409, content=ApiError(contract_version='1',code=ErrorCode.RECOVERY_RECONCILIATION_REQUIRED,params={},message_key='sync.recovery_reconciliation_required',correlation_id=uuid4(),details=None).model_dump(mode='json'),headers={'Cache-Control':'no-store'})
+
     @app.exception_handler(MatchFailure)
     async def failure(request, error):
         body = ApiError(contract_version="1",code=ErrorCode(error.code),params={},message_key=f"matches.{error.code.lower()}",correlation_id=uuid4(),details=None)

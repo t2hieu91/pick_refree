@@ -48,7 +48,7 @@ import 'package:pickle_referee_api/pickle_referee_api.dart';
 
 
 final api = PickleRefereeApi().getAuthApi();
-final LoginCommand loginCommand = ; // LoginCommand | 
+final LoginCommand loginCommand = ; // LoginCommand |
 
 try {
     final response = await api.authLogin(loginCommand);
@@ -136,6 +136,9 @@ Class | Method | HTTP request | Description
 [*RealtimeApi*](doc/RealtimeApi.md) | [**getDashboardMatchHistory**](doc/RealtimeApi.md#getdashboardmatchhistory) | **GET** /api/v1/tournaments/{tournament_id}/dashboard/matches/{match_id}/history | History
 [*RealtimeApi*](doc/RealtimeApi.md) | [**getDashboardSnapshot**](doc/RealtimeApi.md#getdashboardsnapshot) | **GET** /api/v1/tournaments/{tournament_id}/dashboard/snapshot | Snapshot
 [*RealtimeApi*](doc/RealtimeApi.md) | [**recordMatchPresence**](doc/RealtimeApi.md#recordmatchpresence) | **POST** /api/v1/matches/{match_id}/presence | Presence
+[*RecoveryApi*](doc/RecoveryApi.md) | [**decideRecoveryState**](doc/RecoveryApi.md#deciderecoverystate) | **POST** /api/v1/matches/{match_id}/recovery/decision | Decide
+[*RecoveryApi*](doc/RecoveryApi.md) | [**getRecoveryReview**](doc/RecoveryApi.md#getrecoveryreview) | **GET** /api/v1/matches/{match_id}/recovery | Review
+[*RecoveryApi*](doc/RecoveryApi.md) | [**submitRecoveryEvidence**](doc/RecoveryApi.md#submitrecoveryevidence) | **POST** /api/v1/matches/{match_id}/recovery/intake | Intake
 [*RefereesApi*](doc/RefereesApi.md) | [**assignmentHistory**](doc/RefereesApi.md#assignmenthistory) | **GET** /api/v1/tournaments/{tournament_id}/assignments/{assignment_id}/history | Assignment History
 [*RefereesApi*](doc/RefereesApi.md) | [**createAssignment**](doc/RefereesApi.md#createassignment) | **POST** /api/v1/tournaments/{tournament_id}/assignments | Create Assignment
 [*RefereesApi*](doc/RefereesApi.md) | [**createReferee**](doc/RefereesApi.md#createreferee) | **POST** /api/v1/tournaments/{tournament_id}/referees | Create Referee
@@ -303,7 +306,10 @@ Class | Method | HTTP request | Description
  - [RallyCandidate](doc/RallyCandidate.md)
  - [RallyPayload](doc/RallyPayload.md)
  - [ReasonPayload](doc/ReasonPayload.md)
+ - [RecoveryDecision](doc/RecoveryDecision.md)
  - [RecoveryDetails](doc/RecoveryDetails.md)
+ - [RecoveryIntake](doc/RecoveryIntake.md)
+ - [RecoveryReview](doc/RecoveryReview.md)
  - [RefereeCreate](doc/RefereeCreate.md)
  - [RefereeUpdate](doc/RefereeUpdate.md)
  - [RefereeView](doc/RefereeView.md)
@@ -369,7 +375,7 @@ Authentication schemes defined for the API:
 
 - **Type**: API key
 - **API key parameter name**: pickle_session
-- **Location**: 
+- **Location**:
 
 ### HTTPBearer
 
@@ -377,6 +383,3 @@ Authentication schemes defined for the API:
 
 
 ## Author
-
-
-

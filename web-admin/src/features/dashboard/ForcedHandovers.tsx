@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {RecoveryReview} from './RecoveryReview';
 import {keepPreviousData, useQuery} from '@tanstack/react-query';
 import {useTranslation} from 'react-i18next';
 import {allRows, type ManagementClient} from '../../api/adapters/management';
@@ -143,7 +144,7 @@ export function ForcedHandovers({api, identity, tournament, match, cursor}: {
   const key = ['forced-handovers', identity, tournament, match.id, cursor, revision];
   const requests = useQuery({...reads, queryKey: key, queryFn: () => api.matches.listForcedHandovers({matchId: match.id})});
   const refs = useQuery({...reads, queryKey: [...key, 'refs'], queryFn: () => allRows(after => api.referees.listReferees({tournamentId: tournament, after, limit: 200}))});
-  return <section className="management panel"><h2>{t('forced.title')}</h2><p className="warning">{t('forced.warning')}</p>
+  return <section className="management panel"><RecoveryReview api={api} matchId={match.id} identity={identity} cursor={cursor}/><h2>{t('forced.title')}</h2><p className="warning">{t('forced.warning')}</p>
     <button onClick={() => refresh(v => v+1)}>{t('management.reload')}</button><Problem error={requests.error || refs.error} />
     {requests.data?.map(request => <article className="preview" key={`${request.id}:${request.requestRevision}:${request.evidenceFingerprint}`}>
       <strong>{request.ownerRefereeName} → {request.targetRefereeName}</strong><p>{t(`forced.states.${request.status}`)} · {request.scoreCall ?? '—'}</p>

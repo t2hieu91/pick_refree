@@ -7335,6 +7335,57 @@
         "title": "ReasonPayload",
         "type": "object"
       },
+      "RecoveryDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "all_affected_devices_accounted_for": {
+            "title": "All Affected Devices Accounted For",
+            "type": "boolean"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "decision": {
+            "const": "RETAIN_RESTORED_STATE",
+            "title": "Decision",
+            "type": "string"
+          },
+          "evidence_source": {
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Evidence Source",
+            "type": "string"
+          },
+          "missing_history_acknowledged": {
+            "title": "Missing History Acknowledged",
+            "type": "boolean"
+          },
+          "preview_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Preview Fingerprint",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "preview_fingerprint",
+          "reason",
+          "evidence_source",
+          "all_affected_devices_accounted_for",
+          "missing_history_acknowledged",
+          "decision"
+        ],
+        "title": "RecoveryDecision",
+        "type": "object"
+      },
       "RecoveryDetails": {
         "additionalProperties": false,
         "properties": {
@@ -7354,6 +7405,156 @@
           "current_generation"
         ],
         "title": "RecoveryDetails",
+        "type": "object"
+      },
+      "RecoveryIntake": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "END_CHANGE_CONFIRMED": "#/components/schemas/EndChangeCandidate",
+                  "GAME_SETUP_RECORDED": "#/components/schemas/SetupCandidate",
+                  "GAME_STARTED": "#/components/schemas/StartCandidate",
+                  "PAUSE_ENDED": "#/components/schemas/PauseEndCandidate",
+                  "PAUSE_STARTED": "#/components/schemas/PauseStartCandidate",
+                  "RALLY_WON": "#/components/schemas/RallyCandidate",
+                  "REPLAY_RECORDED": "#/components/schemas/ReplayCandidate",
+                  "STATE_CORRECTION_APPLIED": "#/components/schemas/CorrectionCandidate",
+                  "SUBMIT_RESULT": "#/components/schemas/SubmitCandidate",
+                  "TIMEOUT_ENDED": "#/components/schemas/TimeoutEndCandidate",
+                  "TIMEOUT_STARTED": "#/components/schemas/TimeoutStartCandidate",
+                  "UNDO_APPLIED": "#/components/schemas/UndoCandidate"
+                },
+                "propertyName": "event_type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SetupCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/StartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/RallyCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/ReplayCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/TimeoutStartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/TimeoutEndCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/PauseStartCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/PauseEndCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/EndChangeCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/UndoCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/CorrectionCandidate"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmitCandidate"
+                }
+              ]
+            },
+            "maxItems": 128,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "command_id": {
+            "format": "uuid4",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "receipts": {
+            "items": {
+              "$ref": "#/components/schemas/AcceptedReceipt"
+            },
+            "maxItems": 128,
+            "title": "Receipts",
+            "type": "array"
+          },
+          "reported_head": {
+            "$ref": "#/components/schemas/ExecutionHead"
+          },
+          "source_actor_id": {
+            "format": "uuid4",
+            "title": "Source Actor Id",
+            "type": "string"
+          },
+          "source_device_id": {
+            "format": "uuid4",
+            "title": "Source Device Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "source_actor_id",
+          "source_device_id",
+          "reported_head",
+          "candidates",
+          "receipts"
+        ],
+        "title": "RecoveryIntake",
+        "type": "object"
+      },
+      "RecoveryReview": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "generation": {
+            "format": "uuid4",
+            "title": "Generation",
+            "type": "string"
+          },
+          "held": {
+            "title": "Held",
+            "type": "boolean"
+          },
+          "match_id": {
+            "format": "uuid4",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "preview_fingerprint": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Preview Fingerprint",
+            "type": "string"
+          },
+          "state": {
+            "additionalProperties": true,
+            "title": "State",
+            "type": "object"
+          }
+        },
+        "required": [
+          "match_id",
+          "generation",
+          "held",
+          "preview_fingerprint",
+          "state",
+          "evidence"
+        ],
+        "title": "RecoveryReview",
         "type": "object"
       },
       "RefereeCreate": {
@@ -14080,6 +14281,183 @@
         "summary": "Presence",
         "tags": [
           "realtime"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/recovery": {
+      "get": {
+        "operationId": "get_recovery_review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryReview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Review",
+        "tags": [
+          "recovery"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/recovery/decision": {
+      "post": {
+        "operationId": "decide_recovery_state",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecoveryDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Decide Recovery State",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Decide",
+        "tags": [
+          "recovery"
+        ]
+      }
+    },
+    "/api/v1/matches/{match_id}/recovery/intake": {
+      "post": {
+        "operationId": "submit_recovery_evidence",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecoveryIntake"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Submit Recovery Evidence",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyCookie": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Intake",
+        "tags": [
+          "recovery"
         ]
       }
     },

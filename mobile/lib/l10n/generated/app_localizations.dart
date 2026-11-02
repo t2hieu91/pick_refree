@@ -1147,6 +1147,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Backend đã nhận; chờ xác nhận chính thức'**
   String get resultAcknowledged;
+
+  /// Post-restore evidence intake; never automatically replays history
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất bằng chứng sau khôi phục'**
+  String get recoveryEvidence;
+
+  /// Post-restore evidence intake; never automatically replays history
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép log đã ACK và chưa đồng bộ để Admin nhập vào trang đối soát. Nội dung có dữ liệu trận; chỉ chuyển cho Admin được phép. Không tự cộng lại điểm hoặc xóa dữ liệu trên máy.'**
+  String get recoveryEvidenceHelp;
+
+  /// Post-restore evidence intake; never automatically replays history
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép bằng chứng. Chuyển cho Admin để đối soát; giữ nguyên dữ liệu trên máy.'**
+  String get recoveryEvidenceSent;
 }
 
 class _AppLocalizationsDelegate

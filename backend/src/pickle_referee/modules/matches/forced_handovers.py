@@ -140,7 +140,10 @@ class ForcedHandoverService(HandoverService):
             owner=db.execute(text('SELECT * FROM writer_ownership WHERE match_id=:m'),{'m':match_id}).mappings().one_or_none()
             grant=db.execute(text('SELECT * FROM offline_grants WHERE match_id=:m AND writer_epoch=:e'),{'m':match_id,'e':match['writer_epoch']}).mappings().one_or_none()
             generation=db.execute(text('SELECT recovery_generation FROM server_state WHERE singleton=1')).scalar_one()
-            if not owner or owner['state']!='OWNED' or not grant or grant['revoked_at'] or grant['capability']!='EXECUTE_MATCH' or grant['recovery_generation']!=generation or match['lifecycle']=='FINISHED':raise MatchFailure('MATCH_NOT_OFFLINE_READY')
+            recovery_reviewed=bool(db.execute(text('''SELECT 1 FROM recovery_match_holds h
+                WHERE h.generation=:g AND h.match_id=:m AND NOT recovery_is_held(:m)'''),{'g':generation,'m':match_id}).first())
+            if not owner or owner['state']!='OWNED' or not grant or grant['capability']!='EXECUTE_MATCH' or match['lifecycle']=='FINISHED':raise MatchFailure('MATCH_NOT_OFFLINE_READY')
+            if (grant['revoked_at'] or grant['recovery_generation']!=generation) and not (recovery_reviewed and grant['recovery_generation']!=generation):raise MatchFailure('MATCH_NOT_OFFLINE_READY')
             if db.execute(text('SELECT 1 FROM match_result_versions WHERE match_id=:m LIMIT 1'),{'m':match_id}).first():raise MatchFailure('LOG_SEALED')
             assignment=db.execute(text("SELECT * FROM referee_assignments WHERE match_id=:m AND status IN ('ACCEPTED','IN_PROGRESS') FOR SHARE"),{'m':match_id}).mappings().one_or_none()
             ref=db.execute(text('SELECT * FROM referees WHERE id=:id AND tournament_id=:t AND active FOR SHARE'),{'id':command.target_referee_id,'t':match['tournament_id']}).mappings().one_or_none()
@@ -149,7 +152,10 @@ class ForcedHandoverService(HandoverService):
             role=self.auth.grant_assignment_reader(db,principal,match['tournament_id'],match['division_id'],match_id,ref['user_id'])
             updated=self.bump(db,match,epoch=True)
             db.execute(text("UPDATE writer_ownership SET state='HANDOVER_REVIEW',writer_epoch=:e WHERE match_id=:m"),{'e':updated['writer_epoch'],'m':match_id})
-            db.execute(text('UPDATE offline_grants SET revoked_at=clock_timestamp() WHERE id=:g'),{'g':grant['id']})
+            db.execute(text('UPDATE offline_grants SET revoked_at=clock_timestamp() WHERE id=:g AND revoked_at IS NULL'),{'g':grant['id']})
+            # A recovery-reviewed match reuses the existing controlled handover,
+            # but its new control history belongs to the CURRENT generation.
+            grant=dict(grant,recovery_generation=generation)
             id=uuid4()
             db.execute(text('''INSERT INTO forced_handover_requests(id,tournament_id,division_id,match_id,requested_by,reason,owner_actor_id,owner_device_id,
                 old_assignment_id,old_referee_id,target_referee_id,target_actor_id,target_read_role_id,grant_id,writer_epoch,review_epoch,recovery_generation)
@@ -169,6 +175,7 @@ class ForcedHandoverService(HandoverService):
             if event['action'] not in ('REVIEW','PREPARED') or command.expected_request_revision!=event['request_revision'] or command.expected_revision!=match['match_revision'] or not command.physical_state_confirmed or not command.evidence_source.strip():raise MatchFailure('REVISION_CONFLICT')
             if command.evidence_fingerprint!=self.view(db,r).evidence_fingerprint:raise MatchFailure('IMPACT_PREVIEW_STALE')
             old=db.execute(text('SELECT * FROM offline_grants WHERE id=:g'),{'g':r['grant_id']}).mappings().one()
+            old=dict(old,recovery_generation=r['recovery_generation'])
             frozen=db.execute(text('SELECT frozen_input FROM execution_manifests WHERE id=:f'),{'f':old['manifest_id']}).scalar_one()
             try:state=ScoringEngine(ScoringContext.from_dict(frozen['context'])).validate_state(command.full_state).to_dict()
             except (ScoringError,TypeError,ValueError,KeyError):raise MatchFailure('VALIDATION_FAILED',422) from None

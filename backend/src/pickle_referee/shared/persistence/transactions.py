@@ -15,6 +15,10 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
 
 
+class RecoveryRequired(RuntimeError):
+    pass
+
+
 class PersistenceConflict(RuntimeError):
     pass
 
@@ -83,6 +87,8 @@ def mutation(sessions: sessionmaker[Session], scope_ids: Iterable[UUID],
                             WHERE id=:id FOR UPDATE"""), {"id": lock.id}).scalar_one()
                         if scope not in scopes:
                             raise ValueError("Match is outside the locked scopes")
+                        if session.execute(text('SELECT recovery_is_held(:m)'), {'m': lock.id}).scalar_one():
+                            raise RecoveryRequired('RECOVERY_RECONCILIATION_REQUIRED')
                     elif lock.kind == "resource":
                         session.execute(text("SELECT id FROM resource_keys WHERE id=:id FOR UPDATE"),
                                         {"id": lock.id}).scalar_one()

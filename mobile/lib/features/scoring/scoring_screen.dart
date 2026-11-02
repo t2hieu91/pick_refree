@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../application/match_controller.dart';
 import '../../application/mobile_session.dart';
@@ -82,6 +83,38 @@ class _ScoringScreenState extends State<ScoringScreen>
         ],
       ),
     );
+  }
+
+  Future<void> recoveryEvidence() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s.recoveryEvidence),
+        content: Text(s.recoveryEvidenceHelp),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s.prepCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s.prepConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      final evidence = await widget.store.exportRecoveryEvidence(
+        widget.matchId,
+      );
+      await Clipboard.setData(ClipboardData(text: evidence));
+      if (mounted)
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.recoveryEvidenceSent)));
+    } catch (error) {
+      controller.courtMoveFailure(error);
+    }
   }
 
   Future<void> courtMove() async {
@@ -335,6 +368,14 @@ class _ScoringScreenState extends State<ScoringScreen>
                               : () => unawaited(handover()),
                           icon: const Icon(Icons.swap_horiz),
                         ),
+                        if (controller.package != null)
+                          IconButton(
+                            tooltip: s.recoveryEvidence,
+                            onPressed: controller.busy
+                                ? null
+                                : () => unawaited(recoveryEvidence()),
+                            icon: const Icon(Icons.fact_check_outlined),
+                          ),
                       ],
                     ),
                   ),

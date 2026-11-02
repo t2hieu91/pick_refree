@@ -7,6 +7,7 @@ lib/src/api/auth_api.dart
 lib/src/api/competitions_api.dart
 lib/src/api/matches_api.dart
 lib/src/api/realtime_api.dart
+lib/src/api/recovery_api.dart
 lib/src/api/referees_api.dart
 lib/src/api/registrations_api.dart
 lib/src/api/sync_api.dart
@@ -140,7 +141,10 @@ lib/src/model/processing_status.dart
 lib/src/model/rally_candidate.dart
 lib/src/model/rally_payload.dart
 lib/src/model/reason_payload.dart
+lib/src/model/recovery_decision.dart
 lib/src/model/recovery_details.dart
+lib/src/model/recovery_intake.dart
+lib/src/model/recovery_review.dart
 lib/src/model/referee_create.dart
 lib/src/model/referee_update.dart
 lib/src/model/referee_view.dart

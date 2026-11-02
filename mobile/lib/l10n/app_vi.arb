@@ -705,5 +705,17 @@
   },
   "@resultAcknowledged": {
     "description": "Final result submission status or confirmation label"
+  },
+  "recoveryEvidence": "Xuất bằng chứng sau khôi phục",
+  "recoveryEvidenceHelp": "Sao chép log đã ACK và chưa đồng bộ để Admin nhập vào trang đối soát. Nội dung có dữ liệu trận; chỉ chuyển cho Admin được phép. Không tự cộng lại điểm hoặc xóa dữ liệu trên máy.",
+  "recoveryEvidenceSent": "Đã sao chép bằng chứng. Chuyển cho Admin để đối soát; giữ nguyên dữ liệu trên máy.",
+  "@recoveryEvidence": {
+    "description": "Post-restore evidence intake; never automatically replays history"
+  },
+  "@recoveryEvidenceHelp": {
+    "description": "Post-restore evidence intake; never automatically replays history"
+  },
+  "@recoveryEvidenceSent": {
+    "description": "Post-restore evidence intake; never automatically replays history"
   }
 }
