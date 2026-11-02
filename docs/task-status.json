@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project_id": "pick_refree",
-  "state_revision": 371,
-  "updated_at_utc": "2026-11-02T05:22:12.409774+00:00",
+  "state_revision": 382,
+  "updated_at_utc": "2026-11-02T06:41:36.532334+00:00",
   "source_documents": {
     "plan": {
       "path": "plan.md",
@@ -18,9 +18,9 @@
   "run_control": {
     "autorun_authorized": false,
     "authorized_scope": [
-      "M8 only:T55..63 per plan9.0/dependency order;noUnitTests;stop on unmetdependencies/missingpolicy/resources;noothermilestone."
+      "T57 -> T58 -> T59 -> T60 documentation only,exact approved plan;manual walkthrough deferred by human;no product code/deployment/UnitTests."
     ],
-    "authorization_ref": "Direct human assignment2026-11-01:implement M8 sequentially,checkswithoutUnitTests,updateexistingstatus/handoff,stoponunmetdependencies/decisions.;Human explicitly assigned T56 after deferring acceptance until implementation complete;T47/T55 PARTIAL accepted for implementation only,not verification.",
+    "authorization_ref": "Direct human request:commit current code then implement four documentation tasks per plan;prior human defers manual acceptance until implementation finishes.",
     "unresolved_project_decision_ids": [
       "OPEN-01",
       "OPEN-05",
@@ -35,15 +35,15 @@
       "OPEN-15",
       "OPEN-16"
     ],
-    "active_task_id": "T-56",
-    "next_candidate_task_id": "T-57",
-    "run_id": "M8-20261101",
+    "active_task_id": "T-60",
+    "next_candidate_task_id": null,
+    "run_id": "M8-DOCS-20261102",
     "stop_latch": true,
     "owner_run_id": null,
     "pending_questions": [],
-    "stop_reason": "Assigned T56 implementation complete;manual acceptance deferred by human. No authority inferred for next candidate.",
+    "stop_reason": "Requested preparation/deployment overview and existing-cluster run instructions documented;no runtime or task advancement.",
     "run_state": "WAITING_FOR_USER",
-    "resume_condition": "User assigns next task or requests deferred acceptance. T56/T47/T55 remain PARTIAL until actual required verification completes.",
+    "resume_condition": "Await next assignment or manual acceptance. Mobile execution-release UI needs explicit implementation scope;do not mark DOC08/AC44/45 or milestones verified.",
     "resource_authorization": "User approved official wsproto lookup/download/pin/install and minimal Mobile+Backend heartbeat5s/stale15s dev configuration;M8T55approvedlocalLANHTTP/privatekey+parallelAPK;GoogleMaven DataStorejvm/preferencesjvm1.1.7 downloadedverified;latestexplicitapproval covers pinnedlint transitivecache includingcore-jvm/preferences-core-jvm1.1.7,GoogleMaven/MavenCentral,noSDK/JDK/versionchanges."
   },
   "task_field_defaults": {
@@ -2512,7 +2512,9 @@
         "docs/handoff.md"
       ],
       "risk": "HIGH:scoring/offline recovery/ACK convergence;real synthetic integration and immutable history comparison,no Unit Tests",
-      "blockers": [],
+      "blockers": [
+        "Physical resource release UI absent in Mobile;discovered while documenting T58/T59. Requires implementation assignment;do not claim full vertical acceptance."
+      ],
       "last_completed_step": "First offline/cold recovery and reconnect PASS: original5events seq12..16 accepted with IDs/fingerprints/receipts and full-state equality;server4-1/rev13/seq16. Native second offline finish11-1/seq24/8pending and change ends at6-1 observed previously;final sync not verified. Current DB confirms IN_PROGRESS/rev13/seq16,0official results;old M3 FINISHED/rev21/seq27 preserved.",
       "next_safe_action": "FullM7vertical/offline/restart/submit/officialconfirm/correction acceptance deferred byhuman. Do not reconstruct missing historicalM5events or claim fullVERIFIED. No additional M7featurecoding identified;wait for requested acceptance/fixes.",
       "dev_fixture": {
@@ -2539,7 +2541,8 @@
         "NOT VERIFIED final8offline events17..24 ACK/Dashboard:current emulator app absent;do not infer from screenshot or fabricate replacement IDs.",
         "No source changes or Unit Tests;existing M4 builds reused.",
         "User reports manual M5 check works and explicitly requests next part;M5 early trial accepted by user,not agent-verified final8ACK evidence or full T36/G-VERTICAL closure.",
-        "Human explicitly requested skipping manualverification and continuing implementation. T26/27/28/29/30/31/33/34/35 verified;T32/45/46/47/48/49/54 codingimplemented with recorded technicalchecks,manualacceptancePARTIAL. CompleteT36/G-VERTICAL/M7acceptance notexecuted or passed;oldM5history/evidence preserved,not replayed/fabricated."
+        "Human explicitly requested skipping manualverification and continuing implementation. T26/27/28/29/30/31/33/34/35 verified;T32/45/46/47/48/49/54 codingimplemented with recorded technicalchecks,manualacceptancePARTIAL. CompleteT36/G-VERTICAL/M7acceptance notexecuted or passed;oldM5history/evidence preserved,not replayed/fabricated.",
+        "Source inspection during T58/T59 documentation:Backend POST /execution:release exists,Mobile non-generated code has no call/button. User-only end-to-end release/completion remains a gap;no product-code changes authorized in docs assignment."
       ],
       "ui_control_preference": "User selected manual scrolling instead of ADB UI;use CUA only,do not switch to ADB UI",
       "early_trial_evidence": {
@@ -3645,16 +3648,36 @@
       ]
     },
     "T-57": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "a59dcf663c4f9aad96d09a4c235e441773afc5458700fb64efc88b8e4f1b42ca",
       "depends_on": [
         "T-04",
         "T-55"
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-02T05:43:57.490240+00:00",
+      "updated_at_utc": "2026-11-02T06:41:36.532334+00:00",
+      "blockers": [
+        "DOC08 clean-machine/device walkthrough deferred."
+      ],
+      "next_safe_action": "Clean-Windows/Android/LAN walkthrough deferred by human;not VERIFIED.",
+      "evidence_refs": [
+        "guides/setup-windows.md",
+        "guides/development.md",
+        "README.md",
+        "guides/README.md"
+      ],
+      "last_completed_step": "Wrote Windows/toolchain/role/database/migration/firstAdmin and offline dev/build guides;reviewed against CLI/source/config;git diff check passed. No product build or UnitTests for documentation.",
+      "verification_notes": [
+        "Documentation content completed and checked against existing source/labels/CLI/config;cross-links and whitespace plus installed PowerShell parser syntax checks passed. Commands are guidance,not newly executed product flows. No UnitTests or product builds. Role/clean-machine/Android/operations walkthrough deferred by human;not VERIFIED.",
+        "Input secrets use Read-Host-AsSecureString + in-process URL conversion for WindowsPowerShell5.1/7;no new PowerShell7 prerequisite. Vite uses existing DEV_BACKEND_URL proxy;bootstrap/doctor reference scope distinguished from actual app install.",
+        "User requested actionable preparation overview. guides/README now explains local Windows hosting,Backend/Web/PostgreSQL/Mobile/infra roles,required inputs,dev versus built runtime and startup order. operations includes source-config-derived pg_ctl status/start/stop/pg_isready for existing56130cluster;PG_VERSION18/postmaster.opts/executable paths checked. No PG/server command executed;manual walkthrough still deferred. Whitespace/snippet syntax inspected."
       ]
     },
     "T-58": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "352cae358d744496dbaa8ba0f94f44acc0799648b4cdadae2ec814652c5104f0",
       "depends_on": [
@@ -3664,10 +3687,26 @@
         "T-53",
         "T-54",
         "T-55"
+      ],
+      "updated_at_utc": "2026-11-02T06:13:35.052164+00:00",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-02T05:45:52.190290+00:00",
+      "next_safe_action": "Role-based end-to-end walkthrough deferred;no VERIFIED claim.",
+      "blockers": [
+        "AC44/DOC08 manual Admin walkthrough deferred.",
+        "Source inspection during T58/T59 documentation:Backend POST /execution:release exists,Mobile non-generated code has no call/button. User-only end-to-end release/completion remains a gap;no product-code changes authorized in docs assignment."
+      ],
+      "evidence_refs": [
+        "guides/user-admin.md"
+      ],
+      "last_completed_step": "Admin guide covers scoped login/config/roster/groups/bracket/scheduling/referees/dashboard/live edits/normal+forcedhandover/officialresult+policyBcorrection/completion;labels and restrictions checked against Web/source/translations;diff check passed.",
+      "verification_notes": [
+        "Documentation content completed and checked against existing source/labels/CLI/config;cross-links and whitespace plus installed PowerShell parser syntax checks passed. Commands are guidance,not newly executed product flows. No UnitTests or product builds. Role/clean-machine/Android/operations walkthrough deferred by human;not VERIFIED."
       ]
     },
     "T-59": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "b09d3e700048f844dfc5f1e28c206c2240f2e880c97b3b7ae422ae43674d85f9",
       "depends_on": [
@@ -3680,10 +3719,27 @@
         "T-32",
         "T-45",
         "T-55"
+      ],
+      "updated_at_utc": "2026-11-02T06:13:35.052164+00:00",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-02T05:49:27.189503+00:00",
+      "next_safe_action": "Manual Android walkthrough deferred;Mobile resource-release UI gap blocks full end-to-end completion and needs separately assigned implementation.",
+      "blockers": [
+        "AC45/DOC08 manual device walkthrough deferred.",
+        "Backend execution:release exists but no corresponding Mobile call/button;end-to-end physical resource return not available in UI."
+      ],
+      "evidence_refs": [
+        "guides/user-referee.md"
+      ],
+      "last_completed_step": "Referee guide coversactual login/tasks/setup/preview/EXECUTE/offline/ACK/UndoReplay/timers/handovers/correction/evidence export/resultsend;source confirms games_to_win1 and no Mobile execution-release UI. Content/diff checked,no product build/UnitTests.",
+      "verification_notes": [
+        "Documentation content completed and checked against existing source/labels/CLI/config;cross-links and whitespace plus installed PowerShell parser syntax checks passed. Commands are guidance,not newly executed product flows. No UnitTests or product builds. Role/clean-machine/Android/operations walkthrough deferred by human;not VERIFIED.",
+        "Current profiles are games_to_win1;guide explicitly states no game2/3 transition flow rather than inventing a UI. This is the approved current profile limit,not authority to add a multigame policy."
       ]
     },
     "T-60": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "definition_revision": 1,
       "definition_sha256": "41cdd14ef0efd51868b184639882c6edaf2893581946893c221d249d0ea43e26",
       "depends_on": [
@@ -3691,6 +3747,25 @@
         "T-35",
         "T-55",
         "T-56"
+      ],
+      "updated_at_utc": "2026-11-02T06:41:36.532334+00:00",
+      "implementation_state": "IMPLEMENTED",
+      "verification_state": "PARTIAL",
+      "started_at_utc": "2026-11-02T05:59:00.902131+00:00",
+      "next_safe_action": "Four assigned documentation tasks implemented. Manual role/device/clean-machine/restore walkthrough remains deferred. Product UI release gap requires a separate implementation assignment.",
+      "blockers": [
+        "DOC08/AC43 operator/LAN/device/full restore walkthrough deferred.",
+        "Mobile execution:release UI absent;fully user-operated resource return/completion not available."
+      ],
+      "evidence_refs": [
+        "guides/operations.md",
+        "guides/troubleshooting.md",
+        "guides/README.md"
+      ],
+      "last_completed_step": "Wrote operation/start/readiness/ownedstop/LAN/privateFirewall/offline/day-use/backup/new-DBrestore/generation/evidence/Adminreview and troubleshooting guides,with actual unsupported UI cases. Six guides cross-linked from README;source flags/labels/local targets/diff/whitespace/PowerShell snippet syntax inspected. No product build,UnitTests,deploy,downloads or runtime mutations.",
+      "verification_notes": [
+        "Documentation content completed and checked against existing source/labels/CLI/config;cross-links and whitespace plus installed PowerShell parser syntax checks passed. Commands are guidance,not newly executed product flows. No UnitTests or product builds. Role/clean-machine/Android/operations walkthrough deferred by human;not VERIFIED.",
+        "User requested actionable preparation overview. guides/README now explains local Windows hosting,Backend/Web/PostgreSQL/Mobile/infra roles,required inputs,dev versus built runtime and startup order. operations includes source-config-derived pg_ctl status/start/stop/pg_isready for existing56130cluster;PG_VERSION18/postmaster.opts/executable paths checked. No PG/server command executed;manual walkthrough still deferred. Whitespace/snippet syntax inspected."
       ]
     },
     "T-61": {
@@ -5596,10 +5671,10 @@
     "last_saved_task_checkpoint_ref": "docs/checkpoints/T-04-completion/r185-root.json"
   },
   "last_transition": {
-    "state_revision": 371,
-    "event_type": "T56_IMPLEMENTED_NONUNIT_CHECKS_PASSED_MANUAL_ACCEPTANCE_DEFERRED",
-    "occurred_at_utc": "2026-11-02T05:22:12.409774+00:00",
-    "task_id": "T-56"
+    "state_revision": 382,
+    "event_type": "GUIDES_PREPARATION_LOCAL_ARCHITECTURE_AND_PG_START_INSTRUCTIONS_EXPANDED",
+    "occurred_at_utc": "2026-11-02T06:41:36.532334+00:00",
+    "task_id": "T-60"
   },
   "execution_policy": {
     "version": "1.3",
